@@ -873,7 +873,7 @@ function updateFloorMethod() {
   if (floorState.plan?.note || floorState.manifest?.note) container.append(createNode("p", "", floorState.plan?.note || floorState.manifest.note));
 }
 function makeLayoutRecord() {
-  return { schemaVersion: 1, savedAt: new Date().toISOString(), coordinateSystem: "Image pixels with top-left origin; furniture widthM and depthM are meters; rotation is clockwise degrees.", plan: { ...floorState.plan, pixelsPerMeter: floorState.pixelsPerMeter, reference: floorState.reference }, furniture: floorState.furniture.map((item) => ({ ...item })) };
+  return { schemaVersion: 1, savedAt: new Date().toISOString(), coordinateSystem: "Image pixels with top-left origin; furniture widthM and depthM are meters; rotation is clockwise degrees.", plan: { ...floorState.plan, pixelsPerMeter: floorState.pixelsPerMeter, reference: floorState.reference }, furniture: floorState.furniture.map((item) => ({ ...item })), optimization: typeof plannerExtra !== "undefined" ? {result:plannerExtra.result,requests:plannerExtra.requests||[],requirements:element("planner-requirements")?.value||"",walkwayM:Number(element("walkway-width")?.value)||.5} : null };
 }
 function saveFloorLayout() {
   if (!floorState.plan) return;
@@ -890,6 +890,7 @@ async function loadSavedLayout() {
     floorState.uploadedFile = null;
     element("floor-analyze").disabled = true;
     element("floor-sample-select").value = floorState.samples.some((sample) => String(sample.id) === String(record.plan.id)) ? String(record.plan.id) : "";
+    if (typeof restoreOptimizationRecord === "function") restoreOptimizationRecord(record);
     refreshFloor(); announce("Saved layout restored.");
   } catch { announce("The saved floor plan image is unavailable. Choose the original plan again."); }
 }
