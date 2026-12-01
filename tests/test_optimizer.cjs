@@ -1,0 +1,28 @@
+"use strict";
+const assert=require("node:assert/strict");
+const O=require("../dist/optimizer.js");
+const rect=(x,y,w,h)=>({polygon:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]});
+const plan={imageSize:{width:620,height:520},rooms:[{...rect(10,10,600,500),id:"living",name:"Living room"}],doors:[rect(275,10,70,25)],walls:[],fixtures:[rect(10,200,60,80)],windows:[rect(100,10,80,5)]};
+const items=[{id:"sofa",label:"Sofa",type:"sofa",widthM:2,depthM:.9},{id:"desk",label:"Desk",type:"desk",widthM:1.2,depthM:.6},{id:"table",label:"Table",type:"table",widthM:1.2,depthM:.75}];
+const started=Date.now();
+const result=O.optimize(plan,items,100,{seed:2039,restarts:12,requirements:"desk near window; keep 0.5 m walkway"});
+assert.equal(result.alternatives.length,3);
+for(const a of result.alternatives){assert.equal(a.items.length,3);assert(O.validate(plan,a.items,100,{walkwayM:.5}).valid);assert(a.navigation.routes.length);assert.equal(a.unplaced.length,0);}
+assert(O.different(result.alternatives[0],result.alternatives[1],100));
+const again=O.optimize(plan,items,100,{seed:2039,restarts:12,requirements:"desk near window; keep 0.5 m walkway"});
+assert.deepEqual(result.alternatives.map(a=>a.items),again.alternatives.map(a=>a.items));
+const impossible=O.optimize(plan,[{...items[0],widthM:10,depthM:10}],100,{restarts:3});
+assert.equal(impossible.alternatives.length,0);assert.equal(impossible.unplaced.length,1);
+const bad=[{...items[0],x:40,y:230,rotation:0}];assert(!O.validate(plan,bad,100).valid);
+assert(!O.validate(plan,[{...items[0],x:300,y:25,rotation:0}],100).valid);
+const concave={polygon:[[0,0],[200,0],[200,200],[120,200],[120,50],[80,50],[80,200],[0,200]]};
+assert(!O.contained([[20,100],[180,100],[180,150],[20,150]],concave),"Corners must not bridge a concave exterior notch");
+const hole={...rect(0,0,400,400),holes:[rect(150,150,30,30).polygon]};
+assert(!O.contained(rect(100,100,160,160).polygon,hole));
+const corridor={imageSize:{width:600,height:200},rooms:[{...rect(1,1,598,198),id:"hall"}],doors:[rect(1,50,20,80),rect(579,50,20,80)],walls:[],fixtures:[]};
+const blocker={id:"block",label:"Block",widthM:.5,depthM:1.5,x:300,y:100,rotation:0};
+assert(!O.validate(corridor,[blocker],100,{walkwayM:.6}).valid,"Do not block a corridor with an inflated walking footprint");
+const parser=O.parseRequirements("bed in bedroom; desk near window; keep 0.8 m walkway; make it beautiful");
+assert.equal(parser.rules.length,3);assert.deepEqual(parser.unsupported,["make it beautiful"]);
+assert.equal(O.parseRequirements("책상은 창가에").unsupported.length,1);
+console.log(JSON.stringify({suite:"optimizer",passed:15,elapsedMs:Date.now()-started,alternatives:result.alternatives.map(a=>({objective:a.objective,score:a.score,items:a.items.length,routes:a.navigation.routes.length})),scope:"Synthetic fixtures exercise geometry/search only; not a learned-layout benchmark."},null,2));
