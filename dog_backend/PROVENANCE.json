@@ -1,0 +1,85 @@
+{
+  "dataset": {
+    "name": "DogFaceNet_224resized",
+    "record_url": "https://zenodo.org/records/12578449",
+    "api_url": "https://zenodo.org/api/records/12578449",
+    "doi": "10.5281/zenodo.12578449",
+    "creators": [
+      {
+        "name": "Mougeot, Guillaume",
+        "affiliation": "Shanghai Jiao Tong University",
+        "orcid": "0000-0003-3576-7300"
+      }
+    ],
+    "license_verified_from_dataset_record": {
+      "id": "cc-by-4.0"
+    },
+    "access_right": "open",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Guillaume Mougeot, DogFaceNet datasets (2024), DOI 10.5281/zenodo.12578449. Related paper: Mougeot, Li, and Jia, PRICAI 2019.",
+    "image_changes": "No additional transformation: selected original aligned 224x224 JPEGs are copied byte for byte.",
+    "rights_note": "The dataset publisher declares CC BY 4.0 in the dataset record. This statement is not inferred from the GitHub code license."
+  },
+  "model": {
+    "architecture": "torchvision.models.resnet18",
+    "weights": "IMAGENET1K_V1",
+    "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "training_dataset": "ImageNet-1K",
+    "fine_tuned_on_dogs": false,
+    "feature_dimension": 512,
+    "preprocessing": {
+      "resize_short_side": 256,
+      "center_crop": [
+        224,
+        224
+      ],
+      "color": "RGB",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "torchvision_code_license": "BSD-3-Clause, verified in installed torchvision 0.20.1 package LICENSE",
+    "weights_rights_note": "The official torchvision weights are downloaded by the user and excluded from the source repository. No separate weight-license grant was inferred from the software license."
+  },
+  "files": [
+    {
+      "path": ".cache/data/DogFaceNet_224resized.zip",
+      "bytes": 75571850,
+      "sha256": "b3b335180bfd8d18b17e13601c9b0fa9c7c92bf9c18d64fe2999597f2e71f871",
+      "url": "https://zenodo.org/api/records/12578449/files/DogFaceNet_224resized.zip/content"
+    },
+    {
+      "path": ".cache/data/classes_train.txt",
+      "bytes": 39265,
+      "sha256": "ee37ec14c661a9dba49f4c45dd5d77618bcb0b8678af7a96a7ca7b75b79ba510",
+      "url": "https://zenodo.org/api/records/12578449/files/classes_train.txt/content"
+    },
+    {
+      "path": ".cache/data/classes_test.txt",
+      "bytes": 4047,
+      "sha256": "39132675b9b1371a09e55bf16d2fba733f489a9bec97312d7164e8fe384f6ad1",
+      "url": "https://zenodo.org/api/records/12578449/files/classes_test.txt/content"
+    },
+    {
+      "path": ".cache/weights/resnet18-f37072fd.pth",
+      "bytes": 46830571,
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+    }
+  ],
+  "scope": {
+    "images": 306,
+    "identity_ids_only": true,
+    "owner_contact_information": false,
+    "location_data": false,
+    "missing_dates": false,
+    "supports_human_identification": false
+  }
+}
