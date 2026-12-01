@@ -511,6 +511,7 @@ async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) 
   floorState.liveModel = null;
   floorState.selectedId = null;
   if (!keepFurniture) floorState.furniture = [];
+  if (typeof resetExtraPlanner === "function") resetExtraPlanner();
   element("floor-canvas").setAttribute("viewBox", `0 0 ${size.width} ${size.height}`);
   element("floor-base-image").setAttribute("href", imageSource);
   element("floor-base-image").setAttribute("width", size.width);
