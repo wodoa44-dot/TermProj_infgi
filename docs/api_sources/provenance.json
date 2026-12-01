@@ -1,0 +1,20 @@
+{
+  "checked_date": "2026-12-01",
+  "method": "Extracted JSON embedded in const swaggerJson from the official HTML portal pages; no authenticated records fetched.",
+  "sources": [
+    {
+      "kind": "loss",
+      "url": "https://www.data.go.kr/data/15141910/openapi.do",
+      "path": "loss_official_swagger.json",
+      "sha256": "50d91af9ab4911704af570099547d48ff72c6c26fd7367592aafea1f2e201afc",
+      "license_label": "Unrestricted use; official portal metadata label"
+    },
+    {
+      "kind": "rescue",
+      "url": "https://www.data.go.kr/data/15098931/openapi.do",
+      "path": "rescue_official_swagger.json",
+      "sha256": "5cb81f2f5baa412915ada526a65b3fba4a27018ee4eea6fa743af155586932ef",
+      "license_label": "Unrestricted use; official portal metadata label"
+    }
+  ]
+}
