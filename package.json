@@ -1,0 +1,10 @@
+{
+  "name": "termproj-infgi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find My Dog and Room Planner AI application prototypes",
+  "scripts": {
+    "dev": ".venv/bin/python dev_server.py --host 0.0.0.0",
+    "check": "node --check dist/app.js"
+  }
+}
