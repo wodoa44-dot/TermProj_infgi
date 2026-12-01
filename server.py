@@ -72,7 +72,7 @@ def health() -> dict:
 @app.post("/api/dogs/search")
 async def search_dogs(
     image: Annotated[UploadFile, File()],
-    top_k: Annotated[int, Form(ge=1, le=50)] = 6,
+    top_k: Annotated[int, Form(ge=1, le=50)] = 5,
 ) -> dict:
     """Rank distinct dog identities; similarity is not an identity probability."""
     normalized = await decode_upload(image)
@@ -94,7 +94,7 @@ async def search_dogs(
             "self_matches": "Pixel-identical images are excluded.",
         }
     except FileNotFoundError as exc:
-        raise HTTPException(503, "Dog model or gallery is missing. Run python -m dog_backend.prepare.") from exc
+        raise HTTPException(503, "Dog model or gallery is missing. Run python scripts/prepare_all.py --only dog.") from exc
     except (RuntimeError, ValueError) as exc:
         logger.exception("Dog inference failed")
         raise HTTPException(500, "Dog inference could not complete. Check the server log.") from exc
@@ -120,7 +120,7 @@ async def analyze_floorplan_image(image: Annotated[UploadFile, File()]) -> dict:
         sample.pop("image", None)
         return sample
     except FileNotFoundError as exc:
-        raise HTTPException(503, "Floor-plan model is missing. Run python -m floorplan_backend.download_assets.") from exc
+        raise HTTPException(503, "Floor-plan model is missing. Run python scripts/prepare_all.py --only floorplan.") from exc
     except (RuntimeError, ValueError) as exc:
         logger.exception("Floor-plan inference failed")
         raise HTTPException(500, "Floor-plan inference could not complete. Check the server log.") from exc

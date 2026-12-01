@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a37">
+  <title>Fieldwork — Dog Search & Room Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-paw" viewBox="0 0 24 24"><path d="M8.6 12.4c1.4-2.1 5.4-2.1 6.8 0l3 4.4c1.5 2.3-1 4.6-3.2 3.5L12 18.9l-3.2 1.4c-2.2 1.1-4.7-1.2-3.2-3.5z"/><ellipse cx="5" cy="8.3" rx="2" ry="2.7" transform="rotate(-23 5 8.3)"/><ellipse cx="9.4" cy="4.8" rx="1.8" ry="2.6"/><ellipse cx="14.7" cy="4.8" rx="1.8" ry="2.6"/><ellipse cx="19" cy="8.3" rx="2" ry="2.7" transform="rotate(23 19 8.3)"/></symbol>
+    <symbol id="icon-plan" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 12h7m4 0h5M11 3v5m0 8v5"/><path d="M11 12V8a4 4 0 0 1 4 4"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.4 5.6c-2.3-2.3-5.2-1.1-8.4 2-3.2-3.1-6.1-4.3-8.4-2-4.4 4.4 3.5 11 8.4 14.4 4.9-3.4 12.8-10 8.4-14.4z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5M4 4v6h6"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="icon-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m2-6 2 2m2-6 2 2"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 9v5m0 3v1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#dog" aria-label="Fieldwork home"><span class="brand-mark">f.</span><span>Fieldwork<span class="brand-caption">Two practical AI tools</span></span></a>
+    <nav class="app-navigation" aria-label="Choose an application">
+      <button class="app-tab active" data-app="dog" aria-current="page"><svg class="icon paw-icon"><use href="#icon-paw"></use></svg>Dog search</button>
+      <button class="app-tab" data-app="floor"><svg class="icon"><use href="#icon-plan"></use></svg>Room planner</button>
+    </nav>
+    <span class="header-note">EF2039 · Project 01</span>
+  </header>
+
+  <main>
+    <section id="dog-app" class="app-page dog-page" aria-labelledby="dog-title">
+      <div class="page-heading">
+        <div><p class="eyebrow">A closer look, one candidate at a time</p><h1 id="dog-title">Find a familiar face.</h1><p class="page-description">Compare a dog photo with a labeled image gallery, then keep a shortlist to review.</p></div>
+        <button id="shortlist-toggle" class="button button-white"><svg class="icon"><use href="#icon-heart"></use></svg>Shortlist <span id="shortlist-count" class="count-badge">0</span></button>
+      </div>
+
+      <div class="dog-workspace">
+        <aside class="query-column">
+          <section class="panel query-panel" aria-labelledby="query-heading">
+            <div class="panel-heading"><span class="step-badge">01</span><h2 id="query-heading">Your reference photo</h2></div>
+            <div id="dog-upload-area" class="query-image-frame drop-zone">
+              <img id="dog-query-image" alt="Selected reference dog" hidden>
+              <div id="dog-query-placeholder" class="photo-placeholder"><svg class="large-icon paw-icon"><use href="#icon-paw"></use></svg><strong>Start with a clear photo</strong><span>Choose a sample or upload your own.</span></div>
+              <span id="query-source-label" class="image-label" hidden>Sample photo</span>
+            </div>
+            <label for="dog-sample-select">Try a sample photo</label>
+            <select id="dog-sample-select"><option value="">Loading sample gallery…</option></select>
+            <div class="or-divider"><span>or</span></div>
+            <label class="button button-outline upload-button" for="dog-file-input"><svg class="icon"><use href="#icon-upload"></use></svg>Upload a photo</label>
+            <input type="file" id="dog-file-input" accept="image/*" class="visually-hidden">
+            <p class="input-help">JPG, PNG or WebP, up to 12 MiB. Drop a file onto the photo area.</p>
+            <div class="query-settings"><label for="dog-top-k">Candidates to show</label><select id="dog-top-k"><option value="5" selected>Top 5</option><option value="10">Top 10</option><option value="20">Top 20</option></select></div>
+            <button id="dog-search-button" class="button button-primary button-full" disabled>Find candidates</button>
+            <div id="dog-query-status" class="status-box" role="status">Loading the bundled sample gallery.</div>
+          </section>
+          <p class="small-note"><svg class="icon"><use href="#icon-info"></use></svg>Similarity helps you review candidates. It does not establish a dog's identity.</p>
+        </aside>
+
+        <section class="results-column" aria-labelledby="results-heading">
+          <div class="results-heading"><div><p class="eyebrow">02 · Review the closest images</p><h2 id="results-heading">Candidate gallery</h2></div><span id="dog-result-mode" class="status-pill"><span class="status-dot"></span>Waiting for a photo</span></div>
+          <div id="dog-results" class="candidate-grid"><div class="empty-state results-empty"><svg class="large-icon"><use href="#icon-search"></use></svg><h3>Your next step is a photo.</h3><p>Choose a reference on the left. Results will appear here with their similarity scores.</p></div></div>
+          <div id="dog-results-caption" class="results-caption" hidden></div>
+
+          <details class="method-panel">
+            <summary>Model & data <svg class="icon"><use href="#icon-info"></use></svg></summary>
+            <div id="dog-method-copy" class="method-content"><p>Sample metadata is loading. Uploaded photos require a connected inference endpoint.</p></div>
+          </details>
+          <details id="dog-evaluation-panel" class="method-panel evaluation-panel">
+            <summary>Evaluation only <span class="subtle">Ground-truth identities</span></summary>
+            <div id="dog-evaluation" class="method-content"><p>Select a labeled sample to inspect its retrieval evaluation.</p></div>
+          </details>
+        </section>
+      </div>
+
+      <aside id="shortlist-panel" class="shortlist-panel" hidden aria-labelledby="shortlist-heading"><div class="shortlist-header"><div><p class="eyebrow">Saved on this device</p><h2 id="shortlist-heading">Your shortlist</h2></div><button id="shortlist-close" class="icon-button" aria-label="Close shortlist"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div id="shortlist-items"></div><button id="shortlist-clear" class="button button-outline button-full">Clear shortlist</button></aside>
+    </section>
+
+    <section id="floor-app" class="app-page floor-page" hidden aria-labelledby="floor-title">
+      <div class="page-heading floor-heading"><div><p class="eyebrow">Your floor plan. Real furniture dimensions.</p><h1 id="floor-title">Make room for your ideas.</h1><p class="page-description">Set a scale, place furniture, and check for walls and door overlaps as you go.</p></div><div class="heading-actions"><button id="floor-save" class="button button-white"><svg class="icon"><use href="#icon-save"></use></svg>Save layout</button><button id="floor-export" class="button button-primary"><svg class="icon"><use href="#icon-download"></use></svg>Export JSON</button></div></div>
+
+      <div class="planner-workspace">
+        <aside class="planner-sidebar">
+          <section class="sidebar-section"><div class="section-title"><span class="step-badge">01</span><h2>Choose a floor plan</h2></div><label for="floor-sample-select">Sample plan</label><select id="floor-sample-select"><option value="">Loading floor plans…</option></select><label for="floor-file-input" class="button button-outline button-full floor-upload"><svg class="icon"><use href="#icon-upload"></use></svg>Upload a floor plan</label><input type="file" id="floor-file-input" accept="image/*" class="visually-hidden"><button id="floor-analyze" class="text-button" disabled>Analyze uploaded plan</button><p id="floor-model-status" class="input-help" role="status">Loading sample geometry.</p></section>
+
+          <section class="sidebar-section"><div class="section-title"><span class="step-badge">02</span><h2>Set the scale</h2></div><p class="input-help">Mark two points along a length you know.</p><button id="floor-reference-button" class="button button-outline button-full"><svg class="icon"><use href="#icon-ruler"></use></svg>Mark reference length</button><div class="scale-fields"><div><label for="reference-length">Actual length</label><div class="input-with-unit"><input id="reference-length" type="number" value="3" min="0.1" max="1000" step="0.1"><span>m</span></div></div><button id="floor-apply-scale" class="button button-soft" disabled>Apply</button></div><p id="floor-scale-status" class="scale-status">A measured scale is required for furniture.</p></section>
+
+          <section class="sidebar-section"><div class="section-title"><span class="step-badge">03</span><h2>Add furniture</h2></div><div id="furniture-palette" class="furniture-palette"></div><p class="input-help">Sizes are editable. Place items by dragging them on the plan.</p></section>
+
+          <section id="furniture-properties" class="sidebar-section properties-section" hidden><div class="section-title"><h2>Selected furniture</h2></div><label for="furniture-label">Label</label><input id="furniture-label" type="text" maxlength="40"><div class="dimension-fields"><div><label for="furniture-width">Width</label><div class="input-with-unit"><input id="furniture-width" type="number" min="0.1" max="20" step="0.05"><span>m</span></div></div><div><label for="furniture-depth">Depth</label><div class="input-with-unit"><input id="furniture-depth" type="number" min="0.1" max="20" step="0.05"><span>m</span></div></div></div><div class="properties-actions"><button id="furniture-rotate" class="button button-outline"><svg class="icon"><use href="#icon-rotate"></use></svg>Rotate 90°</button><button id="furniture-delete" class="icon-button danger" aria-label="Delete selected furniture"><svg class="icon"><use href="#icon-trash"></use></svg></button></div></section>
+        </aside>
+
+        <section class="canvas-column" aria-label="Floor plan editing workspace">
+          <div class="canvas-toolbar"><div class="canvas-title"><span class="status-dot"></span><strong id="floor-plan-name">Floor plan</strong><span id="floor-item-count" class="subtle">0 items</span></div><div class="canvas-options"><label><input id="show-room-overlay" type="checkbox" checked>Detected areas</label><button id="floor-load" class="text-button">Load saved</button><button id="floor-reset" class="text-button">Clear furniture</button></div></div>
+          <div id="floor-canvas-container" class="floor-canvas-container"><svg id="floor-canvas" viewBox="0 0 1000 700" role="img" aria-label="Interactive floor plan. Choose furniture, then drag it or use the arrow keys to move it."><defs><pattern id="canvas-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.75" fill="#b8cad7"/></pattern></defs><rect id="canvas-background" width="100%" height="100%" fill="url(#canvas-grid)"/><image id="floor-base-image" x="0" y="0" width="1000" height="700" preserveAspectRatio="none"/><g id="floor-room-layer"></g><g id="floor-feature-layer"></g><g id="floor-furniture-layer"></g><g id="floor-reference-layer"></g></svg><div id="floor-canvas-placeholder" class="canvas-placeholder"><svg class="large-icon"><use href="#icon-plan"></use></svg><h3>A place to plan.</h3><p>Select a sample or upload a floor plan.</p></div><div id="canvas-mode-hint" class="canvas-mode-hint" hidden>Click the first point of your reference length.</div></div>
+          <div class="canvas-footer"><div class="legend"><span><i class="legend-room"></i>Detected room</span><span><i class="legend-door"></i>Door opening</span><span><i class="legend-furniture"></i>Furniture</span></div><p>Drag to move · Arrow keys to nudge · R to rotate · Delete to remove</p></div>
+
+          <div class="planner-bottom"><section class="panel checks-panel" aria-labelledby="checks-title"><div class="panel-heading"><h2 id="checks-title">Placement checks</h2><span id="checks-count" class="status-pill">No furniture yet</span></div><div id="floor-warnings" aria-live="polite"><p class="subtle">Add furniture to check its footprint against the available geometry.</p></div></section><section class="panel layout-list-panel" aria-labelledby="layout-list-title"><div class="panel-heading"><h2 id="layout-list-title">In this layout</h2><span class="subtle">Dimensions in meters</span></div><div id="floor-layout-list"><p class="subtle">Your furniture list will appear here.</p></div></section></div>
+          <details class="method-panel"><summary>Model, measurements & limitations <svg class="icon"><use href="#icon-info"></use></svg></summary><div id="floor-method-copy" class="method-content"><p>Detected geometry will be labeled with its source. Furniture placement checks use the geometry and scale currently shown, and are not a building or accessibility assessment.</p></div></details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="compare-dialog" class="compare-dialog"><div class="dialog-header"><div><p class="eyebrow">Review the visual details</p><h2>Compare a candidate</h2></div><button id="compare-close" class="icon-button" aria-label="Close comparison"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div class="compare-images"><figure><img id="compare-query" alt="Your reference photo"><figcaption>Your reference</figcaption></figure><figure><img id="compare-candidate" alt="Selected candidate"><figcaption id="compare-candidate-label">Candidate</figcaption></figure></div><div class="dialog-footer"><p id="compare-score"></p><button id="compare-save" class="button button-primary"><svg class="icon"><use href="#icon-heart"></use></svg>Save to shortlist</button></div><p class="input-help">Check markings, ear shape, coat and face details yourself. A high similarity score is not an identity confirmation.</p></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <footer class="site-footer"><span>Fieldwork · Applied AI prototypes · <a href="credits.html">Data & model credits</a> · <a href="https://github.com/wodoa44-dot/TermProj_infgi">Source code</a></span><span>Sample results and live inference are labeled separately.</span></footer>
+</body>
+</html>
