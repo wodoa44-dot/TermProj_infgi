@@ -119,8 +119,15 @@ def download_source() -> list[dict]:
         url = SOURCE_BASE + relative
         if not target.exists():
             target.write_bytes(fetch_small(url))
-        records.append({"path": str(target.relative_to(ROOT)), "url": url,
-                        "sha256": sha256_file(target)})
+        record = {"path": str(target.relative_to(ROOT)), "url": url,
+                  "sha256": sha256_file(target)}
+        # This checked-in source has a minimal documented NumPy2 annotation
+        # compatibility patch. It never alters the model or checkpoint.
+        if relative == "floortrans/loaders/svg_utils.py" and "np.asarray(new_x).item()" in target.read_text(encoding="utf-8"):
+            record["upstream_sha256"] = "482c66e6f23bc5655099f154eca15e2aaaa545435ea03f90b7d8019c1799483e"
+            record["locally_modified"] = True
+            record["patch"] = "Explicit 1x1 matrix scalar extraction for NumPy2; identical rounded coordinates"
+        records.append(record)
     # Namespace packages avoid importing upstream training-only initializers.
     return records
 

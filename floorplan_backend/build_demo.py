@@ -74,7 +74,7 @@ def save_overlay(image, sample, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-side", type=int, default=768)
-    parser.add_argument("--asset-base", default="/data/floorplan")
+    parser.add_argument("--asset-base", default="data/floorplan")
     parser.add_argument("--count", type=int, default=3)
     args = parser.parse_args()
     provenance = json.loads((ROOT / "provenance.json").read_text())

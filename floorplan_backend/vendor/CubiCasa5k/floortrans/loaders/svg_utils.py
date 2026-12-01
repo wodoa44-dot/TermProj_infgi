@@ -117,15 +117,17 @@ def get_icon(ee):
             v = np.matrix([[X[i]], [Y[i]], [1]])
             vv = np.matmul(M, v)
             new_x, new_y, _ = np.round(np.matmul(M_p, vv))
-            X[i] = new_x
-            Y[i] = new_y
+            # NumPy 2 no longer implicitly converts a 1x1 matrix to a scalar.
+            X[i] = np.asarray(new_x).item()
+            Y[i] = np.asarray(new_y).item()
     else:
         for i in range(len(X)):
             v = np.matrix([[X[i]], [Y[i]], [1]])
             vv = np.matmul(M, v)
             new_x, new_y, _ = np.round(vv)
-            X[i] = new_x
-            Y[i] = new_y
+            # Preserve the upstream rounded coordinate under NumPy 1 and 2.
+            X[i] = np.asarray(new_x).item()
+            Y[i] = np.asarray(new_y).item()
 
     rr, cc = polygon(Y, X)
 

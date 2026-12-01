@@ -11,11 +11,12 @@ import io
 import logging
 import tempfile
 import time
+import os
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool
@@ -26,7 +27,85 @@ MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 MAX_IMAGE_PIXELS = 30_000_000
 logger = logging.getLogger("model_apps")
 app = FastAPI(title="Find My Dog and Room Planner", version="0.1.0")
+allowed_origins=[x.strip() for x in os.environ.get("FIELDWORK_ALLOWED_ORIGINS", "").split(",") if x.strip()]
+if allowed_origins:
+    from fastapi.middleware.cors import CORSMiddleware
+    app.add_middleware(CORSMiddleware,allow_origins=allowed_origins,allow_methods=["GET","POST"],allow_headers=["Content-Type"],allow_credentials=False)
 inference_lock = asyncio.Lock()
+
+
+@app.get("/standalone.html")
+def standalone_html():
+    path=ROOT/"Fieldwork.html"
+    if not path.exists():raise HTTPException(404,"Build the standalone HTML first.")
+    return FileResponse(path,media_type="text/html")
+
+
+@app.post("/api/poster/analyze")
+async def analyze_poster_image(image: Annotated[UploadFile, File()]):
+    normalized=await decode_upload(image)
+    from dog_backend.poster import analyze_poster
+    try:
+        async with inference_lock:
+            return await run_in_threadpool(analyze_poster,normalized,include_private=False)
+    except FileNotFoundError as exc:raise HTTPException(503,str(exc)) from None
+    except (RuntimeError,ValueError):raise HTTPException(500,"Poster analysis failed. Check optional OCR weights and image quality.") from None
+
+
+@app.get("/api/public/status")
+def public_status():
+    from dog_backend.public_api import PublicAnimalClient
+    return PublicAnimalClient().status()
+
+
+@app.post("/api/dogs/search-improved")
+async def search_dogs_improved(image: Annotated[UploadFile,File()],top_k: Annotated[int,Form(ge=1,le=50)]=5):
+    normalized=await decode_upload(image)
+    def infer_improved():
+        import json
+        import numpy as np
+        from dog_backend.enhancement import MobileNetV3Encoder
+        from dog_backend.encoder import pixel_hash
+        from dog_backend.retrieval import rank_unique_identities
+        index=ROOT/"dog_backend/.cache/mobilenet_v3_large_comparison.npz"
+        records=json.loads((ROOT/"dog_backend/.cache/gallery.json").read_text(encoding="utf-8"))
+        with np.load(index,allow_pickle=False) as archive:features=archive["embeddings"][:len(records)]
+        vector=MobileNetV3Encoder().encode([normalized])[0]
+        return {"model":{"name":MobileNetV3Encoder.name,"status":"live","score_is_probability":False},"scores":rank_unique_identities(vector,features,records,top_k,exclude_pixel_hash=pixel_hash(normalized))}
+    try:
+        async with inference_lock:return await run_in_threadpool(infer_improved)
+    except FileNotFoundError:raise HTTPException(503,"Prepare the optional comparison with python -m dog_backend.compare --download.") from None
+
+
+@app.get("/api/public/images/{filename}")
+def official_cached_image(filename: str):
+    import re
+    from dog_backend.public_api import DEFAULT_CACHE
+    if not re.fullmatch(r"[a-f0-9]{64}\.jpg", filename):
+        raise HTTPException(404, "Image not found.")
+    path=DEFAULT_CACHE/"images"/filename
+    if not path.is_file():
+        raise HTTPException(404, "Image expired; repeat the official search.")
+    return FileResponse(path,media_type="image/jpeg",headers={"Cache-Control":"private, max-age=3600"})
+
+
+@app.post("/api/public/search")
+async def public_search(image: Annotated[UploadFile, File()], kind: Annotated[str,Form()]="rescue",
+                        start_date: Annotated[str,Form()]="", end_date: Annotated[str,Form()]="",
+                        region: Annotated[str,Form()]="", district: Annotated[str,Form()]="",
+                        breed: Annotated[str,Form()]="", top_k: Annotated[int,Form(ge=1,le=50)]=10,
+                        min_similarity: Annotated[float,Form(ge=0,le=1)]=.6,
+                        use_detection: Annotated[bool,Form()]=True):
+    normalized=await decode_upload(image)
+    from dog_backend.public_api import PublicAPIError, MissingAPIKey
+    from dog_backend.public_search import search_public
+    try:
+        async with inference_lock:
+            return await run_in_threadpool(search_public,normalized,kind,start_date,end_date,region=region,district=district,breed=breed,top_k=top_k,min_similarity=min_similarity,use_detection=use_detection)
+    except MissingAPIKey as exc:raise HTTPException(503,str(exc)) from None
+    except PublicAPIError as exc:raise HTTPException(502,str(exc)) from None
+    except FileNotFoundError as exc:raise HTTPException(503,str(exc)) from None
+    except ValueError as exc:raise HTTPException(422,str(exc)) from None
 
 
 async def decode_upload(upload: UploadFile) -> Image.Image:
