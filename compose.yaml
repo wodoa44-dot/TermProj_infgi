@@ -1,0 +1,24 @@
+services:
+  html:
+    image: nginx:1.28-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+  inference:
+    profiles: [inference]
+    build:
+      context: .
+      args:
+        PREPARE_MODELS: "true"
+    ports:
+      - "3000:3000"
+    environment:
+      APMS_SERVICE_KEY: ${APMS_SERVICE_KEY:-}
+      APMS_RESCUE_SERVICE_KEY: ${APMS_RESCUE_SERVICE_KEY:-}
+      APMS_LOSS_SERVICE_KEY: ${APMS_LOSS_SERVICE_KEY:-}
+      FIELDWORK_ALLOWED_ORIGINS: ${FIELDWORK_ALLOWED_ORIGINS:-}
+    volumes:
+      - official-cache:/app/dog_backend/.cache/public_animals
+volumes:
+  official-cache:

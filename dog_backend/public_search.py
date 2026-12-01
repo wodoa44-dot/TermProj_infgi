@@ -30,6 +30,8 @@ def search_public(image, kind, start_date, end_date, *, region="", district="", 
     vector=encoder.encode([query])[0]
     matches=[]; failures=0; indexed=0
     cache=DEFAULT_CACHE/"embeddings";cache.mkdir(parents=True,exist_ok=True)
+    for old in cache.glob("*.npy"):
+        if not old.is_symlink() and time.time()-old.stat().st_mtime>7*86400:old.unlink()
     for record in response["records"]:
         if time.perf_counter()-started>75:break
         best=None

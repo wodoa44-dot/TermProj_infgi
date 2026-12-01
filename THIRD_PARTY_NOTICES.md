@@ -103,3 +103,33 @@ This table is a dependency attribution index, not a replacement for the full lic
 The application source, UI, model wrappers, retrieval policy, contour export, evaluation scripts, and generated reports are identified by their repository paths. The supplied photos, SVG annotations, vendor model source, and pretrained parameters retain their upstream attribution. No dataset creator, software author, or model publisher is represented as endorsing this application.
 
 No new model training was performed. No third-party model architecture, checkpoint, dataset image, or ground-truth annotation is claimed as newly authored by the project team. Generated predictions and overlays are labeled as model/application outputs rather than replacements for the source annotations.
+# Additional bundled models and browser libraries (December 1, 2026)
+
+The new standalone HTML also retains the following notices in its expandable
+credits, so a single-file copy carries the license text with it.
+
+- TensorFlow.js 4.22.0 and Google's Keras MobileNetV1 alpha 0.25, ImageNet:
+  Apache 2.0. Original model topology and 55 weight shards, URLs and SHA-256
+  hashes are in `dist/browser-model/provenance.json`; full license is in
+  `dist/browser-model/APACHE-2.0.txt`. Runtime is vendored as `dist/vendor/tf.min.js`.
+  The published bytes are unchanged. No CDN or external model request is
+  required by the self-contained HTML.
+- Polygon clipping 0.15.7: MIT, with retained splaytree MIT and robust-predicates
+  Unlicense notices in `dist/vendor`. Exact npm distribution provenance and
+  hashes are recorded there. This library is used for complete walking
+  footprints and swept edge regions, not model inference.
+- Torchvision MobileNetV3 Large ImageNet V2 and SSDLite320 MobileNetV3 COCO V1:
+  official PyTorch download URLs and full hashes are in
+  `dist/data/enhancement_weights.json`. Source is torchvision BSD-3-Clause;
+  ImageNet and COCO dataset/weight rights are not replaced with an invented
+  blanket weight license. These optional large weights are not redistributed
+  in Git or the HTML.
+- EasyOCR 1.7.2, CRAFT and Korean G2: upstream sources and explicit weight URLs,
+  hashes and scopes are recorded in `docs/POSTER_OCR.md` and
+  `docs/poster_ocr_validation.json`. The optional downloaded weights remain
+  in the ignored local cache. No VLM is claimed.
+- APMS rescue/lost service metadata: official unrestricted-use portal label,
+  verified December 1, 2026. See `docs/PUBLIC_DATA.md` and retained official
+  Swagger sources. This does not grant permission to republish personal
+  reporter contact details or RFID identifiers. No authenticated animal
+  notice dataset is distributed in this repository.

@@ -26,3 +26,4 @@ floorplan_backend/artifacts/
 *.tmp
 uploads/
 tmp/
+.site-review/

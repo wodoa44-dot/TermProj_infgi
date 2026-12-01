@@ -1,149 +1,145 @@
 # Fieldwork: Find My Dog & Room Planner
 
-Two working **AI Model to User Application** prototypes for EF2039 Term Project 01. Both execute an existing neural network from its source architecture and official pretrained weights. The application, source comments, and documentation are in English.
+Two EF2039 **AI Model to User Application** projects. English UI, code and documentation. No ChatGPT account or OpenAI API. No model training or presentation generation is claimed.
 
-| Application | Model input and output | Useful application output |
+## Open and use without installation
+
+- **[Run the GitHub web app](https://wodoa44-dot.github.io/TermProj_infgi/)**.
+- **[Fieldwork.html](Fieldwork.html)** is the self-contained application. After cloning, open this one file in a modern browser. Real photos, floorplans, small pretrained CNN, weights and runtime are embedded. No Python, npm, CDN or separate model/data download is needed for browser features.
+- `dist/index.html` is the multi-file version, with every dependency in Git. An optional developer preview is `python -m http.server 8080 --directory dist`.
+
+GitHub's blob page displays source; Pages runs HTML. A hosted page naturally transfers its HTML to the browser. No extra downloads means no manual package, checkpoint or dataset setup for the browser application.
+
+| Feature | Standalone HTML / Pages | Optional Python service |
 |---|---|---|
-| **Find My Dog** | A dog photograph becomes a 512-dimensional ResNet18 embedding. Cosine similarity ranks a labeled photo gallery. | A ranked candidate gallery, side-by-side comparison, and a shortlist saved on the user's device. |
-| **Room Planner** | A floorplan image becomes semantic room, wall, door, window, and fixture regions with CubiCasa5K's pretrained hourglass CNN. | A measured, interactive furniture layout with move/rotate controls, overlap checks, save/load, and JSON export. |
+| Dog samples | Original measured ResNet18 rankings | Same baseline |
+| New dog photograph | Real bundled MobileNetV1 inference on device | ResNet18 / improved MobileNetV3 |
+| Current rescue/lost notices | Explicit service connection, no fabricated notices | Official API key, photo/index/cache and filters |
+| Poster | Manual dog-photo crop and editable report text | Korean/English OCR and dog-region proposals |
+| Floorplan samples | Three actual CubiCasa outputs and images included | Same official model |
+| New floorplan | Upload preview and manual measured geometry | Actual CubiCasa segmentation |
+| Automatic furniture, walking routes, 2D/3D, save/export | Runs in browser, including new furniture | No server required |
 
-The current models are **computer-vision CNN baselines**, not generative vision-language models. No new model training or fine-tuning is claimed. Model inference, evaluation against real annotations, and downstream application logic are separated in the source.
+**New-image CubiCasa and OCR require the optional service.** Large PyTorch/OCR weights are not embedded. No publicly hosted Python inference service is provided. Static HTML never pretends those models analyzed a new upload.
 
-## Try the applications
+## Find My Dog
 
-The supplied private review site uses **real precomputed model results** for 12 dog query photographs and three floorplans. It supports candidate comparison, shortlists, scale calibration, furniture editing, collision warnings, and layout export. New-image inference runs through the local Python server below; a static host cannot execute these PyTorch models. The UI explicitly labels precomputed and live results.
+Select **Research gallery**, **Owner: rescued-dog notices**, or **Finder: lost-dog notices**. DogFaceNet photos are recognition examples, never current announcements.
 
-- Application routes: `/#dog` and `/#floor`.
-- Public source repository: <https://github.com/wodoa44-dot/TermProj_infgi>.
-- The hosted review link is provided separately to the project owner. This repository does not change the site's sharing permissions.
+New dog photographs default to the browser CNN and stay on device. **Run browser CNN on this photo** recomputes a selected sample, separately from precomputed ResNet results. Natural pixel dimensions and the measured pure-JavaScript CPU backend prevent CSS/GPU differences. Decoded-pixel-identical images are excluded in the browser; the server uses decoded-pixel hashes, including renamed uploads.
 
-## Quick start
+Review candidate pairs, shortlist locally, export JSON and record human review decisions on official notices. Similarity cutoffs can return no candidate. They are **uncalibrated user filters**, not identity decisions. A dog may be absent, missed by detection, or outside the fetched date/region subset. Cosine similarity is not identity confidence.
 
-The tested environment is **Python 3.12 on Linux, CPU only**, with the exact packages in [requirements.txt](requirements.txt). A GPU, paid API key, or external inference account is not needed. Node.js is optional and is used only for frontend syntax/geometry checks.
+For posters, select opposite corners of the dog photo and apply the crop. Optional **EasyOCR/CRAFT/Korean G2** proposes text, dates and labeled places; **COCO SSDLite** proposes whole-dog regions. Review every suggestion. OCR is not a VLM. The actual smoke test misread a phone number; the error is retained in [OCR evidence](docs/POSTER_OCR.md).
 
-### 1. Clone and create an environment
+### Official APMS data
+
+Exact current official Swagger contracts and actual no-key responses are retained in [docs/api_sources](docs/api_sources). [Field mapping, authentication and license review](docs/PUBLIC_DATA.md):
+
+- [Rescue API](https://www.data.go.kr/data/15098931/openapi.do): `abandonmentPublicService_v2/abandonmentPublic_v2`; `endde`; `popfile1` through `popfile8`.
+- [Lost-animal API](https://www.data.go.kr/data/15141910/openapi.do): `lossInfoService/lossInfo`; **`ended`**; `popfile`.
+- Both require `serviceKey`. Actual unauthenticated probes returned **HTTP 401 / SERVICE_KEY_IS_NULL**. **Authenticated metadata/photo retrieval remains unverified: no approved key was supplied.** Contract mocks are labeled as mocks.
+- Both official pages label use free and unrestricted. This is not an invented CC0 declaration or permission to redistribute personal information.
+- `happenDt` is the **receipt date**, not a precise finding/loss time. Available notice number, place, breed, status and public shelter phone are shown. Missing fields remain unavailable. No original detail URL is documented: the app links to the official portal for lookup rather than fabricating a URL.
+- Reporter names/phones and RFID are excluded from API output/caches. Uploads are temporary. Cached official photos have EXIF removed. Keys stay in the server environment, never HTML or Git.
+- Live indexing covers at most 40 notices, two photos each and a time budget. Partial coverage and download failures are reported. Photos are restricted to verified official hosts; unexpected hosts fail explicitly.
+
+No lawful anonymous nationwide feed of current rescue/lost photos was established. Included **DogFaceNet** photos are a real no-key research alternative, not a live notice substitute.
+
+## Room Planner
+
+1. Select a real predicted plan, upload a plan, or create a rectangle from measured dimensions.
+2. Calibrate two points against a known length. No physical scale is guessed. Correct room/wall/door-clearance/window/fixture rectangles as needed; add door swings as clearance regions.
+3. Add furniture and edit size, copies, room, rotation and preference.
+4. Generate arrangements. Seeded multi-start search ranks space, circulation and balance after enforcing hard footprint constraints: room containment, holes/exterior, walls, doors, fixtures and furniture collisions.
+5. Grid BFS uses the room/door polygon union, full walking-width squares and swept edge rectangles. Previously reachable room/door/furniture access remains connected. Original disconnected model components remain disclosed.
+6. Compare up to three meaningfully different feasible layouts with component scores, routes and unplaced requests. Fewer results explain the search limit; this is not proof of infeasibility. Restore unplaced requests to edit/retry.
+7. Drag, rotate, resize or rerun. Invalid manual edits remain visible with warnings. Orbit/zoom the projected 3D cuboids; save/load locally or restore/export JSON and 2D SVG.
+
+Requirements use a **verifiable English grammar**, not an LLM/VLM: `desk near window; bed in bedroom; keep 0.6 m walkway`. Preferences: `near window`, `against wall`, `centered`. Unsupported clauses are reported.
+
+Results depend on predicted geometry and user measurements. Full swept footprints are checked against supplied polygons, while positions are searched on a grid. Real building geometry, omitted obstacles, door swings, accessibility standards and aesthetics are not certified. 3D heights are illustrative. No furnished-layout ground truth or learned-layout accuracy benchmark was available.
+
+## Actual measurements
+
+Commit **1724b88** and [its reports](docs/baseline_1724b88) are preserved. Fresh Windows CPU runs retain **80 identities / 226 gallery / 80 queries, seed 2026** for every method. No fine-tuning or successful-case selection.
+
+| Encoder | Recall@1 | Recall@5 |
+|---|---:|---:|
+| Retained ResNet18 ImageNet V1 | 70/80 = 87.5% | 78/80 = 97.5% |
+| MobileNetV3 Large ImageNet V2 | 72/80 = 90% | 80/80 = 100% |
+| SSDLite dog crop + ResNet18 | 70/80 = 87.5% | 80/80 = 100% |
+| Browser MobileNetV1 alpha 0.25 | 57/80 = 71.25% | 72/80 = 90% |
+
+The browser model trades recall for small weights and independent operation. These closed-set results are not field accuracy. The detector found dogs in 273/306 aligned photos; 33 benchmark-only fallback originals are recorded. Leave-identity-out unknown proxy results do not establish real unknown-dog performance.
+
+Fresh official CubiCasa evaluation against three original test SVGs: **room mIoU 0.643775, icon mIoU 0.604836, door IoU 0.625563**. Approximately one-millionth differences from Linux are numerical variation. Only the annotation parser has a documented NumPy 2 scalar compatibility fix; architecture/weights are unchanged.
+
+Evidence: [model comparison](dist/data/dog_model_comparison.json), [browser evaluation](dist/data/browser_dog_evaluation.json), [floorplan confusion matrices](dist/data/floorplan_evaluation.json), [fresh model validation](docs/MODEL_VALIDATION_2026_12_01.md), [independent layout oracle](docs/LAYOUT_VALIDATION.md), [OCR evidence](docs/poster_ocr_validation.json), [delivery checks](docs/DELIVERY_VALIDATION.md). Synthetic geometry/OCR inputs are labeled and never shown as real notices.
+
+## Optional Python model/API service
+
+The HTML needs none of these steps. Developers can use original Python 3.12/Linux `requirements.txt`, or freshly tested Python 3.14/Windows `requirements-windows.txt`.
 
 ```bash
 git clone https://github.com/wodoa44-dot/TermProj_infgi.git
 cd TermProj_infgi
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-```
-
-On Windows, use Python 3.12 and activate with `.venv\Scripts\Activate.ps1` in PowerShell. The checked-in PyTorch pins target CPU wheels; the fully verified runtime for this submission is Linux. For WSL2, use the Linux commands above.
-
-### 2. Download official assets and prepare the gallery and sample predictions
-
-```bash
 python scripts/prepare_all.py
-```
-
-This command downloads both official checkpoints and selected real dataset examples, runs inference, evaluates predictions, and copies the generated web assets into `dist/data/`. The initial model/data download is approximately **335 MB**, in addition to Python dependencies. Cache files and weights are excluded from Git. Downloads use documented original sources and verify model/data checksums recorded by the backends. External hosting availability can affect setup time.
-
-The CubiCasa dataset archive is approximately 5.47 GB, but the downloader uses HTTP range requests to fetch the three selected image/annotation pairs. It fails explicitly if the host stops supporting partial downloads; it does not silently download the full archive.
-
-To prepare just one application:
-
-```bash
-python scripts/prepare_all.py --only dog
-python scripts/prepare_all.py --only floorplan
-```
-
-To rerun inference from existing downloaded assets, add `--skip-download`. To copy already generated real artifacts without new inference, use `--export-only`. The latter requires a previous successful preparation run.
-
-### 3. Start the server
-
-```bash
+python -m dog_backend.compare --download
+python -m pip install -r requirements-ocr.txt
+python -m dog_backend.poster --download-models
 python dev_server.py
 ```
 
-Open <http://127.0.0.1:3000>. A different port can be selected with `python dev_server.py --port 3001`.
+Windows: `python -m venv .venv`, `.venv\Scripts\Activate.ps1`, then install `requirements-windows.txt`. Open <http://127.0.0.1:3000>. Downloads are explicit developer preparation; inference never silently downloads weights. Source/checkpoint URLs and checksums are retained by downloaders and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-| Endpoint | Request | Response |
-|---|---|---|
-| `GET /api/health` | None | Model/gallery readiness without triggering downloads. |
-| `POST /api/dogs/search` | Multipart `image`, optional `top_k` (1–50). | Distinct candidate identities and cosine similarity scores. |
-| `POST /api/floorplan/analyze` | Multipart `image`. | Predicted semantic geometry in the original image's coordinates. |
-
-Uploads are decoded as real images, checked against a **12 MiB / 30-million-pixel** limit, and processed in a temporary directory that is removed after inference. Inference is serialized for predictable CPU use. The server reports missing assets or invalid input rather than substituting fabricated results.
-
-## Using Find My Dog
-
-1. Select one of the 12 reference samples, or upload a clear dog photograph when running the Python server.
-2. Choose 5, 10, or 20 candidates and run the search.
-3. Open a candidate for a side-by-side comparison. Save useful candidates to the local shortlist.
-4. Expand **Model & data** for attribution and limitations, or **Evaluation only** for the labeled sample's known identity.
-
-The supplied gallery contains **226 photographs of 80 labeled dog identities**. Multiple photos of the same identity are collapsed into its highest-scoring candidate. Pixel-identical source images are excluded even if the uploaded file has been renamed. Cosine similarity is a ranking score, **not a probability that two dogs are the same**.
-
-The dataset is a recognition research dataset. It does not contain current missing-dog reports, owner contact details, shelters, or locations, and the app does not invent them. Background, pose, coat, and crop can influence a general ImageNet encoder. A production missing-dog service would need representative field data and explicit unknown-identity evaluation.
-
-## Using Room Planner
-
-1. Select a sample floorplan, or upload and analyze another floorplan on the local server.
-2. Inspect the detected room/wall/opening overlay. It is a prediction, so errors may be visible.
-3. Select **Mark reference length**, click two points representing a known distance, enter that distance in meters, and click **Apply**.
-4. Add furniture, edit width/depth, drag to move, and rotate with the button or `R`. Arrow keys nudge the selected item; `Delete` removes it.
-5. Review warnings for wall, door, furniture, or plan-boundary overlaps. Save/load a layout on the current device, or export its JSON.
-
-Furniture placement is user controlled. The model does not automatically design or optimize a furnished room. Geometry checks use the shown predictions and measured scale. Interior holes in wall contours are preserved so usable room interiors are not treated as solid walls. Door warnings test the predicted opening region, not a complete door-swing or accessibility clearance model. Physical dimensions are never guessed from an uncalibrated image.
-
-## Actual measured model results
-
-These are real CPU measurements from **December 1, 2026**, with reproducible selections. They describe small demonstration subsets, not complete benchmarks or deployment accuracy.
-
-| Pipeline | Fixed evaluation | Measured result |
-|---|---|---|
-| Dog retrieval | 80 distinct queries; 226 gallery photos; 80 identities from the author's published test identities; seed 2026. | **Recall@1: 70/80 = 87.5%**; **Recall@5: 78/80 = 97.5%**. |
-| Floorplan rooms | First three entries of the official 400-image test split; original SVG annotations; maximum input side 768 px. | **Aggregate room mIoU: 0.643776**; room pixel accuracy: 0.880643. |
-| Floorplan icons | Same three images and original annotation parser. | **Aggregate icon mIoU: 0.604834**; door-class IoU: 0.625563. |
-
-Every dog query has a matching identity in the gallery: this is **closed-set retrieval**. Exact decoded-pixel duplicates are removed. The 12 displayed queries are the first 12 deterministic selections, not a collection of successful examples. Cached rankings contain 20 candidates, while Recall@5 uses only the first five.
-
-Floorplan aggregate mIoU is calculated from the summed confusion matrices, rather than averaging per-image mIoUs. The evaluated outputs are raw semantic masks, not the simplified polygons used by the furniture UI. The three recorded network/semantic-decoding times were 1.174, 1.724, and 1.283 seconds on the development CPU; these omit model loading, contour extraction, and HTTP overhead and will vary on other machines.
-
-Evidence and detailed interpretation:
-
-- [Dog evaluation JSON](dist/data/dog_evaluation.json)
-- [Floorplan evaluation JSON](dist/data/floorplan_evaluation.json)
-- [Model analysis](docs/MODEL_ANALYSIS.md)
-- [Integration validation](docs/VALIDATION.md)
-- [Dog backend and provenance](dog_backend/README.md)
-- [Floorplan backend and provenance](floorplan_backend/README.md)
-
-## Verification
-
-After preparing both pipelines:
+Set approved APMS keys **in the server environment** using `.env.example` names:
 
 ```bash
-python -m pytest -q tests/test_api.py
-node --check dist/app.js
-node tests/test_geometry.cjs
+export APMS_SERVICE_KEY='your approved decoded key'
+python dev_server.py
 ```
 
-The API tests exercise real uploaded-image inference, agreement with cached dog rankings, exact-pixel self-match exclusion, bounded floorplan geometry, asset paths, rejected uploads, candidate limits, and missing-model errors. Tests requiring official model/data assets skip explicitly when those assets are absent; no replacement prediction is generated. Geometry checks cover rotation, wall holes, door intersections, and furniture overlap.
+PowerShell: `$env:APMS_SERVICE_KEY = 'your approved decoded key'`. The Python entry point does not automatically load `.env`. Docker Compose reads a local ignored `.env`. Separate `APMS_RESCUE_SERVICE_KEY` / `APMS_LOSS_SERVICE_KEY` override the common key. Never put keys in the browser or Git. Separately hosted HTML can connect to a service with exact origins set in `FIELDWORK_ALLOWED_ORIGINS`.
 
-For a static sample-only server after preparation, run `python -m http.server 3000 --directory dist`. Upload previews and manual layout editing can still work there, but **new model predictions require `dev_server.py`**.
+### Docker configuration
 
-## Repository map
+```bash
+docker compose up html
+docker compose --profile inference up --build inference
+```
 
-| Path | Purpose |
-|---|---|
-| `dist/` | Buildless HTML, CSS, JavaScript, and measured demo manifests. Sample image assets are reproduced by the preparation script. |
-| `server.py`, `dev_server.py` | FastAPI endpoints, upload validation, and local entry point. |
-| `dog_backend/` | Official asset acquisition, ResNet18 encoder, gallery selection, cosine retrieval, and evaluation. |
-| `floorplan_backend/` | Pinned CubiCasa source, checkpoint acquisition, semantic inference, contour export, and original-SVG evaluation. |
-| `scripts/prepare_all.py` | End-to-end preparation and static-asset export. |
-| `tests/` | Meaningful integration and geometry checks. |
-| `docs/` | Scope, model analysis, validation, and course-relevant decisions. |
+Static HTML: <http://localhost:8080>. Full service: <http://localhost:3000>. The inference image downloads dependencies and models at build time and needs network plus several GB of disk/RAM. **Docker is not installed on the validation machine; the build configuration is supplied but untested.** No external Python host or API key is provisioned.
 
-The public repository contains application source, small measured JSON artifacts, and provenance. Downloaded weights, archives, local gallery caches, and dataset image copies are regenerated instead of committed to public Git. Preserve the upstream license files when copying model code or redistributing samples.
+## Reproduce checks and HTML
 
-## Attribution and course submission
+```bash
+python -m pytest -q
+node tests/test_geometry.cjs
+node tests/test_optimizer.cjs
+node tests/test_browser_dog.cjs
+node scripts/validate_layouts.cjs
+python tests/test_layout_shapely.py
+python scripts/validate_poster.py
+python scripts/build_standalone.py
+```
 
-Dog images come from **DogFaceNet**, attributed to Guillaume Mougeot and collaborators, under the author record's **CC BY 4.0** declaration. CubiCasa5K dataset images/annotations use **CC BY-NC-SA 4.0** in the official Zenodo record; the upstream model/source repository carries **CC BY-NC 4.0**. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for exact source links, weight provenance, license scopes, and retained notices.
+The browser test runs real weights with network disabled. Independent Shapely checks polygons and continuous walking corridors. Contract fixtures are mocks; real upload tests need prepared assets or skip explicitly. Browser checks include actual CNN recomputation, arrangements, 3D and save/load.
 
-Use the actual Git history as the development record and record team members' real contributions. The repository provides source, model analysis, reproducible setup, and demo workflows. The team must prepare its own presentation and follow the course rule against LLM-generated slides. No presentation deck is included.
+To reproduce the browser embeddings (developer-only):
 
+```bash
+npm install --prefix .cache/browser-tools @tensorflow/tfjs@4.22.0 jpeg-js@0.4.4
+python scripts/prepare_browser_assets.py
+node scripts/evaluate_browser_dog.cjs
+python scripts/build_standalone.py
+```
+
+## Attribution and course boundaries
+
+DogFaceNet: Guillaume Mougeot and collaborators, [CC BY 4.0](https://zenodo.org/records/12578449). CubiCasa data: [CC BY-NC-SA 4.0](https://zenodo.org/records/2613548); source/model: CC BY-NC 4.0. Browser TensorFlow.js/Google Keras model: Apache 2.0 with original hashes. Polygon clipping: MIT, bundled locally. [Full notices](THIRD_PARTY_NOTICES.md) retain separate scopes. Included floorplan adaptations remain noncommercial/share-alike.
+
+Keep actual incremental Git history and team members' real contributions. The team must prepare its own presentation. **No PPT was generated.**
