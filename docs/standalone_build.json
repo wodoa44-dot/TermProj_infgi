@@ -1,0 +1,10 @@
+{
+  "file": "Fieldwork.html",
+  "bytes": 10894636,
+  "sha256": "c98cfc271f3886365041424020d37e9f940c1f2c691453c6f4a8b2cb071b96be",
+  "embedded_photos_and_masks": 315,
+  "external_scripts": false,
+  "embedded_cnn_weights": 1902176,
+  "manual_runtime_downloads": false,
+  "notes": "Official APMS and optional Python inference remain explicit service operations. No authenticated public notices embedded."
+}

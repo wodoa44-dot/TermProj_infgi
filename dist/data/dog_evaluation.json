@@ -9,7 +9,7 @@
   "query_count": 80,
   "gallery_photo_count": 226,
   "gallery_identity_count": 80,
-  "inference_and_preparation_seconds": 11.002,
+  "inference_and_preparation_seconds": 114.33,
   "protocol": {
     "dataset": "DogFaceNet_224resized",
     "source": "https://zenodo.org/records/12578449",

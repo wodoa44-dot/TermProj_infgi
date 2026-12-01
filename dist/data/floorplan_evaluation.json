@@ -1,11 +1,11 @@
 {
-  "generatedAtUtc": "2026-12-01T05:49:50.912419+00:00",
+  "generatedAtUtc": "2026-12-01T07:37:44.606014+00:00",
   "scope": "First 3 entries of the official 400-image test split",
   "limitations": "Small fixed demonstration subset; not a full benchmark. No rotation ensemble. Input longest side bounded for CPU execution.",
   "maxInputSide": 768,
   "machine": {
-    "system": "Linux",
-    "processor": ""
+    "system": "Windows",
+    "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel"
   },
   "model": {
     "name": "CubiCasa5K pretrained hourglass",
@@ -24,23 +24,23 @@
   },
   "aggregate": {
     "rooms": {
-      "pixelAccuracy": 0.880643,
-      "meanIoU": 0.643776,
-      "meanIoUExcludingBackground": 0.614487,
+      "pixelAccuracy": 0.880642,
+      "meanIoU": 0.643775,
+      "meanIoUExcludingBackground": 0.614486,
       "classesInMean": 12,
       "classIoU": {
         "Background": 0.965955,
-        "Outdoor": 0.882266,
-        "Wall": 0.749124,
-        "Kitchen": 0.834904,
+        "Outdoor": 0.882268,
+        "Wall": 0.749126,
+        "Kitchen": 0.834907,
         "Living room": 0.709263,
-        "Bedroom": 0.81927,
-        "Bathroom": 0.63589,
-        "Hallway": 0.748064,
+        "Bedroom": 0.819265,
+        "Bathroom": 0.635882,
+        "Hallway": 0.748062,
         "Railing": 0.280681,
         "Storage": 0.803127,
         "Garage": 0.0,
-        "Other room": 0.296767
+        "Other room": 0.296765
       },
       "confusionMatrix": [
         [
@@ -59,8 +59,8 @@
         ],
         [
           32875,
-          513329,
-          1902,
+          513330,
+          1901,
           0,
           0,
           0,
@@ -74,14 +74,14 @@
         [
           20909,
           12552,
-          598696,
+          598697,
           1924,
           12804,
           18980,
           5816,
           7608,
           2203,
-          3930,
+          3929,
           22,
           8531
         ],
@@ -89,7 +89,7 @@
           0,
           0,
           5827,
-          328681,
+          328682,
           8525,
           0,
           190,
@@ -97,7 +97,7 @@
           0,
           0,
           0,
-          17071
+          17070
         ],
         [
           0,
@@ -116,16 +116,16 @@
         [
           0,
           0,
-          16514,
+          16513,
           0,
           0,
-          1029817,
+          1029809,
           95,
           62,
           0,
           0,
-          2967,
-          84853
+          2970,
+          84859
         ],
         [
           0,
@@ -134,22 +134,22 @@
           111,
           0,
           0,
-          164029,
+          164027,
           0,
           0,
           611,
           0,
-          62456
+          62458
         ],
         [
           0,
           0,
           7145,
           1636,
-          14095,
+          14096,
           18,
           21,
-          294667,
+          294666,
           0,
           1628,
           0,
@@ -175,13 +175,13 @@
           3285,
           0,
           0,
-          3316,
+          3315,
           0,
           10643,
           0,
           125165,
           0,
-          5036
+          5037
         ],
         [
           0,
@@ -200,14 +200,14 @@
         [
           0,
           25,
-          14842,
+          14843,
           22081,
-          328592,
-          100245,
+          328591,
+          100244,
           14105,
           9,
           0,
-          2233,
+          2234,
           0,
           301014
         ]
@@ -215,15 +215,15 @@
     },
     "icons": {
       "pixelAccuracy": 0.969955,
-      "meanIoU": 0.604834,
-      "meanIoUExcludingBackground": 0.568216,
+      "meanIoU": 0.604836,
+      "meanIoUExcludingBackground": 0.568219,
       "classesInMean": 11,
       "classIoU": {
-        "Empty": 0.971005,
-        "Window": 0.642421,
+        "Empty": 0.971006,
+        "Window": 0.642427,
         "Door": 0.625563,
-        "Closet": 0.59468,
-        "Electrical appliance": 0.736842,
+        "Closet": 0.594682,
+        "Electrical appliance": 0.73686,
         "Toilet": 0.540698,
         "Sink": 0.450549,
         "Sauna bench": 0.535799,
@@ -233,10 +233,10 @@
       },
       "confusionMatrix": [
         [
-          7826721,
+          7826722,
           27205,
           4717,
-          31785,
+          31784,
           2774,
           856,
           3172,
@@ -246,8 +246,8 @@
           0
         ],
         [
-          36841,
-          115862,
+          36840,
+          115863,
           71,
           0,
           0,
@@ -285,11 +285,11 @@
           0
         ],
         [
-          9505,
+          9504,
           0,
           0,
           14,
-          42210,
+          42211,
           0,
           0,
           0,
@@ -383,23 +383,23 @@
       "id": "cubicasa_01",
       "officialFolder": "high_quality_architectural/1191",
       "rooms": {
-        "pixelAccuracy": 0.857438,
-        "meanIoU": 0.667886,
-        "meanIoUExcludingBackground": 0.641751,
+        "pixelAccuracy": 0.857436,
+        "meanIoU": 0.667879,
+        "meanIoUExcludingBackground": 0.641744,
         "classesInMean": 12,
         "classIoU": {
           "Background": 0.955363,
-          "Outdoor": 0.835214,
-          "Wall": 0.775933,
+          "Outdoor": 0.835218,
+          "Wall": 0.775936,
           "Kitchen": 0.848397,
-          "Living room": 0.392116,
-          "Bedroom": 0.925438,
-          "Bathroom": 0.90531,
+          "Living room": 0.392117,
+          "Bedroom": 0.925429,
+          "Bathroom": 0.905292,
           "Hallway": 0.931176,
           "Railing": 0.285985,
-          "Storage": 0.871476,
+          "Storage": 0.871422,
           "Garage": 0.0,
-          "Other room": 0.288219
+          "Other room": 0.288215
         },
         "confusionMatrix": [
           [
@@ -418,8 +418,8 @@
           ],
           [
             29119,
-            262345,
-            1668,
+            262346,
+            1667,
             0,
             0,
             0,
@@ -475,16 +475,16 @@
           [
             0,
             0,
-            5538,
+            5537,
             0,
             0,
-            422144,
+            422140,
             0,
             0,
             0,
             0,
-            2967,
-            18909
+            2970,
+            18911
           ],
           [
             0,
@@ -493,12 +493,12 @@
             0,
             0,
             0,
-            101096,
+            101094,
             0,
             0,
             35,
             0,
-            4714
+            4716
           ],
           [
             0,
@@ -538,9 +538,9 @@
             0,
             322,
             0,
-            30662,
+            30661,
             0,
-            2703
+            2704
           ],
           [
             0,
@@ -559,30 +559,30 @@
           [
             0,
             25,
-            11142,
+            11143,
             22081,
-            328592,
+            328591,
             0,
             0,
             9,
             0,
-            713,
+            714,
             0,
-            158891
+            158890
           ]
         ]
       },
       "icons": {
         "pixelAccuracy": 0.971156,
-        "meanIoU": 0.681715,
-        "meanIoUExcludingBackground": 0.645673,
+        "meanIoU": 0.681721,
+        "meanIoUExcludingBackground": 0.645679,
         "classesInMean": 9,
         "classIoU": {
-          "Empty": 0.97005,
+          "Empty": 0.970051,
           "Window": 0.698034,
           "Door": 0.653691,
           "Closet": 0.569424,
-          "Electrical appliance": 0.776772,
+          "Electrical appliance": 0.776823,
           "Toilet": 0.785024,
           "Sink": 0.475113,
           "Sauna bench": 0.620859,
@@ -644,11 +644,11 @@
             0
           ],
           [
-            2837,
+            2836,
             0,
             0,
             13,
-            15450,
+            15451,
             0,
             0,
             0,
@@ -738,7 +738,7 @@
       },
       "runtime": {
         "device": "cpu",
-        "torchVersion": "2.5.1+cpu",
+        "torchVersion": "2.11.0+cpu",
         "threads": 4,
         "inputSize": {
           "width": 768,
@@ -748,8 +748,8 @@
           "width": 2319,
           "height": 1555
         },
-        "modelLoadSeconds": 0.764,
-        "inferenceSeconds": 1.174,
+        "modelLoadSeconds": 2.098,
+        "inferenceSeconds": 5.753,
         "testTimeAugmentation": false
       }
     },
@@ -757,15 +757,15 @@
       "id": "cubicasa_02",
       "officialFolder": "high_quality_architectural/2536",
       "rooms": {
-        "pixelAccuracy": 0.889632,
-        "meanIoU": 0.686881,
-        "meanIoUExcludingBackground": 0.660998,
+        "pixelAccuracy": 0.889633,
+        "meanIoU": 0.686882,
+        "meanIoUExcludingBackground": 0.660999,
         "classesInMean": 11,
         "classIoU": {
           "Background": 0.945717,
           "Outdoor": 0.96304,
           "Wall": 0.675936,
-          "Kitchen": 0.745248,
+          "Kitchen": 0.745256,
           "Living room": 0.912754,
           "Bedroom": 0.95905,
           "Bathroom": 0.871218,
@@ -822,7 +822,7 @@
             0,
             0,
             3005,
-            90450,
+            90451,
             7340,
             0,
             0,
@@ -830,7 +830,7 @@
             0,
             0,
             0,
-            16198
+            16197
           ],
           [
             0,
@@ -947,15 +947,15 @@
         ]
       },
       "icons": {
-        "pixelAccuracy": 0.974014,
-        "meanIoU": 0.626542,
-        "meanIoUExcludingBackground": 0.583389,
+        "pixelAccuracy": 0.974016,
+        "meanIoU": 0.626546,
+        "meanIoUExcludingBackground": 0.583394,
         "classesInMean": 9,
         "classIoU": {
-          "Empty": 0.971764,
-          "Window": 0.709052,
+          "Empty": 0.971766,
+          "Window": 0.709078,
           "Door": 0.702741,
-          "Closet": 0.860391,
+          "Closet": 0.860402,
           "Electrical appliance": 0.828835,
           "Toilet": 0.452861,
           "Sink": 0.550642,
@@ -966,10 +966,10 @@
         },
         "confusionMatrix": [
           [
-            1245727,
+            1245728,
             5399,
             963,
-            3523,
+            3522,
             299,
             52,
             60,
@@ -979,8 +979,8 @@
             0
           ],
           [
-            6133,
-            28104,
+            6132,
+            28105,
             0,
             0,
             0,
@@ -1112,7 +1112,7 @@
       },
       "runtime": {
         "device": "cpu",
-        "torchVersion": "2.5.1+cpu",
+        "torchVersion": "2.11.0+cpu",
         "threads": 4,
         "inputSize": {
           "width": 768,
@@ -1123,7 +1123,7 @@
           "height": 1075
         },
         "modelLoadSeconds": 0.0,
-        "inferenceSeconds": 1.724,
+        "inferenceSeconds": 5.217,
         "testTimeAugmentation": false
       }
     },
@@ -1131,23 +1131,23 @@
       "id": "cubicasa_03",
       "officialFolder": "high_quality_architectural/2530",
       "rooms": {
-        "pixelAccuracy": 0.90094,
-        "meanIoU": 0.682655,
-        "meanIoUExcludingBackground": 0.652735,
+        "pixelAccuracy": 0.900939,
+        "meanIoU": 0.682656,
+        "meanIoUExcludingBackground": 0.652736,
         "classesInMean": 11,
         "classIoU": {
           "Background": 0.981853,
           "Outdoor": 0.933248,
-          "Wall": 0.763323,
+          "Wall": 0.763326,
           "Kitchen": 0.914871,
-          "Living room": 0.951675,
-          "Bedroom": 0.636326,
+          "Living room": 0.951673,
+          "Bedroom": 0.63632,
           "Bathroom": 0.258571,
-          "Hallway": 0.850385,
+          "Hallway": 0.850378,
           "Railing": 0.0,
-          "Storage": 0.854882,
+          "Storage": 0.854906,
           "Garage": null,
-          "Other room": 0.364072
+          "Other room": 0.36407
         },
         "confusionMatrix": [
           [
@@ -1181,14 +1181,14 @@
           [
             13574,
             8405,
-            241055,
+            241056,
             381,
             3338,
             6716,
             2725,
             4333,
             0,
-            3341,
+            3340,
             0,
             4914
           ],
@@ -1226,13 +1226,13 @@
             4469,
             0,
             0,
-            316208,
+            316204,
             95,
             62,
             0,
             0,
             0,
-            65944
+            65948
           ],
           [
             0,
@@ -1253,10 +1253,10 @@
             0,
             3357,
             1636,
-            10579,
+            10580,
             0,
             21,
-            124152,
+            124151,
             0,
             1628,
             0,
@@ -1282,11 +1282,11 @@
             1389,
             0,
             0,
-            3134,
+            3133,
             0,
             0,
             0,
-            66161,
+            66162,
             0,
             10
           ],
@@ -1310,13 +1310,13 @@
             3700,
             0,
             0,
-            100245,
+            100244,
             14105,
             0,
             0,
             1520,
             0,
-            142123
+            142124
           ]
         ]
       },
@@ -1486,7 +1486,7 @@
       },
       "runtime": {
         "device": "cpu",
-        "torchVersion": "2.5.1+cpu",
+        "torchVersion": "2.11.0+cpu",
         "threads": 4,
         "inputSize": {
           "width": 768,
@@ -1497,7 +1497,7 @@
           "height": 1578
         },
         "modelLoadSeconds": 0.0,
-        "inferenceSeconds": 1.283,
+        "inferenceSeconds": 4.948,
         "testTimeAugmentation": false
       }
     }

@@ -1,0 +1,129 @@
+{
+  "results": [
+    {
+      "case": "cubicasa_01",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 7,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 13,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 15,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 15,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "cubicasa_02",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 11,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "cubicasa_03",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 6,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 11,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "synthetic-oracle",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 0,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 4,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 4,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    }
+  ],
+  "navigation_note": "Independent continuous route-width oracle; current returned paths must pass exact corridor containment. The finite grid can miss feasible routes, and physical accuracy still depends on predicted geometry and corrected scale. No accessibility certification or learned layout quality is claimed."
+}

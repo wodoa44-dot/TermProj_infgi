@@ -1,0 +1,29 @@
+{
+  "name": "polygon-clipping",
+  "version": "0.15.7",
+  "source": "https://github.com/mfogel/polygon-clipping/tree/v0.15.7",
+  "download": "https://registry.npmjs.org/polygon-clipping/-/polygon-clipping-0.15.7.tgz",
+  "npm_integrity": "sha512-nhfdr83ECBg6xtqOAJab1tbksbBAOMUltN60bU+llHVOL0e5Onm1WpAXXWXVB39L8AJFssoIhEVuy/S90MmotA==",
+  "sha256": "7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688",
+  "bytes": 29106,
+  "license": "MIT",
+  "changes": "Published UMD runtime copied byte for byte; bundled dependency license headers retained.",
+  "bundled_dependencies": [
+    {
+      "name": "splaytree",
+      "version": "3.1.2 according to published UMD header",
+      "license": "MIT",
+      "source": "https://github.com/w8r/splay-tree"
+    },
+    {
+      "name": "robust-predicates",
+      "license": "Unlicense",
+      "source": "https://github.com/mourner/robust-predicates"
+    },
+    {
+      "name": "TypeScript generator helper",
+      "license": "Apache-2.0",
+      "source": "https://github.com/microsoft/tslib"
+    }
+  ]
+}

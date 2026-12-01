@@ -58,6 +58,7 @@ function setStatus(targetId, message, kind = "") {
   if (target.classList.contains("status-box")) target.className = `status-box ${kind}`;
 }
 async function readJson(url) {
+  if (window.FIELDWORK_DATA?.[url]) return structuredClone(window.FIELDWORK_DATA[url]);
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load ${url}.`);
   return response.json();
@@ -215,7 +216,7 @@ async function uploadDogImage(file) {
     renderQueryImage(source, "Your uploaded photo");
     element("dog-search-button").disabled = false;
     element("dog-search-button").replaceChildren(document.createTextNode("Search uploaded photo"));
-    setStatus("dog-query-status", "Photo loaded locally. Searching sends it to this app's configured inference endpoint.");
+    setStatus("dog-query-status", "Photo loaded on this device. Browser CNN keeps it here; official search or server inference sends the reviewed photo to the configured service.");
     renderDogResults();
     renderDogEvaluation();
     renderDogMethod();
@@ -231,6 +232,7 @@ function normalizeCandidate(candidate, index) {
   };
 }
 async function searchDogs() {
+  if (element("dog-destination")?.value && element("dog-destination").value !== "research") return searchOfficialDogs();
   if (!dogState.query) return;
   const query = dogState.query;
   const uploadedFile = dogState.uploadedFile;
@@ -240,13 +242,14 @@ async function searchDogs() {
   try {
     let results;
     if (uploadedFile) {
-      const response = await postImage(endpointFor(dogState.manifest, "/api/dogs/search"), uploadedFile, { top_k: element("dog-top-k").value });
+      const browserMode = !element("dog-encoder-mode") || element("dog-encoder-mode").value === "browser";
+      const response = browserMode ? await BrowserDog.search(element("dog-query-image"), Number(element("dog-top-k").value)) : await postImage(endpointFor(null, element("dog-encoder-mode")?.value === "improved" ? "/api/dogs/search-improved" : "/api/dogs/search"), uploadedFile, { top_k: element("dog-top-k").value });
       if (dogState.query !== query) return;
       results = response.scores || response.results || [];
-      dogState.mode = "live";
+      dogState.mode = browserMode ? "browser_live" : "live";
       dogState.query.identity = response.query_identity;
       if (response.model) dogState.liveModel = response.model;
-      setStatus("dog-query-status", `Live inference returned ${results.length} candidates. Review the details before shortlisting.`, "success");
+      setStatus("dog-query-status", `${response.model?.name || "CNN"} inference returned ${results.length} research candidates. Similarity is not identity confidence; the dog may be absent.`, "success");
     } else {
       const storedResult = dogState.manifest?.results?.[dogState.query.id];
       results = Array.isArray(storedResult) ? storedResult : storedResult?.scores || storedResult?.results;
@@ -279,19 +282,22 @@ function renderDogResults() {
   const modeBadge = element("dog-result-mode");
   modeBadge.className = `status-pill${dogState.results.length ? " ready" : ""}`;
   const requestFailed = dogState.mode === "unavailable" || dogState.mode === "error";
-  const modeLabel = dogState.results.length ? (dogState.mode === "live" ? "Live model result" : "Precomputed model result") : (dogState.mode === "unavailable" ? "Model not connected" : requestFailed ? "Request not completed" : "Ready for a reference");
+  const cutoff = Number(element("dog-cutoff")?.value || 0);
+  const candidates = dogState.results.filter(candidate => candidate.source === "APMS" || candidate.similarity >= cutoff);
+  const modeLabel = dogState.results.length ? (dogState.mode === "browser_live" ? "Browser CNN result" : dogState.mode === "live" ? "Live model result" : "Precomputed model result") : (dogState.mode === "unavailable" ? "Model not connected" : requestFailed ? "Request not completed" : "Ready for a reference");
   modeBadge.replaceChildren(createNode("span", "status-dot"), document.createTextNode(modeLabel));
-  if (!dogState.results.length) {
+  if (!candidates.length) {
     const empty = createNode("div", "empty-state results-empty");
     empty.append(createIcon("search", "large-icon"), createNode("h3", "", requestFailed ? "No model result to show." : "Ready when you are."), createNode("p", "", requestFailed ? "Check the request message beside your photo, then try again. Bundled samples are available for exploring real model results." : "Choose a sample or upload a reference, then find candidates."));
     gallery.append(empty);
+    if (dogState.results.length) { empty.replaceChildren(createNode("h3", "", "No candidate at the selected cutoff."), createNode("p", "", "This is not proof that the dog is absent. Change the cutoff, review the crop or search a broader official date/region range. No identity is confirmed.")); modeBadge.textContent = "No candidate at cutoff"; }
     element("dog-results-caption").hidden = true;
     return;
   }
   const topK = Number(element("dog-top-k").value);
-  dogState.results.slice(0, topK).forEach((candidate, index) => gallery.append(createCandidateCard(candidate, index)));
+  candidates.slice(0, topK).forEach((candidate, index) => gallery.append(createCandidateCard(candidate, index)));
   element("dog-results-caption").hidden = false;
-  element("dog-results-caption").textContent = `Showing ${Math.min(topK, dogState.results.length)} of ${dogState.results.length} ranked candidates. Scores are embedding similarity, not identity confidence.`;
+  element("dog-results-caption").textContent = `Showing ${Math.min(topK, candidates.length)} of ${candidates.length} candidates passing the selected cutoff. Scores are embedding similarity, not identity confidence. The dog may be unknown to this gallery.`;
 }
 function createCandidateCard(candidate, index) {
   const card = createNode("article", "candidate-card");
@@ -325,12 +331,13 @@ function createCandidateCard(candidate, index) {
   bottom.append(createNode("span", "", "Cosine similarity"), compareButton);
   details.append(nameRow, bar, bottom);
   card.append(photo, details);
+  if (typeof appendOfficialDetails === "function") appendOfficialDetails(card, candidate);
   return card;
 }
 function toggleShortlist(candidate) {
   const existingIndex = dogState.shortlist.findIndex((item) => item.id === candidate.id);
   if (existingIndex >= 0) dogState.shortlist.splice(existingIndex, 1);
-  else dogState.shortlist.push({ id: candidate.id, image: candidate.image, similarity: candidate.similarity, savedAt: new Date().toISOString() });
+  else dogState.shortlist.push({ id: candidate.id, image: candidate.image, similarity: candidate.similarity, source: candidate.source || "DogFaceNet research", notice_number: candidate.notice_number || null, receipt_date: candidate.receipt_date || null, place: candidate.place || null, shelter_phone: candidate.shelter_phone || null, savedAt: new Date().toISOString() });
   try { localStorage.setItem(SHORTLIST_STORAGE_KEY, JSON.stringify(dogState.shortlist)); } catch { announce("Browser storage is full. The shortlist is available for this session only."); }
   renderShortlist();
   renderDogResults();
@@ -385,7 +392,16 @@ function renderDogMethod() {
   addMetadata(metadata, "Gallery", gallerySize ? `${gallerySize} images` : undefined);
   addMetadata(metadata, "Scoring", dogState.manifest?.similarity_metric || "Cosine similarity of image embeddings");
   container.append(metadata);
-  container.append(createNode("p", "", "Bundled sample rankings are saved outputs of the named model. Uploaded images need the configured inference service. Shortlists are stored in your browser."));
+  container.append(createNode("p", "", "Bundled sample rankings are saved ResNet18 outputs. Browser MobileNet runs new photographs on this device; optional Python encoders and official notices use the configured service. Shortlists stay in this browser. No score confirms identity."));
+  const methodVersion = dogState.methodVersion = (dogState.methodVersion || 0) + 1;
+  readJson("data/dog_model_comparison.json").then(comparison => {
+    if (methodVersion !== dogState.methodVersion) return;
+    const table = createNode("table", "evaluation-table");
+    const head = createNode("tr"); ["Same 80-query benchmark", "Recall@1", "Recall@5"].forEach(value => head.append(createNode("th", "", value))); table.append(head);
+    Object.entries(comparison.models).forEach(([name, metrics]) => { const row=createNode("tr"); row.append(createNode("td", "", name.replaceAll("_", " ")),createNode("td", "", `${metrics.correct_at_1}/80`),createNode("td", "", `${metrics.correct_at_5}/80`)); table.append(row); });
+    const row=createNode("tr"); ["Browser MobileNetV1", "57/80", "72/80"].forEach(value=>row.append(createNode("td", "", value)));table.append(row);
+    container.append(table,createNode("p", "", "Fixed DogFaceNet research subset. Closed-set retrieval; no current notices or independent field unknown-dog validation. The browser model has lower recall in exchange for installation-free use."));
+  }).catch(() => {});
   if (dogState.manifest?.note) container.append(createNode("p", "", dogState.manifest.note));
   if (dogState.manifest?.limitations?.length) {
     const limitations = createNode("ul", "method-limitations");
@@ -410,7 +426,7 @@ function renderDogEvaluation() {
   const shown = dogState.results.slice(0, Number(element("dog-top-k").value));
   const matches = shown.filter((candidate) => String(candidate.identity) === String(identity));
   const evaluation = dogState.manifest?.evaluation;
-  if (evaluation?.metric && Number.isFinite(evaluation.value)) container.append(createNode("p", "", `Bundled evaluation: ${evaluation.metric} = ${(evaluation.value * 100).toFixed(1)}%. ${evaluation.note || ""}`));
+  if (evaluation?.metric && Number.isFinite(evaluation.value)) container.append(createNode("p", "", `Original ResNet18 benchmark: ${evaluation.metric} = ${(evaluation.value * 100).toFixed(1)}%. The table below shows the current displayed encoder results. ${evaluation.note || ""}`));
   container.append(createNode("p", "", `Reference identity label: ${identity}. ${matches.length} matching labeled image${matches.length === 1 ? "" : "s"} in the displayed top ${shown.length}. Labels are shown here for evaluation only.`));
   const table = createNode("table", "evaluation-table");
   const heading = createNode("tr");
@@ -634,6 +650,7 @@ function computePlacementWarnings() {
     const shape = corners[index];
     if (walls.some((wall) => shapeOverlapsFeature(shape, wall))) warnings.push({ itemId: item.id, message: `${item.label} overlaps a detected wall.` });
     if (doors.some((door) => shapeOverlapsFeature(shape, door))) warnings.push({ itemId: item.id, message: `${item.label} overlaps a detected door opening.` });
+    if ((floorState.plan.fixtures || []).some((fixture) => shapeOverlapsFeature(shape, fixture))) warnings.push({ itemId: item.id, message: `${item.label} overlaps a fixed fixture.` });
     if (rooms.length && !shape.every((point) => rooms.some((room) => pointInFeature(point, room)))) warnings.push({ itemId: item.id, message: `${item.label} extends outside the detected room areas.` });
     const size = floorState.plan.imageSize;
     if (shape.some(([x, y]) => x < 0 || y < 0 || x > size.width || y > size.height)) warnings.push({ itemId: item.id, message: `${item.label} extends outside the plan image.` });
@@ -687,6 +704,7 @@ function refreshFloor(options = {}) {
   element("floor-save").disabled = !floorState.plan;
   element("floor-export").disabled = !floorState.plan;
   element("floor-reset").disabled = !floorState.furniture.length;
+  if (typeof updateExtraPlanner === "function") updateExtraPlanner();
 }
 function updateFurnitureProperties() {
   const item = selectedFurniture();
@@ -784,6 +802,7 @@ function endFurnitureDrag(event) {
   if (!floorState.drag) return;
   if (element("floor-canvas").hasPointerCapture(event.pointerId)) element("floor-canvas").releasePointerCapture(event.pointerId);
   floorState.drag = null;
+  refreshFloor();
 }
 function handleFurnitureKeyboard(event, identifier) {
   const item = floorState.furniture.find((entry) => entry.id === identifier);

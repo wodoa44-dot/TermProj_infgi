@@ -1,9 +1,10 @@
-/* Deterministic, bounded multi-start furniture search. No runtime dependencies. */
+/* Deterministic, bounded furniture search. Polygon clipping is bundled locally. */
 (function (root, factory) {
-  const api = factory();
+  const clipping = typeof module === "object" && module.exports ? require("./vendor/polygon-clipping.umd.min.js") : root.polygonClipping;
+  const api = factory(clipping);
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.LayoutOptimizer = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (clipping) {
   "use strict";
   const EPS = 1e-7;
   const poly = f => Array.isArray(f) ? f : f.polygon || [];
@@ -62,45 +63,86 @@
   function bounds(points) {
     return {x0:Math.min(...points.map(p=>p[0])),y0:Math.min(...points.map(p=>p[1])),x1:Math.max(...points.map(p=>p[0])),y1:Math.max(...points.map(p=>p[1]))};
   }
+  const rectangle=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+  const boxesOverlap=(a,b)=>a.x0<=b.x1&&a.x1>=b.x0&&a.y0<=b.y1&&a.y1>=b.y0;
+  function walkingRegions(plan) {
+    if(!clipping)throw Error("The bundled polygon-clipping runtime did not load. Reload the complete application.");
+    const rings=f=>[poly(f),...(f.holes||[])].map(r=>r.map(p=>[p[0],p[1]]));
+    const regions=[...(plan.rooms||[]),...(plan.doors||[])].filter(f=>poly(f).length>=3).map(rings);
+    const blocked=[...(plan.walls||[]),...(plan.fixtures||[])].filter(f=>poly(f).length>=3).map(rings);
+    if(!regions.length)return [];
+    // Boolean union removes room/door seams before complete-footprint tests.
+    // The local MIT library resolves self-touching contours using non-zero fill.
+    const joined=clipping.union(...regions);
+    const available=blocked.length?clipping.difference(joined,clipping.union(...blocked)):joined;
+    return available.map(p=>({polygon:p[0],holes:p.slice(1),bounds:bounds(p[0])}));
+  }
+  function coveredByWalkingRegion(shape,regions) {
+    const box=bounds(shape);
+    return regions.some(r=>box.x0>=r.bounds.x0&&box.y0>=r.bounds.y0&&box.x1<=r.bounds.x1&&box.y1<=r.bounds.y1&&contained(shape,r));
+  }
   function makeGrid(plan,ppm,walkwayM) {
     const {width,height}=plan.imageSize,step=Math.max(ppm*.16,width/90,height/90),nx=Math.ceil(width/step),ny=Math.ceil(height/step);
-    const radius=walkwayM*ppm/2,roomAt=new Int16Array(nx*ny).fill(-1),free=new Uint8Array(nx*ny),points=[];
-    const regions=[...(plan.rooms||[]),...(plan.doors||[])],blocked=[...(plan.walls||[]),...(plan.fixtures||[])];
-    // The whole walking-width square must lie in the room/door union and avoid solids.
+    const radius=walkwayM*ppm/2,roomAt=new Int16Array(nx*ny).fill(-1),free=new Uint8Array(nx*ny),links=new Uint8Array(nx*ny),points=[],squares=[],edges=[];
+    const regions=walkingRegions(plan);
+    // Test complete squares against the exact union, including irregular edges
+    // and holes. Corner/center samples alone can bridge a narrow exterior notch.
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++) {
       const p=[(i+.5)*step,(j+.5)*step],id=j*nx+i;points.push(p);
       roomAt[id]=(plan.rooms||[]).findIndex(r=>inFeature(p,r));
-      const samples=[p,[p[0]-radius,p[1]-radius],[p[0]+radius,p[1]-radius],[p[0]+radius,p[1]+radius],[p[0]-radius,p[1]+radius]];
-      const shape=samples.slice(1);
-      free[id]=samples.every(q=>regions.some(r=>inFeature(q,r)))&&!blocked.some(f=>hits(shape,f))?1:0;
+      const shape=rectangle(p[0]-radius,p[1]-radius,p[0]+radius,p[1]+radius);squares.push({shape,bounds:bounds(shape)});
+      free[id]=coveredByWalkingRegion(shape,regions)?1:0;
     }
-    return {nx,ny,step,radius,points,free,roomAt};
+    // An edge is usable only if the entire swept walking square is clear.
+    // Testing both endpoints does not certify clearance along the segment.
+    for(let id=0;id<free.length;id++)if(free[id]) {
+      const x=id%nx;
+      for(const [to,forward,reverse] of [[x<nx-1?id+1:-1,2,1],[id+nx<free.length?id+nx:-1,8,4]])if(to>=0&&free[to]) {
+        const p=points[id],q=points[to],shape=rectangle(Math.min(p[0],q[0])-radius,Math.min(p[1],q[1])-radius,Math.max(p[0],q[0])+radius,Math.max(p[1],q[1])+radius);
+        if(coveredByWalkingRegion(shape,regions)){links[id]|=forward;links[to]|=reverse;edges.push({from:id,to,forward,reverse,shape,bounds:bounds(shape)});}
+      }
+    }
+    return {nx,ny,step,radius,points,free,roomAt,links,squares,edges};
   }
-  function components(grid,free) {
+  function neighbors(grid,id,links) {
+    const result=[],flags=links[id];
+    if(flags&1)result.push(id-1);if(flags&2)result.push(id+1);if(flags&4)result.push(id-grid.nx);if(flags&8)result.push(id+grid.nx);
+    return result;
+  }
+  function components(grid,free,links=grid.links) {
     const labels=new Int32Array(free.length).fill(-1),groups=[];
     for(let start=0;start<free.length;start++)if(free[start]&&labels[start]<0) {
       const queue=[start],label=groups.length;labels[start]=label;
       for(let at=0;at<queue.length;at++) {
-        const id=queue[at],x=id%grid.nx;
-        for(const n of [x? id-1:-1,x<grid.nx-1?id+1:-1,id-grid.nx,id+grid.nx])if(n>=0&&n<free.length&&free[n]&&labels[n]<0) {labels[n]=label;queue.push(n);}
+        const id=queue[at];
+        for(const n of neighbors(grid,id,links))if(free[n]&&labels[n]<0) {labels[n]=label;queue.push(n);}
       }
       groups.push(queue);
     }
     return {labels,groups};
   }
   function navigate(plan,items,ppm,walkwayM=.5,givenGrid) {
-    const grid=givenGrid||makeGrid(plan,ppm,walkwayM),free=grid.free.slice(),errors=[];
-    for(const item of items) {
-      const shape=corners(item,ppm,grid.radius),box=bounds(shape);
-      grid.points.forEach((p,k)=>{if(free[k]&&p[0]>=box.x0&&p[0]<=box.x1&&p[1]>=box.y0&&p[1]<=box.y1&&inside(p,shape))free[k]=0;});
+    const grid=givenGrid||makeGrid(plan,ppm,walkwayM),free=grid.free.slice(),links=grid.links.slice(),errors=[];
+    const cacheKey=items.map(i=>[i.id,i.x,i.y,i.widthM,i.depthM,i.rotation||0].join(":")).sort().join("|");
+    if(grid.navigationCache?.has(cacheKey))return grid.navigationCache.get(cacheKey);
+    const furniture=items.map(item=>{const shape=corners(item,ppm);return {shape,bounds:bounds(shape)};});
+    for(const item of furniture) {
+      grid.squares.forEach((square,k)=>{if(free[k]&&boxesOverlap(square.bounds,item.bounds)&&overlap(square.shape,item.shape))free[k]=0;});
     }
-    const baseline=grid.baseline||(grid.baseline=components(grid,grid.free)),current=components(grid,free),routes=[];
+    for(const edge of grid.edges)if(free[edge.from]&&free[edge.to]&&furniture.some(item=>boxesOverlap(edge.bounds,item.bounds)&&overlap(edge.shape,item.shape))) {
+      links[edge.from]&=~edge.forward;links[edge.to]&=~edge.reverse;
+    }
+    const baseline=grid.baseline||(grid.baseline=components(grid,grid.free)),current=components(grid,free,links),routes=[];
+    if(!grid.baselineTargets)grid.baselineTargets=baseline.groups.map(group=>{
+      const roomIds=[...new Set(group.map(k=>grid.roomAt[k]).filter(k=>k>=0))];
+      const targets=roomIds.map(r=>group.filter(k=>grid.roomAt[k]===r));
+      (plan.doors||[]).forEach(door=>{const near=group.filter(k=>distanceToShape(grid.points[k],poly(door))<=grid.radius+grid.step*1.5);if(near.length)targets.push(near);});
+      return targets;
+    });
     // Preserve a common component for each originally reachable room/door and furniture access.
     baseline.groups.forEach((group,groupId)=>{
       if(group.length<3)return;
-      const roomIds=[...new Set(group.map(k=>grid.roomAt[k]).filter(k=>k>=0))];
-      const targets=roomIds.map(r=>group.filter(k=>grid.roomAt[k]===r&&free[k]));
-      (plan.doors||[]).forEach(door=>{const near=group.filter(k=>distanceToShape(grid.points[k],poly(door))<=grid.radius+grid.step*1.5);if(near.length)targets.push(near.filter(k=>free[k]));});
+      const targets=grid.baselineTargets[groupId].map(target=>target.filter(k=>free[k]));
       items.forEach(item=>{
         const box=corners(item,ppm),p=[item.x,item.y];
         const originalNear=group.filter(k=>Math.hypot(grid.points[k][0]-p[0],grid.points[k][1]-p[1])<Math.max(item.widthM,item.depthM)*ppm+grid.step);
@@ -115,19 +157,23 @@
       if(!common.size){errors.push("Furniture disconnects previously reachable rooms, doors or access points.");return;}
       const label=[...common].sort((a,b)=>current.groups[b].length-current.groups[a].length)[0];
       const start=targets[0].find(k=>current.labels[k]===label);
-      targets.slice(1).forEach(t=>{const goal=t.find(k=>current.labels[k]===label);routes.push(shortest(grid,free,start,goal).map(k=>grid.points[k]));});
+      targets.slice(1).forEach(t=>{const goal=t.find(k=>current.labels[k]===label);routes.push(shortest(grid,free,start,goal,links).map(k=>grid.points[k]));});
     });
     if(!baseline.groups.some(g=>g.length>=3))errors.push("No traversable grid exists at this scale and walking width.");
     const total=free.reduce((a,b)=>a+b,0),largest=Math.max(0,...current.groups.map(g=>g.length));
-    return {errors:[...new Set(errors)],routes,walkwayM,gridStepM:grid.step/ppm,freeAreaM2:total*grid.step**2/ppm**2,connectivity:total?largest/total:0,baselineComponents:baseline.groups.filter(g=>g.length>=3).length};
+    const result={errors:[...new Set(errors)],routes,walkwayM,gridStepM:grid.step/ppm,freeAreaM2:total*grid.step**2/ppm**2,connectivity:total?largest/total:0,baselineComponents:baseline.groups.filter(g=>g.length>=3).length,clearanceMethod:"Complete walking-square and swept-edge polygon containment; furniture intersections checked on cells and edges. Finite grid may miss feasible continuous paths."};
+    grid.navigationCache??=new Map();
+    if(grid.navigationCache.size>=128)grid.navigationCache.delete(grid.navigationCache.keys().next().value);
+    grid.navigationCache.set(cacheKey,result);
+    return result;
   }
   function distanceToShape(p,shape) {
     return Math.min(...shape.map((a,i)=>{const b=shape[(i+1)%shape.length],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);}));
   }
   const nearest=(g,p)=>Math.max(0,Math.min(g.ny-1,Math.floor(p[1]/g.step)))*g.nx+Math.max(0,Math.min(g.nx-1,Math.floor(p[0]/g.step)));
-  function shortest(g,free,start,goal) {
+  function shortest(g,free,start,goal,links) {
     const parent=new Int32Array(free.length).fill(-1),queue=[start];parent[start]=start;
-    for(let k=0;k<queue.length&&parent[goal]<0;k++){const id=queue[k],x=id%g.nx;for(const n of [x?id-1:-1,x<g.nx-1?id+1:-1,id-g.nx,id+g.nx])if(n>=0&&n<free.length&&free[n]&&parent[n]<0){parent[n]=id;queue.push(n);}}
+    for(let k=0;k<queue.length&&parent[goal]<0;k++){const id=queue[k];for(const n of neighbors(g,id,links))if(free[n]&&parent[n]<0){parent[n]=id;queue.push(n);}}
     if(parent[goal]<0)return [];
     const path=[goal];while(path[path.length-1]!==start)path.push(parent[path[path.length-1]]);return path.reverse();
   }

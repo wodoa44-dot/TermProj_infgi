@@ -1,51 +1,53 @@
 {
-  "downloaded_at_utc": "2026-12-01T05:45:12.329905+00:00",
+  "downloaded_at_utc": "2026-12-01T07:32:45.305799+00:00",
   "upstream_commit": "c34440266665a11f4484eb06cd2e4b7d72ad76c1",
   "upstream_repository": "https://github.com/CubiCasa/CubiCasa5k",
   "source_files": [
     {
-      "path": "vendor/CubiCasa5k/LICENSE",
+      "path": "vendor\\CubiCasa5k\\LICENSE",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/LICENSE",
-      "sha256": "abb20326fa72589cde781457dbe51f7d69f376d167254e95c36f338923669303"
+      "sha256": "c767801df82fffa76a24537d14e4acfc6a732fbb100960cd91ff05dad4a2673d"
     },
     {
-      "path": "vendor/CubiCasa5k/README.md",
+      "path": "vendor\\CubiCasa5k\\README.md",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/README.md",
-      "sha256": "47923eff40bd6669dd4a75b39d85b6411c93fb96f02c8b98df8ec818a70d8e21"
+      "sha256": "8cc2449bc6dfe0a1141b7f994bccf9566bc284974b3963b88e181d8648dccf26"
     },
     {
-      "path": "vendor/CubiCasa5k/eval.py",
+      "path": "vendor\\CubiCasa5k\\eval.py",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/eval.py",
-      "sha256": "55edaa8fde89f146ca47afbe58c42903b1f1c237425ef7f56a95fea881d1797f"
+      "sha256": "8512a99d959358f901aa270775dee18c8a0490e1a4e0d36acef41cba8c3f4ce6"
     },
     {
-      "path": "vendor/CubiCasa5k/floortrans/models/hg_furukawa_original.py",
+      "path": "vendor\\CubiCasa5k\\floortrans\\models\\hg_furukawa_original.py",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/floortrans/models/hg_furukawa_original.py",
-      "sha256": "05a07265d9ec8cade5228b834645af00c655e1413b21d02b0b3183d041f7752a"
+      "sha256": "b13eba435ab2a4983c378bcca4cd2778a77c3c05884fe5b81505c452718ec289"
     },
     {
-      "path": "vendor/CubiCasa5k/floortrans/models/model_1427.py",
+      "path": "vendor\\CubiCasa5k\\floortrans\\models\\model_1427.py",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/floortrans/models/model_1427.py",
-      "sha256": "1b602dc086d3ea7f0eaefb480156c10e6e09bae073c08976c43fb0493613b921"
+      "sha256": "68cec069950adc9bcf7fd51edbc370e09ab4f0ade7f4b619f81ca4b56208aa40"
     },
     {
-      "path": "vendor/CubiCasa5k/floortrans/loaders/house.py",
+      "path": "vendor\\CubiCasa5k\\floortrans\\loaders\\house.py",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/floortrans/loaders/house.py",
-      "sha256": "df448596b5ef80892eeb771139c258e8845804c1ed182625176f11f4f58252d1"
+      "sha256": "fa91c6e91ae6a3802f4598f43515993fd6bfc326e8c885ff3d97d21bd2223401"
     },
     {
-      "path": "vendor/CubiCasa5k/floortrans/loaders/svg_utils.py",
+      "path": "vendor\\CubiCasa5k\\floortrans\\loaders\\svg_utils.py",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/floortrans/loaders/svg_utils.py",
-      "sha256": "b3f5534f0f323bf619de3ed3d8d000e6e2abadac42f70813ff48c209da1c2f02"
+      "sha256": "d6ac2086264a9ee201e57a68727dc1f7e9402048e1c413d89902bc01a6af9a65",
+      "upstream_sha256": "482c66e6f23bc5655099f154eca15e2aaaa545435ea03f90b7d8019c1799483e",
+      "locally_modified": true
     },
     {
-      "path": "vendor/CubiCasa5k/floortrans/loaders/svg_loader.py",
+      "path": "vendor\\CubiCasa5k\\floortrans\\loaders\\svg_loader.py",
       "url": "https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/c34440266665a11f4484eb06cd2e4b7d72ad76c1/floortrans/loaders/svg_loader.py",
-      "sha256": "11f4f1f30212ccd5c6ca5cf6d533f2f56ef870e954f84a1dad8660c9cfa93f2e"
+      "sha256": "88869639a681d0c43ba1c353bc14e732c062eb9610dca9f6c449ef911f282eaf"
     }
   ],
   "checkpoint": {
-    "path": "weights/model_best_val_loss_var.pkl",
+    "path": "weights\\model_best_val_loss_var.pkl",
     "url": "https://drive.google.com/uc?export=download&id=1gRB7ez1e4H7a9Y09lLqRuna0luZO5VRK",
     "size_bytes": 208651193,
     "sha256": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2"
@@ -63,13 +65,13 @@
         "split": "test",
         "files": [
           {
-            "path": "samples/cubicasa_01/F1_scaled.png",
+            "path": "samples\\cubicasa_01\\F1_scaled.png",
             "archive_member": "cubicasa5k/high_quality_architectural/1191/F1_scaled.png",
             "size_bytes": 628257,
             "sha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8"
           },
           {
-            "path": "samples/cubicasa_01/model.svg",
+            "path": "samples\\cubicasa_01\\model.svg",
             "archive_member": "cubicasa5k/high_quality_architectural/1191/model.svg",
             "size_bytes": 122285,
             "sha256": "6a548e1daff8178ef70373a74eafa697a7117033668ab77ab4ba2a023750ff55"
@@ -82,13 +84,13 @@
         "split": "test",
         "files": [
           {
-            "path": "samples/cubicasa_02/F1_scaled.png",
+            "path": "samples\\cubicasa_02\\F1_scaled.png",
             "archive_member": "cubicasa5k/high_quality_architectural/2536/F1_scaled.png",
             "size_bytes": 122465,
             "sha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75"
           },
           {
-            "path": "samples/cubicasa_02/model.svg",
+            "path": "samples\\cubicasa_02\\model.svg",
             "archive_member": "cubicasa5k/high_quality_architectural/2536/model.svg",
             "size_bytes": 61526,
             "sha256": "101d74e6adc44cf89f76ee47c117542f73a52e7dc7c9a955c41bbf8fc4c14cb6"
@@ -101,13 +103,13 @@
         "split": "test",
         "files": [
           {
-            "path": "samples/cubicasa_03/F1_scaled.png",
+            "path": "samples\\cubicasa_03\\F1_scaled.png",
             "archive_member": "cubicasa5k/high_quality_architectural/2530/F1_scaled.png",
             "size_bytes": 642421,
             "sha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419"
           },
           {
-            "path": "samples/cubicasa_03/model.svg",
+            "path": "samples\\cubicasa_03\\model.svg",
             "archive_member": "cubicasa5k/high_quality_architectural/2530/model.svg",
             "size_bytes": 106563,
             "sha256": "9e6be668138c7deb4f73834aac87f8247eea29da08d1daae96baaa8348735df5"
@@ -115,5 +117,11 @@
         ]
       }
     ]
-  }
+  },
+  "local_patches": [
+    {
+      "path": "vendor/CubiCasa5k/floortrans/loaders/svg_utils.py",
+      "reason": "NumPy2 explicit1x1 matrix scalar extraction via np.asarray(value).item(); unchanged rounded coordinate values and model weights"
+    }
+  ]
 }
