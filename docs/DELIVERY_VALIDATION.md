@@ -76,6 +76,26 @@ explicit model-preparation steps but the image build is **not verified**.
 The external static site does not run PyTorch/OCR or hold an APMS key. No
 external public Python inference host is provisioned or claimed.
 
+## Final checks and publication
+
+The complete Python suite passed: **38 tests and 9 subtests**, with one
+third-party deprecation warning. JavaScript placement checks passed **19**
+cases; existing geometry checks and actual offline browser-CNN tests passed.
+The self-contained HTML has eight syntactically checked inline scripts and
+no external script/CSS dependency.
+
+The public GitHub Pages URL returned HTTP 200 without authentication and its
+HTML bytes matched the exact committed Git blob. Windows working-tree CRLF
+versus committed LF explains the different local byte count. The final
+single-file page was also opened in ordinary Chrome and displayed its actual
+sample images, precomputed rankings and new browser/planner controls. Local
+interactive checks separately exercised actual browser CNN recomputation,
+three layouts, saving and the 3D scene. An additional in-app browser attach
+attempt failed; ordinary Chrome successfully verified the published HTML.
+
+The repository main branch contains meaningful incremental implementation
+commits. No API key or large model cache is tracked.
+
 ## Remaining limits
 
 No authenticated national notice integration or field identity accuracy is
