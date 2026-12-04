@@ -1,17 +1,14 @@
 /*
- * Fieldwork: two buildless AI application interfaces.
+ * Room Planner: buildless floorplan analysis and furniture planning.
  * Bundled model results and live API results are identified separately.
  * User uploads are never treated as model results without a successful response.
  */
 "use strict";
 
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
-const SHORTLIST_STORAGE_KEY = "fieldwork-dog-shortlist-v1";
 const LAYOUT_STORAGE_KEY = "fieldwork-room-layout-v1";
 const element = (identifier) => document.getElementById(identifier);
-const dogState = { manifest: null, samples: [], query: null, uploadedFile: null, results: [], mode: "", selectedCandidate: null, shortlist: readStoredValue(SHORTLIST_STORAGE_KEY, []), inputVersion: 0 };
 const floorState = { manifest: null, samples: [], plan: null, uploadedFile: null, furniture: [], selectedId: null, pixelsPerMeter: null, reference: null, markingReference: false, firstReferencePoint: null, drag: null, warnings: [], inputVersion: 0, loadVersion: 0 };
-if (!Array.isArray(dogState.shortlist)) dogState.shortlist = [];
 const FURNITURE_PRESETS = [
   { type: "bed", label: "Bed", widthM: 1.5, depthM: 2, color: "#bed4e8" },
   { type: "sofa", label: "Sofa", widthM: 2, depthM: .9, color: "#bad3c9" },
@@ -140,308 +137,6 @@ function addMetadata(container, label, value) {
   if (value === undefined || value === null || value === "") return;
   container.append(createNode("dt", "", label), createNode("dd", "", String(value)));
 }
-function setActiveApp(application, updateHash = true) {
-  const active = application === "floor" ? "floor" : "dog";
-  element("dog-app").hidden = active !== "dog";
-  element("floor-app").hidden = active !== "floor";
-  document.querySelectorAll(".app-tab").forEach((button) => {
-    const selected = button.dataset.app === active;
-    button.classList.toggle("active", selected);
-    if (selected) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
-  });
-  document.title = `${active === "dog" ? "Dog Search" : "Room Planner"} — Fieldwork`;
-  if (updateHash) history.replaceState(null, "", `#${active}`);
-}
-
-/* Dog search accepts cached rankings for supplied samples and live inference for uploads. */
-async function loadDogManifest() {
-  try {
-    dogState.manifest = await readJson("data/dogs.json");
-    dogState.samples = dogState.manifest.samples || [];
-    const select = element("dog-sample-select");
-    select.replaceChildren();
-    select.append(new Option("Choose a sample photo", ""));
-    dogState.samples.forEach((sample, index) => select.append(new Option(`Sample ${String(index + 1).padStart(2, "0")}`, String(sample.id))));
-    renderDogMethod();
-    if (dogState.samples.length) {
-      select.value = String(dogState.samples[0].id);
-      selectDogSample(select.value);
-      await searchDogs();
-    } else {
-      setStatus("dog-query-status", "No bundled sample photos are available. An uploaded photo requires the inference service.");
-    }
-  } catch {
-    element("dog-sample-select").replaceChildren(new Option("Sample gallery not available", ""));
-    setStatus("dog-query-status", "Sample data is not available yet. You can preview a photo; searching requires a connected model.");
-    renderDogMethod();
-  }
-}
-function selectDogSample(identifier) {
-  const sample = dogState.samples.find((item) => String(item.id) === String(identifier));
-  if (!sample) return;
-  dogState.inputVersion += 1;
-  dogState.query = { ...sample, image: sample.image || sample.image_url };
-  dogState.uploadedFile = null;
-  dogState.mode = "";
-  dogState.liveModel = null;
-  element("dog-file-input").value = "";
-  renderQueryImage(dogState.query.image, "Sample photo");
-  element("dog-search-button").disabled = false;
-  element("dog-search-button").replaceChildren(document.createTextNode("View sample candidates"));
-  setStatus("dog-query-status", "This sample uses a saved result from the actual model run.");
-  dogState.results = [];
-  renderDogResults();
-  renderDogEvaluation();
-}
-function renderQueryImage(source, caption) {
-  element("dog-query-image").src = source;
-  element("dog-query-image").hidden = false;
-  element("dog-query-placeholder").hidden = true;
-  element("query-source-label").hidden = false;
-  element("query-source-label").textContent = caption;
-}
-async function uploadDogImage(file) {
-  if (!validImageFile(file)) return;
-  const inputVersion = ++dogState.inputVersion;
-  try {
-    const source = await fileAsDataUrl(file);
-    await imageDimensions(source);
-    if (inputVersion !== dogState.inputVersion) return;
-    dogState.uploadedFile = file;
-    dogState.query = { id: "uploaded-reference", image: source };
-    dogState.results = [];
-    dogState.mode = "";
-    dogState.liveModel = null;
-    element("dog-sample-select").value = "";
-    renderQueryImage(source, "Your uploaded photo");
-    element("dog-search-button").disabled = false;
-    element("dog-search-button").replaceChildren(document.createTextNode("Search uploaded photo"));
-    setStatus("dog-query-status", "Photo loaded on this device. Browser CNN keeps it here; official search or server inference sends the reviewed photo to the configured service.");
-    renderDogResults();
-    renderDogEvaluation();
-    renderDogMethod();
-  } catch (error) { announce(error.message); }
-}
-function normalizeCandidate(candidate, index) {
-  return {
-    ...candidate,
-    id: String(candidate.id ?? candidate.image_id ?? `candidate-${index + 1}`),
-    image: candidate.image || candidate.image_url || candidate.path,
-    similarity: Number(candidate.similarity ?? candidate.score),
-    identity: candidate.identity ?? candidate.identity_id ?? candidate.dog_id
-  };
-}
-async function searchDogs() {
-  if (element("dog-destination")?.value && element("dog-destination").value !== "research") return searchOfficialDogs();
-  if (!dogState.query) return;
-  const query = dogState.query;
-  const uploadedFile = dogState.uploadedFile;
-  const button = element("dog-search-button");
-  button.disabled = true;
-  button.replaceChildren(createNode("span", "spinner"), document.createTextNode(dogState.uploadedFile ? "Searching…" : "Loading sample…"));
-  try {
-    let results;
-    if (uploadedFile) {
-      const browserMode = !element("dog-encoder-mode") || element("dog-encoder-mode").value === "browser";
-      const response = browserMode ? await BrowserDog.search(element("dog-query-image"), Number(element("dog-top-k").value)) : await postImage(endpointFor(null, element("dog-encoder-mode")?.value === "improved" ? "/api/dogs/search-improved" : "/api/dogs/search"), uploadedFile, { top_k: element("dog-top-k").value });
-      if (dogState.query !== query) return;
-      results = response.scores || response.results || [];
-      dogState.mode = browserMode ? "browser_live" : "live";
-      dogState.query.identity = response.query_identity;
-      if (response.model) dogState.liveModel = response.model;
-      setStatus("dog-query-status", `${response.model?.name || "CNN"} inference returned ${results.length} research candidates. Similarity is not identity confidence; the dog may be absent.`, "success");
-    } else {
-      const storedResult = dogState.manifest?.results?.[dogState.query.id];
-      results = Array.isArray(storedResult) ? storedResult : storedResult?.scores || storedResult?.results;
-      if (!results) throw new Error("No saved ranking is available for this sample.");
-      dogState.mode = "precomputed";
-      setStatus("dog-query-status", "Showing a precomputed result from the supplied model and gallery. No new inference was run.", "success");
-    }
-    dogState.results = results.map(normalizeCandidate).filter((item) => item.image && Number.isFinite(item.similarity));
-    renderDogResults();
-    renderDogEvaluation();
-    renderDogMethod();
-  } catch (error) {
-    if (dogState.query !== query) return;
-    dogState.results = [];
-    dogState.mode = error.inferenceKind === "unavailable" ? "unavailable" : "error";
-    const message = uploadedFile ? `${error.message} Your photo is previewed only. Bundled samples remain available.` : error.message;
-    setStatus("dog-query-status", message, "error");
-    renderDogResults();
-    renderDogEvaluation();
-  } finally {
-    if (dogState.query === query) {
-      button.disabled = false;
-      button.replaceChildren(document.createTextNode(dogState.uploadedFile ? "Search uploaded photo" : "View sample candidates"));
-    }
-  }
-}
-function renderDogResults() {
-  const gallery = element("dog-results");
-  gallery.replaceChildren();
-  const modeBadge = element("dog-result-mode");
-  modeBadge.className = `status-pill${dogState.results.length ? " ready" : ""}`;
-  const requestFailed = dogState.mode === "unavailable" || dogState.mode === "error";
-  const cutoff = Number(element("dog-cutoff")?.value || 0);
-  const candidates = dogState.results.filter(candidate => candidate.source === "APMS" || candidate.similarity >= cutoff);
-  const modeLabel = dogState.results.length ? (dogState.mode === "browser_live" ? "Browser CNN result" : dogState.mode === "live" ? "Live model result" : "Precomputed model result") : (dogState.mode === "unavailable" ? "Model not connected" : requestFailed ? "Request not completed" : "Ready for a reference");
-  modeBadge.replaceChildren(createNode("span", "status-dot"), document.createTextNode(modeLabel));
-  if (!candidates.length) {
-    const empty = createNode("div", "empty-state results-empty");
-    empty.append(createIcon("search", "large-icon"), createNode("h3", "", requestFailed ? "No model result to show." : "Ready when you are."), createNode("p", "", requestFailed ? "Check the request message beside your photo, then try again. Bundled samples are available for exploring real model results." : "Choose a sample or upload a reference, then find candidates."));
-    gallery.append(empty);
-    if (dogState.results.length) { empty.replaceChildren(createNode("h3", "", "No candidate at the selected cutoff."), createNode("p", "", "This is not proof that the dog is absent. Change the cutoff, review the crop or search a broader official date/region range. No identity is confirmed.")); modeBadge.textContent = "No candidate at cutoff"; }
-    element("dog-results-caption").hidden = true;
-    return;
-  }
-  const topK = Number(element("dog-top-k").value);
-  candidates.slice(0, topK).forEach((candidate, index) => gallery.append(createCandidateCard(candidate, index)));
-  element("dog-results-caption").hidden = false;
-  element("dog-results-caption").textContent = `Showing ${Math.min(topK, candidates.length)} of ${candidates.length} candidates passing the selected cutoff. Scores are embedding similarity, not identity confidence. The dog may be unknown to this gallery.`;
-}
-function createCandidateCard(candidate, index) {
-  const card = createNode("article", "candidate-card");
-  const photo = createNode("div", "candidate-photo");
-  const imageButton = createNode("button");
-  imageButton.setAttribute("aria-label", `Compare candidate ${index + 1} with your reference`);
-  const image = createNode("img");
-  image.src = candidate.image;
-  image.alt = `Retrieved dog candidate ${index + 1}`;
-  image.loading = "lazy";
-  imageButton.append(image);
-  imageButton.addEventListener("click", () => compareCandidate(candidate, index));
-  const saved = dogState.shortlist.some((item) => item.id === candidate.id);
-  const save = createNode("button", `save-candidate${saved ? " saved" : ""}`);
-  save.setAttribute("aria-label", `${saved ? "Remove" : "Save"} candidate ${index + 1} ${saved ? "from" : "to"} shortlist`);
-  save.setAttribute("aria-pressed", String(saved));
-  save.append(createIcon("heart"));
-  save.addEventListener("click", () => toggleShortlist(candidate));
-  photo.append(imageButton, createNode("span", "rank-label", String(index + 1).padStart(2, "0")), save);
-  const details = createNode("div", "candidate-details");
-  const nameRow = createNode("div", "candidate-name-row");
-  nameRow.append(createNode("h3", "candidate-name", `Candidate ${String(index + 1).padStart(2, "0")}`), createNode("span", "candidate-score", candidate.similarity.toFixed(3)));
-  const bar = createNode("div", "similarity-bar");
-  bar.setAttribute("aria-hidden", "true");
-  const barValue = createNode("span");
-  barValue.style.width = `${Math.min(100, Math.max(0, candidate.similarity * 100))}%`;
-  bar.append(barValue);
-  const bottom = createNode("div", "candidate-bottom");
-  const compareButton = createNode("button", "text-button", "Compare");
-  compareButton.addEventListener("click", () => compareCandidate(candidate, index));
-  bottom.append(createNode("span", "", "Cosine similarity"), compareButton);
-  details.append(nameRow, bar, bottom);
-  card.append(photo, details);
-  if (typeof appendOfficialDetails === "function") appendOfficialDetails(card, candidate);
-  return card;
-}
-function toggleShortlist(candidate) {
-  const existingIndex = dogState.shortlist.findIndex((item) => item.id === candidate.id);
-  if (existingIndex >= 0) dogState.shortlist.splice(existingIndex, 1);
-  else dogState.shortlist.push({ id: candidate.id, image: candidate.image, similarity: candidate.similarity, source: candidate.source || "DogFaceNet research", notice_number: candidate.notice_number || null, receipt_date: candidate.receipt_date || null, place: candidate.place || null, shelter_phone: candidate.shelter_phone || null, savedAt: new Date().toISOString() });
-  try { localStorage.setItem(SHORTLIST_STORAGE_KEY, JSON.stringify(dogState.shortlist)); } catch { announce("Browser storage is full. The shortlist is available for this session only."); }
-  renderShortlist();
-  renderDogResults();
-  updateCompareSaveButton();
-}
-function renderShortlist() {
-  element("shortlist-count").textContent = String(dogState.shortlist.length);
-  element("shortlist-clear").disabled = !dogState.shortlist.length;
-  const list = element("shortlist-items");
-  list.replaceChildren();
-  if (!dogState.shortlist.length) list.append(createNode("p", "subtle", "Save candidates with the heart button. Your shortlist stays in this browser."));
-  dogState.shortlist.forEach((candidate, index) => {
-    const row = createNode("div", "shortlist-item");
-    const image = createNode("img");
-    image.src = candidate.image;
-    image.alt = `Shortlisted dog ${index + 1}`;
-    const copy = createNode("div", "shortlist-item-copy");
-    copy.append(createNode("strong", "", `Saved candidate ${index + 1}`), createNode("span", "", `Similarity ${Number(candidate.similarity).toFixed(3)}`));
-    const remove = createNode("button", "icon-button");
-    remove.setAttribute("aria-label", `Remove saved candidate ${index + 1}`);
-    remove.append(createIcon("close"));
-    remove.addEventListener("click", () => toggleShortlist(candidate));
-    row.append(image, copy, remove);
-    list.append(row);
-  });
-}
-function compareCandidate(candidate, index) {
-  dogState.selectedCandidate = candidate;
-  element("compare-query").src = dogState.query.image;
-  element("compare-candidate").src = candidate.image;
-  element("compare-candidate-label").textContent = `Candidate ${String(index + 1).padStart(2, "0")}`;
-  element("compare-score").textContent = `Cosine similarity: ${candidate.similarity.toFixed(3)}`;
-  updateCompareSaveButton();
-  element("compare-dialog").showModal();
-}
-function updateCompareSaveButton() {
-  const candidate = dogState.selectedCandidate;
-  if (!candidate) return;
-  const saved = dogState.shortlist.some((item) => item.id === candidate.id);
-  element("compare-save").replaceChildren(createIcon(saved ? "check" : "heart"), document.createTextNode(saved ? "Saved · Remove" : "Save to shortlist"));
-}
-function renderDogMethod() {
-  const container = element("dog-method-copy");
-  container.replaceChildren();
-  const model = dogState.liveModel || dogState.manifest?.model;
-  const metadata = createNode("dl");
-  addMetadata(metadata, "Model", typeof model === "string" ? model : model?.name || "Not connected");
-  addMetadata(metadata, "Revision", model?.revision);
-  const dataset = dogState.manifest?.dataset;
-  addMetadata(metadata, "Dataset", (typeof dataset === "string" ? dataset : dataset?.name) || dogState.manifest?.sources?.[0]?.name);
-  const gallerySize = dogState.manifest?.gallery_size || dogState.manifest?.evaluation?.gallery_photo_count;
-  addMetadata(metadata, "Gallery", gallerySize ? `${gallerySize} images` : undefined);
-  addMetadata(metadata, "Scoring", dogState.manifest?.similarity_metric || "Cosine similarity of image embeddings");
-  container.append(metadata);
-  container.append(createNode("p", "", "Bundled sample rankings are saved ResNet18 outputs. Browser MobileNet runs new photographs on this device; optional Python encoders and official notices use the configured service. Shortlists stay in this browser. No score confirms identity."));
-  const methodVersion = dogState.methodVersion = (dogState.methodVersion || 0) + 1;
-  readJson("data/dog_model_comparison.json").then(comparison => {
-    if (methodVersion !== dogState.methodVersion) return;
-    const table = createNode("table", "evaluation-table");
-    const head = createNode("tr"); ["Same 80-query benchmark", "Recall@1", "Recall@5"].forEach(value => head.append(createNode("th", "", value))); table.append(head);
-    Object.entries(comparison.models).forEach(([name, metrics]) => { const row=createNode("tr"); row.append(createNode("td", "", name.replaceAll("_", " ")),createNode("td", "", `${metrics.correct_at_1}/80`),createNode("td", "", `${metrics.correct_at_5}/80`)); table.append(row); });
-    const row=createNode("tr"); ["Browser MobileNetV1", "57/80", "72/80"].forEach(value=>row.append(createNode("td", "", value)));table.append(row);
-    container.append(table,createNode("p", "", "Fixed DogFaceNet research subset. Closed-set retrieval; no current notices or independent field unknown-dog validation. The browser model has lower recall in exchange for installation-free use."));
-  }).catch(() => {});
-  if (dogState.manifest?.note) container.append(createNode("p", "", dogState.manifest.note));
-  if (dogState.manifest?.limitations?.length) {
-    const limitations = createNode("ul", "method-limitations");
-    dogState.manifest.limitations.forEach((limitation) => limitations.append(createNode("li", "", limitation)));
-    container.append(limitations);
-  }
-  const datasetUrl = dataset?.url || dogState.manifest?.dataset_url || dogState.manifest?.sources?.[0]?.url;
-  if (datasetUrl && /^https?:\/\//.test(datasetUrl)) {
-    const link = createNode("a", "", "Open dataset source");
-    link.href = datasetUrl; link.target = "_blank"; link.rel = "noopener noreferrer";
-    container.append(link);
-  }
-}
-function renderDogEvaluation() {
-  const container = element("dog-evaluation");
-  container.replaceChildren();
-  const identity = dogState.query?.identity ?? dogState.query?.identity_id ?? dogState.query?.dog_id;
-  if (identity === undefined || identity === null) {
-    container.append(createNode("p", "", "Ground-truth identity is unavailable for this reference. Similarity scores alone cannot confirm an identity."));
-    return;
-  }
-  const shown = dogState.results.slice(0, Number(element("dog-top-k").value));
-  const matches = shown.filter((candidate) => String(candidate.identity) === String(identity));
-  const evaluation = dogState.manifest?.evaluation;
-  if (evaluation?.metric && Number.isFinite(evaluation.value)) container.append(createNode("p", "", `Original ResNet18 benchmark: ${evaluation.metric} = ${(evaluation.value * 100).toFixed(1)}%. The table below shows the current displayed encoder results. ${evaluation.note || ""}`));
-  container.append(createNode("p", "", `Reference identity label: ${identity}. ${matches.length} matching labeled image${matches.length === 1 ? "" : "s"} in the displayed top ${shown.length}. Labels are shown here for evaluation only.`));
-  const table = createNode("table", "evaluation-table");
-  const heading = createNode("tr");
-  ["Rank", "Gallery identity", "Same label?"].forEach((text) => heading.append(createNode("th", "", text)));
-  const head = createNode("thead"); head.append(heading); table.append(head);
-  const body = createNode("tbody");
-  shown.forEach((candidate, index) => {
-    const row = createNode("tr");
-    const same = candidate.identity !== undefined && String(candidate.identity) === String(identity);
-    row.append(createNode("td", "", String(index + 1)), createNode("td", "", candidate.identity === undefined ? "Unavailable" : String(candidate.identity)), createNode("td", same ? "evaluation-match" : "", candidate.identity === undefined ? "—" : same ? "Yes" : "No"));
-    body.append(row);
-  });
-  table.append(body); container.append(table);
-}
-
 /* Floor plan geometry is expressed in source-image pixels; furniture sizes are meters. */
 async function loadFloorManifest() {
   try {
@@ -905,24 +600,8 @@ function exportFloorLayout() {
   announce("Layout exported with furniture dimensions and scale.");
 }
 
-/* Event wiring is explicit so each program block has a clear application role. */
+/* Event wiring for the floorplan editor. */
 function initializeEvents() {
-  document.querySelectorAll(".app-tab").forEach((button) => button.addEventListener("click", () => setActiveApp(button.dataset.app)));
-  window.addEventListener("hashchange", () => setActiveApp(location.hash.slice(1), false));
-  element("dog-sample-select").addEventListener("change", async (event) => { selectDogSample(event.target.value); if (event.target.value) await searchDogs(); });
-  element("dog-file-input").addEventListener("change", (event) => uploadDogImage(event.target.files[0]));
-  element("dog-search-button").addEventListener("click", searchDogs);
-  element("dog-top-k").addEventListener("change", () => { renderDogResults(); renderDogEvaluation(); });
-  const dropZone = element("dog-upload-area");
-  ["dragenter", "dragover"].forEach((name) => dropZone.addEventListener(name, (event) => { event.preventDefault(); dropZone.classList.add("drag-over"); }));
-  ["dragleave", "drop"].forEach((name) => dropZone.addEventListener(name, (event) => { event.preventDefault(); dropZone.classList.remove("drag-over"); }));
-  dropZone.addEventListener("drop", (event) => uploadDogImage(event.dataTransfer.files[0]));
-  element("shortlist-toggle").addEventListener("click", () => { element("shortlist-panel").hidden = !element("shortlist-panel").hidden; });
-  element("shortlist-close").addEventListener("click", () => { element("shortlist-panel").hidden = true; });
-  element("shortlist-clear").addEventListener("click", () => { dogState.shortlist = []; try { localStorage.removeItem(SHORTLIST_STORAGE_KEY); } catch { /* In-memory clearing still works if storage is unavailable. */ } renderShortlist(); renderDogResults(); updateCompareSaveButton(); });
-  element("compare-close").addEventListener("click", () => element("compare-dialog").close());
-  element("compare-dialog").addEventListener("click", (event) => { if (event.target === element("compare-dialog")) { const bounds = event.target.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close(); } });
-  element("compare-save").addEventListener("click", () => { if (dogState.selectedCandidate) toggleShortlist(dogState.selectedCandidate); });
   element("floor-sample-select").addEventListener("change", async (event) => {
     const sample = floorState.samples.find((plan) => String(plan.id) === event.target.value);
     if (!sample) return;
@@ -947,11 +626,10 @@ function initializeEvents() {
   element("floor-load").addEventListener("click", loadSavedLayout);
   element("floor-export").addEventListener("click", exportFloorLayout);
   element("floor-reset").addEventListener("click", () => { floorState.furniture = []; floorState.selectedId = null; refreshFloor(); announce("Furniture cleared. The floor plan and scale are unchanged."); });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") { element("shortlist-panel").hidden = true; if (floorState.markingReference) { floorState.markingReference = false; floorState.firstReferencePoint = null; element("canvas-mode-hint").hidden = true; element("floor-canvas-container").classList.remove("calibrating"); drawReference(); } } });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && floorState.markingReference) { floorState.markingReference = false; floorState.firstReferencePoint = null; element("canvas-mode-hint").hidden = true; element("floor-canvas-container").classList.remove("calibrating"); drawReference(); } });
 }
 
 initializeEvents();
-setActiveApp(location.hash.slice(1), false);
-renderShortlist();
+document.title = "Room Planner";
 refreshFloor();
-Promise.allSettled([loadDogManifest(), loadFloorManifest()]);
+loadFloorManifest();

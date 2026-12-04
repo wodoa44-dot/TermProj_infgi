@@ -27,7 +27,7 @@ python -m floorplan_backend.build_demo --max-side 768
 
 The downloader retrieves the pinned upstream Python source, the official checkpoint, and the first three entries of the official 400-image test split. It uses HTTP byte ranges to extract just the selected PNG images and SVG annotations from the official 5.47 GB ZIP archive. The original demonstration transferred approximately 4.10 MB from that archive, in addition to the checkpoint. If the dataset host stops supporting byte-range requests, the script fails explicitly instead of silently downloading the full archive.
 
-The tested Python environment uses PyTorch 2.5.1+cpu, torchvision 0.20.1+cpu, NumPy 1.26.4, Pillow 11.3.0, SciPy 1.15.3, scikit-image 0.25.2, OpenCV 4.11.0.86, Shapely 2.2.0, svgpathtools 1.8.0, and lmdb 1.8.1. The annotation parser is needed for evaluation, while inference uses the model source, PyTorch, NumPy, Pillow, and OpenCV.
+The tested Python environment uses PyTorch 2.5.1+cpu, NumPy 1.26.4, Pillow 11.3.0, SciPy 1.15.3, scikit-image 0.25.2, OpenCV 4.11.0.86, Shapely 2.2.0, svgpathtools 1.8.0, and lmdb 1.8.1. The annotation parser is needed for evaluation, while inference uses the model source, PyTorch, NumPy, Pillow, and OpenCV.
 
 ### Run an uploaded image
 

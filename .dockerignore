@@ -6,8 +6,6 @@
 .env.*
 __pycache__
 .pytest_cache
-dog_backend/.cache
-dog_backend/artifacts
 floorplan_backend/weights
 floorplan_backend/data
 floorplan_backend/artifacts

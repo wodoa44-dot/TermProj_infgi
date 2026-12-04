@@ -7,10 +7,6 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
-dog_backend/data/
-dog_backend/weights/
-dog_backend/cache/
-dog_backend/artifacts/
 floorplan_backend/data/
 floorplan_backend/weights/
 floorplan_backend/cache/

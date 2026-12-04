@@ -1,135 +1,43 @@
-# Third-party notices and attribution
+# Room Planner third-party notices
 
-This project combines original application code with third-party model implementations, pretrained weights, dataset examples, and installed Python packages. Their rights and attribution requirements remain separate. A license applied to this application's own code does not replace the licenses of dataset photographs, floorplan annotations, vendored source, or installed dependencies.
+## CubiCasa5K dataset and derived artifacts
 
-The notices below were checked against the supplied upstream files, installed package metadata, and primary publisher records on **December 1, 2026**. Existing upstream license files are preserved without modification.
+Ahti Kalervo, Juha Ylioinas, Markus Haikio, Antti Karhu and Juho Kannala,
+CubiCasa5k (2019). Official record:
+https://doi.org/10.5281/zenodo.2613548
 
-## 1. DogFaceNet dataset photographs and identity labels
+Dataset images/annotations use **CC BY-NC-SA 4.0**:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+The three source examples are the first official test entries:
+high_quality_architectural/1191, 2536 and 2530. Source images are unchanged;
+predicted overlays and derived annotation masks are adaptations under the
+same noncommercial/share-alike conditions. Provenance, archive members and
+hashes are retained in `floorplan_backend/provenance.json`.
 
-**Attribution:** Guillaume Mougeot, *The DogFaceNet datasets* (2024), DOI [10.5281/zenodo.12578449](https://doi.org/10.5281/zenodo.12578449). The publisher's [dataset page](https://zenodo.org/records/12578449) and [record API](https://zenodo.org/api/records/12578449) declare **Creative Commons Attribution 4.0 International**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with open access.
+## CubiCasa5K source and checkpoint
 
-Related research: Guillaume Mougeot, Dewei Li, and Shuai Jia, *A Deep Learning Approach for Dog Face Verification and Recognition*, PRICAI 2019. The authors' [DogFaceNet repository](https://github.com/GuillaumeMougeot/DogFaceNet) supplies the paper/code reference. This application uses the author's dataset, but does not redistribute or execute a DogFaceNet recognition checkpoint.
+https://github.com/CubiCasa/CubiCasa5k
+Pinned source commit: c34440266665a11f4484eb06cd2e4b7d72ad76c1.
+The source/model repository declares **CC BY-NC 4.0**, retained in
+`floorplan_backend/vendor/CubiCasa5k/LICENSE`. This separate source license
+does not replace the dataset's ShareAlike condition.
 
-Included material and handling:
+The authors' checkpoint is linked by their repository:
+https://drive.google.com/uc?export=download&id=1gRB7ez1e4H7a9Y09lLqRuna0luZO5VRK
+SHA-256: dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2.
+Large weights remain local and are not redistributed in Git/HTML. The model
+architecture is unchanged. Four annotation-parser assignments explicitly
+extract a matrix scalar for NumPy 2 compatibility; see the actual Git diff.
 
-- Selected images from `DogFaceNet_224resized.zip`, copied byte for byte into `dist/data/dog_images/`.
-- Original identity identifiers associated with the selected photographs and the publisher's train/test split information used to select them.
-- Application-generated feature vectors, rankings, and experiment reports, clearly identified as this project's outputs.
+## Local browser geometry libraries
 
-The exported demonstration contains 306 original aligned photographs: 80 query images and 226 gallery images. No additional visual transformation is applied to the distributed JPEGs. Model input resizing/cropping occurs in memory. The images contain dataset identity labels, not asserted dog names, owners, shelter records, or missing-animal reports. Preserve the dataset attribution and license link with shared examples; the dataset's CC BY declaration is evidenced directly by its record rather than inferred from a software license.
+Polygon-clipping 0.15.7 (MIT):
+https://github.com/mfogel/polygon-clipping/tree/v0.15.7
+Its exact original UMD runtime, hash/provenance and full license are in
+`dist/vendor`. Bundled dependency notices are preserved: splaytree (MIT),
+robust-predicates (Unlicense), TypeScript generator helper (Apache 2.0).
+The standalone HTML includes these full notices. No CDN is required.
 
-Acquisition details and hashes: [dog_backend/PROVENANCE.md](dog_backend/PROVENANCE.md), [dog_backend/PROVENANCE.json](dog_backend/PROVENANCE.json), and [dist/data/dog_provenance.json](dist/data/dog_provenance.json).
-
-## 2. CubiCasa5K dataset and annotations
-
-**Attribution:** Ahti Kalervo, Juha Ylioinas, Markus Häikiö, Antti Karhu, and Juho Kannala, *CubiCasa5k* (2019), DOI [10.5281/zenodo.2613548](https://doi.org/10.5281/zenodo.2613548).
-
-The [official Zenodo record](https://zenodo.org/records/2613548) has a dataset-specific declaration of **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [record API](https://zenodo.org/api/records/2613548), retrieved during this review, reports:
-
-```json
-{"metadata": {"license": {"id": "cc-by-nc-sa-4.0"}}}
-```
-
-This dataset declaration includes **ShareAlike**. It differs from the license text in the software repository described in the next section. The software repository's shorter BY-NC declaration is not used to remove the dataset's ShareAlike condition.
-
-Included material:
-
-- Three original `F1_scaled.png` images and matching `model.svg` annotations in `floorplan_backend/samples/`.
-- Their source folders are `high_quality_architectural/1191`, `high_quality_architectural/2536`, and `high_quality_architectural/2530`, the first three entries of the official test split.
-- The original sample images are also copied into `floorplan_backend/artifacts/` and `dist/data/floorplan/` for display.
-- Generated overlay images modify the display of those floorplans by adding predicted regions. They are attributed adaptations of the dataset examples under CC BY-NC-SA 4.0, not original clean source images or ground-truth annotations.
-- Ground-truth class masks generated by the official SVG parser are separated from model-prediction masks. Their filenames and documentation identify which is which.
-
-Retain attribution, the dataset license link, and the description of changes with shared dataset examples and adaptations. The included examples are for this educational demonstration. Commercial permission is not granted by the dataset's noncommercial license.
-
-Related paper: Ahti Kalervo et al., *CubiCasa5K: A Dataset and an Improved Multi-Task Model for Floorplan Image Analysis* (2019), [arXiv:1904.01920](https://arxiv.org/abs/1904.01920). Dataset acquisition details, archive members, and hashes appear in [floorplan_backend/provenance.json](floorplan_backend/provenance.json) and [dist/data/floorplan_provenance.json](dist/data/floorplan_provenance.json).
-
-## 3. CubiCasa5K vendored source
-
-Upstream: [CubiCasa/CubiCasa5k](https://github.com/CubiCasa/CubiCasa5k), commit `c34440266665a11f4484eb06cd2e4b7d72ad76c1`.
-
-The unmodified upstream [LICENSE](floorplan_backend/vendor/CubiCasa5k/LICENSE) declares **Creative Commons Attribution-NonCommercial 4.0 International**, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), with copyright year 2019. The original [README](floorplan_backend/vendor/CubiCasa5k/README.md), evaluation reference, model source, and SVG-parser files are retained in `floorplan_backend/vendor/CubiCasa5k/`.
-
-The application imports that model and annotation parser. CPU execution, asset acquisition, semantic-contour export, metrics, and API wrappers are implemented separately in `floorplan_backend/`; the vendored upstream Python source and its license are not relabeled as project-authored code.
-
-The authors' `model_1427.py` source remains part of the upstream model dependency. The project does not download the separate human-pose initialization checkpoint or execute that training initialization path.
-
-## 4. Pretrained checkpoint provenance and rights
-
-### torchvision ResNet18 ImageNet-1K V1
-
-- Official model documentation: [ResNet18, torchvision 0.20](https://docs.pytorch.org/vision/0.20/models/generated/torchvision.models.resnet18.html).
-- Official weight file: [resnet18-f37072fd.pth](https://download.pytorch.org/models/resnet18-f37072fd.pth).
-- Verified SHA-256: `f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec`.
-- Training source identified by the publisher: ImageNet-1K.
-
-The torchvision **software** is BSD 3-Clause. Its complete original license is retained in [dog_backend/THIRD_PARTY_NOTICES.txt](dog_backend/THIRD_PARTY_NOTICES.txt). That software license is not asserted to be a separate license grant for all pretrained weights or the images used for their training. The upstream [Pre-trained Model License notice](https://github.com/pytorch/vision/blob/v0.20.1/README.md#pre-trained-model-license) explicitly distinguishes model terms from the library's software license. This project does not assign its own license to the pretrained weight file. The file is excluded from Git and obtained from the official publisher through the explicit download script.
-
-### CubiCasa5K complete checkpoint
-
-- Official source and checkpoint download entry: [CubiCasa5K repository](https://github.com/CubiCasa/CubiCasa5k).
-- Linked checkpoint: [model_best_val_loss_var.pkl](https://drive.google.com/uc?export=download&id=1gRB7ez1e4H7a9Y09lLqRuna0luZO5VRK).
-- Size: 208,651,193 bytes.
-- Verified SHA-256: `dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2`.
-
-The checkpoint is provided through the authors' repository, whose source license declaration is preserved above. No additional permissive or commercial checkpoint license is claimed by this project. The binary remains outside Git in `floorplan_backend/weights/` and is fetched through the supplied downloader. The project's inference wrapper does not establish independent rights over the pretrained parameters or training data.
-
-## 5. Installed software dependencies
-
-The project uses the packages pinned in [requirements.txt](requirements.txt). The Python environment and third-party wheels are installed from their publishers rather than committed as project source. Their full license and bundled-library notices remain in the installed distributions. The following table records the directly used packages' top-level declarations verified from that environment; additional notices inside binary wheels still apply to their bundled components.
-
-| Package | Verified version | Declared software license / notice |
-|---|---|---|
-| PyTorch (`torch`) | 2.5.1+cpu | BSD 3-Clause; distribution includes additional component notices |
-| torchvision | 0.20.1+cpu | BSD 3-Clause; full license also preserved locally as linked above |
-| NumPy | 1.26.4 | BSD 3-Clause; wheel license includes bundled-library notices |
-| Pillow | 11.3.0 | MIT-CMU |
-| SciPy | 1.15.3 | BSD 3-Clause; wheel license includes bundled-library notices |
-| scikit-image | 0.25.2 | Primarily BSD 3-Clause; its license lists file-specific exceptions |
-| opencv-python-headless | 4.11.0.86 | Apache 2.0 package declaration; preserve `LICENSE-3RD-PARTY.txt` for bundled components |
-| Shapely | 2.2.0 | BSD 3-Clause; bundled GEOS has its separate `LICENSE_GEOS` |
-| svgpathtools | 1.8.0 | MIT |
-| lmdb | 1.8.1 | OpenLDAP Public License 2.8 (`OLDAP-2.8`) |
-| FastAPI | 0.165.0 | MIT |
-| Uvicorn | 0.55.0 | BSD 3-Clause |
-| python-multipart | 0.0.34 | Apache 2.0 |
-| HTTPX | 0.29.0 | BSD 3-Clause |
-| pytest | 9.2.0 | MIT |
-
-This table is a dependency attribution index, not a replacement for the full license texts distributed with those packages. When packaging an environment or executable, retain the relevant wheel and binary-component license files in addition to this document.
-
-## 6. Separation of authored work and supplied material
-
-The application source, UI, model wrappers, retrieval policy, contour export, evaluation scripts, and generated reports are identified by their repository paths. The supplied photos, SVG annotations, vendor model source, and pretrained parameters retain their upstream attribution. No dataset creator, software author, or model publisher is represented as endorsing this application.
-
-No new model training was performed. No third-party model architecture, checkpoint, dataset image, or ground-truth annotation is claimed as newly authored by the project team. Generated predictions and overlays are labeled as model/application outputs rather than replacements for the source annotations.
-# Additional bundled models and browser libraries (December 1, 2026)
-
-The new standalone HTML also retains the following notices in its expandable
-credits, so a single-file copy carries the license text with it.
-
-- TensorFlow.js 4.22.0 and Google's Keras MobileNetV1 alpha 0.25, ImageNet:
-  Apache 2.0. Original model topology and 55 weight shards, URLs and SHA-256
-  hashes are in `dist/browser-model/provenance.json`; full license is in
-  `dist/browser-model/APACHE-2.0.txt`. Runtime is vendored as `dist/vendor/tf.min.js`.
-  The published bytes are unchanged. No CDN or external model request is
-  required by the self-contained HTML.
-- Polygon clipping 0.15.7: MIT, with retained splaytree MIT and robust-predicates
-  Unlicense notices in `dist/vendor`. Exact npm distribution provenance and
-  hashes are recorded there. This library is used for complete walking
-  footprints and swept edge regions, not model inference.
-- Torchvision MobileNetV3 Large ImageNet V2 and SSDLite320 MobileNetV3 COCO V1:
-  official PyTorch download URLs and full hashes are in
-  `dist/data/enhancement_weights.json`. Source is torchvision BSD-3-Clause;
-  ImageNet and COCO dataset/weight rights are not replaced with an invented
-  blanket weight license. These optional large weights are not redistributed
-  in Git or the HTML.
-- EasyOCR 1.7.2, CRAFT and Korean G2: upstream sources and explicit weight URLs,
-  hashes and scopes are recorded in `docs/POSTER_OCR.md` and
-  `docs/poster_ocr_validation.json`. The optional downloaded weights remain
-  in the ignored local cache. No VLM is claimed.
-- APMS rescue/lost service metadata: official unrestricted-use portal label,
-  verified December 1, 2026. See `docs/PUBLIC_DATA.md` and retained official
-  Swagger sources. This does not grant permission to republish personal
-  reporter contact details or RFID identifiers. No authenticated animal
-  notice dataset is distributed in this repository.
+Other installed Python libraries retain their respective upstream licenses;
+environment pins do not change model/data rights. No general license is
+inferred for all artifacts from any one component's software license.

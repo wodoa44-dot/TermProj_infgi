@@ -1,2 +1,0 @@
-# Optional local English/Korean poster OCR. Core model runtime remains separate.
-easyocr==1.7.2

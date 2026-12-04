@@ -1,25 +1,18 @@
-# Project scope and development record
+# Room Planner project scope
 
-## Find My Dog
+The project focuses on measured furniture planning from floorplan images.
+The current source, browser assets, model service, tests and documentation
+cover this application only. Prior work is retained in Git history.
 
-The first prototype ranks dog candidates from an attributed image gallery. A pretrained visual encoder creates a vector for each photo, and cosine similarity ranks candidate identities. Identical query pixels are excluded from the gallery results. The interface supports side-by-side comparison and a local shortlist.
+Browser: original sample predictions; image/manual geometry input; measured
+scale; furniture sizes/counts/rooms/rotations/preferences; constrained search;
+walking connectivity; up to three distinct feasible layouts; 2D/projected 3D;
+manual editing; local save/restore and JSON/SVG export.
 
-This is a candidate-retrieval prototype. It does not establish ownership, contact shelters, recognize humans, or present similarity as a calibrated identity probability.
+Optional Python: official CubiCasa source/checkpoint inference for new images,
+bounded temporary uploads, real-SVG evaluation and explicit preparation.
 
-## Room Planner
-
-The second prototype runs the original CubiCasa5K pretrained floor-plan model. Predicted semantic regions become room, wall, and opening geometry. A user supplies one measured length to set the physical scale, then places furniture with editable dimensions.
-
-Furniture overlap checks are deterministic geometry operations on the displayed prediction. They are not learned furnishing recommendations. Detection errors and scale errors can affect overlap warnings.
-
-## Reproducibility and verification
-
-- Preserve upstream source licenses and checkpoint provenance.
-- Record actual dataset selections and exclude evaluation ground truth from inference inputs.
-- Run a CPU pilot on public samples and report the measured sample size and metrics.
-- Provide cached inference results for static demos and local inference for new uploads.
-- Use real development commits. Team-member identities and human contributions must be filled in truthfully by the team.
-
-## Course deliverables
-
-The repository supplies source, model-download instructions, pinned dependencies, and usage documentation. All source comments and interface text are in English. The team is responsible for its presentation under the course's no-LLM-generated-slides requirement.
+Excluded claims: learned furniture arrangement, unconstrained natural-language
+reasoning, physical accessibility certification, global optimality, guaranteed
+feasibility, inferred dimensions, and publicly hosted Python inference.
+Static HTML never claims that CubiCasa ran on a new image without a service.

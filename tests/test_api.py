@@ -1,123 +1,77 @@
-"""Exercise the public upload contract and real-model integration when prepared.
+"""Room Planner upload contracts and real checkpoint integration.
 
-No checkpoint is downloaded by the tests. Live tests skip explicitly if the
-official assets have not been prepared with scripts/prepare_all.py.
+No model downloads occur in tests. Live inference skips explicitly when the
+official checkpoint or original sample is absent; no fake prediction is used.
 """
-
 from __future__ import annotations
-
 import io
 import json
 from pathlib import Path
-
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
+from server import app,MAX_UPLOAD_BYTES
 
-from server import app, MAX_UPLOAD_BYTES
-
-ROOT = Path(__file__).resolve().parents[1]
-
+ROOT=Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(app) as session:
-        yield session
+    with TestClient(app) as session:yield session
 
+def png(size=(20,20)):
+    buffer=io.BytesIO();Image.new("RGB",size,"white").save(buffer,format="PNG");return buffer.getvalue()
 
-def small_png() -> bytes:
-    buffer = io.BytesIO()
-    Image.new("RGB", (20, 20), (120, 70, 30)).save(buffer, format="PNG")
-    return buffer.getvalue()
-
-
-@pytest.mark.parametrize("payload,expected", [(b"", 400), (b"not an image", 400),
-                                              (b"x" * (MAX_UPLOAD_BYTES + 1), 413)])
-def test_invalid_upload_has_actionable_error(client, payload, expected):
-    response = client.post("/api/dogs/search", files={"image": ("query.png", payload, "image/png")})
-    assert response.status_code == expected
+@pytest.mark.parametrize("payload,expected",[(b"",400),(b"not an image",400),(b"x"*(MAX_UPLOAD_BYTES+1),413),(png((8,8)),400)])
+def test_invalid_upload_has_actionable_error(client,payload,expected):
+    response=client.post("/api/floorplan/analyze",files={"image":("input.png",payload,"image/png")})
+    assert response.status_code==expected
     assert response.json()["detail"]
-    assert "scores" not in response.json()
+    assert "rooms" not in response.json()
 
+def test_health_and_api_are_room_planner_only(client):
+    response=client.get("/api/health")
+    assert response.status_code==200
+    assert set(response.json())=={"status","application","mode","floorplan","uploads"}
+    assert response.json()["application"]=="Room Planner"
+    assert set(app.openapi()["paths"])=={"/api/health","/api/floorplan/analyze","/standalone.html"}
 
-@pytest.mark.parametrize("top_k", [0, 51])
-def test_candidate_limit_is_validated(client, top_k):
-    response = client.post("/api/dogs/search", data={"top_k": top_k},
-                           files={"image": ("query.png", small_png(), "image/png")})
-    assert response.status_code == 422
+def test_missing_model_returns_setup_instruction(client,monkeypatch):
+    import floorplan_backend.inference
+    def missing(*args,**kwargs):raise FileNotFoundError("Model intentionally absent for contract test")
+    monkeypatch.setattr(floorplan_backend.inference,"analyze_floorplan",missing)
+    response=client.post("/api/floorplan/analyze",files={"image":("input.png",png(),"image/png")})
+    assert response.status_code==503
+    assert "python scripts/prepare_all.py" in response.json()["detail"]
 
-
-def test_missing_assets_returns_setup_command(client, monkeypatch):
-    import dog_backend.retrieval
-
-    def missing_assets(*_args, **_kwargs):
-        raise FileNotFoundError("Assets intentionally unavailable for this test")
-
-    monkeypatch.setattr(dog_backend.retrieval, "infer", missing_assets)
-    response = client.post("/api/dogs/search", files={"image": ("query.png", small_png(), "image/png")})
-    assert response.status_code == 503
-    assert "scripts/prepare_all.py --only dog" in response.json()["detail"]
-    assert "scores" not in response.json()
-
-
-def test_live_query_matches_measured_sample(client):
-    manifest_path = ROOT / "dist/data/dogs.json"
-    if not manifest_path.exists() or client.get("/api/health").json()["dog"]["status"] != "ready":
-        pytest.skip("Prepare official dog assets to run live inference.")
-    manifest = json.loads(manifest_path.read_text())
-    query = manifest["samples"][0]
-    image_path = ROOT / "dist" / query["image"].lstrip("/")
-    response = client.post("/api/dogs/search", data={"top_k": 20},
-                           files={"image": ("renamed-query.jpg", image_path.read_bytes(), "image/jpeg")})
-    assert response.status_code == 200, response.text
-    result = response.json()
-    assert result["model"]["status"] == "live"
-    assert result["scores"] == manifest["results"][query["id"]][:20]
-    assert len({match["identity"] for match in result["scores"]}) == 20
-
-
-def test_exact_gallery_image_is_excluded_after_renaming(client):
-    records_path = ROOT / "dog_backend/.cache/gallery.json"
-    if not records_path.exists() or client.get("/api/health").json()["dog"]["status"] != "ready":
-        pytest.skip("Prepare official dog assets to test pixel self-match exclusion.")
-    reference = json.loads(records_path.read_text())[0]
-    payload = (ROOT / "dog_backend" / reference["path"]).read_bytes()
-    response = client.post("/api/dogs/search", data={"top_k": 20},
-                           files={"image": ("different-filename.jpg", payload, "image/jpeg")})
-    assert response.status_code == 200, response.text
-    assert reference["id"] not in {match["id"] for match in response.json()["scores"]}
-
-
-def test_live_floorplan_exports_bounded_geometry_without_guessed_scale(client):
-    image_path = ROOT / "dist/data/floorplan/cubicasa_01.png"
-    if not image_path.exists() or client.get("/api/health").json()["floorplan"]["status"] != "ready":
-        pytest.skip("Prepare official CubiCasa assets to run live floorplan inference.")
-    with Image.open(image_path) as image:
-        width, height = image.size
-    response = client.post("/api/floorplan/analyze",
-                           files={"image": ("floorplan.png", image_path.read_bytes(), "image/png")})
-    assert response.status_code == 200, response.text
-    result = response.json()
-    assert result["model"]["status"] == "live"
-    assert result["imageSize"] == {"width": width, "height": height}
+def test_live_floorplan_outputs_original_coordinates_without_guessed_scale(client):
+    path=ROOT/"dist/data/floorplan/cubicasa_01.png"
+    if not path.is_file() or client.get("/api/health").json()["floorplan"]["status"]!="ready":pytest.skip("Prepare official CubiCasa assets for live inference.")
+    with Image.open(path) as source:width,height=source.size
+    response=client.post("/api/floorplan/analyze",files={"image":("floorplan.png",path.read_bytes(),"image/png")})
+    assert response.status_code==200,response.text
+    result=response.json()
+    assert result["model"]["status"]=="live"
+    assert result["imageSize"]=={"width":width,"height":height}
     assert result["rooms"] and result["walls"] and result["doors"]
-    assert "metersPerPixel" not in result
-    assert any(region.get("holes") for region in result["walls"])
-    for collection in ["rooms", "walls", "doors", "windows", "fixtures"]:
-        for region in result[collection]:
-            for ring in [region["polygon"], *region.get("holes", [])]:
-                assert all(0 <= x < width and 0 <= y < height for x, y in ring)
+    assert "pixelsPerMeter" not in result
+    assert any(wall.get("holes") for wall in result["walls"])
+    for key in ["rooms","walls","doors","windows","fixtures"]:
+        for feature in result[key]:
+            for ring in [feature["polygon"],*feature.get("holes",[])]:assert all(0<=x<width and 0<=y<height for x,y in ring)
 
+def test_real_sample_images_and_masks_are_shipped(client):
+    manifest=json.loads((ROOT/"dist/data/floorplans.json").read_text(encoding="utf-8"))
+    assert len(manifest["samples"])==3
+    for sample in manifest["samples"]:
+        for path in [sample["image"],*sample["masks"].values()]:assert (ROOT/"dist"/path.lstrip("/")).is_file()
+    response=client.get("/");assert response.status_code==200
+    assert response.text.count('id="floor-app"')==1
+    assert "<title>Room Planner</title>" in response.text
 
-def test_exported_images_and_masks_are_available(client):
-    dog_path, floor_path = ROOT / "dist/data/dogs.json", ROOT / "dist/data/floorplans.json"
-    if not dog_path.exists() or not floor_path.exists():
-        pytest.skip("Prepare both exported demonstration manifests first.")
-    dogs, floorplans = json.loads(dog_path.read_text()), json.loads(floor_path.read_text())
-    paths = {item["image"] for item in dogs["samples"]}
-    paths.update(match["image"] for results in dogs["results"].values() for match in results)
-    for sample in floorplans["samples"]:
-        paths.add(sample["image"])
-        paths.update(sample["masks"].values())
-    assert all((ROOT / "dist" / path.lstrip("/")).is_file() for path in paths)
-    assert client.get("/").status_code == 200
+def test_standalone_has_local_dependencies_and_one_workspace(client):
+    response=client.get("/standalone.html")
+    assert response.status_code==200
+    assert response.text.count('id="floor-app"')==1
+    assert '<script defer src=' not in response.text
+    assert '<link rel="stylesheet"' not in response.text
+    assert "data:image/png;base64," in response.text

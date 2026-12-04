@@ -1,4 +1,4 @@
-"""Download official assets, run pretrained inference, and export both web demos.
+"""Download official assets, run pretrained inference, and export the Room Planner samples.
 
 Run from any directory with the project's Python environment. Network requests
 and model execution are explicit; --export-only copies existing real results.
@@ -23,15 +23,6 @@ def run_module(module: str, *arguments: str) -> None:
     subprocess.run(command, cwd=ROOT, check=True)
 
 
-def export_dogs() -> None:
-    """Publish measured rankings and their attributed dataset photographs."""
-    source = ROOT / "dog_backend" / "artifacts"
-    required = [source / "dogs.json", source / "dog_evaluation.json"]
-    if not all(path.is_file() for path in required):
-        raise FileNotFoundError("Run dog preparation before --export-only.")
-    shutil.copytree(source, WEB_DATA, dirs_exist_ok=True)
-
-
 def export_floorplans() -> None:
     """Preserve original images, model masks, overlays, and evaluation evidence."""
     source = ROOT / "floorplan_backend" / "artifacts"
@@ -48,7 +39,7 @@ def export_floorplans() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", choices=["both", "dog", "floorplan"], default="both")
+    parser.add_argument("--only", choices=["floorplan"], default="floorplan")
     parser.add_argument("--skip-download", action="store_true",
                         help="Use already downloaded assets, but rerun model inference.")
     parser.add_argument("--export-only", action="store_true",
@@ -56,15 +47,7 @@ def main() -> None:
     arguments = parser.parse_args()
     WEB_DATA.mkdir(parents=True, exist_ok=True)
 
-    if arguments.only in {"both", "dog"}:
-        if not arguments.export_only:
-            if not arguments.skip_download:
-                run_module("dog_backend.download")
-            run_module("dog_backend.prepare", "--identities", "80", "--photos-per-identity", "4",
-                       "--seed", "2026", "--demo-samples", "12", "--demo-top-k", "20")
-        export_dogs()
-
-    if arguments.only in {"both", "floorplan"}:
+    if arguments.only == "floorplan":
         if not arguments.export_only:
             if not arguments.skip_download:
                 run_module("floorplan_backend.download_assets", "--samples", "3")
