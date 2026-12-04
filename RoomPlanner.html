@@ -159,6 +159,17 @@ button svg,a svg{flex-shrink:0}
 .legend-room{background:#b4d5ce50;border-color:#8ab5a9!important}
 .legend-door{background:#efcf8740;border-color:#c6a25e!important}
 .legend-furniture{background:#d2e4f4;border-color:#6998bb!important}
+.legend-wall{background:#466c8625;border-color:#547d98!important}
+.legend-window{background:#6ac7e866;border-color:#167a9e!important}
+.legend-fixture{background:#d38b6847;border-color:#a24c2c!important;border-style:dashed!important}
+.legend-locked{background:#d2e4f4;border-color:#375468!important;border-style:dashed!important}
+.furniture-item.is-locked{cursor:default}
+.furniture-lock-badge{display:inline-block;padding:2px 5px;border:1px solid #9cabb5;border-radius:4px;color:#375468;background:#edf3f7;font-size:12px;line-height:1.2}
+.furniture-lock-control{display:flex;gap:8px;align-items:center}
+.furniture-lock-control input{flex-shrink:0}
+.stale-layout-note{grid-column:1/-1;padding:14px;border:1px solid #d2b47e;border-radius:8px;background:#fff8ea;color:#785a24;font-size:14px}
+.canvas-footer .legend{font-size:12px;gap:9px 14px;flex-shrink:1}
+.canvas-footer{flex-wrap:wrap;align-items:flex-start}
 .furniture-item{cursor:grab;outline:none}
 .furniture-item.dragging{cursor:grabbing}
 .furniture-item:focus-visible .furniture-outline{stroke:#c78b24!important;stroke-width:3!important}
@@ -313,7 +324,7 @@ input[type=url]{font-size:14px}
 
 <header class="site-header"><a class="brand" href="#floor"><span class="brand-mark">r.</span><span>Room Planner<span class="brand-caption">Measured furniture planning</span></span></a><span class="header-note">EF2039 - Project 01</span></header><main>
     <section id="floor-app" class="app-page floor-page" aria-labelledby="floor-title">
-      <div class="page-heading floor-heading"><div><p class="eyebrow">Your floor plan. Real furniture dimensions.</p><h1 id="floor-title">Make room for your ideas.</h1><p class="page-description">Set a scale, place furniture, and check for walls and door overlaps as you go.</p></div><div class="heading-actions"><button id="floor-save" class="button button-white"><svg class="icon"><use href="#icon-save"></use></svg>Save layout</button><button id="floor-export" class="button button-primary"><svg class="icon"><use href="#icon-download"></use></svg>Export JSON</button></div></div>
+      <div class="page-heading floor-heading"><div><p class="eyebrow">Your floor plan. Real furniture dimensions.</p><h1 id="floor-title">Make room for your ideas.</h1><p class="page-description">Review the detected or manually drawn areas, set a measured scale, then arrange your furniture.</p></div><div class="heading-actions"><button id="floor-save" class="button button-white"><svg class="icon"><use href="#icon-save"></use></svg>Save layout</button><button id="floor-export" class="button button-primary"><svg class="icon"><use href="#icon-download"></use></svg>Export JSON</button></div></div>
 
       <div class="planner-workspace">
         <aside class="planner-sidebar">
@@ -327,9 +338,9 @@ input[type=url]{font-size:14px}
         </aside>
 
         <section class="canvas-column" aria-label="Floor plan editing workspace">
-          <div class="canvas-toolbar"><div class="canvas-title"><span class="status-dot"></span><strong id="floor-plan-name">Floor plan</strong><span id="floor-item-count" class="subtle">0 items</span></div><div class="canvas-options"><label><input id="show-room-overlay" type="checkbox" checked>Detected areas</label><button id="floor-load" class="text-button">Load saved</button><button id="floor-reset" class="text-button">Clear furniture</button></div></div>
+          <div class="canvas-toolbar"><div class="canvas-title"><span class="status-dot"></span><strong id="floor-plan-name">Floor plan</strong><span id="floor-item-count" class="subtle">0 items</span></div><div class="canvas-options"><label><input id="show-room-overlay" type="checkbox" checked>Plan areas</label><button id="floor-load" class="text-button">Load saved</button><button id="floor-reset" class="text-button">Clear furniture</button></div></div>
           <div id="floor-canvas-container" class="floor-canvas-container"><svg id="floor-canvas" viewBox="0 0 1000 700" role="img" aria-label="Interactive floor plan. Choose furniture, then drag it or use the arrow keys to move it."><defs><pattern id="canvas-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.75" fill="#b8cad7"/></pattern></defs><rect id="canvas-background" width="100%" height="100%" fill="url(#canvas-grid)"/><image id="floor-base-image" x="0" y="0" width="1000" height="700" preserveAspectRatio="none"/><g id="floor-room-layer"></g><g id="floor-feature-layer"></g><g id="floor-furniture-layer"></g><g id="floor-reference-layer"></g></svg><div id="floor-canvas-placeholder" class="canvas-placeholder"><svg class="large-icon"><use href="#icon-plan"></use></svg><h3>A place to plan.</h3><p>Select a sample or upload a floor plan.</p></div><div id="canvas-mode-hint" class="canvas-mode-hint" hidden>Click the first point of your reference length.</div></div>
-          <div class="canvas-footer"><div class="legend"><span><i class="legend-room"></i>Detected room</span><span><i class="legend-door"></i>Door opening</span><span><i class="legend-furniture"></i>Furniture</span></div><p>Drag to move · Arrow keys to nudge · R to rotate · Delete to remove</p></div>
+          <div class="canvas-footer"><div class="legend"><span><i class="legend-room"></i>Room area</span><span><i class="legend-wall"></i>Wall</span><span><i class="legend-door"></i>Door clearance</span><span><i class="legend-window"></i>Window</span><span><i class="legend-fixture"></i>Fixed fixture</span><span><i class="legend-furniture"></i>Furniture</span><span><i class="legend-locked"></i>Locked furniture</span></div><p>Drag to move · Arrow keys to nudge · R to rotate · Delete to remove<br>Locked items stay in place until unlocked. Windows guide preferences; fixtures block furniture and routes.</p></div>
 
           <div class="planner-bottom"><section class="panel checks-panel" aria-labelledby="checks-title"><div class="panel-heading"><h2 id="checks-title">Placement checks</h2><span id="checks-count" class="status-pill">No furniture yet</span></div><div id="floor-warnings" aria-live="polite"><p class="subtle">Add furniture to check its footprint against the available geometry.</p></div></section><section class="panel layout-list-panel" aria-labelledby="layout-list-title"><div class="panel-heading"><h2 id="layout-list-title">In this layout</h2><span class="subtle">Dimensions in meters</span></div><div id="floor-layout-list"><p class="subtle">Your furniture list will appear here.</p></div></section></div>
           <details class="method-panel"><summary>Model, measurements & limitations <svg class="icon"><use href="#icon-info"></use></svg></summary><div id="floor-method-copy" class="method-content"><p>Detected geometry will be labeled with its source. Furniture placement checks use the geometry and scale currently shown, and are not a building or accessibility assessment.</p></div></details>
@@ -396,7 +407,7 @@ input[type=url]{font-size:14px}
     return shape.some(p=>inFeature(p,f))||outer.some(p=>inside(p,shape))||[outer,...(f.holes||[])].some(b=>shape.some((p,i)=>b.some((q,j)=>intersects(p,shape[(i+1)%shape.length],q,b[(j+1)%b.length]))));
   }
   function corners(item,ppm,pad=0) {
-    const a=(item.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=item.widthM*ppm/2+pad,d=item.depthM*ppm/2+pad;
+    const a=(item.rotation??0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=item.widthM*ppm/2+pad,d=item.depthM*ppm/2+pad;
     return [[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,y])=>[item.x+x*c-y*s,item.y+x*s+y*c]);
   }
   function contained(shape,f) {
@@ -411,7 +422,7 @@ input[type=url]{font-size:14px}
     if(!Number.isFinite(ppm)||ppm<=0)return {valid:false,errors:["A measured scale is required."]};
     const rooms=plan.rooms||[], shapes=items.map(i=>corners(i,ppm));
     items.forEach((item,k)=>{
-      if(![item.x,item.y,item.widthM,item.depthM,item.rotation||0].every(Number.isFinite)||item.widthM<=0||item.depthM<=0) {errors.push(`${item.id}: invalid dimensions or coordinates`);return;}
+      if(![item.x,item.y,item.widthM,item.depthM,item.rotation??0].every(Number.isFinite)||item.widthM<=0||item.depthM<=0) {errors.push(`${item.id}: invalid dimensions or coordinates`);return;}
       const shape=shapes[k];
       if(!rooms.some(r=>(!item.roomId||r.id===item.roomId)&&contained(shape,r))) errors.push(`${item.id}: outside its room or crosses an exterior/hole`);
       for(const group of ["walls","doors","fixtures"])if((plan[group]||[]).some(f=>hits(shape,f)))errors.push(`${item.id}: intersects ${group}`);
@@ -566,7 +577,9 @@ input[type=url]{font-size:14px}
   }
   function random(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
   function different(a,b,ppm) {
-    const common=a.items.filter(i=>b.items.some(j=>j.id===i.id));
+    // Fixed furniture cannot contribute displacement or dilute differences
+    // between the remaining movable requests.
+    const common=a.items.filter(i=>i.locked!==true&&b.items.some(j=>j.id===i.id&&j.locked!==true));
     if(!common.length)return false;
     return common.reduce((s,i)=>{const j=b.items.find(j=>j.id===i.id);return s+Math.hypot(i.x-j.x,i.y-j.y)/ppm+((i.rotation-j.rotation)%180?.3:0);},0)/common.length>=.3;
   }
@@ -574,9 +587,32 @@ input[type=url]{font-size:14px}
     if(!plan.rooms?.length||!Number.isFinite(ppm)||ppm<=0)throw Error("Define rooms and a measured scale first.");
     if(input.length>24)throw Error("The bounded browser search supports up to 24 furniture items.");
     const parsed=parseRequirements(options.requirements||""),walkwayM=parsed.rules.find(r=>r.walkwayM)?.walkwayM||options.walkwayM||.5,grid=makeGrid(plan,ppm,walkwayM),base=[];
-    const items=input.map(i=>{const roomRule=parsed.rules.find(r=>r.type===i.type&&r.roomName),pref=parsed.rules.find(r=>r.type===i.type&&r.preference);return {...i,roomId:roomRule?(plan.rooms.find(r=>(r.name||"").toLowerCase()===roomRule.roomName)?.id||"__unavailable__"):i.roomId,preference:pref?.preference||i.preference};});
+    const items=input.map(i=>{
+      const roomRule=parsed.rules.find(r=>r.type===i.type&&r.roomName),pref=parsed.rules.find(r=>r.type===i.type&&r.preference);
+      const item={...i,roomId:roomRule?(plan.rooms.find(r=>(r.name||"").toLowerCase()===roomRule.roomName)?.id||"__unavailable__"):i.roomId,preference:pref?.preference||i.preference};
+      // "Any detected room" is an input choice, not missing output metadata.
+      // Attach the exact containing room to fixed items without moving them.
+      if(item.locked===true&&!item.roomId&&[item.x,item.y,item.widthM,item.depthM,item.rotation??0].every(Number.isFinite)&&item.widthM>0&&item.depthM>0) {
+        const shape=corners(item,ppm),room=plan.rooms.find(r=>contained(shape,r));
+        if(room)item.roomId=room.id;
+      }
+      return item;
+    });
+    const locked=items.filter(i=>i.locked===true),movable=items.filter(i=>i.locked!==true);
+    if(locked.length) {
+      // Validate the fixed baseline before searching. Adding obstacles cannot
+      // repair invalid fixed geometry or restore circulation it already blocks.
+      const checked=validate(plan,locked,ppm,{walkwayM,grid});
+      if(!checked.valid) {
+        const lockedErrors=checked.errors.map(reason=>`Locked furniture: ${reason}`);
+        return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives:[],parsed,walkwayM,attempts:0,lockedCount:locked.length,blockedByLockedItems:true,lockedErrors,
+          explanation:`Locked furniture prevents optimization. ${lockedErrors.join(" ")} Correct its position or unlock it before generating arrangements.`,
+          unplaced:items.map(i=>({id:i.id,label:i.label,reason:`Cannot generate a feasible arrangement until the locked furniture is corrected. ${lockedErrors.join(" ")}`}))};
+      }
+    }
+    const attempts=locked.length&&!movable.length?1:options.restarts||24;
     const candidateLists=new Map();
-    for(const item of items) {
+    for(const item of movable) {
       const candidates=[];
       for(const room of plan.rooms.filter(r=>!item.roomId||r.id===item.roomId)) {
         const b=bounds(poly(room)),step=Math.max(ppm*.28,(b.x1-b.x0)/24,(b.y1-b.y0)/24),rotations=item.allowRotation===false?[item.rotation||0]:[0,90];
@@ -587,9 +623,9 @@ input[type=url]{font-size:14px}
       }
       candidateLists.set(item.id,candidates);
     }
-    for(let run=0;run<(options.restarts||24);run++) {
-      const objective=["space","circulation","balance"][run%3],rng=random((options.seed||2039)+run*97),placed=[],unplaced=[];
-      const order=[...items].sort((a,b)=>b.widthM*b.depthM-a.widthM*a.depthM);
+    for(let run=0;run<attempts;run++) {
+      const objective=["space","circulation","balance"][run%3],rng=random((options.seed||2039)+run*97),placed=locked.map(i=>({...i})),unplaced=[];
+      const order=[...movable].sort((a,b)=>b.widthM*b.depthM-a.widthM*a.depthM);
       if(run>2)order.sort(()=>rng()-.5);
       for(const item of order) {
         const candidates=candidateLists.get(item.id).filter(c=>!placed.some(o=>overlap(corners(c,ppm),corners(o,ppm)))).map(c=>({c,value:scorePlacement(c,plan.rooms.find(r=>r.id===c.roomId),plan,ppm,objective,placed)+rng()*(run<3?.03:1)})).sort((a,b)=>b.value-a.value);
@@ -610,7 +646,7 @@ input[type=url]{font-size:14px}
       if(found)alternatives.push(found);
     }
     for(const a of base)if(alternatives.length<3&&a.items.length&&alternatives.every(b=>different(a,b,ppm)))alternatives.push(a);
-    return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives,parsed,walkwayM,attempts:options.restarts||24,explanation:alternatives.length<3?"The bounded search found fewer than three distinct feasible layouts. Try fewer/smaller items, review model geometry, or reduce walking width. This is not a proof of mathematical infeasibility.":"Three layouts differ by at least 0.30 m mean displacement/rotation penalty. Scores are explicit heuristic preferences, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No feasible layout found within the search budget."}))};
+    return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives,parsed,walkwayM,attempts,lockedCount:locked.length,explanation:locked.length&&!movable.length?"All requested furniture is locked. One unchanged feasible layout is available; unlock an item to generate different placements.":alternatives.length<3?"The bounded search found fewer than three distinct feasible layouts. Try fewer/smaller items, review model geometry, or reduce walking width. This is not a proof of mathematical infeasibility.":"Three layouts differ by at least 0.30 m mean displacement/rotation penalty among movable furniture. Scores are explicit heuristic preferences, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No feasible layout found within the search budget."}))};
   }
   return {inside,inFeature,intersects,overlap,hits,corners,contained,validate,makeGrid,navigate,parseRequirements,optimize,different};
 });
@@ -897,6 +933,16 @@ function renderFloorGeometry() {
     if (polygon.length < 3) return;
     featureLayer.append(createSvgNode("path", { d: featurePath(door), "fill-rule": "evenodd", fill: "#e1b35e", "fill-opacity": .25, stroke: "#b28a45", "stroke-width": 1, "vector-effect": "non-scaling-stroke", "pointer-events": "none" }));
   });
+  // Keep every optimizer area visible, including user-supplied corrections.
+  for (const [kind, className, description] of [["windows", "geometry-window", "Window: used by placement preferences"], ["fixtures", "geometry-fixture", "Fixed fixture: furniture and walking routes must avoid this area"]]) {
+    for (const feature of floorState.plan[kind] || []) {
+      if (featurePolygon(feature).length < 3) continue;
+      const isWindow = kind === "windows";
+      const shape = createSvgNode("path", { d: featurePath(feature), "fill-rule": "evenodd", class: `geometry-feature ${className}`, fill: isWindow ? "#6ac7e8" : "#d38b68", "fill-opacity": isWindow ? .4 : .28, stroke: isWindow ? "#167a9e" : "#a24c2c", "stroke-width": isWindow ? 2.5 : 1.8, "stroke-dasharray": isWindow ? "none" : "5 3", "vector-effect": "non-scaling-stroke", "pointer-events": "none", "aria-label": description });
+      const title = createSvgNode("title"); title.textContent = `${description}${feature.manual ? " · manual correction" : ""}`;
+      shape.append(title); featureLayer.append(shape);
+    }
+  }
   const overlayVisible = element("show-room-overlay").checked;
   roomLayer.style.display = overlayVisible ? "" : "none";
   featureLayer.style.display = overlayVisible ? "" : "none";
@@ -918,7 +964,7 @@ function addFurniture(preset) {
   const firstRoom = floorState.plan.rooms.map(featurePolygon).find((polygon) => polygon.length >= 3);
   const roomCenter = firstRoom ? firstRoom.reduce((center, point) => [center[0] + point[0] / firstRoom.length, center[1] + point[1] / firstRoom.length], [0, 0]) : [size.width / 2, size.height / 2];
   const offset = Math.min(floorState.furniture.length * floorState.pixelsPerMeter * .12, size.width * .12);
-  const item = { ...preset, id: `furniture-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, x: Math.min(size.width, roomCenter[0] + offset), y: Math.min(size.height, roomCenter[1] + offset), rotation: 0 };
+  const item = { ...preset, id: `furniture-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, x: Math.min(size.width, roomCenter[0] + offset), y: Math.min(size.height, roomCenter[1] + offset), rotation: 0, locked: false };
   floorState.furniture.push(item);
   floorState.selectedId = item.id;
   refreshFloor();
@@ -981,8 +1027,9 @@ function drawFurniture() {
     const width = item.widthM * floorState.pixelsPerMeter;
     const depth = item.depthM * floorState.pixelsPerMeter;
     const warning = floorState.warnings.some((entry) => entry.itemId === item.id || entry.otherId === item.id);
-    const group = createSvgNode("g", { transform: `translate(${item.x} ${item.y}) rotate(${item.rotation})`, class: `furniture-item${item.id === floorState.selectedId ? " selected" : ""}${warning ? " has-warning" : ""}`, tabindex: 0, role: "button", "aria-label": `${item.label}, ${item.widthM.toFixed(2)} by ${item.depthM.toFixed(2)} meters, rotated ${item.rotation} degrees${warning ? ", placement warning" : ""}`, "data-furniture-id": item.id });
+    const group = createSvgNode("g", { transform: `translate(${item.x} ${item.y}) rotate(${item.rotation})`, class: `furniture-item${item.id === floorState.selectedId ? " selected" : ""}${warning ? " has-warning" : ""}${item.locked === true ? " is-locked" : ""}`, tabindex: 0, role: "button", "aria-label": `${item.label}, ${item.widthM.toFixed(2)} by ${item.depthM.toFixed(2)} meters, rotated ${item.rotation} degrees${item.locked === true ? ", position and rotation locked" : ""}${warning ? ", placement warning" : ""}`, "data-furniture-id": item.id });
     const body = createSvgNode("rect", { x: -width / 2, y: -depth / 2, width, height: depth, rx: Math.min(5, width * .04), fill: item.color || "#bed4e8", "fill-opacity": .91, stroke: "#69899f", class: "furniture-outline" });
+    if (item.locked === true) body.setAttribute("stroke-dasharray", "5 3");
     group.append(body);
     if (item.type === "bed") {
       const pillowHeight = Math.min(depth * .22, floorState.pixelsPerMeter * .35);
@@ -1026,6 +1073,7 @@ function updateFurnitureProperties() {
   element("furniture-label").value = item.label;
   element("furniture-width").value = Number(item.widthM.toFixed(2));
   element("furniture-depth").value = Number(item.depthM.toFixed(2));
+  element("furniture-rotate").disabled = item.locked === true;
 }
 function renderLayoutList() {
   const container = element("floor-layout-list");
@@ -1036,6 +1084,7 @@ function renderLayoutList() {
     const label = createNode("span");
     const dot = createNode("i", "item-color-dot"); dot.style.background = item.color;
     label.append(dot, document.createTextNode(item.label));
+    if (item.locked === true) label.append(createNode("span", "furniture-lock-badge", "Locked"));
     button.append(label, createNode("span", "", `${item.widthM.toFixed(2)} × ${item.depthM.toFixed(2)} · ${item.rotation}°`));
     button.addEventListener("click", () => { floorState.selectedId = item.id; refreshFloor(); focusFurniture(item.id); });
     container.append(button);
@@ -1097,6 +1146,10 @@ function handleCanvasPointerDown(event) {
   const item = floorState.furniture.find((entry) => entry.id === furnitureNode.dataset.furnitureId);
   if (!item) return;
   floorState.selectedId = item.id;
+  if (item.locked === true) {
+    floorState.drag = null; event.preventDefault(); refreshFloor();
+    announce("Position and rotation are locked. Unlock this item in Selected furniture to move it."); return;
+  }
   floorState.drag = { itemId: item.id, offsetX: point.x - item.x, offsetY: point.y - item.y, pointerId: event.pointerId };
   element("floor-canvas").setPointerCapture(event.pointerId);
   event.preventDefault();
@@ -1106,6 +1159,7 @@ function handleCanvasPointerMove(event) {
   if (!floorState.drag) return;
   const item = floorState.furniture.find((entry) => entry.id === floorState.drag.itemId);
   if (!item) return;
+  if (item.locked === true) { endFurnitureDrag(event); return; }
   const point = canvasPoint(event), size = floorState.plan.imageSize;
   item.x = Math.max(0, Math.min(size.width, point.x - floorState.drag.offsetX));
   item.y = Math.max(0, Math.min(size.height, point.y - floorState.drag.offsetY));
@@ -1123,6 +1177,9 @@ function handleFurnitureKeyboard(event, identifier) {
   const amount = floorState.pixelsPerMeter * (event.shiftKey ? .25 : .05);
   const directions = { ArrowLeft: [-amount, 0], ArrowRight: [amount, 0], ArrowUp: [0, -amount], ArrowDown: [0, amount] };
   floorState.selectedId = identifier;
+  if (item.locked === true && (directions[event.key] || event.key.toLowerCase() === "r")) {
+    event.preventDefault(); announce("Unlock this item before moving or rotating it."); return;
+  }
   if (directions[event.key]) { item.x += directions[event.key][0]; item.y += directions[event.key][1]; }
   else if (event.key.toLowerCase() === "r") item.rotation = (item.rotation + 90) % 360;
   else if (event.key === "Delete" || event.key === "Backspace") { deleteSelectedFurniture(); event.preventDefault(); return; }
@@ -1186,7 +1243,7 @@ function updateFloorMethod() {
   if (floorState.plan?.note || floorState.manifest?.note) container.append(createNode("p", "", floorState.plan?.note || floorState.manifest.note));
 }
 function makeLayoutRecord() {
-  return { schemaVersion: 1, savedAt: new Date().toISOString(), coordinateSystem: "Image pixels with top-left origin; furniture widthM and depthM are meters; rotation is clockwise degrees.", plan: { ...floorState.plan, pixelsPerMeter: floorState.pixelsPerMeter, reference: floorState.reference }, furniture: floorState.furniture.map((item) => ({ ...item })), optimization: typeof plannerExtra !== "undefined" ? {result:plannerExtra.result,requests:plannerExtra.requests||[],requirements:element("planner-requirements")?.value||"",walkwayM:Number(element("walkway-width")?.value)||.5} : null };
+  return { schemaVersion: 1, savedAt: new Date().toISOString(), coordinateSystem: "Image pixels with top-left origin; furniture widthM and depthM are meters; rotation is clockwise degrees.", plan: { ...floorState.plan, pixelsPerMeter: floorState.pixelsPerMeter, reference: floorState.reference }, furniture: floorState.furniture.map((item) => ({ ...item })), optimization: typeof plannerExtra !== "undefined" ? {result:plannerExtra.result,stale:plannerExtra.stale===true,requests:plannerExtra.requests||[],requirements:element("planner-requirements")?.value||"",walkwayM:Number(element("walkway-width")?.value)||.5} : null };
 }
 function saveFloorLayout() {
   if (!floorState.plan) return;
@@ -1237,7 +1294,7 @@ function initializeEvents() {
   element("floor-canvas").addEventListener("pointercancel", endFurnitureDrag);
   element("furniture-label").addEventListener("input", (event) => { const item = selectedFurniture(); if (!item) return; item.label = event.target.value.trim() || FURNITURE_PRESETS.find((preset) => preset.type === item.type)?.label || "Furniture"; refreshFloor({ updateProperties: false }); });
   [["furniture-width", "widthM"], ["furniture-depth", "depthM"]].forEach(([identifier, field]) => element(identifier).addEventListener("change", (event) => { const item = selectedFurniture(); const value = Number(event.target.value); if (!item) return; if (Number.isFinite(value) && value >= .1 && value <= 20) item[field] = value; else announce("Furniture dimensions must be between 0.10 and 20 meters."); refreshFloor(); }));
-  element("furniture-rotate").addEventListener("click", () => { const item = selectedFurniture(); if (item) { item.rotation = (item.rotation + 90) % 360; refreshFloor(); } });
+  element("furniture-rotate").addEventListener("click", () => { const item = selectedFurniture(); if (item?.locked === true) return announce("Unlock this item before rotating it."); if (item) { item.rotation = (item.rotation + 90) % 360; refreshFloor(); } });
   element("furniture-delete").addEventListener("click", deleteSelectedFurniture);
   element("floor-save").addEventListener("click", saveFloorLayout);
   element("floor-load").addEventListener("click", loadSavedLayout);
@@ -1253,14 +1310,14 @@ loadFloorManifest();
 </script>
 <script>/* Room optimization, reviewed geometry and an interactive projected 3D scene. */
 "use strict";
-const plannerExtra={result:null,drawMode:null,first:null,yaw:.65,pitch:.85,zoom:1,drag:null,revision:0};
+const plannerExtra={result:null,stale:false,resultState:null,drawMode:null,first:null,yaw:.65,pitch:.85,zoom:1,drag:null,revision:0};
 function extraPlannerUI(){
   element("connect-inference").onclick=async()=>{try{const base=element("inference-address").value.trim().replace(/\/$/,"");if(base&&!/^https?:\/\/[^\s]+$/.test(base))throw Error("Use an http or https service address.");window.FIELDWORK_CONFIG={apiBase:base};const response=await fetch(`${base}/api/health`);if(!response.ok)throw Error("No Room Planner model service was found at this address.");const health=await response.json();setStatus("inference-status",health.floorplan?.status==="ready"?"CubiCasa service is ready for new-image analysis.":"Service connected; prepare the official CubiCasa checkpoint before analysis.");}catch(error){setStatus("inference-status",error.message);}};
   const sidebar=document.querySelector(".planner-sidebar"),tools=createNode("section","sidebar-section");
   tools.innerHTML=`<h2>Plan from measurements</h2><p class="input-help">Use a measured rectangle, or correct model geometry. Manual areas are user supplied, not neural predictions.</p><div class="dimension-fields"><label>Room width (m)<input id="room-new-width" type="number" min="1" max="30" value="5" step=".1"></label><label>Room depth (m)<input id="room-new-depth" type="number" min="1" max="30" value="4" step=".1"></label></div><button id="new-measured-room" class="button button-outline button-full">Create measured room</button><label>Draw a correction<select id="geometry-kind"><option value="rooms">Room</option><option value="walls">Wall</option><option value="doors">Door clearance</option><option value="fixtures">Fixed fixture</option><option value="windows">Window</option></select></label><label>Room name<select id="geometry-room-name"><option>Bedroom</option><option>Living room</option><option>Kitchen</option><option>Bathroom</option><option>Hallway</option><option>Storage</option><option>Other room</option></select></label><button id="geometry-draw" class="button button-outline button-full">Mark rectangle with two clicks</button><button id="geometry-undo" class="text-button">Undo last correction</button><button id="geometry-clear" class="text-button">Clear all detected geometry</button>`;
   sidebar.append(tools);
   const properties=element("furniture-properties"),extra=createNode("div");
-  extra.innerHTML=`<label>Assign to room<select id="item-room"><option value="">Any detected room</option></select></label><label>Placement preference<select id="item-preference"><option value="">No preference</option><option>near window</option><option>against wall</option><option>centered</option></select></label><label><input id="item-rotation" type="checkbox" checked> Allow 90-degree rotation</label><label>Copies to add<input id="item-copies" type="number" min="1" max="12" value="1"></label><button id="item-duplicate" class="text-button">Add copies of selected item</button>`;
+  extra.innerHTML=`<label>Assign to room<select id="item-room"><option value="">Any detected room</option></select></label><label>Placement preference<select id="item-preference"><option value="">No preference</option><option>near window</option><option>against wall</option><option>centered</option></select></label><label class="furniture-lock-control"><input id="item-locked" type="checkbox"> Lock position and rotation</label><p id="item-lock-help" class="input-help">A locked item stays in place during automatic arrangement. Unlock it before dragging, nudging or rotating. Dimensions remain editable.</p><label><input id="item-rotation" type="checkbox" checked> Allow 90-degree rotation</label><label>Copies to add<input id="item-copies" type="number" min="1" max="12" value="1"></label><button id="item-duplicate" class="text-button">Add copies of selected item</button><p class="input-help">New copies are unlocked so they can be arranged separately.</p>`;
   properties.append(extra);
   const panel=createNode("section","panel optimization-panel");
   panel.innerHTML=`<div class="panel-heading"><h2>Automatic arrangement</h2><span class="status-pill">Runs in your browser</span></div><p>Choose furniture above, set your measured scale, then compare collision-free layouts. Walking clearance is checked on a grid.</p><label for="planner-requirements">Requirements (supported English phrases)</label><textarea id="planner-requirements" rows="2" placeholder="desk near window; bed in bedroom; keep 0.6 m walkway"></textarea><p class="input-help">Grammar: TYPE in ROOM; TYPE near window / against wall / centered; keep NUMBER m walkway. Unsupported text is reported. This parser is not a VLM or LLM.</p><div class="heading-actions"><label>Walking width (m)<input id="walkway-width" type="number" min=".3" max="2" step=".1" value=".5"></label><button id="run-optimizer" class="button button-primary">Generate arrangements</button><button id="planner-show-3d" class="button button-outline">Toggle 3D view</button><label><input id="planner-show-routes" type="checkbox" checked> Show walking routes</label></div><p id="optimizer-status" role="status">Add the furniture you want to arrange. Invalid manual edits stay visible with warnings.</p><div id="layout-alternatives" class="layout-alternatives"></div><div id="unplaced-items"></div><canvas id="planner-3d" width="1000" height="600" hidden aria-label="Interactive 3D room view; drag to orbit and scroll to zoom"></canvas><p id="three-help" class="input-help" hidden>Drag to orbit; scroll to zoom. Furniture heights are illustrative defaults. No ceiling, photorealism or inferred structural height.</p><div class="heading-actions"><label class="button button-outline" for="layout-import">Restore exported JSON</label><input id="layout-import" type="file" accept="application/json" hidden><button id="export-overlay" class="button button-outline">Export 2D SVG</button></div>`;
@@ -1280,15 +1337,18 @@ function extraPlannerUI(){
     const [x,y]=plannerExtra.first,x0=Math.min(x,p.x),y0=Math.min(y,p.y),x1=Math.max(x,p.x),y1=Math.max(y,p.y),kind=plannerExtra.drawMode;
     if(x1-x0<3||y1-y0<3)return announce("Choose a larger rectangle.");
     const feature={id:`manual-${Date.now()}`,name:kind==="rooms"?element("geometry-room-name").value:kind,polygon:[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],manual:true};
-    (floorState.plan[kind]??=[]).push(feature);plannerExtra.history??=[];plannerExtra.history.push({kind,id:feature.id});plannerExtra.drawMode=null;plannerExtra.first=null;floorState.plan.geometrySource="Model geometry with user corrections";renderFloorGeometry();refreshFloor();announce("Correction added. Hard constraints use the updated geometry.");
+    (floorState.plan[kind]??=[]).push(feature);plannerExtra.history??=[];plannerExtra.history.push({kind,id:feature.id});plannerExtra.drawMode=null;plannerExtra.first=null;floorState.plan.geometrySource=floorState.plan.mode==="manual"?"User-supplied geometry and manual corrections":"Model geometry with user corrections";renderFloorGeometry();refreshFloor();announce("Correction added. Hard constraints use the updated geometry.");
   },true);
   element("geometry-undo").onclick=()=>{const h=plannerExtra.history?.pop();if(h&&floorState.plan){floorState.plan[h.kind]=floorState.plan[h.kind].filter(f=>f.id!==h.id);renderFloorGeometry();refreshFloor();}};
   element("geometry-clear").onclick=()=>{if(!floorState.plan)return;["rooms","walls","doors","fixtures","windows"].forEach(k=>floorState.plan[k]=[]);plannerExtra.history=[];renderFloorGeometry();refreshFloor();announce("Geometry cleared. Draw measured usable rooms and obstacles.");};
   element("item-room").onchange=e=>{const i=selectedFurniture();if(i){i.roomId=e.target.value;refreshFloor();}};
   element("item-preference").onchange=e=>{const i=selectedFurniture();if(i){i.preference=e.target.value;refreshFloor();}};
   element("item-rotation").onchange=e=>{const i=selectedFurniture();if(i){i.allowRotation=e.target.checked;refreshFloor();}};
-  element("item-duplicate").onclick=()=>{const i=selectedFurniture(),n=Number(element("item-copies").value);if(!i||!Number.isInteger(n)||n<1||n>12)return;for(let k=0;k<n;k++)floorState.furniture.push({...i,id:`copy-${Date.now()}-${k}`});refreshFloor();};
+  element("item-locked").onchange=e=>{const i=selectedFurniture();if(i){i.locked=e.target.checked;floorState.drag=null;refreshFloor();announce(i.locked?"Position and rotation locked. Automatic arrangement will keep this item here.":"Item unlocked. It can be moved, rotated and arranged again.");}};
+  element("item-duplicate").onclick=()=>{const i=selectedFurniture(),n=Number(element("item-copies").value);if(!i||!Number.isInteger(n)||n<1||n>12)return;for(let k=0;k<n;k++)floorState.furniture.push({...i,id:`copy-${Date.now()}-${k}`,locked:false});refreshFloor();};
   element("run-optimizer").onclick=runAutomaticPlanner;
+  element("planner-requirements").oninput=()=>invalidatePlannerResults("Requirements changed. Generate arrangements again to update the results.");
+  element("walkway-width").onchange=()=>refreshFloor();
   element("planner-show-routes").onchange=()=>updateExtraPlanner();
   element("planner-show-3d").onclick=()=>{element("planner-3d").hidden=!element("planner-3d").hidden;element("three-help").hidden=element("planner-3d").hidden;renderPlanner3D();};
   element("layout-import").onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>10*1024*1024)throw Error("Use a JSON layout below 10 MiB.");const r=JSON.parse(await f.text());validateImportedLayout(r);await loadFloorPlan(r.plan,r.plan.mode||"manual");floorState.furniture=r.furniture;restoreOptimizationRecord(r);refreshFloor();announce("Layout restored. Review placement checks.");}catch(err){announce(err.message);}};
@@ -1302,30 +1362,55 @@ function validateImportedLayout(r){
   const image=String(r.plan.image||"");if(!/^(data:image\/(png|jpeg|webp|svg\+xml);base64,|data\/|https?:\/\/)/.test(image))throw Error("Unsupported plan image path.");
   if(!Number.isFinite(r.plan.pixelsPerMeter)||r.plan.pixelsPerMeter<=0)throw Error("The layout needs a finite measured scale.");
   for(const k of ["rooms","walls","doors","fixtures","windows"])for(const f of r.plan[k]||[])if(!Array.isArray(f.polygon)||f.polygon.length>20000||!f.polygon.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))throw Error("Invalid geometry.");
-  for(const i of r.furniture)if(![i.x,i.y,i.widthM,i.depthM,i.rotation||0].every(Number.isFinite)||i.widthM<=0||i.depthM<=0)throw Error("Invalid furniture.");
+  for(const i of r.furniture)if(![i.x,i.y,i.widthM,i.depthM,i.rotation||0].every(Number.isFinite)||i.widthM<=0||i.depthM<=0||(i.locked!==undefined&&typeof i.locked!=="boolean"))throw Error("Invalid furniture dimensions, coordinates or lock state.");
 }
 function downloadArtifact(content,name,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function plannerInputFingerprint(){
+  const plan=floorState.plan;
+  return JSON.stringify({plan:plan?{id:plan.id,imageSize:plan.imageSize,rooms:plan.rooms,walls:plan.walls,doors:plan.doors,fixtures:plan.fixtures,windows:plan.windows}:null,scale:floorState.pixelsPerMeter,furniture:floorState.furniture,requirements:element("planner-requirements")?.value||"",walkwayM:Number(element("walkway-width")?.value)||.5});
+}
+function invalidatePlannerResults(message="The plan, scale or furniture changed. Generate arrangements again to update the results."){
+  if(!plannerExtra.result||plannerExtra.stale)return;
+  plannerExtra.stale=true;plannerExtra.active=null;showAlternatives(plannerExtra.result);setStatus("optimizer-status",message);
+}
+function lockedAlternativeError(items){
+  if(!Array.isArray(items))return "This arrangement has no valid furniture list.";
+  for(const current of floorState.furniture.filter(i=>i.locked===true)){
+    const proposed=items.find(i=>i.id===current.id);
+    if(!proposed||["x","y","widthM","depthM"].some(k=>proposed[k]!==current[k])||(proposed.rotation||0)!==(current.rotation||0))return `${current.label||"Furniture"} is locked. This arrangement would move, rotate, resize or remove it. Generate again or unlock it first.`;
+  }
+  return null;
+}
 async function runAutomaticPlanner(){
   if(!floorState.furniture.length)return announce("Add at least one furniture item first.");
   const button=element("run-optimizer");button.disabled=true;setStatus("optimizer-status","Searching positions and validating walking access…");await new Promise(r=>setTimeout(r,30));
   try{
     plannerExtra.requests=floorState.furniture.map(i=>({...i}));
     const started=performance.now();plannerExtra.result=LayoutOptimizer.optimize(floorState.plan,floorState.furniture,floorState.pixelsPerMeter,{requirements:element("planner-requirements").value,walkwayM:Number(element("walkway-width").value),seed:2039+(plannerExtra.revision++),restarts:18});
-    const result=plannerExtra.result;showAlternatives(result);
-    setStatus("optimizer-status",`${result.alternatives.length} distinct feasible layouts in ${((performance.now()-started)/1000).toFixed(2)} s. ${result.explanation}${result.parsed.unsupported.length?` Unsupported: ${result.parsed.unsupported.join("; ")}.`:""}`);
+    plannerExtra.stale=false;plannerExtra.resultState=plannerInputFingerprint();
+    const result=plannerExtra.result,unsupported=result.parsed?.unsupported||[];showAlternatives(result);
+    setStatus("optimizer-status",`${result.alternatives.length} distinct feasible layouts in ${((performance.now()-started)/1000).toFixed(2)} s. ${result.explanation}${result.blockedByLockedItems?" Locked items were kept in place. Correct the conflicts or unlock those items before generating again.":""}${unsupported.length?` Unsupported: ${unsupported.join("; ")}.`:""}`);
     if(result.alternatives.length)applyAlternative(result.alternatives[0]);else renderUnplaced(result.unplaced);
   }catch(err){setStatus("optimizer-status",err.message);}finally{button.disabled=false;}
 }
-function showAlternatives(result){const container=element("layout-alternatives");container.replaceChildren();(result?.alternatives||[]).forEach((a,index)=>{const card=createNode("div","layout-option");card.append(createNode("h3","",`${index+1}. ${a.objective[0].toUpperCase()+a.objective.slice(1)}`),createNode("p","",`${a.items.length} placed · ${a.unplaced.length} unplaced · score ${a.score.toFixed(1)}/100`),createNode("p","input-help",`Placement ${(a.components.placement*100).toFixed(0)}% · connectivity ${(a.components.circulation*100).toFixed(0)}% · balance ${(a.components.balance*100).toFixed(0)}%`));const apply=createNode("button","button button-outline","Use this layout");apply.onclick=()=>applyAlternative(a);card.append(apply);container.append(card);});}
-function resetExtraPlanner(){plannerExtra.result=null;plannerExtra.active=null;plannerExtra.requests=[];plannerExtra.history=[];plannerExtra.drawMode=null;plannerExtra.first=null;showAlternatives(null);renderUnplaced([]);setStatus("optimizer-status","Add furniture and generate arrangements for this plan.");}
-function restoreOptimizationRecord(record){const saved=record.optimization;plannerExtra.active=null;plannerExtra.result=saved?.result||null;plannerExtra.requests=Array.isArray(saved?.requests)?saved.requests:[];if(saved){element("planner-requirements").value=String(saved.requirements||"");element("walkway-width").value=Number(saved.walkwayM)||.5;setStatus("optimizer-status","Restored generated alternatives and scores; current furniture is checked again against the saved geometry.");}showAlternatives(plannerExtra.result);renderUnplaced(plannerExtra.result?.unplaced||[]);}
-function applyAlternative(a){const checked=LayoutOptimizer.validate(floorState.plan,a.items,floorState.pixelsPerMeter,{walkwayM:Number(element("walkway-width").value)||.5});if(!checked.valid)return announce("This alternative is no longer valid for the current plan/clearance. Generate again.");floorState.furniture=a.items.map(i=>({...i}));floorState.selectedId=null;plannerExtra.active=a;renderUnplaced(a.unplaced);refreshFloor();}
+function showAlternatives(result){const container=element("layout-alternatives");container.replaceChildren();if(result&&plannerExtra.stale){container.append(createNode("p","stale-layout-note","Previous arrangements were invalidated by your changes. Generate again to compare current scores and layouts."));return;}(result?.alternatives||[]).forEach((a,index)=>{const card=createNode("div","layout-option");card.append(createNode("h3","",`${index+1}. ${a.objective[0].toUpperCase()+a.objective.slice(1)}`),createNode("p","",`${a.items.length} placed · ${a.unplaced.length} unplaced · score ${a.score.toFixed(1)}/100`),createNode("p","input-help",`Placement ${(a.components.placement*100).toFixed(0)}% · connectivity ${(a.components.circulation*100).toFixed(0)}% · balance ${(a.components.balance*100).toFixed(0)}%`));const apply=createNode("button","button button-outline","Use this layout");apply.onclick=()=>applyAlternative(a);card.append(apply);container.append(card);});}
+function resetExtraPlanner(){plannerExtra.result=null;plannerExtra.stale=false;plannerExtra.resultState=null;plannerExtra.active=null;plannerExtra.requests=[];plannerExtra.history=[];plannerExtra.drawMode=null;plannerExtra.first=null;showAlternatives(null);renderUnplaced([]);setStatus("optimizer-status","Add furniture and generate arrangements for this plan.");}
+function restoreOptimizationRecord(record){const saved=record.optimization;plannerExtra.active=null;plannerExtra.result=saved?.result||null;plannerExtra.stale=saved?.stale===true;plannerExtra.requests=Array.isArray(saved?.requests)?saved.requests:[];if(saved){element("planner-requirements").value=String(saved.requirements||"");element("walkway-width").value=Number(saved.walkwayM)||.5;setStatus("optimizer-status",plannerExtra.stale?"Restored furniture and lock states. Previous arrangements are stale; generate again to update them.":"Restored generated alternatives and scores; current furniture and lock states are checked again against the saved geometry.");}plannerExtra.resultState=plannerInputFingerprint();showAlternatives(plannerExtra.result);renderUnplaced(plannerExtra.result?.unplaced||[]);}
+function applyAlternative(a){
+  if(plannerExtra.resultState&&plannerExtra.resultState!==plannerInputFingerprint())invalidatePlannerResults();
+  if(plannerExtra.stale)return announce("The inputs changed. Generate arrangements again before applying a result.");
+  const lockError=lockedAlternativeError(a?.items);if(lockError){invalidatePlannerResults(lockError);return announce(lockError);}
+  const items=a.items.map(i=>{const current=floorState.furniture.find(f=>f.id===i.id);return {...i,locked:current?current.locked===true:i.locked===true};});
+  const checked=LayoutOptimizer.validate(floorState.plan,items,floorState.pixelsPerMeter,{walkwayM:Number(element("walkway-width").value)||.5});
+  if(!checked.valid){invalidatePlannerResults("This arrangement no longer fits the current plan or walking clearance. Generate again.");return announce("This arrangement no longer fits the current plan or walking clearance. Generate again.");}
+  floorState.furniture=items;floorState.selectedId=null;plannerExtra.active=a;plannerExtra.resultState=plannerInputFingerprint();renderUnplaced(a.unplaced);refreshFloor();
+}
 function renderUnplaced(items){const box=element("unplaced-items");box.replaceChildren();if(items.length){box.append(createNode("h3","","Unplaced requests"));items.forEach(i=>box.append(createNode("p","",`${i.label}: ${i.reason}`)));const retry=createNode("button","text-button","Restore unplaced furniture for editing");retry.onclick=()=>{const input=plannerExtra.requests||[];items.forEach(i=>{const original=input.find(x=>x.id===i.id);if(original&&!floorState.furniture.some(x=>x.id===i.id))floorState.furniture.push({...original});});refreshFloor();};box.append(retry);}}
 function updateExtraPlanner(){
   if(!element("item-room"))return;
-  const item=selectedFurniture(),sel=element("item-room");sel.replaceChildren(new Option("Any detected room",""));(floorState.plan?.rooms||[]).forEach(r=>sel.append(new Option(`${r.name||r.id} (${r.id})`,r.id)));sel.value=item?.roomId||"";element("item-preference").value=item?.preference||"";element("item-rotation").checked=item?.allowRotation!==false;
+  const item=selectedFurniture(),sel=element("item-room");sel.replaceChildren(new Option("Any detected room",""));(floorState.plan?.rooms||[]).forEach(r=>sel.append(new Option(`${r.name||r.id} (${r.id})`,r.id)));sel.value=item?.roomId||"";element("item-preference").value=item?.preference||"";element("item-rotation").checked=item?.allowRotation!==false;element("item-rotation").disabled=item?.locked===true;element("item-locked").checked=item?.locked===true;
   const layer=element("floor-route-layer");layer.replaceChildren();
-  if(plannerExtra.active&&JSON.stringify(floorState.furniture)!==JSON.stringify(plannerExtra.active.items))setStatus("optimizer-status","Current furniture was edited. Alternative scores describe their saved generated layouts; generate again to score the edited requests.");
+  if(plannerExtra.result&&!plannerExtra.stale&&plannerExtra.resultState&&plannerExtra.resultState!==plannerInputFingerprint())invalidatePlannerResults();
   if(floorState.drag){setStatus("walkway-summary","Release the furniture to check walking clearance.");return;}
   if(floorState.plan&&floorState.pixelsPerMeter&&floorState.furniture.length){
     const check=LayoutOptimizer.validate(floorState.plan,floorState.furniture,floorState.pixelsPerMeter,{walkwayM:Number(element("walkway-width").value)||.5});

@@ -22,7 +22,8 @@ Git history; historical files are not copied into the current application.
 2. Calibrate two points against a known length. Physical scale is never guessed.
    Correct rooms, walls, door-clearance areas, windows and fixed fixtures.
 3. Add furniture and edit dimensions, copies, assigned room, allowed rotation
-   and placement preference.
+   and placement preference. Lock a reviewed item's position and rotation to
+   keep it fixed while arranging other furniture. Unlock it before moving it.
 4. Generate up to three distinct feasible alternatives: space, circulation and
    balance. Hard constraints exclude room holes/exterior, walls, doors, fixed
    fixtures and furniture collisions. Walking BFS checks full-width squares
@@ -38,6 +39,15 @@ Preferences: `near window`, `against wall`, `centered`. Unsupported clauses are
 reported. This explicit parser is not an LLM/VLM. Furniture heights are
 illustrative. Predicted geometry and scale must be reviewed; door swings and
 unrecognized obstacles require manual clearance regions.
+
+To retain a preferred position, select the item and enable **Lock position and
+rotation**. Generate arrangements again to place the remaining furniture around
+it. Invalid locked positions stop generation with a reason; they are never
+silently moved or dropped. Dimensions remain editable and may require another
+placement check. Copies start unlocked. Windows and fixed fixtures are shown in
+the plan-area overlay; fixtures block both furniture and walking routes.
+Changing geometry, scale, furniture or requirements invalidates previous
+arrangement scores and application buttons until arrangements are generated again.
 
 ## Actual model and evidence
 
@@ -66,6 +76,7 @@ optimum or furnished-scene ground truth is claimed.
 - [Raw model evaluation](dist/data/floorplan_evaluation.json)
 - [Independent layout checks](docs/LAYOUT_VALIDATION.md)
 - [Current delivery validation](docs/DELIVERY_VALIDATION.md)
+- [Development stages and learning pipeline](docs/DEVELOPMENT_PIPELINE.md)
 - [Licenses and attribution](THIRD_PARTY_NOTICES.md)
 
 ## Optional new-image model inference
@@ -100,8 +111,11 @@ python -m pytest -q
 node tests/test_geometry.cjs
 node tests/test_optimizer.cjs
 node tests/test_layout_restore.cjs
+node tests/test_furniture_locks.cjs
 node scripts/validate_layouts.cjs
 python tests/test_layout_shapely.py
+node scripts/validate_locked_layouts.cjs
+python tests/test_locked_layout_shapely.py
 python scripts/build_standalone.py
 ```
 

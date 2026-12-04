@@ -3,8 +3,9 @@
 The retained CubiCasa evaluation uses three original test SVGs. Model source,
 checkpoint hash, aggregate confusion matrices and original/predicted images
 remain available. The model measurements are from December 1, 2026, not
-presented as a new December 4 benchmark. Current refactoring preserves the
-model, geometry algorithm, layout search and measured results.
+presented as a new December 4 benchmark. The Room Planner-only refactoring
+preserved those results. The subsequent increment below adds fixed-furniture
+constraints and UI validation without changing the model checkpoint.
 
 Independent GEOS/Shapely checks 12 layouts and 125 continuous walking
 corridors, including complete rotated footprints, holes, fixtures and
@@ -39,3 +40,52 @@ The standalone Room Planner page was opened in the browser on December 4.
 Three arrangements were generated from a measured 5 x 4 m room; saving,
 clearing and restoring retained all three items and alternative scores.
 The 3D view was enabled and the planner-only layout was visually checked.
+
+## Visible constraints and locked furniture increment
+
+Furniture may now retain its exact position and rotation during arrangement.
+The optimizer validates fixed furniture before searching, uses it as an initial
+obstacle, infers a containing-room ID when the user selected any room, and
+rejects nonfinite poses. Invalid fixed geometry or blocked circulation returns
+no arrangement and corrective guidance. All-locked valid requests return one
+unchanged arrangement. Diversity is measured among movable items.
+
+The UI blocks locked dragging, nudging and rotation. Save/load and JSON records
+retain locks. An older alternative cannot move, resize or remove a currently
+locked item. Editing plan geometry, scale, furniture or requirements makes
+previous results stale. Copies are initially unlocked. Windows and fixtures
+now have visible overlays and legend entries; their SVG styling is inline so
+the exported SVG preserves those overlays.
+
+Actual checks performed on December 4:
+
+- Full local Python suite: **17 passed, no skips**, including the actual
+  official-checkpoint upload test. Thirteen are application/API/geometry checks;
+  four are existing local contribution-helper checks. One existing Starlette
+  TestClient deprecation warning was emitted.
+- JavaScript optimizer: **39 scenarios passed**, including 20 fixed-furniture
+  scenarios. Existing geometry and optimization-record restore checks passed.
+- UI handler regression: **12 workflows passed**, covering pointer/keyboard
+  locks, unlock, stale results, portable styling, save/import and failure states.
+- Independent locked-layout oracle: **10 returned layouts, 42 continuous route
+  corridors, zero footprint/corridor violations** across four synthetic exact-scale
+  scenarios. Six invalid fixed-furniture cases returned no layouts. See
+  [inputs and outputs](locked_layout_validation.json),
+  [GEOS results](locked_layout_oracle.json) and
+  [the independent test](../tests/test_locked_layout_shapely.py). These fixtures
+  do not measure segmentation or learned furniture-layout quality.
+- Browser verification used the rebuilt standalone HTML on localhost. In a
+  measured 5 x 4 m room, two items generated three alternatives. A locked desk
+  retained `translate(426 62) rotate(0)` after regeneration and arrow/R keys.
+  Clear/load restored the lock and all three arrangements. The rotate control
+  was disabled, and locking invalidated previous arrangements. The actual
+  CubiCasa sample displayed window and fixed-fixture overlays.
+
+The rebuilt standalone includes nine embedded sample images/masks, five inline
+scripts and no external script/style dependency. Exact bytes/hash are in
+[the build record](standalone_build.json). The model accuracy measurements are
+unchanged. New-image neural inference still requires the optional Python service.
+
+For the stage-by-stage goals, evidence and course rubric mapping, see
+[the development pipeline](DEVELOPMENT_PIPELINE.md). Full polygon editing,
+general undo/redo and project-state HTML export remain future work.
