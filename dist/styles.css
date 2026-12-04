@@ -157,6 +157,17 @@ button svg,a svg{flex-shrink:0}
 .legend-room{background:#b4d5ce50;border-color:#8ab5a9!important}
 .legend-door{background:#efcf8740;border-color:#c6a25e!important}
 .legend-furniture{background:#d2e4f4;border-color:#6998bb!important}
+.legend-wall{background:#466c8625;border-color:#547d98!important}
+.legend-window{background:#6ac7e866;border-color:#167a9e!important}
+.legend-fixture{background:#d38b6847;border-color:#a24c2c!important;border-style:dashed!important}
+.legend-locked{background:#d2e4f4;border-color:#375468!important;border-style:dashed!important}
+.furniture-item.is-locked{cursor:default}
+.furniture-lock-badge{display:inline-block;padding:2px 5px;border:1px solid #9cabb5;border-radius:4px;color:#375468;background:#edf3f7;font-size:12px;line-height:1.2}
+.furniture-lock-control{display:flex;gap:8px;align-items:center}
+.furniture-lock-control input{flex-shrink:0}
+.stale-layout-note{grid-column:1/-1;padding:14px;border:1px solid #d2b47e;border-radius:8px;background:#fff8ea;color:#785a24;font-size:14px}
+.canvas-footer .legend{font-size:12px;gap:9px 14px;flex-shrink:1}
+.canvas-footer{flex-wrap:wrap;align-items:flex-start}
 .furniture-item{cursor:grab;outline:none}
 .furniture-item.dragging{cursor:grabbing}
 .furniture-item:focus-visible .furniture-outline{stroke:#c78b24!important;stroke-width:3!important}

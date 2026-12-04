@@ -31,7 +31,7 @@
     return shape.some(p=>inFeature(p,f))||outer.some(p=>inside(p,shape))||[outer,...(f.holes||[])].some(b=>shape.some((p,i)=>b.some((q,j)=>intersects(p,shape[(i+1)%shape.length],q,b[(j+1)%b.length]))));
   }
   function corners(item,ppm,pad=0) {
-    const a=(item.rotation||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=item.widthM*ppm/2+pad,d=item.depthM*ppm/2+pad;
+    const a=(item.rotation??0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=item.widthM*ppm/2+pad,d=item.depthM*ppm/2+pad;
     return [[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,y])=>[item.x+x*c-y*s,item.y+x*s+y*c]);
   }
   function contained(shape,f) {
@@ -46,7 +46,7 @@
     if(!Number.isFinite(ppm)||ppm<=0)return {valid:false,errors:["A measured scale is required."]};
     const rooms=plan.rooms||[], shapes=items.map(i=>corners(i,ppm));
     items.forEach((item,k)=>{
-      if(![item.x,item.y,item.widthM,item.depthM,item.rotation||0].every(Number.isFinite)||item.widthM<=0||item.depthM<=0) {errors.push(`${item.id}: invalid dimensions or coordinates`);return;}
+      if(![item.x,item.y,item.widthM,item.depthM,item.rotation??0].every(Number.isFinite)||item.widthM<=0||item.depthM<=0) {errors.push(`${item.id}: invalid dimensions or coordinates`);return;}
       const shape=shapes[k];
       if(!rooms.some(r=>(!item.roomId||r.id===item.roomId)&&contained(shape,r))) errors.push(`${item.id}: outside its room or crosses an exterior/hole`);
       for(const group of ["walls","doors","fixtures"])if((plan[group]||[]).some(f=>hits(shape,f)))errors.push(`${item.id}: intersects ${group}`);
@@ -201,7 +201,9 @@
   }
   function random(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
   function different(a,b,ppm) {
-    const common=a.items.filter(i=>b.items.some(j=>j.id===i.id));
+    // Fixed furniture cannot contribute displacement or dilute differences
+    // between the remaining movable requests.
+    const common=a.items.filter(i=>i.locked!==true&&b.items.some(j=>j.id===i.id&&j.locked!==true));
     if(!common.length)return false;
     return common.reduce((s,i)=>{const j=b.items.find(j=>j.id===i.id);return s+Math.hypot(i.x-j.x,i.y-j.y)/ppm+((i.rotation-j.rotation)%180?.3:0);},0)/common.length>=.3;
   }
@@ -209,9 +211,32 @@
     if(!plan.rooms?.length||!Number.isFinite(ppm)||ppm<=0)throw Error("Define rooms and a measured scale first.");
     if(input.length>24)throw Error("The bounded browser search supports up to 24 furniture items.");
     const parsed=parseRequirements(options.requirements||""),walkwayM=parsed.rules.find(r=>r.walkwayM)?.walkwayM||options.walkwayM||.5,grid=makeGrid(plan,ppm,walkwayM),base=[];
-    const items=input.map(i=>{const roomRule=parsed.rules.find(r=>r.type===i.type&&r.roomName),pref=parsed.rules.find(r=>r.type===i.type&&r.preference);return {...i,roomId:roomRule?(plan.rooms.find(r=>(r.name||"").toLowerCase()===roomRule.roomName)?.id||"__unavailable__"):i.roomId,preference:pref?.preference||i.preference};});
+    const items=input.map(i=>{
+      const roomRule=parsed.rules.find(r=>r.type===i.type&&r.roomName),pref=parsed.rules.find(r=>r.type===i.type&&r.preference);
+      const item={...i,roomId:roomRule?(plan.rooms.find(r=>(r.name||"").toLowerCase()===roomRule.roomName)?.id||"__unavailable__"):i.roomId,preference:pref?.preference||i.preference};
+      // "Any detected room" is an input choice, not missing output metadata.
+      // Attach the exact containing room to fixed items without moving them.
+      if(item.locked===true&&!item.roomId&&[item.x,item.y,item.widthM,item.depthM,item.rotation??0].every(Number.isFinite)&&item.widthM>0&&item.depthM>0) {
+        const shape=corners(item,ppm),room=plan.rooms.find(r=>contained(shape,r));
+        if(room)item.roomId=room.id;
+      }
+      return item;
+    });
+    const locked=items.filter(i=>i.locked===true),movable=items.filter(i=>i.locked!==true);
+    if(locked.length) {
+      // Validate the fixed baseline before searching. Adding obstacles cannot
+      // repair invalid fixed geometry or restore circulation it already blocks.
+      const checked=validate(plan,locked,ppm,{walkwayM,grid});
+      if(!checked.valid) {
+        const lockedErrors=checked.errors.map(reason=>`Locked furniture: ${reason}`);
+        return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives:[],parsed,walkwayM,attempts:0,lockedCount:locked.length,blockedByLockedItems:true,lockedErrors,
+          explanation:`Locked furniture prevents optimization. ${lockedErrors.join(" ")} Correct its position or unlock it before generating arrangements.`,
+          unplaced:items.map(i=>({id:i.id,label:i.label,reason:`Cannot generate a feasible arrangement until the locked furniture is corrected. ${lockedErrors.join(" ")}`}))};
+      }
+    }
+    const attempts=locked.length&&!movable.length?1:options.restarts||24;
     const candidateLists=new Map();
-    for(const item of items) {
+    for(const item of movable) {
       const candidates=[];
       for(const room of plan.rooms.filter(r=>!item.roomId||r.id===item.roomId)) {
         const b=bounds(poly(room)),step=Math.max(ppm*.28,(b.x1-b.x0)/24,(b.y1-b.y0)/24),rotations=item.allowRotation===false?[item.rotation||0]:[0,90];
@@ -222,9 +247,9 @@
       }
       candidateLists.set(item.id,candidates);
     }
-    for(let run=0;run<(options.restarts||24);run++) {
-      const objective=["space","circulation","balance"][run%3],rng=random((options.seed||2039)+run*97),placed=[],unplaced=[];
-      const order=[...items].sort((a,b)=>b.widthM*b.depthM-a.widthM*a.depthM);
+    for(let run=0;run<attempts;run++) {
+      const objective=["space","circulation","balance"][run%3],rng=random((options.seed||2039)+run*97),placed=locked.map(i=>({...i})),unplaced=[];
+      const order=[...movable].sort((a,b)=>b.widthM*b.depthM-a.widthM*a.depthM);
       if(run>2)order.sort(()=>rng()-.5);
       for(const item of order) {
         const candidates=candidateLists.get(item.id).filter(c=>!placed.some(o=>overlap(corners(c,ppm),corners(o,ppm)))).map(c=>({c,value:scorePlacement(c,plan.rooms.find(r=>r.id===c.roomId),plan,ppm,objective,placed)+rng()*(run<3?.03:1)})).sort((a,b)=>b.value-a.value);
@@ -245,7 +270,7 @@
       if(found)alternatives.push(found);
     }
     for(const a of base)if(alternatives.length<3&&a.items.length&&alternatives.every(b=>different(a,b,ppm)))alternatives.push(a);
-    return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives,parsed,walkwayM,attempts:options.restarts||24,explanation:alternatives.length<3?"The bounded search found fewer than three distinct feasible layouts. Try fewer/smaller items, review model geometry, or reduce walking width. This is not a proof of mathematical infeasibility.":"Three layouts differ by at least 0.30 m mean displacement/rotation penalty. Scores are explicit heuristic preferences, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No feasible layout found within the search budget."}))};
+    return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives,parsed,walkwayM,attempts,lockedCount:locked.length,explanation:locked.length&&!movable.length?"All requested furniture is locked. One unchanged feasible layout is available; unlock an item to generate different placements.":alternatives.length<3?"The bounded search found fewer than three distinct feasible layouts. Try fewer/smaller items, review model geometry, or reduce walking width. This is not a proof of mathematical infeasibility.":"Three layouts differ by at least 0.30 m mean displacement/rotation penalty among movable furniture. Scores are explicit heuristic preferences, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No feasible layout found within the search budget."}))};
   }
   return {inside,inFeature,intersects,overlap,hits,corners,contained,validate,makeGrid,navigate,parseRequirements,optimize,different};
 });

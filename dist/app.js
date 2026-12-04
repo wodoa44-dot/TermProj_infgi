@@ -280,6 +280,16 @@ function renderFloorGeometry() {
     if (polygon.length < 3) return;
     featureLayer.append(createSvgNode("path", { d: featurePath(door), "fill-rule": "evenodd", fill: "#e1b35e", "fill-opacity": .25, stroke: "#b28a45", "stroke-width": 1, "vector-effect": "non-scaling-stroke", "pointer-events": "none" }));
   });
+  // Keep every optimizer area visible, including user-supplied corrections.
+  for (const [kind, className, description] of [["windows", "geometry-window", "Window: used by placement preferences"], ["fixtures", "geometry-fixture", "Fixed fixture: furniture and walking routes must avoid this area"]]) {
+    for (const feature of floorState.plan[kind] || []) {
+      if (featurePolygon(feature).length < 3) continue;
+      const isWindow = kind === "windows";
+      const shape = createSvgNode("path", { d: featurePath(feature), "fill-rule": "evenodd", class: `geometry-feature ${className}`, fill: isWindow ? "#6ac7e8" : "#d38b68", "fill-opacity": isWindow ? .4 : .28, stroke: isWindow ? "#167a9e" : "#a24c2c", "stroke-width": isWindow ? 2.5 : 1.8, "stroke-dasharray": isWindow ? "none" : "5 3", "vector-effect": "non-scaling-stroke", "pointer-events": "none", "aria-label": description });
+      const title = createSvgNode("title"); title.textContent = `${description}${feature.manual ? " · manual correction" : ""}`;
+      shape.append(title); featureLayer.append(shape);
+    }
+  }
   const overlayVisible = element("show-room-overlay").checked;
   roomLayer.style.display = overlayVisible ? "" : "none";
   featureLayer.style.display = overlayVisible ? "" : "none";
@@ -301,7 +311,7 @@ function addFurniture(preset) {
   const firstRoom = floorState.plan.rooms.map(featurePolygon).find((polygon) => polygon.length >= 3);
   const roomCenter = firstRoom ? firstRoom.reduce((center, point) => [center[0] + point[0] / firstRoom.length, center[1] + point[1] / firstRoom.length], [0, 0]) : [size.width / 2, size.height / 2];
   const offset = Math.min(floorState.furniture.length * floorState.pixelsPerMeter * .12, size.width * .12);
-  const item = { ...preset, id: `furniture-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, x: Math.min(size.width, roomCenter[0] + offset), y: Math.min(size.height, roomCenter[1] + offset), rotation: 0 };
+  const item = { ...preset, id: `furniture-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, x: Math.min(size.width, roomCenter[0] + offset), y: Math.min(size.height, roomCenter[1] + offset), rotation: 0, locked: false };
   floorState.furniture.push(item);
   floorState.selectedId = item.id;
   refreshFloor();
@@ -364,8 +374,9 @@ function drawFurniture() {
     const width = item.widthM * floorState.pixelsPerMeter;
     const depth = item.depthM * floorState.pixelsPerMeter;
     const warning = floorState.warnings.some((entry) => entry.itemId === item.id || entry.otherId === item.id);
-    const group = createSvgNode("g", { transform: `translate(${item.x} ${item.y}) rotate(${item.rotation})`, class: `furniture-item${item.id === floorState.selectedId ? " selected" : ""}${warning ? " has-warning" : ""}`, tabindex: 0, role: "button", "aria-label": `${item.label}, ${item.widthM.toFixed(2)} by ${item.depthM.toFixed(2)} meters, rotated ${item.rotation} degrees${warning ? ", placement warning" : ""}`, "data-furniture-id": item.id });
+    const group = createSvgNode("g", { transform: `translate(${item.x} ${item.y}) rotate(${item.rotation})`, class: `furniture-item${item.id === floorState.selectedId ? " selected" : ""}${warning ? " has-warning" : ""}${item.locked === true ? " is-locked" : ""}`, tabindex: 0, role: "button", "aria-label": `${item.label}, ${item.widthM.toFixed(2)} by ${item.depthM.toFixed(2)} meters, rotated ${item.rotation} degrees${item.locked === true ? ", position and rotation locked" : ""}${warning ? ", placement warning" : ""}`, "data-furniture-id": item.id });
     const body = createSvgNode("rect", { x: -width / 2, y: -depth / 2, width, height: depth, rx: Math.min(5, width * .04), fill: item.color || "#bed4e8", "fill-opacity": .91, stroke: "#69899f", class: "furniture-outline" });
+    if (item.locked === true) body.setAttribute("stroke-dasharray", "5 3");
     group.append(body);
     if (item.type === "bed") {
       const pillowHeight = Math.min(depth * .22, floorState.pixelsPerMeter * .35);
@@ -409,6 +420,7 @@ function updateFurnitureProperties() {
   element("furniture-label").value = item.label;
   element("furniture-width").value = Number(item.widthM.toFixed(2));
   element("furniture-depth").value = Number(item.depthM.toFixed(2));
+  element("furniture-rotate").disabled = item.locked === true;
 }
 function renderLayoutList() {
   const container = element("floor-layout-list");
@@ -419,6 +431,7 @@ function renderLayoutList() {
     const label = createNode("span");
     const dot = createNode("i", "item-color-dot"); dot.style.background = item.color;
     label.append(dot, document.createTextNode(item.label));
+    if (item.locked === true) label.append(createNode("span", "furniture-lock-badge", "Locked"));
     button.append(label, createNode("span", "", `${item.widthM.toFixed(2)} × ${item.depthM.toFixed(2)} · ${item.rotation}°`));
     button.addEventListener("click", () => { floorState.selectedId = item.id; refreshFloor(); focusFurniture(item.id); });
     container.append(button);
@@ -480,6 +493,10 @@ function handleCanvasPointerDown(event) {
   const item = floorState.furniture.find((entry) => entry.id === furnitureNode.dataset.furnitureId);
   if (!item) return;
   floorState.selectedId = item.id;
+  if (item.locked === true) {
+    floorState.drag = null; event.preventDefault(); refreshFloor();
+    announce("Position and rotation are locked. Unlock this item in Selected furniture to move it."); return;
+  }
   floorState.drag = { itemId: item.id, offsetX: point.x - item.x, offsetY: point.y - item.y, pointerId: event.pointerId };
   element("floor-canvas").setPointerCapture(event.pointerId);
   event.preventDefault();
@@ -489,6 +506,7 @@ function handleCanvasPointerMove(event) {
   if (!floorState.drag) return;
   const item = floorState.furniture.find((entry) => entry.id === floorState.drag.itemId);
   if (!item) return;
+  if (item.locked === true) { endFurnitureDrag(event); return; }
   const point = canvasPoint(event), size = floorState.plan.imageSize;
   item.x = Math.max(0, Math.min(size.width, point.x - floorState.drag.offsetX));
   item.y = Math.max(0, Math.min(size.height, point.y - floorState.drag.offsetY));
@@ -506,6 +524,9 @@ function handleFurnitureKeyboard(event, identifier) {
   const amount = floorState.pixelsPerMeter * (event.shiftKey ? .25 : .05);
   const directions = { ArrowLeft: [-amount, 0], ArrowRight: [amount, 0], ArrowUp: [0, -amount], ArrowDown: [0, amount] };
   floorState.selectedId = identifier;
+  if (item.locked === true && (directions[event.key] || event.key.toLowerCase() === "r")) {
+    event.preventDefault(); announce("Unlock this item before moving or rotating it."); return;
+  }
   if (directions[event.key]) { item.x += directions[event.key][0]; item.y += directions[event.key][1]; }
   else if (event.key.toLowerCase() === "r") item.rotation = (item.rotation + 90) % 360;
   else if (event.key === "Delete" || event.key === "Backspace") { deleteSelectedFurniture(); event.preventDefault(); return; }
@@ -569,7 +590,7 @@ function updateFloorMethod() {
   if (floorState.plan?.note || floorState.manifest?.note) container.append(createNode("p", "", floorState.plan?.note || floorState.manifest.note));
 }
 function makeLayoutRecord() {
-  return { schemaVersion: 1, savedAt: new Date().toISOString(), coordinateSystem: "Image pixels with top-left origin; furniture widthM and depthM are meters; rotation is clockwise degrees.", plan: { ...floorState.plan, pixelsPerMeter: floorState.pixelsPerMeter, reference: floorState.reference }, furniture: floorState.furniture.map((item) => ({ ...item })), optimization: typeof plannerExtra !== "undefined" ? {result:plannerExtra.result,requests:plannerExtra.requests||[],requirements:element("planner-requirements")?.value||"",walkwayM:Number(element("walkway-width")?.value)||.5} : null };
+  return { schemaVersion: 1, savedAt: new Date().toISOString(), coordinateSystem: "Image pixels with top-left origin; furniture widthM and depthM are meters; rotation is clockwise degrees.", plan: { ...floorState.plan, pixelsPerMeter: floorState.pixelsPerMeter, reference: floorState.reference }, furniture: floorState.furniture.map((item) => ({ ...item })), optimization: typeof plannerExtra !== "undefined" ? {result:plannerExtra.result,stale:plannerExtra.stale===true,requests:plannerExtra.requests||[],requirements:element("planner-requirements")?.value||"",walkwayM:Number(element("walkway-width")?.value)||.5} : null };
 }
 function saveFloorLayout() {
   if (!floorState.plan) return;
@@ -620,7 +641,7 @@ function initializeEvents() {
   element("floor-canvas").addEventListener("pointercancel", endFurnitureDrag);
   element("furniture-label").addEventListener("input", (event) => { const item = selectedFurniture(); if (!item) return; item.label = event.target.value.trim() || FURNITURE_PRESETS.find((preset) => preset.type === item.type)?.label || "Furniture"; refreshFloor({ updateProperties: false }); });
   [["furniture-width", "widthM"], ["furniture-depth", "depthM"]].forEach(([identifier, field]) => element(identifier).addEventListener("change", (event) => { const item = selectedFurniture(); const value = Number(event.target.value); if (!item) return; if (Number.isFinite(value) && value >= .1 && value <= 20) item[field] = value; else announce("Furniture dimensions must be between 0.10 and 20 meters."); refreshFloor(); }));
-  element("furniture-rotate").addEventListener("click", () => { const item = selectedFurniture(); if (item) { item.rotation = (item.rotation + 90) % 360; refreshFloor(); } });
+  element("furniture-rotate").addEventListener("click", () => { const item = selectedFurniture(); if (item?.locked === true) return announce("Unlock this item before rotating it."); if (item) { item.rotation = (item.rotation + 90) % 360; refreshFloor(); } });
   element("furniture-delete").addEventListener("click", deleteSelectedFurniture);
   element("floor-save").addEventListener("click", saveFloorLayout);
   element("floor-load").addEventListener("click", loadSavedLayout);
