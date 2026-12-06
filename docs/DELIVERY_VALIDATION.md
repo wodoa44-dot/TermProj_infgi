@@ -98,3 +98,26 @@ unchanged. New-image neural inference still requires the optional Python service
 For the stage-by-stage goals, evidence and course rubric mapping, see
 [the development pipeline](DEVELOPMENT_PIPELINE.md). Full polygon editing,
 general undo/redo and project-state HTML export remain future work.
+
+## Topology repair and independent HAWP-only increment
+
+The latest structural increment retains 300 development, 140 regression and
+200 matched-attribution rows, plus the 100-row development failure diagnosis.
+It improves common junction F1 but misses the unchanged centerline promotion
+gate, so the established planner polygons remain active. See
+[method and measurements](TOPOLOGY_IMPROVEMENT.md) and the self-contained
+[before/after viewer](../TopologyComparison.html).
+
+The full Python suite completed with **223 passed, 1 skipped** and one existing
+Starlette/httpx warning. Real independent HAWP-only inference and real version-2
+two-model upload inference ran; missing-asset API mocks are explicitly labeled.
+All ten JavaScript geometry/navigation/restore/operation suites passed.
+Final artifacts have nine, one and one inline scripts respectively in the
+planner, topology comparison and framework; each has zero external runtime
+script/style files. Browser checks observed actual HAWP and fusion overlays,
+SVG truth, edit controls, disabled candidate application, independent sidebar
+scrolling and three manual-room layouts with a 0.60 m walking requirement.
+Missing Wall/Door geometry in that manual room stays explicitly unavailable.
+Artifact hashes and exact observations are in
+[the new validation record](structure_v2/validation.json). Historical validation
+counts above describe their own earlier increments.

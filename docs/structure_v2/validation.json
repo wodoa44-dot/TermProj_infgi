@@ -1,0 +1,129 @@
+{
+  "verifiedAtUtc": "2026-12-06T20:25:47.932955+00:00",
+  "python": {
+    "command": "python -m pytest -q --ignore=tests/test_commit_roles.py",
+    "passed": 223,
+    "skipped": 1,
+    "seconds": 62.66,
+    "warnings": [
+      "Existing Starlette/httpx deprecation warning"
+    ],
+    "newFocusedTestsPassed": 14,
+    "actualHawpOnlyAndVersion2ApiExecuted": true
+  },
+  "javascript": {
+    "passedSuites": [
+      "geometry",
+      "optimizer",
+      "layout_restore",
+      "furniture_locks",
+      "navigation_quality",
+      "arrangement_diversity",
+      "planner_metrics",
+      "furniture_access",
+      "operation_space",
+      "door_identifiers"
+    ]
+  },
+  "htmlSyntax": {
+    "RoomPlanner.html": {
+      "inlineScripts": 9,
+      "externalRuntimeFiles": 0
+    },
+    "TopologyComparison.html": {
+      "inlineScripts": 1,
+      "externalRuntimeFiles": 0
+    },
+    "Framework.html": {
+      "inlineScripts": 1,
+      "externalRuntimeFiles": 0
+    }
+  },
+  "evaluation": {
+    "developmentImages": 20,
+    "developmentRows": 300,
+    "regressionImages": 20,
+    "regressionRows": 140,
+    "diagnosisRows": 100,
+    "matchedAttributionRows": 200,
+    "regressionNeuralCachesReused": 20,
+    "scope": "Same actual frozen image/source-bound model caches; reused-test regression, not unseen. Post-main-regression attribution cannot alter selection or deployment."
+  },
+  "freshHawpOnly": {
+    "recordSha256": "9f947b0a8fd7940285e7acd64cd7bec3401624cb02775187eac807b4195e223b",
+    "image": "dist/data/floorplan/cubicasa_01.png",
+    "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+    "retainedLines": 515,
+    "scope": "Actual fresh HAWP-only model execution; no CubiCasa values used"
+  },
+  "browser": {
+    "report": "http://127.0.0.1:8080/TopologyComparison.html",
+    "app": "http://127.0.0.1:8080/RoomPlanner.html",
+    "observations": [
+      "Result tables and failed promotion gates visible.",
+      "Case 01 HAWP raw/selected comparison: 251 actual lines, same threshold, SVG truth and neural layer visible.",
+      "Case 02 before/after and added/removed-pixel layer controls update metrics and images.",
+      "App sample 01 improved ensemble shows 36 typed junctions, 69 opening endpoints, 51 lines including 14 HAWP proposals; 53 added and 267 removed Wall pixels.",
+      "HAWP-only app overlay shows 515 real generic lines and 182 raster nodes, zero opening endpoints, explicit no-Wall/Door-semantics label.",
+      "Apply and Restore buttons disabled; unpromoted data never replaces semantic obstacles.",
+      "Left settings pane scrolls while the heading and right drawing remain stationary.",
+      "Creating a measured 5x4 m room clears stale neural evidence.",
+      "Bed and desk with keep 0.6 m walkway produce three layouts in 0.15 s, two configured front-use targets, and final 0.10 m access grid. Missing Wall/Door geometry is explicitly unavailable."
+    ],
+    "consoleErrors": {
+      "report": [],
+      "appAfterPlanning": []
+    }
+  },
+  "artifacts": {
+    "RoomPlanner.html": {
+      "bytes": 3391420,
+      "sha256": "16f4891bfc52a8a4cd96690fdb087f01227b4f80744fbaa595f0c08135b37b09"
+    },
+    "TopologyComparison.html": {
+      "bytes": 9589714,
+      "sha256": "ba74b37a4a66a369fc5e169adcf96cc1e8d0ec2b203271330cf01eb217545718"
+    },
+    "Framework.html": {
+      "bytes": 17024,
+      "sha256": "0e5f05fab527f4905fcae598b84e588338cadbb3cddf22d6ee581effd48877cb"
+    },
+    "dist/data/topology_samples.json": {
+      "bytes": 2079193,
+      "sha256": "870f7f66d55f3d3f550af4f1b263454746ac433b69eb5db8e0c650ee262b9faf"
+    },
+    "dist/data/floorplans.json": {
+      "bytes": 697008,
+      "sha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0"
+    },
+    "dist/optimizer.js": {
+      "bytes": 40577,
+      "sha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c"
+    },
+    "floorplan_backend/topology_decoder.py": {
+      "bytes": 15845,
+      "sha256": "77e9d76889a669d4071f9e1963e49143ac378dd7a062008ff9eba8a644956087"
+    },
+    "floorplan_backend/evaluate_topology.py": {
+      "bytes": 13162,
+      "sha256": "dc6c4da299a98479b6dd0b15b95ee637e0b0cf7bdb4834e11cbae84adefb5edc"
+    },
+    "floorplan_backend/topology_service.py": {
+      "bytes": 6009,
+      "sha256": "b93dd1bd1d0737c6173cc11e6ee91c06ebf2123ae8dd35b4b319c3650d928170"
+    },
+    "floorplan_backend/hawp_only.py": {
+      "bytes": 2661,
+      "sha256": "b182d76d42110541bdff064b02a0b921a49a6b8da34dae18bf3c34c4712f7f3f"
+    },
+    "docs/structure_v2/decision.json": {
+      "bytes": 5817,
+      "sha256": "707068a0f99953ca8bc3277131931912ed39f2dde6011f8cf10bac1ec123d680"
+    },
+    "docs/structure_v2/edit_ablation.json": {
+      "bytes": 674503,
+      "sha256": "6248a4114a48cdd0856eff94e300ace39cfc052ff76533a84e7dd9074bd473d5"
+    }
+  },
+  "scope": "No public Python inference host, unseen accuracy, universal topology preservation, or native semantic-wall prediction by HAWP alone is claimed. Public delivery is recorded separately."
+}

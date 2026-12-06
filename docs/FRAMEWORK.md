@@ -4,7 +4,7 @@ Open [Framework.html](https://wodoa44-dot.github.io/TermProj_infgi/Framework.htm
 for the self-contained expandable diagram. The source map below distinguishes
 the pretrained neural model, user-reviewed assumptions and explicit search.
 
-The optional [line-structure framework and actual ensemble comparison](https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html)
+The optional [line-structure framework, failure diagnosis and HAWP-only comparison](https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html)
 adds a second actual pretrained HAWPv3 branch and activates the existing
 CubiCasa Wall-junction/opening-endpoint outputs. Its candidate Wall masks did
 not pass the recorded gates. The app exposes their evidence for inspection
@@ -14,11 +14,12 @@ while retaining established geometry; room-function recommendation is deferred.
 flowchart TD
   A[Floorplan RGB image] --> B[CubiCasa5K official source and pretrained checkpoint]
   B --> C[44 channels: junction, room and icon outputs]
-  A --> H[Optional pretrained HAWPv3 line model]
+  A --> HAWP[Optional pretrained HAWPv3 line model]
   C --> PTS[13 Wall junction and 4 opening endpoint maps]
-  PTS --> FUS[Typed anchors and semantic line agreement]
-  H --> FUS
-  FUS --> VEC[Wall vectors and opening protection]
+  PTS --> FUS[Typed points, retained contours and line-direction agreement]
+  HAWP --> FUS
+  HAWP --> CONTROL[Independent generic-line control without CubiCasa]
+  FUS --> VEC[Retained contour widths, protected junctions and bounded local repairs]
   VEC --> GATE[Independent SVG release gates]
   C --> D[Semantic masks and cleaned polygons]
   P[Embedded real sample predictions] --> D
@@ -38,7 +39,8 @@ flowchart TD
 | Stage | Actual source | Input and output |
 | --- | --- | --- |
 | Source and pretrained weights | `floorplan_backend/README.md`, `scripts/prepare_inference.py` | Pinned upstream CubiCasa5K source and official checkpoint, license, download URL and SHA256. |
-| Neural inference | `floorplan_backend/inference.py`, `floorplan_backend/recognition_service.py` | Normalized RGB `[1,3,H,W]` to 21 junction, 12 room and 11 icon channels. Junction channels remain unused by the exporter. The accepted recognition profile reuses the same CNN with fixed decoding. |
+| Neural inference | `floorplan_backend/inference.py`, `floorplan_backend/recognition_service.py` | Normalized RGB `[1,3,H,W]` to 21 junction, 12 room and 11 icon channels. The baseline semantic exporter leaves geometric heatmaps unused; the optional structural branch captures 13 Wall and four opening maps. The accepted recognition profile reuses the same CNN with fixed decoding. |
+| Optional structure and independent control | `floorplan_backend/topology_decoder.py`, `floorplan_backend/hawp_only.py`, `floorplan_backend/topology_service.py` | Retained semantic contours, original HAWP endpoints and bounded local edits. HAWP-only reads no CubiCasa values and remains a generic-line control. Source-bound release gates keep rejected geometry inspection-only. |
 | Vector geometry | `floorplan_backend/geometry_cleanup.py` | Semantic contours and holes in original-image pixels. No physical scale or hinge prediction. |
 | Embedded sample path | `dist/data/floorplans.json`, `scripts/build_standalone.py` | Three actual precomputed model predictions and their images embedded in HTML. New-image CNN inference uses the optional Python service. |
 | Review and editing | `dist/app.js`, `dist/planner-ui.js`, `dist/operation-ui.js` | Known-length calibration, corrected geometry, Door hinge/tip/sweep and furniture-front dimensions. Stable UI Door IDs do not change source polygons. |

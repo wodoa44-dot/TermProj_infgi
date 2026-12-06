@@ -6,6 +6,7 @@ measured furniture editing and constrained automatic arrangement.
 ## Open without installation
 
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
+- [Inspect ensemble loss diagnosis, topology repair and HAWP alone](https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html).
 - [Inspect line/junction architectures and the actual pretrained ensemble](https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html).
 - [Inspect the floorplan-aware operation-space comparison](https://wodoa44-dot.github.io/TermProj_infgi/OperationSpaceComparison.html).
 - [Follow the complete model-to-application framework](https://wodoa44-dot.github.io/TermProj_infgi/Framework.html).
@@ -64,7 +65,14 @@ arrangement scores and application buttons until arrangements are generated agai
 
 ## Actual model and evidence
 
-### Current structural-recognition experiment: implemented, not promoted
+The latest [controlled structural study](docs/TOPOLOGY_IMPROVEMENT.md) isolates
+the old constant-width reconstruction loss, adds an independent HAWP-only
+runner, and compares local contour/topology repair on the same fixed images.
+Junction F1 improves, but centerline F1 still misses the original release gate;
+established planner walls remain active. Select an evidence branch in the app
+to inspect actual outputs without applying rejected geometry.
+
+### Previous structural-recognition experiment: preserved, not promoted
 
 The current focus is recognizing the drawing's lines, junctions and openings.
 Room-function furniture recommendation is deferred. The existing CubiCasa
@@ -75,7 +83,7 @@ embeds all 20 regression examples, two real model architectures, observed
 tensor shapes, original-image overlays, SVG truth and every release gate.
 
 Twenty development images selected parameters before a separate twenty-image
-reused-test regression. The new candidates reduced measured accuracy:
+reused-test regression. Those first candidates reduced measured accuracy:
 
 | Reused-test result | Established semantic decoder | Junction fusion | HAWP ensemble |
 | --- | ---: | ---: | ---: |
@@ -95,7 +103,9 @@ The HAWP source is vendored with its MIT license and strict full-checkpoint
 loading. Its official 47,315,279-byte checkpoint was verified and actually run
 on CPU. The source, weights, domains, limits and exact reproduction are in
 [STRUCTURE_RECOGNITION.md](docs/STRUCTURE_RECOGNITION.md). No new training,
-backbone invention, unseen-benchmark result or positive accuracy gain is claimed.
+backbone invention, unseen-benchmark result or positive accuracy gain was claimed
+for that first experiment. The latest partial improvement and HAWP-only control
+are reported separately in [TOPOLOGY_IMPROVEMENT.md](docs/TOPOLOGY_IMPROVEMENT.md).
 
 ### Established CubiCasa model analysis
 
