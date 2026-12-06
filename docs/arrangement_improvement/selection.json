@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "partition": "development",
+  "frozenAtUtc": "2026-12-06T10:34:54.783993+00:00",
+  "selectedCandidateSha256": "dba8d5c57f77fa1f9fe8e4732098a9e5e0b5afc91140f5dcdb1684d0dbd1c1fd",
+  "baselineSourceSha256": "30a0fb4a5c94a1145167b2aa3c1d52fc1fa35156078b0edef2662a0088742c38",
+  "protocolSha256": "6bef4872aef1cbfb554839df0bd55b4e0a787f7d48d7b11c582d51aa1594af6a",
+  "casesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741",
+  "developmentComparisonSha256": "124e0000287bc8ccd731bcb84a9c2d06a1e27f5fd583b1daff032d92944677e8",
+  "developmentSummarySha256": "af5923d1c1399fe0075b08ceb0b9bcde3c16496beb3139e5cbed711227621476",
+  "developmentApplicationDecisionSha256": "b574ae987f554f918aa27af9006f9121db07f781c18717c40def0019573e880b",
+  "decisionPolicySha256": "0f973f100a96931753b912ee9e90c31752bef0e784de4c0c3aecc1afd452719d",
+  "sourceSha256": {
+    "scripts/compare_arrangements.cjs": "5174d6c920b8eb23a250a037b6572385f9584c19a6e23b47e573201a332caa6c",
+    "scripts/arrangement_oracle.py": "92f411ffa2cb4d755643e194dcc4d7df6f322ff76344e91127b203293b2c5920",
+    "scripts/prepare_arrangement_cases.py": "dcb255b1696dd1cf0e41e7c58212cb5caddbcbcddcc05936d17cb39506e81948"
+  },
+  "options": {
+    "restarts": 24,
+    "maxCandidateTrials": 20,
+    "qualityCandidates": 4,
+    "seeds": [
+      2039,
+      2040,
+      2041
+    ]
+  },
+  "eligibleUnderOriginalBenchmark": false,
+  "eligibleUnderAdaptiveApplicationPolicy": true,
+  "rationale": "Select unchanged cached-clearance candidate using common development measurements under the separately frozen application policy. Original2%detour gate failed and remains visible; door access/default usability improved while matched detours did not increase. No held-out outputs consulted."
+}

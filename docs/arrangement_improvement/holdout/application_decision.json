@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "partition": "holdout",
+  "generatedAtUtc": "2026-12-06T10:38:28.191398+00:00",
+  "policySha256": "0f973f100a96931753b912ee9e90c31752bef0e784de4c0c3aecc1afd452719d",
+  "summarySha256": "84d3a5d5c4891f6fdb90f2a41cca8068b9777a82269e5d924b4f7020552b30dd",
+  "comparisonSha256": "201cd141ac15d925bc075a275303c41f9a252112d9393117adddd08cdea402c7",
+  "decisionScriptSha256": "9a577dea998b27f23bf5acc982f682f523750c21b36d4949fa0729fac3640b7a",
+  "originalBenchmarkGate": {
+    "eligible": true,
+    "conditions": {
+      "allReturnedGeometryAndDisplayedRoutesValid": true,
+      "noCaseSeedFeasiblePlacedRegression": true,
+      "aggregateCompletionNonLower": true,
+      "aggregateDistinctFeasibleAlternativeCoverageNonLower": true,
+      "aggregateDoorAndServiceTaskReachabilityNonLower": true,
+      "meanMinimumDoorApproachCoverageNonLower": true,
+      "matchedDoorPairMeanDetourRelativeImprovementAtLeast": true,
+      "perOptimizerCallRuntimeLimitMs": true
+    }
+  },
+  "eligible": true,
+  "conditions": {
+    "allReturnedGeometryAndDisplayedRoutesValid": true,
+    "noCaseSeedFeasiblePlacedRegression": true,
+    "aggregateCompletionNonLower": true,
+    "aggregateDistinctFeasibleAlternativeCoverageNonLower": true,
+    "aggregateDoorAndServiceTaskReachabilityNonLower": true,
+    "meanMinimumDoorApproachCoverageNonLower": true,
+    "perOptimizerCallRuntimeLimitMs": true,
+    "matchedDoorDetourNonIncreasing": true,
+    "doorApproachCoverageGain": true,
+    "defaultFeasibleCompletionNonLower": true,
+    "noFixedDoorPairsLost": true
+  },
+  "observedDoorApproachCoverageGain": 0.26922398589065255,
+  "scope": "Adaptive application-usefulness policy frozen after development and before held-out outputs. Original benchmark failure remains explicit; this is not a claim that its 2% criterion passed."
+}

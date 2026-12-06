@@ -22,6 +22,8 @@ scripts/compare_arrangements.cjs text eol=lf
 scripts/arrangement_oracle.py text eol=lf
 scripts/prepare_arrangement_cases.py text eol=lf
 scripts/build_arrangement_comparison.py text eol=lf
+scripts/summarize_arrangements.py text eol=lf
+scripts/decide_arrangement.py text eol=lf
 docs/standalone_build.json text eol=lf
 dist/data/floorplans*.json text eol=lf
 # This snapshot binds the original working-copy bytes, including CRLF.

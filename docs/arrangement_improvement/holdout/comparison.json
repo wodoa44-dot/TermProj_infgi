@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "partition": "holdout",
+  "startedAtUtc": "2026-12-06T10:34:54.929Z",
+  "finishedAtUtc": "2026-12-06T10:37:27.054Z",
+  "protocolSha256": "6bef4872aef1cbfb554839df0bd55b4e0a787f7d48d7b11c582d51aa1594af6a",
+  "casesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741",
+  "baselineSourceSha256": "30a0fb4a5c94a1145167b2aa3c1d52fc1fa35156078b0edef2662a0088742c38",
+  "candidateSourceSha256": "dba8d5c57f77fa1f9fe8e4732098a9e5e0b5afc91140f5dcdb1684d0dbd1c1fd",
+  "clippingRuntimeSha256": "7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688",
+  "protocolPath": "docs/arrangement_improvement/protocol.json",
+  "casesPath": "docs/arrangement_improvement/cases.json",
+  "sourceSha256": {
+    "scripts/compare_arrangements.cjs": "5174d6c920b8eb23a250a037b6572385f9584c19a6e23b47e573201a332caa6c",
+    "scripts/arrangement_oracle.py": "92f411ffa2cb4d755643e194dcc4d7df6f322ff76344e91127b203293b2c5920",
+    "scripts/prepare_arrangement_cases.py": "dcb255b1696dd1cf0e41e7c58212cb5caddbcbcddcc05936d17cb39506e81948"
+  },
+  "sourceHashFormat": "Optimizer/protocol/cases are exact file bytes; bound scripts use canonical LF",
+  "sourcePlanManifestSha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0",
+  "options": {
+    "restarts": 24,
+    "maxCandidateTrials": 20,
+    "qualityCandidates": 4,
+    "seeds": [
+      2039,
+      2040,
+      2041
+    ]
+  },
+  "caseCount": 10,
+  "runCountPerMethod": 30,
+  "selection": {
+    "selectionSha256": "bce83424d529d4bc9470e526daeb96f3d8a2e4e2121e7e71761f3543d2d391f6",
+    "selectionPath": "docs/arrangement_improvement/selection.json",
+    "developmentComparisonSha256": "124e0000287bc8ccd731bcb84a9c2d06a1e27f5fd583b1daff032d92944677e8",
+    "developmentComparisonPath": "docs/arrangement_improvement/development_v2/comparison.json"
+  },
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "timeout": {
+    "workerWallMs": 15000,
+    "scope": "Per call including startup/transfer; a timeout is a bounded-run outcome, not proof of infeasibility"
+  },
+  "timing": {
+    "scope": "Original source optimize call only, after module load and input clone; worker startup, message transfer and separate instrumented CommonJS counter calls excluded",
+    "armOrder": "Sequential, alternating baseline/candidate per case×seed; no parallel optimization calls",
+    "warmup": "None; one fresh worker per call for both arms"
+  },
+  "workCounterSemantics": {
+    "gridBuilds": "makeGrid entries",
+    "candidateProbes": "sampled pose feasibility probes",
+    "viableCandidates": "geometry-valid sampled poses",
+    "candidateTrials": "candidate navigation trials",
+    "validateCalls": "validate entries",
+    "navigationCalls": "navigate entries including cache hits",
+    "cacheHits": "navigation cache returns; candidate native navigationCacheHits is normalized",
+    "bfsExpansions": "queue pops in connected components and multi-source/shortest route BFS"
+  },
+  "workScope": "Baseline counters are exact anchor-patched lexical counters in a separate isolated in-memory instrumented CommonJS call; candidate counters are native result.work. Null means unavailable. Baseline instrumentation preserves branches, candidate lists, random calls and loop bounds.",
+  "instrumentation": {
+    "available": true,
+    "compilation": "Native in-memory CommonJS function with lexical counters",
+    "error": null,
+    "patches": [
+      "counter storage",
+      "validateCalls",
+      "gridBuilds",
+      "navigationCalls",
+      "cache hits",
+      "component queue pops",
+      "shortest-path queue pops",
+      "candidate probes",
+      "viable candidates",
+      "candidate trials",
+      "counter export"
+    ],
+    "instrumentedSourceSha256": "b5d6767d1ea244331868d1fd1972ba76d7e00ca319ac9b22e345b3d1b667c126"
+  },
+  "baselineInstrumentationEquivalence": {
+    "partition": "development",
+    "checked": 0,
+    "allPassed": null,
+    "runs": []
+  },
+  "limits": [
+    "No neural inference is run by this script; actual plans are already calculated polygons.",
+    "Actual floorplan scale is an explicit benchmark assumption, not ground truth.",
+    "Equal restart/trial ceilings do not imply equal work; candidate selects among several feasible trials while baseline stops at its first feasible trial.",
+    "Scores differ across versions and are not compared as common quality measurements; use the separate fixed-reference GEOS oracle."
+  ],
+  "methodResults": {
+    "baseline": {
+      "path": "docs/arrangement_improvement/holdout/baseline.json",
+      "sha256": "871274e68bcae04c9ab9544114333f4bbdf5208df9ecaa04680c9aa2bb333db2",
+      "runs": 30,
+      "timeouts": 0,
+      "errors": 0
+    },
+    "candidate": {
+      "path": "docs/arrangement_improvement/holdout/candidate.json",
+      "sha256": "458d28c6d5673d49ffd3cbb26b11cc6ad6bf315b3499aebc1c424c0dde503cfa",
+      "runs": 30,
+      "timeouts": 0,
+      "errors": 0
+    }
+  },
+  "journalSha256": "0e25178818daf316eb0d8a385cb75270af1c85a4e2ae707617a6234595d5c0a8"
+}

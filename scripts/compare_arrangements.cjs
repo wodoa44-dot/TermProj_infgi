@@ -1,10 +1,10 @@
 "use strict";
 /* Paired placement benchmark. No model inference, downloads or UI changes.
  * Timed calls execute the original module. Baseline work counters execute in
- * a separate VM call, outside the measured runtime, and must match on dev.
+ * a separate instrumented CommonJS call, outside timing, and must match on dev.
  */
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
-const vm=require("node:vm"),{createRequire}=require("node:module");
+const {createRequire}=require("node:module");
 const {Worker,isMainThread,parentPort,workerData}=require("node:worker_threads");
 const {performance}=require("node:perf_hooks");
 const ROOT=path.resolve(__dirname,".."),DIRECTORY=path.join(ROOT,"docs/arrangement_improvement");
@@ -44,7 +44,7 @@ function instrumentBaseline(original) {
     if(count!==1)throw Error(`Baseline instrumentation anchor ${label} occurs ${count} times; counters unavailable`);
     source=source.replace(from,to);patches.push(label);
   }
-  replace("counter storage","  const EPS = 1e-7;","  const EPS = 1e-7;\n  const __benchmarkWork="+JSON.stringify(Object.fromEntries(WORK_KEYS.map(k=>[k,0])))+";");
+  replace("counter storage","  const EPS = 1e-7;","  const EPS = 1e-7;\n  const __benchmarkWork=__work;");
   for(const [name,signature] of [
     ["validateCalls","  function validate(plan,items,ppm,options={}) {"],
     ["gridBuilds","  function makeGrid(plan,ppm,walkwayM) {"],
@@ -74,9 +74,13 @@ function runWorker() {
   if(instrumented) {
     instrumentation=instrumentBaseline(fs.readFileSync(filename,"utf8"));
     const module={exports:{}};
-    new vm.Script(instrumentation.source,{filename:filename+"#counter-only-vm"}).runInNewContext({
-      module,exports:module.exports,require:createRequire(filename),console,
-    });
+    const counters=Object.fromEntries(WORK_KEYS.map(key=>[key,0]));
+    // Trusted, checksum-pinned repository source is compiled with native Node
+    // globals. A contextified VM made global hot-loop operations much slower.
+    // Counters remain lexical closure variables, never global proxy accesses.
+    const compile=new Function("require","module","exports","__work","__filename","__dirname",
+      instrumentation.source+"\n//# sourceURL="+filename.replace(/\\/g,"/")+"#counter-only-commonjs");
+    compile.call(module.exports,createRequire(filename),module,module.exports,counters,filename,path.dirname(filename));
     engine=module.exports;
   } else engine=createRequire(__filename)(filename);
   // Module loading, worker startup, cloning and message transfer are excluded.
@@ -85,7 +89,7 @@ function runWorker() {
   const runtimeMs=performance.now()-started;
   const rawWork=instrumented?clone(engine.__benchmarkWork):clone(result.work??null);
   parentPort.postMessage({ok:true,result,runtimeMs,work:normalizeWork(rawWork),rawWork,
-    instrumentation:instrumentation?{patches:instrumentation.patches,instrumentedSourceSha256:instrumentation.instrumentedSourceSha256}:null});
+    instrumentation:instrumentation?{compilation:"Native in-memory CommonJS function with lexical counters",patches:instrumentation.patches,instrumentedSourceSha256:instrumentation.instrumentedSourceSha256}:null});
 }
 
 function callWorker(filename,expectedSha,input,instrumented=false) {
@@ -219,7 +223,7 @@ async function main(argv=process.argv.slice(2)) {
         instrumentation:measured.instrumentation??null,
         resultSha256:measured.ok?sha(stable(measured.result)):null,
         outputEquivalentOnDevelopment:verified,
-        scope:"Separate VM optimization; excluded from reported method runtime. Holdout equivalence was not used for selection."};
+        scope:"Separate isolated in-memory instrumented CommonJS call; excluded from method runtime. Holdout equivalence was not used for selection."};
       if(measured.ok&&(args.partition!=="development"||identical)) {
         baseline.work=measured.work;baseline.rawWork=measured.rawWork;
       }
@@ -244,10 +248,10 @@ async function main(argv=process.argv.slice(2)) {
     caseCount:records.length,runCountPerMethod:records.length*SEEDS.length,selection:selectionBinding,
     environment:{node:process.version,platform:process.platform,arch:process.arch},
     timeout:{workerWallMs:TIMEOUT_MS,scope:"Per call including startup/transfer; a timeout is a bounded-run outcome, not proof of infeasibility"},
-    timing:{scope:"Original source optimize call only, after module load and input clone; worker startup, message transfer and separate baseline VM counter calls excluded",armOrder:"Sequential, alternating baseline/candidate per case×seed; no parallel optimization calls",warmup:"None; one fresh worker per call for both arms"},
+    timing:{scope:"Original source optimize call only, after module load and input clone; worker startup, message transfer and separate instrumented CommonJS counter calls excluded",armOrder:"Sequential, alternating baseline/candidate per case×seed; no parallel optimization calls",warmup:"None; one fresh worker per call for both arms"},
     workCounterSemantics:{gridBuilds:"makeGrid entries",candidateProbes:"sampled pose feasibility probes",viableCandidates:"geometry-valid sampled poses",candidateTrials:"candidate navigation trials",validateCalls:"validate entries",navigationCalls:"navigate entries including cache hits",cacheHits:"navigation cache returns; candidate native navigationCacheHits is normalized",bfsExpansions:"queue pops in connected components and multi-source/shortest route BFS"},
-    workScope:"Baseline counters are exact anchor-patched in-memory VM counters from a separate call; candidate counters are native result.work. Null means unavailable. Baseline instrumentation preserves branches, candidate lists, random calls and loop bounds.",
-    instrumentation:{available:!!instrumentation,error:instrumentationError,patches:instrumentation?.patches??[],instrumentedSourceSha256:instrumentation?.instrumentedSourceSha256??null},
+    workScope:"Baseline counters are exact anchor-patched lexical counters in a separate isolated in-memory instrumented CommonJS call; candidate counters are native result.work. Null means unavailable. Baseline instrumentation preserves branches, candidate lists, random calls and loop bounds.",
+    instrumentation:{available:!!instrumentation,compilation:"Native in-memory CommonJS function with lexical counters",error:instrumentationError,patches:instrumentation?.patches??[],instrumentedSourceSha256:instrumentation?.instrumentedSourceSha256??null},
     baselineInstrumentationEquivalence:{partition:"development",checked:equivalence.length,allPassed:args.partition==="development"?equivalence.length===records.length*SEEDS.length&&equivalence.every(run=>run.passed):null,runs:equivalence},
     limits:["No neural inference is run by this script; actual plans are already calculated polygons.","Actual floorplan scale is an explicit benchmark assumption, not ground truth.","Equal restart/trial ceilings do not imply equal work; candidate selects among several feasible trials while baseline stops at its first feasible trial.","Scores differ across versions and are not compared as common quality measurements; use the separate fixed-reference GEOS oracle."]};
   for(const method of ["baseline","candidate"])fs.writeFileSync(path.join(outputDir,method+".json"),jsonBytes({...common,method,runs:reports[method]}),{flag:"wx"});
@@ -260,4 +264,4 @@ async function main(argv=process.argv.slice(2)) {
 if(!isMainThread) {
   try{runWorker();}catch(error){parentPort.postMessage({ok:false,timedOut:false,runtimeMs:null,result:null,error:String(error.stack||error)});}
 } else if(require.main===module)main().catch(error=>{console.error(error.stack||error);process.exitCode=1;});
-module.exports={instrumentBaseline,normalizeWork,parseArguments,stable,validateSelection,makeInput};
+module.exports={instrumentBaseline,normalizeWork,parseArguments,stable,validateSelection,makeInput,callWorker};

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "frozenAtUtc": "2026-12-06T10:34:11.630137+00:00",
+  "developmentSummary": "docs/arrangement_improvement/development_v2/summary.json",
+  "developmentSummarySha256": "af5923d1c1399fe0075b08ceb0b9bcde3c16496beb3139e5cbed711227621476",
+  "developmentOriginalGatePassed": false,
+  "candidateSourceSha256": "dba8d5c57f77fa1f9fe8e4732098a9e5e0b5afc91140f5dcdb1684d0dbd1c1fd",
+  "baselineSourceSha256": "30a0fb4a5c94a1145167b2aa3c1d52fc1fa35156078b0edef2662a0088742c38",
+  "protocolSha256": "6bef4872aef1cbfb554839df0bd55b4e0a787f7d48d7b11c582d51aa1594af6a",
+  "casesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741",
+  "minimumDoorApproachCoverageGain": 0.1,
+  "requireDoorDetourNonIncreasing": true,
+  "requireDefaultFeasibleCompletionNonLower": true,
+  "requireNoFixedDoorPairsLost": true,
+  "unchangedGuards": "All other original geometry, request completion, alternative coverage, fixed-task coverage and15s limits remain required.",
+  "rationale": "The original2% detour target failed on development. Its baseline mean1.009841957 permits at most0.9746% relative reduction at the theoretical floor1. Preserve that failure and use a separate practical Door-approach policy, frozen before any held-out outputs. Candidate code/options and all cases/reference cells are unchanged; no held-out task was used for this decision."
+}

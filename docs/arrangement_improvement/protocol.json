@@ -56,7 +56,7 @@
     "gridBuilds": "Internal navigation grid construction calls"
   },
   "timingPolicy": "Unmodified optimize call in an isolated worker, after module load. Old/new order alternates. Independent oracle and instrumentation excluded from reported search latency.",
-  "instrumentationPolicy": "Exact baseline file remains unchanged; counter-only VM derivation recorded separately and poses checked against unmodified output once per development case. Candidate exposes result.work; equal restarts do not imply equal work.",
+  "instrumentationPolicy": "Exact baseline file remains unchanged; a separate counter-only native in-memory CommonJS derivation is checked against complete original development outputs for every case-seed. Counter calls are excluded from timing. Candidate exposes native work counts; equal restart ceilings do not mean equal work.",
   "limitations": [
     "Synthetic fixtures are clearly labeled; actual model plans are already known and use assumed10m image widths, not surveyed measurements.",
     "Held-out means newly fixed request/geometry tasks not used for development output tuning, not unseen real-world floorplans.",
@@ -66,7 +66,8 @@
   "sourceSha256": {
     "scripts/prepare_arrangement_cases.py": "dcb255b1696dd1cf0e41e7c58212cb5caddbcbcddcc05936d17cb39506e81948",
     "scripts/arrangement_oracle.py": "92f411ffa2cb4d755643e194dcc4d7df6f322ff76344e91127b203293b2c5920",
-    "dist/vendor/polygon-clipping.umd.min.js": "7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688"
+    "dist/vendor/polygon-clipping.umd.min.js": "7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688",
+    "scripts/compare_arrangements.cjs": "5174d6c920b8eb23a250a037b6572385f9584c19a6e23b47e573201a332caa6c"
   },
   "sourceHashFormat": "Source files canonical LF; artifact bindings exact bytes",
   "preOutputRevision": {
@@ -75,5 +76,11 @@
     "optimizerBenchmarkOutputsSeen": false,
     "reason": "Clarify physical completion/adjacent-room side scope; reject nonexistent assigned rooms; adapt runner CLI/hashes before any benchmark outputs. Case geometries and reference cells unchanged.",
     "unchangedCasesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741"
+  },
+  "developmentMeasurementRevision": {
+    "revisedAtUtc": "2026-12-06T10:26:51.939977+00:00",
+    "previousProtocolSha256": "7e1dd46cf1dd1c205304e1b2c164f72d4a96ebcfff0f22c58151f2f393195e59",
+    "reason": "Initial partial development attempt was stopped because separate contextified VM counter calls hit15s caps and one candidate call timed out. Counter calls now use checksum-pinned native in-memory CommonJS compilation; pure full-square room-containment results are cached. Same fixed cases, reference cells, seeds, numeric budgets and promotion criteria; holdout outputs remain untouched.",
+    "initialAttempt": "docs/arrangement_improvement/development/aborted.json"
   }
 }

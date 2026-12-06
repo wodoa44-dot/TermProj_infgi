@@ -1,0 +1,22 @@
+{
+  "scope": "Development-only cache equivalence; complete optimizer results including poses, scores and work matched the same original seeds. No new accuracy or speed measurement is claimed.",
+  "originalJournalSha256": "21794c662951bd15b3c60fa6fe0c3823e52d7d5e0a50fb07d2c5eb7303fda7ab",
+  "cachedCandidateReportSha256": "c3b99a746ca5e2b06c54fb18eb47c6c708b5c4a3b02408aa3f98193a7b4be987",
+  "checks": [
+    {
+      "caseId": "actual-01",
+      "seed": 2039,
+      "completeResultEqual": true
+    },
+    {
+      "caseId": "actual-01",
+      "seed": 2040,
+      "completeResultEqual": true
+    },
+    {
+      "caseId": "actual-01",
+      "seed": 2041,
+      "completeResultEqual": true
+    }
+  ]
+}

@@ -11,7 +11,7 @@
           "placed": 3,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 4,
+          "routes_examined": 3,
           "continuous_clearance_route_violations": []
         },
         {
@@ -19,7 +19,7 @@
           "placed": 3,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 4,
+          "routes_examined": 3,
           "continuous_clearance_route_violations": []
         },
         {
@@ -27,7 +27,7 @@
           "placed": 3,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 4,
+          "routes_examined": 3,
           "continuous_clearance_route_violations": []
         }
       ]
@@ -42,7 +42,7 @@
           "placed": 3,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 4,
+          "routes_examined": 3,
           "continuous_clearance_route_violations": []
         },
         {
@@ -50,7 +50,7 @@
           "placed": 3,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 4,
+          "routes_examined": 3,
           "continuous_clearance_route_violations": []
         },
         {
@@ -58,7 +58,7 @@
           "placed": 3,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 4,
+          "routes_examined": 3,
           "continuous_clearance_route_violations": []
         }
       ]
@@ -73,7 +73,7 @@
           "placed": 4,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 5,
+          "routes_examined": 4,
           "continuous_clearance_route_violations": []
         },
         {
@@ -81,7 +81,7 @@
           "placed": 4,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 5,
+          "routes_examined": 4,
           "continuous_clearance_route_violations": []
         },
         {
@@ -89,7 +89,7 @@
           "placed": 4,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 5,
+          "routes_examined": 4,
           "continuous_clearance_route_violations": []
         }
       ]
@@ -104,7 +104,7 @@
           "placed": 2,
           "hard_constraint_errors": [],
           "hard_constraints_valid": true,
-          "routes_examined": 3,
+          "routes_examined": 2,
           "continuous_clearance_route_violations": []
         }
       ]
