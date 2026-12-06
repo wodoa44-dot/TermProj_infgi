@@ -154,14 +154,15 @@
     if(grid.terminals)return grid.terminals;
     const baseline=grid.baseline||(grid.baseline=components(grid,grid.free)),seenDoors=new Set(),seenRooms=new Set();
     const heat=new Float64Array(grid.free.length),groups=[];
+    grid.roomInterior=new Uint8Array(grid.free.length);
     baseline.groups.forEach((cells,groupId)=>{
       if(cells.length<3)return;
       const rooms=[...new Set(cells.map(id=>grid.roomAt[id]).filter(id=>id>=0))].map(index=>({kind:"room",targetId:plan.rooms[index].id,label:plan.rooms[index].name||plan.rooms[index].id,cells:cells.filter(id=>grid.roomAt[id]===index&&contained(grid.squares[id].shape,plan.rooms[index]))})).filter(target=>target.cells.length);
-      rooms.forEach(target=>seenRooms.add(target.targetId));
+      rooms.forEach(target=>{seenRooms.add(target.targetId);for(const id of target.cells)grid.roomInterior[id]=1;});
       const ports=[];
       (plan.doors||[]).forEach((door,index)=>{
         const axis=doorAxis(door),sides=new Map();
-        for(const id of cells)if(grid.roomAt[id]>=0&&contained(grid.squares[id].shape,plan.rooms[grid.roomAt[id]])&&distanceToShape(grid.points[id],poly(door))<=grid.radius+grid.step*1.5) {
+        for(const id of cells)if(grid.roomAt[id]>=0&&grid.roomInterior[id]&&distanceToShape(grid.points[id],poly(door))<=grid.radius+grid.step*1.5) {
           const p=grid.points[id],side=(p[0]-axis.center[0])*axis.normal[0]+(p[1]-axis.center[1])*axis.normal[1]>=0?1:-1,key=grid.roomAt[id]+":"+side;
           if(!sides.has(key))sides.set(key,[]);sides.get(key).push(id);
         }
@@ -201,7 +202,7 @@
     const current=components(grid,free,links),assigned=new Map(terminals.groups.map(group=>[group.groupId,[]]));
     items.forEach((item,index)=>{
       const roomIndex=(plan.rooms||[]).findIndex(room=>room.id===item.roomId),shape=furniture[index].shape;
-      const choices=terminals.groups.map(group=>({group,cells:group.cells.filter(id=>(roomIndex<0||grid.roomAt[id]===roomIndex&&contained(grid.squares[id].shape,plan.rooms[roomIndex]))&&distanceToShape(grid.points[id],shape)<=grid.radius+grid.step*1.5)})).filter(choice=>choice.cells.length).sort((a,b)=>b.cells.length-a.cells.length||a.group.groupId-b.group.groupId);
+      const choices=terminals.groups.map(group=>({group,cells:group.cells.filter(id=>(roomIndex<0||grid.roomAt[id]===roomIndex&&grid.roomInterior[id])&&distanceToShape(grid.points[id],shape)<=grid.radius+grid.step*1.5)})).filter(choice=>choice.cells.length).sort((a,b)=>b.cells.length-a.cells.length||a.group.groupId-b.group.groupId);
       if(!choices.length){errors.push(`${item.id}: no baseline walking region can reach this furniture footprint.`);return;}
       const choice=choices[0];assigned.get(choice.group.groupId).push({kind:"furniture",targetId:item.id,label:item.label||item.id,cells:choice.cells});
     });
