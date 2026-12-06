@@ -59,7 +59,7 @@ def main():
     for filename in ["index.html","Fieldwork.html"]:(ROOT/filename).write_text(launcher,encoding="utf-8",newline="\n")
     (ROOT/".nojekyll").touch()
     evidence={"file":"RoomPlanner.html","bytes":output.stat().st_size,"sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"embedded_photos_and_masks":len(images),"inline_scripts":len(scripts),"external_scripts":False,"manual_runtime_downloads":False,"notes":"CubiCasa sample predictions are precomputed. New-image inference uses the optional Python service; furniture optimization runs in the browser."}
-    (ROOT/"docs/standalone_build.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf-8")
+    (ROOT/"docs/standalone_build.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf-8",newline="\n")
     print(json.dumps(evidence,indent=2))
 
 if __name__=="__main__":main()

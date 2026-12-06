@@ -1,0 +1,31 @@
+{
+  "method": "rotation_wall_consensus_and_door_score_adjustment",
+  "profile": {
+    "max_side": 768,
+    "wall_alpha": 1.0,
+    "door_bias": 0.5
+  },
+  "promoted_at_utc": "2026-12-06T08:59:49.507549+00:00",
+  "selectionSha256": "1d62a6cb81b2e60538c5b7c76514dd277205b45cd4f23be3aff4de28bfdd7725",
+  "pairedReportSha256": "c5129b7bb7d65dbefe980f15060f22a4cc5c5ab8ede9be5ab77e9abf0ad03269",
+  "sourceSha256": {
+    "floorplan_backend/rotation_evaluation.py": "2698416d817b87f67af0bd0b66c1c79ff14da77a87a07d481833e8e670f6b19a",
+    "floorplan_backend/prepare_rotation.py": "7370574037757c0a1e232a400e3a9e4bee1b3bea676ebb68f51ef9dd0a834ab2",
+    "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+    "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+    "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+    "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/house.py": "df448596b5ef80892eeb771139c258e8845804c1ed182625176f11f4f58252d1",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/svg_utils.py": "936e4c0e3744bd051bf0d953a94828171a5d8d71387d3d54720e7b10555c7e03",
+    "floorplan_backend/conservative_evaluation.py": "f74ae3a1c7654d6c068aaac776dfb252e61e1e88700b59b8d7c55d57d96e6e6e",
+    "floorplan_backend/prepare_conservative.py": "af1a03c0c3b437e7b85911cfddbcd949981d00c7b4ccc30a31ef87f5d7e39018",
+    "floorplan_backend/acquire_recognition_mirror.py": "e595e6c6b0ba5448f08c8424c4fbc767c668327cdd58b4dfce28488e0993ea22",
+    "floorplan_backend/prepare_evaluation.py": "0eb56240ee1af06f8b3e385894a11db05c8ac5925f297ef7bccaaa76a0881114"
+  },
+  "checkpointSha256": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2",
+  "protocolSha256": "ef4fdb699c5a29310e36dcd084d6c6925cce10f4697fd3628e0e564a1906fffc",
+  "manifestSha256": "6d89c5ae3bb7233dfe802d7c50d02fd9110b15f0634d968ed90239edb7fa3044",
+  "developmentReportSha256": "eaab05e141e2874262c8e2c994d563801cd4ffc857d2fe081e8817230d451485",
+  "testPlanSha256": "aee8e15b4a75970875c014c2c38ec5e1d4efe3b523b63191edfb4989c722793d",
+  "scope": "Observed improvement on the fixed third unseen test20, after two rejected attempts; not guaranteed general accuracy or calibrated physical safety"
+}

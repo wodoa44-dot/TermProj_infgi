@@ -9,6 +9,8 @@ RotationComparison.html text eol=lf
 docs/conservative_improvement/*.json text eol=lf
 ConservativeComparison.html text eol=lf
 RoomPlannerBaseline.html text eol=lf
+RoomPlanner.html text eol=lf
+docs/standalone_build.json text eol=lf
 dist/data/floorplans*.json text eol=lf
 # Pin canonical source bytes; original-run CRLF hashes have a portability map.
 floorplan_backend/*.py text eol=lf
