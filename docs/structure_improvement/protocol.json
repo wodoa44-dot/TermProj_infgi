@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-06T18:16:35.739273+00:00",
+  "baseCommit": "5caa2510cd1d18b1023a68a70ab04b9d0ba87078",
+  "objective": "Recognize floorplan line, junction and opening structure. Room-function furniture recommendation is deferred.",
+  "modelChanges": "Activate the existing learned CubiCasa junction output and compare an actual second pretrained HAWPv3 model; no training or new neural architecture claim.",
+  "methods": [
+    "current semantic decoder + common mask skeleton reference",
+    "CubiCasa semantic and learned junction fusion",
+    "CubiCasa semantic/junction + HAWPv3 pretrained line ensemble"
+  ],
+  "developmentPilot": "dev_01 used only for HAWP checkpoint/CPU compatibility before policy recording. No regression outcomes inspected.",
+  "commonInput": "Same original image, CubiCasa checkpoint, 768 max-side preprocessing and frozen current four-view semantic profile in all arms. Junctions captured from the first shared forward. HAWP uses its official grayscale 512x512 path; additional compute is reported.",
+  "parameterGrid": {
+    "junctionThreshold": [
+      0.25,
+      0.4,
+      0.55
+    ],
+    "lineSupport": [
+      0.55,
+      0.7,
+      0.85
+    ]
+  },
+  "fixedRules": {
+    "maxGapWorkPixels": 12,
+    "openingProtectionWorkPixels": 3,
+    "hawpThreshold": 0.05,
+    "maxWorkSide": 768,
+    "junctionNmsWorkPixels": 6,
+    "junctionAndLineEvaluationToleranceFractions": [
+      0.005,
+      0.01,
+      0.02
+    ]
+  },
+  "evaluation": [
+    "Shared skeleton-based centerline/graph measures from resulting Wall masks, plus separate learned-graph diagnostics.",
+    "Official SVG Wall/Railing polygons, connected centerlines and junction annotations; one-to-one matching and full prediction/truth denominators.",
+    "Wall and opening pixel metrics, centerline precision/recall/F1, junction precision/recall/F1 and spurious/missed connectivity. All images, zero detections, failures and original timing retained.",
+    "Freeze selected parameters and inference/evaluation source hashes before evaluating the reused test partition.",
+    "No promotion unless predeclared geometry/pixel/opening and structural gates pass; failed candidates remain inspectable and the established application stays available."
+  ],
+  "promotion": {
+    "wallIoUMinDelta": -0.003,
+    "centerlineF1MinDelta": 0.005,
+    "junctionF1MinDelta": -0.01,
+    "doorAndWindowMasksUnchanged": true,
+    "noInvalidGeometry": true
+  },
+  "licenses": "CubiCasa source/weights CC BY-NC4.0 and adapted data CC BY-NC-SA4.0; HAWP inference code MIT. Official checkpoint URL, MD5 and observed SHA256 recorded separately."
+}
