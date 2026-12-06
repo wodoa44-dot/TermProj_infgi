@@ -24,7 +24,7 @@ Git history; historical files are not copied into the current application.
 3. Add furniture and edit dimensions, copies, assigned room, allowed rotation
    and placement preference. Lock a reviewed item's position and rotation to
    keep it fixed while arranging other furniture. Unlock it before moving it.
-4. Generate up to three distinct feasible alternatives: space, circulation and
+4. Generate up to three distinct candidate alternatives: space, circulation and
    balance. Hard constraints exclude room holes/exterior, walls, doors, fixed
    fixtures and furniture collisions. Walking BFS checks full-width squares
    and swept edge rectangles in the room/door polygon union.
@@ -63,6 +63,62 @@ channels contain 21 junction heatmaps, 12 room logits and 11 icon logits.
 Masks become room/wall/door/window/fixture polygons in original-image pixels.
 Furniture placement is downstream application geometry, not a model prediction.
 No training, fine-tuning or generative VLM is claimed.
+
+### Furniture arrangement improvement: controlled before/after comparison
+
+Open the installation-free [arrangement walkthrough](https://wodoa44-dot.github.io/TermProj_infgi/ArrangementComparison.html).
+Its six stages show identical inputs, collision checks, walking tasks, paired
+overlays, all returned alternatives and actual measurements. The previous
+published search is preserved in [RoomPlannerBeforeArrangement.html](RoomPlannerBeforeArrangement.html).
+
+The revised search preserves footprint, lock and full-width walking constraints.
+It evaluates fixed door-approach sets and shortest routes, keeps the original
+walking-area denominator, and compares up to four feasible positions within the
+same 20-trial/item and 24-restart benchmark limits. Identical-copy ID swaps do
+not count as different arrangements. These are explicit geometry/search rules,
+not a newly trained furniture model. Live UI searches use 18 restarts, so the
+24-restart measurements below are a fixed benchmark rather than UI latency.
+
+The final ten task holdouts use three fixed seeds each: one existing real-image
+prediction and nine synthetic tasks, separate from eight development tasks.
+Every pair shares geometry, scale, requests, dimensions, room assignments,
+rotations, preferences, locks, walking width and search limits. An independent
+GEOS oracle checks both methods on the same 0.10 m walking graph.
+
+| Final task-holdout measurement | Previous search | Revised search |
+| --- | ---: | ---: |
+| Mean minimum fixed door-approach coverage | 73.1% | 100.0% |
+| Mean matched door-route excess over empty-plan shortest distance | 3.35% | 0.10% |
+| First-returned independently usable request completion | 87.5% | 97.5% |
+| Mean independently feasible distinct alternatives | 2.63 | 2.93 |
+| Geometry / displayed-route clearance errors | 0 / 0 | 0 / 0 |
+| Median isolated optimizer time | 0.820 s | 1.600 s |
+
+Door metrics use the frozen best-of-returned representative policy; the
+first-returned completion is reported separately. Door detour decreased by
+3.141% relative with no lost fixed door pairs. More candidate checks cost about
+1.95 times the median runtime; equal upper limits do not imply equal work.
+Maximum revised duration was 6.162 s under the unchanged 15 s bound.
+
+Best usable completion remains 97.5%, including an oversized request that stays
+unplaced. On the known predicted plan, two seeds return three candidates but
+only two independently certified alternatives: one alternative serves 4/5 items
+and another 2/5 under the common oracle, despite valid footprints and door
+routes. The report shows these exceptions directly. App/common grid and access
+tolerances differ; neither graph guarantees physical accessibility. Actual-plan
+image width 10 m is an assumed test calibration. Users must correct scale and
+unrecognized geometry.
+
+The original development gate failed its 2% door-detour target. That failure
+remains recorded. A separate practical door-approach policy was declared after
+development and frozen before final test outputs; the unchanged candidate then
+passed both the original held-out gate and that separate policy. No final-test
+tuning is claimed.
+
+- [Method, limitations and exact reproduction commands](docs/ARRANGEMENT_IMPROVEMENT.md)
+- [Independent protocol and metric review](docs/ARRANGEMENT_PROTOCOL_REVIEW.md)
+- [Final paired measurements](docs/arrangement_improvement/holdout/summary.json)
+- [Delivery checks](docs/ARRANGEMENT_DELIVERY_2026_12_06.md)
 
 ### Wall and Door improvement: paired evidence
 
@@ -206,6 +262,9 @@ node tests/test_geometry.cjs
 node tests/test_optimizer.cjs
 node tests/test_layout_restore.cjs
 node tests/test_furniture_locks.cjs
+node tests/test_navigation_quality.cjs
+node tests/test_arrangement_diversity.cjs
+node tests/test_planner_metrics.cjs
 node scripts/validate_layouts.cjs
 python tests/test_layout_shapely.py
 node scripts/validate_locked_layouts.cjs
