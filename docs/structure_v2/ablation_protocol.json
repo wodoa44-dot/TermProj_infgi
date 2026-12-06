@@ -1,0 +1,16 @@
+{
+  "declaredAtUtc": "2026-12-06T20:13:31.695693+00:00",
+  "selectionSha256": "ccbbd6cd480e74a6d092abdae8bd2aa5e7b0b82f93a24446a6dd29314a7d2ba6",
+  "profile": {
+    "max_gap": 6,
+    "cleanup": false
+  },
+  "arms": [
+    "baseline",
+    "matched_cubi",
+    "matched_ensemble",
+    "additions_only",
+    "removals_only"
+  ],
+  "scope": "Post-main-regression diagnosis on both unchanged fixed partitions. No profile search, source retuning, new promotion or unseen claim. Matched Cubi and ensemble use identical parameters. Additions/removals are output-edit ablations of the same ensemble."
+}
