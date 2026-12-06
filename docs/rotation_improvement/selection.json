@@ -1,0 +1,25 @@
+{
+  "partition": "development",
+  "frozen_at_utc": "2026-12-06T08:28:47.998264+00:00",
+  "manifestSha256": "c9934eccaf63055dc5ad9ccd875e54944c49967b30b6a96acf29ea73a9aa8dcd",
+  "protocolSha256": "2420e5c6828caab699011496b1436b27039dab3500a555999e33e5352dd87a4e",
+  "developmentReportSha256": "ba83f053224ae31bee02b0fc4abd27e990eed62ea50feb2059b313a29ba3af3e",
+  "testPlanSha256": "b41cd23213cc0ade10cd8191ca0c0ac7c1003cde9107e0c61808344f21f7646f",
+  "sourceSha256": {
+    "floorplan_backend/rotation_evaluation.py": "2698416d817b87f67af0bd0b66c1c79ff14da77a87a07d481833e8e670f6b19a",
+    "floorplan_backend/prepare_rotation.py": "7370574037757c0a1e232a400e3a9e4bee1b3bea676ebb68f51ef9dd0a834ab2",
+    "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+    "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+    "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+    "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/house.py": "df448596b5ef80892eeb771139c258e8845804c1ed182625176f11f4f58252d1",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/svg_utils.py": "936e4c0e3744bd051bf0d953a94828171a5d8d71387d3d54720e7b10555c7e03"
+  },
+  "profile": {
+    "max_side": 768,
+    "wall_alpha": 1.0,
+    "door_bias": 1.0
+  },
+  "eligible": true,
+  "rationale": "Highest equal target IoU satisfying every predeclared precision and true non-target budget; no fresh-test inference consulted"
+}

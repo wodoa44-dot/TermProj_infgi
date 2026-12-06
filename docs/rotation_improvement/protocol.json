@@ -1,0 +1,37 @@
+{
+  "max_side": 768,
+  "bias_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "target_class_ids": {
+    "rooms": 2,
+    "icons": 2
+  },
+  "weights": "Unchanged official CubiCasa checkpoint",
+  "minimum_development_gain": {
+    "Wall": 0.002,
+    "Door": 0.01
+  },
+  "minimum_precision": {
+    "Wall": 0.0,
+    "Door": 0.0
+  },
+  "maximum_precision_drop": {
+    "Wall": 0.05,
+    "Door": 0.08
+  },
+  "maximum_non_target_miou_drop": 0.01,
+  "non_target_definition": "Classes excluding background/empty 0 and target 2; undefined IoUs excluded",
+  "selection": "Maximize equal Wall/Door IoU among development-eligible pairs; ties prefer smaller total alpha plus absolute door bias",
+  "deployment": "Promote only if both fresh-test target IoUs improve without violating the declared precision/non-target budgets; otherwise retain baseline and report limitations",
+  "bootstrap": "1000 paired image resamples, same image indices for before and after; descriptive subset variability",
+  "timing": "Full live baseline and refined calls compared serially on preselected development indices 0,9,19 after warmup; cache decode time is reported separately",
+  "method": "Wall probability blended with four orthogonal CNN views; original non-target relative distribution retained; Door original score offset",
+  "wall_parameter": "wall_alpha, not a logit bias; grid[0,.25,.5,.75,1]",
+  "door_parameter": "door_bias in[0,.25,.5,.75,1]",
+  "precision_policy_note": "Use the same development-relative maximum precision drops, without an absolute precision floor tied to one image distribution; fixed before second unseen test"
+}
