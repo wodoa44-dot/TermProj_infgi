@@ -246,7 +246,19 @@ All real-sample Door choices now have stable identifiers and are selectable.
 The comparison's angled-room overlays, seed/task controls, explicit blocked-task
 outputs and measured-results table were checked. The framework's graph/anchor
 blocks expanded to their actual source explanations. No user-saved layout was
-overwritten. Public delivery verification is recorded separately after release.
+overwritten.
+
+Public deployment `513ea21` completed successfully. Eight canonical public URLs
+returned HTTP 200 with bytes exactly matching the local committed artifacts,
+including all three HTML outputs, the frozen previous app, the three solver
+modules and measured summary. The public app generated three 2/2-item layouts
+with one reviewed swing and two fronts under a 0.60 m requirement. Projected
+3D showed the operation regions, camera dragging visibly rotated the scene,
+and left-pane scrolling retained the right scene and page position. No captured
+console error was reported. This simple manual room has no explicit Wall masks,
+which the UI labels as unevaluated; wall checks are covered by the separate
+controlled fixtures. Exact public hashes and observed browser scope are recorded
+in [public_delivery.json](operation_space_improvement/public_delivery.json).
 
 Remaining limits include supplied geometry errors, finite candidate/grid search,
 user-reviewed hinges, unvalidated comfort assumptions, shared use-space floor,

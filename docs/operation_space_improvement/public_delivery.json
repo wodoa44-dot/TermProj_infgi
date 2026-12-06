@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "verifiedAtUtc": "2026-12-06T13:51:23.421421+00:00",
+  "releaseCommit": "513ea2175eada49d6a643c5e9172f8237ff8348d",
+  "deployment": {
+    "runId": 47657261728,
+    "conclusion": "success",
+    "url": "https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47657261728"
+  },
+  "checks": [
+    {
+      "path": "RoomPlanner.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 2360912,
+      "sha256": "a19a3f5a855917f497ae83692662a4c1ff55b52f94cc2cc9b24c65848dd796c9",
+      "localSha256": "a19a3f5a855917f497ae83692662a4c1ff55b52f94cc2cc9b24c65848dd796c9",
+      "exactMatch": true
+    },
+    {
+      "path": "OperationSpaceComparison.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/OperationSpaceComparison.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1866938,
+      "sha256": "507180314e1d9a8c9404e9dc8165d8f3bed3e406f73e46283e0bbdf922d858d8",
+      "localSha256": "507180314e1d9a8c9404e9dc8165d8f3bed3e406f73e46283e0bbdf922d858d8",
+      "exactMatch": true
+    },
+    {
+      "path": "Framework.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/Framework.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 14856,
+      "sha256": "90f9a2e6b6ee9a53a33e373d8a0cd514c102e354b2328549c973c658c822e288",
+      "localSha256": "90f9a2e6b6ee9a53a33e373d8a0cd514c102e354b2328549c973c658c822e288",
+      "exactMatch": true
+    },
+    {
+      "path": "RoomPlannerBeforeOperation.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerBeforeOperation.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 2329651,
+      "sha256": "856259df3f1a45f7b992212e49e108d278b1b489132b33c6d570331c9f4491dc",
+      "localSha256": "856259df3f1a45f7b992212e49e108d278b1b489132b33c6d570331c9f4491dc",
+      "exactMatch": true
+    },
+    {
+      "path": "dist/optimizer.js",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/dist/optimizer.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 40577,
+      "sha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+      "localSha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+      "exactMatch": true
+    },
+    {
+      "path": "dist/usage-geometry.js",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/dist/usage-geometry.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 10012,
+      "sha256": "e228a4697b6684070aff7fd2869b0f3e8944228cf6f07c3d94ba5ef8831a6319",
+      "localSha256": "e228a4697b6684070aff7fd2869b0f3e8944228cf6f07c3d94ba5ef8831a6319",
+      "exactMatch": true
+    },
+    {
+      "path": "dist/floorplan-method.js",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/dist/floorplan-method.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 5136,
+      "sha256": "066955b5c0571a622131d6704a34b9fd00a6eb2b6ad81769a922dfdc6e06eea1",
+      "localSha256": "066955b5c0571a622131d6704a34b9fd00a6eb2b6ad81769a922dfdc6e06eea1",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/operation_space_improvement/comparison_v1/summary.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/operation_space_improvement/comparison_v1/summary.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 33508,
+      "sha256": "0e3a91d3ab7006bcd77f2ba989d82416993070538d03526d0e5e024de70fde5f",
+      "localSha256": "0e3a91d3ab7006bcd77f2ba989d82416993070538d03526d0e5e024de70fde5f",
+      "exactMatch": true
+    }
+  ],
+  "scope": "Public canonical URLs fetched without a query string; exact bytes match the committed local artifacts. Browser interaction is recorded separately.",
+  "browserVerifiedAtUtc": "2026-12-06T13:55:45.799499+00:00",
+  "browserChecks": {
+    "appUrl": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+    "manualMeasuredRoomM": [
+      5,
+      4
+    ],
+    "neuralInferenceRunInBrowser": false,
+    "reviewedSwings": 1,
+    "configuredFrontTargets": 2,
+    "entryReferenceSelected": true,
+    "requirements": "keep 0.6 m walkway",
+    "returnedAlternatives": 3,
+    "placedPerAlternative": 2,
+    "originalFurnitureRequests": 2,
+    "reportedWalkingWidthM": 0.6,
+    "reportedFinalGridStepM": 0.1,
+    "reportedFinalAccessPassed": true,
+    "reportedDoorApproachCoverage": 1.0,
+    "uiOptimizeDurationSeconds": 0.34,
+    "timingScope": "Single simple manual-room browser check; not the controlled optimizer benchmark.",
+    "geometryLimit": "Manual room has no explicit Wall regions. The UI explicitly says wall intersections are not evaluated; outer containment, reviewed Door and configured fronts are checked.",
+    "threeDimensionalOverlayVisible": true,
+    "cameraOrbitVisiblyChangedProjection": true,
+    "independentLeftScrollKeptRightProjectionAndPagePosition": true,
+    "capturedConsoleErrors": [],
+    "publicComparison": "Three actual angled-bedroom outputs inspected; current geometry and original front rectangles displayed.",
+    "publicFramework": "Room-Door graph and architectural-anchor blocks expand to actual source explanations.",
+    "userSavedLayoutOverwritten": false,
+    "scope": "Desktop browser interaction. A separate physical mobile-device validation is not claimed."
+  }
+}
