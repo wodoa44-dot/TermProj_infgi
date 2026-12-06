@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "verifiedAtUtc": "2026-12-06T20:30:50.574551+00:00",
+  "releaseCommit": "72edff2d2791c3048ece4612cc8f2b666465b4b1",
+  "deployment": {
+    "runId": 47697863931,
+    "conclusion": "success",
+    "url": "https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47697863931"
+  },
+  "checks": [
+    {
+      "path": "RoomPlanner.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+      "status": 200,
+      "bytes": 3391420,
+      "sha256": "16f4891bfc52a8a4cd96690fdb087f01227b4f80744fbaa595f0c08135b37b09",
+      "exactMatch": true
+    },
+    {
+      "path": "TopologyComparison.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html",
+      "status": 200,
+      "bytes": 9589714,
+      "sha256": "ba74b37a4a66a369fc5e169adcf96cc1e8d0ec2b203271330cf01eb217545718",
+      "exactMatch": true
+    },
+    {
+      "path": "Framework.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/Framework.html",
+      "status": 200,
+      "bytes": 17024,
+      "sha256": "0e5f05fab527f4905fcae598b84e588338cadbb3cddf22d6ee581effd48877cb",
+      "exactMatch": true
+    },
+    {
+      "path": "dist/data/topology_samples.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/dist/data/topology_samples.json",
+      "status": 200,
+      "bytes": 2079193,
+      "sha256": "870f7f66d55f3d3f550af4f1b263454746ac433b69eb5db8e0c650ee262b9faf",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/structure_v2/decision.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/structure_v2/decision.json",
+      "status": 200,
+      "bytes": 5817,
+      "sha256": "707068a0f99953ca8bc3277131931912ed39f2dde6011f8cf10bac1ec123d680",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/structure_v2/regression.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/structure_v2/regression.json",
+      "status": 200,
+      "bytes": 617330,
+      "sha256": "007f153f316a3b0f9f9acc523e96e3f0522597a8552d20193f34486e724faaa1",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/structure_v2/edit_ablation.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/structure_v2/edit_ablation.json",
+      "status": 200,
+      "bytes": 674503,
+      "sha256": "6248a4114a48cdd0856eff94e300ace39cfc052ff76533a84e7dd9074bd473d5",
+      "exactMatch": true
+    },
+    {
+      "path": "floorplan_backend/topology_decoder.py",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/floorplan_backend/topology_decoder.py",
+      "status": 200,
+      "bytes": 15845,
+      "sha256": "77e9d76889a669d4071f9e1963e49143ac378dd7a062008ff9eba8a644956087",
+      "exactMatch": true
+    },
+    {
+      "path": "floorplan_backend/hawp_only.py",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/floorplan_backend/hawp_only.py",
+      "status": 200,
+      "bytes": 2661,
+      "sha256": "b182d76d42110541bdff064b02a0b921a49a6b8da34dae18bf3c34c4712f7f3f",
+      "exactMatch": true
+    }
+  ],
+  "scope": "Nine canonical public resources exactly match local and committed bytes. The public app and report also passed the browser observations recorded here.",
+  "browserChecks": {
+    "verifiedAtUtc": "2026-12-06T20:32:03.764315+00:00",
+    "reportUrl": "https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html#cause",
+    "appUrl": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+    "observations": [
+      "Public cause stage shows controlled development ablation and true/false pixel attribution.",
+      "Public HAWP-only stage shows threshold 0.05 and common centerline precision 0.5163, recall 0.8784, F1 0.6471 with the Wall-IoU-proxy limitation.",
+      "Public app sample 01 exposes 515 HAWP-only lines, 182 raster nodes and no opening endpoints, with explicit no semantic Wall/Door prediction.",
+      "Switching back to improved fusion shows 36 typed junctions, 69 opening endpoints and 51 supported lines, including 14 HAWP proposals.",
+      "Candidate application and restore are disabled before any promoted geometry is applied.",
+      "Public report and planner error logs are empty."
+    ],
+    "consoleErrors": {
+      "app": [],
+      "report": []
+    },
+    "scope": "Actual public HTML interaction with embedded predictions. No public-server neural inference is claimed."
+  }
+}

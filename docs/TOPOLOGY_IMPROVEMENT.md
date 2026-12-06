@@ -220,3 +220,9 @@ scrolling, and three measured-room layouts with a 0.60 m walking requirement.
 That manual room has no Wall/Door regions and labels those checks unavailable.
 See [validation.json](structure_v2/validation.json) for artifact identities and
 the exact observations. No course presentation slides are generated.
+
+Public GitHub Pages delivery also passed: nine canonical resources returned
+HTTP 200 and matched local/committed bytes exactly. Public browser interaction
+confirmed the cause/HAWP-only report and both app evidence branches, with empty
+error logs and rejected geometry still disabled. The release identity, hashes
+and observations are in [public_delivery.json](structure_v2/public_delivery.json).
