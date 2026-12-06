@@ -6,6 +6,7 @@ measured furniture editing and constrained automatic arrangement.
 ## Open without installation
 
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
+- [Inspect the furniture-access repair](https://wodoa44-dot.github.io/TermProj_infgi/FurnitureAccessComparison.html).
 - Open **RoomPlanner.html** after cloning. Sample images, predicted geometry,
   layout search and required browser libraries are embedded. No ChatGPT login,
   API key, Python, npm or separate asset download is required for browser use.
@@ -63,6 +64,55 @@ channels contain 21 junction heatmaps, 12 room logits and 11 icon logits.
 Masks become room/wall/door/window/fixture polygons in original-image pixels.
 Furniture placement is downstream application geometry, not a model prediction.
 No training, fine-tuning or generative VLM is claimed.
+
+### Furniture access repair: two published exceptions resolved
+
+The latest [standalone access walkthrough](https://wodoa44-dot.github.io/TermProj_infgi/FurnitureAccessComparison.html)
+shows the two known failures, per-item independent routes, actual replacements
+and every repeated result. [RoomPlannerBeforeAccess.html](RoomPlannerBeforeAccess.html)
+preserves the previous complete app; `dist/optimizer-before-access.js` preserves
+its exact measured source. Earlier experiments below remain historical records.
+
+The app retains its 0.16 m proposal graph and hard wall/Door/fixture/furniture
+constraints. Every complete candidate also receives a finer 0.10 m access check
+before ranking and diversity selection. An unserved item excludes that complete
+candidate, rather than removing the request or reducing walking width. Final
+scores and displayed paths use this final graph. Manual edits and applying an
+older saved alternative also receive the current access check.
+
+The unchanged external GEOS evaluator rechecked all 18 previously inspected
+tasks with the same three seeds: 54 pairs, 162 alternatives per method. This is
+targeted repair and repeated regression, not a new unseen holdout. Dimensions,
+requests, calibration, locks, walking width and 24/20/4 search limits are equal.
+
+| Repeated comparison outcome | Previous | Revised |
+| --- | ---: | ---: |
+| Known exception: seed 2039, circulation alternative | 4/5 usable | 5/5 usable |
+| Known exception: seed 2041, balance alternative | 2/5 usable | 5/5 usable |
+| Independently feasible target-task alternatives | 7/9 | 9/9 |
+| Access-failed alternatives across all tasks | 2/162 | 0/162 |
+| Independently usable / returned furniture | 923/927 | 927/927 |
+| Geometry / displayed-route errors | 0/0 | 0/0 |
+| Median isolated optimizer duration | 1.748 s | 2.121 s |
+
+Every target seed now has three independently feasible distinct alternatives
+without dropping any of its five requests. All fixed Door tasks remain reached,
+and no case/seed loses its best usable or nominal placement count. Both methods
+leave nine oversized-request instances unplaced across returned alternatives:
+927 returned items out of 936 original request instances. Full request
+completion is not claimed. Maximum revised duration was 9.806 s, with no
+errors or timeouts under the unchanged 15 s worker limit. Extra final checks
+increase compute; equal search budgets do not imply equal cost.
+
+The final app graph is bounded to 160 cells per axis, so very large plans can
+use a larger actual step, which is displayed. Any reachable side counts as
+furniture access; front-facing ergonomics, complete door swings and accessibility
+compliance are not established. Three known real-image predictions and fifteen
+synthetic tasks are reused; actual-image width 10 m remains an assumed test
+calibration. CNN weights, original geometry and model accuracy are unchanged.
+
+- [Repair method, limits and reproduction](docs/FURNITURE_ACCESS_IMPROVEMENT.md)
+- [Exact paired access measurements](docs/furniture_access_improvement/regression/summary.json)
 
 ### Furniture arrangement improvement: controlled before/after comparison
 
@@ -265,6 +315,7 @@ node tests/test_furniture_locks.cjs
 node tests/test_navigation_quality.cjs
 node tests/test_arrangement_diversity.cjs
 node tests/test_planner_metrics.cjs
+node tests/test_furniture_access.cjs
 node scripts/validate_layouts.cjs
 python tests/test_layout_shapely.py
 node scripts/validate_locked_layouts.cjs

@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "docs/arrangement_improvement"
 METHODS = ("baseline", "candidate")
 SEEDS = (2039, 2040, 2041)
+# This report describes the December 6 pre-access-repair experiment. Keep its
+# measured candidate source distinct from the application's newer optimizer.
+RECORDED_CANDIDATE = ROOT / "dist/optimizer-before-access.js"
 
 
 def digest(path, canonical=False):
@@ -142,7 +145,7 @@ def load_partition(directory, partition, cases, baseline, common_hashes):
         require_binding(arm, "casesSha256", hashes["cases"], method)
         require_binding(arm, "protocolSha256", hashes["protocol"], method)
         require_binding(arm, "baselineSourceSha256", digest(inside_root(baseline["baselineSource"])), method)
-        require_binding(arm, "candidateSourceSha256", digest(ROOT / "dist/optimizer.js"), method)
+        require_binding(arm, "candidateSourceSha256", digest(RECORDED_CANDIDATE), method)
         require_binding(arm, "clippingRuntimeSha256", digest(ROOT / "dist/vendor/polygon-clipping.umd.min.js"), method)
         verify_source_map(arm.get("sourceSha256"))
         raw.update(indexed_runs(arm, expected_by_method[method], method))
@@ -238,7 +241,7 @@ def build_payload(directory, development, holdout, selection_path=None):
     require_binding(selection, "decisionPolicySha256", common_hashes["decision_policy"], "Captured development selection")
     require_binding(selection, "protocolSha256", common_hashes["protocol"], "Captured development selection")
     require_binding(selection, "casesSha256", common_hashes["cases"], "Captured development selection")
-    require_binding(selection, "selectedCandidateSha256", digest(ROOT / "dist/optimizer.js"), "Captured development selection")
+    require_binding(selection, "selectedCandidateSha256", digest(RECORDED_CANDIDATE), "Captured development selection")
     require_binding(selection, "baselineSourceSha256", digest(inside_root(baseline["baselineSource"])), "Captured development selection")
     verify_source_map(selection.get("sourceSha256"))
     if selection.get("schemaVersion") != 1 or selection.get("partition") != "development" or not selection.get("rationale"):

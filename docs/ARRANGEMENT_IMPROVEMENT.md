@@ -288,7 +288,7 @@ output directory. This repeats an already inspected test and is a reproduction,
 not a claim of another unseen sample:
 
 ```text
-node scripts/compare_arrangements.cjs --partition holdout --output-dir docs/arrangement_improvement/reproduction_holdout --confirm-holdout --selection docs/arrangement_improvement/selection.json --development-comparison docs/arrangement_improvement/development_v2/comparison.json
+node scripts/compare_arrangements.cjs --partition holdout --candidate dist/optimizer-before-access.js --output-dir docs/arrangement_improvement/reproduction_holdout --confirm-holdout --selection docs/arrangement_improvement/selection.json --development-comparison docs/arrangement_improvement/development_v2/comparison.json
 python scripts/arrangement_oracle.py --directory docs/arrangement_improvement --results-dir docs/arrangement_improvement/reproduction_holdout
 python scripts/summarize_arrangements.py --directory docs/arrangement_improvement/reproduction_holdout --metadata docs/arrangement_improvement
 python scripts/decide_arrangement.py --directory docs/arrangement_improvement/reproduction_holdout --policy docs/arrangement_improvement/decision_policy.json
