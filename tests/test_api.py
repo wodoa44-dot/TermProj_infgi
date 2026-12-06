@@ -38,10 +38,10 @@ def test_health_and_api_are_room_planner_only(client):
 def test_missing_model_returns_setup_instruction(client,monkeypatch):
     import floorplan_backend.inference
     def missing(*args,**kwargs):raise FileNotFoundError("Model intentionally absent for contract test")
-    monkeypatch.setattr(floorplan_backend.inference,"analyze_floorplan",missing)
+    monkeypatch.setattr(floorplan_backend.inference,"load_model",missing)
     response=client.post("/api/floorplan/analyze",files={"image":("input.png",png(),"image/png")})
     assert response.status_code==503
-    assert "python scripts/prepare_all.py" in response.json()["detail"]
+    assert "python scripts/prepare_inference.py" in response.json()["detail"]
 
 def test_live_floorplan_outputs_original_coordinates_without_guessed_scale(client):
     path=ROOT/"dist/data/floorplan/cubicasa_01.png"
@@ -51,6 +51,13 @@ def test_live_floorplan_outputs_original_coordinates_without_guessed_scale(clien
     assert response.status_code==200,response.text
     result=response.json()
     assert result["model"]["status"]=="live"
+    assert result["model"]["recognitionMethod"]
+    from floorplan_backend.recognition_service import validated_profile
+    from os import environ
+    profile,_=validated_profile()
+    if profile is not None and environ.get("FIELDWORK_RECOGNITION_MODE","").lower()!="baseline":
+        assert result["model"]["recognitionProfile"]==profile["profile"]
+        assert "four-view" in result["geometrySource"].lower()
     assert result["imageSize"]=={"width":width,"height":height}
     assert result["rooms"] and result["walls"] and result["doors"]
     assert "pixelsPerMeter" not in result

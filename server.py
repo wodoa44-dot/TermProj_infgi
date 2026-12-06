@@ -63,7 +63,7 @@ def health():
 async def analyze_floorplan_image(image: Annotated[UploadFile, File()]) -> dict:
     """Return predicted geometry in original image pixels without assuming a scale."""
     normalized = await decode_upload(image)
-    from floorplan_backend.inference import analyze_floorplan
+    from floorplan_backend.recognition_service import analyze_current_floorplan as analyze_floorplan
 
     started = time.perf_counter()
     try:
@@ -79,7 +79,7 @@ async def analyze_floorplan_image(image: Annotated[UploadFile, File()]) -> dict:
         sample.pop("image", None)
         return sample
     except FileNotFoundError as exc:
-        raise HTTPException(503, "Floor-plan model is missing. Run python scripts/prepare_all.py.") from exc
+        raise HTTPException(503, "Floor-plan model is missing. Run python scripts/prepare_inference.py.") from exc
     except (RuntimeError, ValueError) as exc:
         logger.exception("Floor-plan inference failed")
         raise HTTPException(500, "Floor-plan inference could not complete. Check the server log.") from exc

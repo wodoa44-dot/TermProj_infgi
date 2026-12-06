@@ -583,6 +583,7 @@ function updateFloorMethod() {
   const metadata = createNode("dl");
   addMetadata(metadata, "Model", typeof model === "string" ? model : model?.name || "Not connected");
   addMetadata(metadata, "Geometry", floorState.plan?.mode === "manual" ? "None — manual editing" : floorState.plan?.mode === "live" ? "Live model output" : floorState.plan ? "Precomputed model output" : "Not loaded");
+  if (floorState.plan?.mode !== "manual" && model?.recognitionMethod) addMetadata(metadata, "Recognition", model.recognitionMethod);
   const dataset = floorState.manifest?.dataset;
   addMetadata(metadata, "Dataset", typeof dataset === "string" ? dataset : dataset?.name);
   if (floorState.plan) addMetadata(metadata, "Detected areas", `${floorState.plan.rooms.length} rooms · ${floorState.plan.walls.length} wall shapes · ${floorState.plan.doors.length} door shapes`);
