@@ -37,4 +37,6 @@ const output={measured_at:new Date().toISOString(),runtime:`Node ${process.versi
     "Physical image width10m is an explicit test assumption for real samples, not inferred or known ground truth.",
     "Grid BFS checks complete swept-square clearance but discretizes possible routes, so may miss feasible paths. It is not an accessibility or full door-swing model.",
     "Fewer alternatives or unplaced furniture is a bounded-search result, not proof of infeasibility."]};
-fs.writeFileSync(path.join(__dirname,"../docs/layout_validation.json"),JSON.stringify(output,null,2));
+// An explicit output preserves historical evidence when a new mask is tested.
+const outputPath=process.argv[2]?path.resolve(process.argv[2]):path.join(__dirname,"../docs/layout_validation.json");
+fs.writeFileSync(outputPath,JSON.stringify(output,null,2));

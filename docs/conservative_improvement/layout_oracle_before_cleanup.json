@@ -1,0 +1,131 @@
+{
+  "layoutsSha256": "1c6aa936c95316d9e87f2873de705227f743fcce21ebff07eb68451bf908f4b1",
+  "cases": [
+    {
+      "case": "cubicasa_01",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 6,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 16,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 14,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 15,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "cubicasa_02",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 11,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 11,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "cubicasa_03",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 5,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 11,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 12,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "synthetic-oracle",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 0,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 4,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 4,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    }
+  ],
+  "alternativeCount": 12,
+  "scope": "Actual refreshed CNN polygons plus a labeled synthetic reference. Image width10m on actual plans is an assumed test calibration, not measured truth. Exact-polygon oracle checks conditional furniture/corridor feasibility, not recognition accuracy."
+}

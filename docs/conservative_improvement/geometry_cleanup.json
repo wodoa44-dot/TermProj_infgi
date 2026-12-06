@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-06T09:11:24.337816+00:00",
+  "method": "GEOS make_valid polygon export; positive-area parts, retained holes, image-pixel bounds",
+  "sourceSha256": {
+    "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+    "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+    "floorplan_backend/build_recognition_demo.py": "4cf7d28ba0a813696131f40e0c593687996f4e3189123a2b5657544bceff97db"
+  },
+  "beforeManifestSha256": "b8e7bbe40256547b2843d60a0984ce89ae71394b0506ed132f08db98ffd3f8b7",
+  "afterManifestSha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0",
+  "demoRefreshSha256": "880e708a9aae1309da5b1266db6c4aa67e18ea92a13af87d945ed709d5d6ad04",
+  "demoRefreshRefreshedManifestSha256": "b8e7bbe40256547b2843d60a0984ce89ae71394b0506ed132f08db98ffd3f8b7",
+  "counts": {
+    "inputRegions": 256,
+    "outputRegions": 280,
+    "invalidBefore": 23,
+    "invalidAfter": 0,
+    "changedRegions": 23,
+    "splitRegions": 18,
+    "additionalPolygonParts": 24,
+    "droppedRegions": 0,
+    "discardedNonPolygonParts": 13,
+    "discardedZeroAreaParts": 0,
+    "invalidCoordinateRegions": 0,
+    "clippedRegions": 0,
+    "areaMetadataUpdatedRegions": 280
+  },
+  "samples": [
+    {
+      "id": "cubicasa_01",
+      "method": "GEOS make_valid polygon export; positive-area parts, retained holes, image-pixel bounds",
+      "shapelyVersion": "2.1.2",
+      "sourceSha256": {
+        "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+        "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+        "floorplan_backend/build_recognition_demo.py": "4cf7d28ba0a813696131f40e0c593687996f4e3189123a2b5657544bceff97db"
+      },
+      "inputGeometrySha256": "9ab20db9620a46d6163760a3649f9a79fbf03ec6f212c3d77b7c2ac8b10f00c0",
+      "outputGeometrySha256": "08c3bd82096307396a92f84c8c77ec58be19c798cc99d7fc75cc51c0c06501ff",
+      "counts": {
+        "inputRegions": 109,
+        "outputRegions": 117,
+        "invalidBefore": 7,
+        "invalidAfter": 0,
+        "changedRegions": 7,
+        "splitRegions": 6,
+        "additionalPolygonParts": 8,
+        "droppedRegions": 0,
+        "discardedNonPolygonParts": 2,
+        "discardedZeroAreaParts": 0,
+        "invalidCoordinateRegions": 0,
+        "clippedRegions": 0,
+        "areaMetadataUpdatedRegions": 117
+      },
+      "regionChanges": [
+        {
+          "group": "rooms",
+          "index": 14,
+          "originalId": "room-15",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 7,
+          "outputHoles": 6,
+          "polygonParts": 4,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-15--part-1",
+            "room-15--part-2",
+            "room-15--part-3",
+            "room-15--part-4"
+          ]
+        },
+        {
+          "group": "rooms",
+          "index": 15,
+          "originalId": "room-16",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 2,
+          "outputHoles": 1,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-16--part-1",
+            "room-16--part-2"
+          ]
+        },
+        {
+          "group": "walls",
+          "index": 9,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "walls-10--part-1",
+            "walls-10--part-2"
+          ]
+        },
+        {
+          "group": "walls",
+          "index": 11,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "walls-12--part-1",
+            "walls-12--part-2"
+          ]
+        },
+        {
+          "group": "walls",
+          "index": 12,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "walls-13--part-1",
+            "walls-13--part-2"
+          ]
+        },
+        {
+          "group": "doors",
+          "index": 15,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "doors-16--part-1",
+            "doors-16--part-2"
+          ]
+        },
+        {
+          "group": "windows",
+          "index": 18,
+          "originalId": null,
+          "action": "repaired",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 1,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            null
+          ]
+        }
+      ],
+      "scope": "Vector topology only; masks, probabilities, pixel metrics and physical scale are unchanged. Split contours remain uncertain model predictions."
+    },
+    {
+      "id": "cubicasa_02",
+      "method": "GEOS make_valid polygon export; positive-area parts, retained holes, image-pixel bounds",
+      "shapelyVersion": "2.1.2",
+      "sourceSha256": {
+        "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+        "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+        "floorplan_backend/build_recognition_demo.py": "4cf7d28ba0a813696131f40e0c593687996f4e3189123a2b5657544bceff97db"
+      },
+      "inputGeometrySha256": "5fb18144306bf0af76e6d975b3c47d4bb5a7e6de2022e3364f9ee3792ed6559f",
+      "outputGeometrySha256": "943886be6df77450a887692cb2fe8d51592cfc65192fd3780be7ec4f58e85016",
+      "counts": {
+        "inputRegions": 57,
+        "outputRegions": 70,
+        "invalidBefore": 11,
+        "invalidAfter": 0,
+        "changedRegions": 11,
+        "splitRegions": 9,
+        "additionalPolygonParts": 13,
+        "droppedRegions": 0,
+        "discardedNonPolygonParts": 8,
+        "discardedZeroAreaParts": 0,
+        "invalidCoordinateRegions": 0,
+        "clippedRegions": 0,
+        "areaMetadataUpdatedRegions": 70
+      },
+      "regionChanges": [
+        {
+          "group": "rooms",
+          "index": 14,
+          "originalId": "room-15",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 3,
+          "outputHoles": 2,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-15--part-1",
+            "room-15--part-2"
+          ]
+        },
+        {
+          "group": "rooms",
+          "index": 15,
+          "originalId": "room-16",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 3,
+          "outputHoles": 3,
+          "polygonParts": 5,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-16--part-1",
+            "room-16--part-2",
+            "room-16--part-3",
+            "room-16--part-4",
+            "room-16--part-5"
+          ]
+        },
+        {
+          "group": "rooms",
+          "index": 16,
+          "originalId": "room-17",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-17--part-1",
+            "room-17--part-2"
+          ]
+        },
+        {
+          "group": "rooms",
+          "index": 17,
+          "originalId": "room-18",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 2,
+          "outputHoles": 2,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-18--part-1",
+            "room-18--part-2"
+          ]
+        },
+        {
+          "group": "walls",
+          "index": 1,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "walls-2--part-1",
+            "walls-2--part-2"
+          ]
+        },
+        {
+          "group": "walls",
+          "index": 2,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 3,
+          "discardedNonPolygonParts": 2,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "walls-3--part-1",
+            "walls-3--part-2",
+            "walls-3--part-3"
+          ]
+        },
+        {
+          "group": "doors",
+          "index": 2,
+          "originalId": null,
+          "action": "repaired",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 1,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            null
+          ]
+        },
+        {
+          "group": "doors",
+          "index": 3,
+          "originalId": null,
+          "action": "repaired",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 1,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            null
+          ]
+        },
+        {
+          "group": "fixtures",
+          "index": 6,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "fixtures-7--part-1",
+            "fixtures-7--part-2"
+          ]
+        },
+        {
+          "group": "fixtures",
+          "index": 8,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "fixtures-9--part-1",
+            "fixtures-9--part-2"
+          ]
+        },
+        {
+          "group": "fixtures",
+          "index": 11,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "fixtures-12--part-1",
+            "fixtures-12--part-2"
+          ]
+        }
+      ],
+      "scope": "Vector topology only; masks, probabilities, pixel metrics and physical scale are unchanged. Split contours remain uncertain model predictions."
+    },
+    {
+      "id": "cubicasa_03",
+      "method": "GEOS make_valid polygon export; positive-area parts, retained holes, image-pixel bounds",
+      "shapelyVersion": "2.1.2",
+      "sourceSha256": {
+        "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+        "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+        "floorplan_backend/build_recognition_demo.py": "4cf7d28ba0a813696131f40e0c593687996f4e3189123a2b5657544bceff97db"
+      },
+      "inputGeometrySha256": "623aec6382eb2121993c4a413f82fb5e1b91462ffdb61696928b319d44ff7952",
+      "outputGeometrySha256": "56d9edb1467f1e20875d3d71fa29b3df2dbbdb4a36cbe2046bae25623d4793c9",
+      "counts": {
+        "inputRegions": 90,
+        "outputRegions": 93,
+        "invalidBefore": 5,
+        "invalidAfter": 0,
+        "changedRegions": 5,
+        "splitRegions": 3,
+        "additionalPolygonParts": 3,
+        "droppedRegions": 0,
+        "discardedNonPolygonParts": 3,
+        "discardedZeroAreaParts": 0,
+        "invalidCoordinateRegions": 0,
+        "clippedRegions": 0,
+        "areaMetadataUpdatedRegions": 93
+      },
+      "regionChanges": [
+        {
+          "group": "rooms",
+          "index": 10,
+          "originalId": "room-11",
+          "action": "repaired",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 1,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-11"
+          ]
+        },
+        {
+          "group": "rooms",
+          "index": 18,
+          "originalId": "room-19",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-19--part-1",
+            "room-19--part-2"
+          ]
+        },
+        {
+          "group": "rooms",
+          "index": 22,
+          "originalId": "room-23",
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 3,
+          "outputHoles": 3,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "room-23--part-1",
+            "room-23--part-2"
+          ]
+        },
+        {
+          "group": "fixtures",
+          "index": 6,
+          "originalId": null,
+          "action": "repaired",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 1,
+          "outputHoles": 1,
+          "polygonParts": 1,
+          "discardedNonPolygonParts": 1,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            null
+          ]
+        },
+        {
+          "group": "fixtures",
+          "index": 19,
+          "originalId": null,
+          "action": "split",
+          "invalidBefore": true,
+          "clippedToImage": false,
+          "inputHoles": 0,
+          "outputHoles": 0,
+          "polygonParts": 2,
+          "discardedNonPolygonParts": 0,
+          "discardedZeroAreaParts": 0,
+          "outputIds": [
+            "fixtures-20--part-1",
+            "fixtures-20--part-2"
+          ]
+        }
+      ],
+      "scope": "Vector topology only; masks, probabilities, pixel metrics and physical scale are unchanged. Split contours remain uncertain model predictions."
+    }
+  ],
+  "scope": "Post-inference vector cleanup only. The frozen demo_refresh, masks, profile and pixel evaluations were not modified."
+}
