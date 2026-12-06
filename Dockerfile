@@ -5,6 +5,6 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 ARG PREPARE_MODELS=true
-RUN if [ "$PREPARE_MODELS" = "true" ]; then python scripts/prepare_all.py; fi
+RUN if [ "$PREPARE_MODELS" = "true" ]; then python scripts/prepare_inference.py; fi
 EXPOSE 3000
 CMD ["python", "dev_server.py", "--host", "0.0.0.0"]

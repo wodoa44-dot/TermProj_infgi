@@ -4,6 +4,7 @@
 .site-review
 .env
 .env.*
+.commit-identities.local.json
 __pycache__
 .pytest_cache
 floorplan_backend/weights

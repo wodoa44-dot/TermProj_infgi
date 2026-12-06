@@ -64,7 +64,62 @@ Masks become room/wall/door/window/fixture polygons in original-image pixels.
 Furniture placement is downstream application geometry, not a model prediction.
 No training, fine-tuning or generative VLM is claimed.
 
-Historical demonstration: the first three original samples in the official 400-image
+### Wall and Door improvement: paired evidence
+
+Open the standalone [before/after recognition walkthrough](https://wodoa44-dot.github.io/TermProj_infgi/ConservativeComparison.html).
+It explains fixed inputs, four-view alignment, the Door precision/recall tradeoff,
+development-only selection and the final paired test with actual comparison images.
+
+The selected inference method averages inverse-aligned Wall scores from four
+orientations of the **same unchanged CNN** (`wall_alpha=1`) and adjusts the
+original-view Door logit by **0.5**. Settings come from the same 20 validation
+images; their exact already-measured development results are reused explicitly.
+The third test contains 20 new official-test images, excluding all 83 previously
+inspected identities. Every before/after pair uses identical image/SVG bytes,
+768 input limit, checkpoint, class definitions and evaluation code.
+
+| Final paired-test target | Original IoU | Improved IoU | Absolute change |
+| --- | ---: | ---: | ---: |
+| Wall | 0.688554 | 0.744911 | +5.6357 percentage points |
+| Door | 0.519400 | 0.532424 | +1.3024 percentage points |
+
+Wall precision/recall improved from 0.823732/0.807538 to 0.852739/0.854883.
+Door recall improved from 0.616715 to 0.663696, while precision decreased from
+0.766986 to 0.729135. Its 3.7851-point precision decrease passed the fixed
+4-point budget; all other target/non-target conditions passed. Paired-image
+bootstrap intervals for IoU change are Wall [0.036144, 0.072931] and Door
+[0.003689, 0.020679], descriptive for this small fixed subset.
+
+The candidate requires **four CNN forwards instead of one**. Warm full-prediction
+calls on three preselected development inputs measured median **3.773433 s**
+for baseline and **18.621441 s** for the candidate on the recorded Windows CPU
+environment. This excludes loading, ground truth, polygon export and HTTP; it
+is not a general application latency guarantee.
+
+Two earlier rejected attempts remain visible in
+[RecognitionComparison.html](RecognitionComparison.html) and
+[RotationComparison.html](RotationComparison.html). They have different test
+sets, so their scores must not be ranked as a same-data comparison. The latest
+policy was adaptively planned after those failures; its new test was untouched
+when selection was frozen. These pixel-region results do not establish accuracy
+on every apartment drawing or correct physical wall/door topology.
+
+- [Exact method, results and reproduction](docs/CONSERVATIVE_IMPROVEMENT.md)
+- [Independent cached-development, split, metric and timing review](docs/CONSERVATIVE_PROTOCOL_REVIEW.md)
+- [Frozen final paired measurements](docs/conservative_improvement/paired_test.json)
+
+The current `RoomPlanner.html` includes refreshed real predictions for the three
+original demo images. [RoomPlannerBaseline.html](RoomPlannerBaseline.html) and
+`dist/data/floorplans_baseline.json` preserve the earlier application and geometry.
+Post-inference polygon cleanup repaired **23 invalid regions to zero** across
+rooms, walls, doors, windows and fixtures. It changed vector exports, keeping
+the actual class-mask PNGs and all pixel evaluation results unchanged. Exact
+before/after manifests, source hashes and the separate cleanup record are retained.
+An independent polygon oracle checked 12 returned layouts and 167 continuous
+0.5 m route corridors after cleanup, with no recorded violations. Actual-image
+width 10 m is an assumed test calibration, not a measured room dimension.
+
+Historical baseline demonstration: the first three original samples in the official 400-image
 test split, compared against their original SVG annotations. Measured room
 mIoU **0.643775**, icon mIoU **0.604836**, door IoU **0.625563**. This small
 subset is not a complete benchmark or a furniture-layout quality measurement.
@@ -88,7 +143,7 @@ The separate 20-image holdout at the frozen 768 setting measured room mIoU
 Recorded median network-plus-semantic-decoding time was **5.7045 s** on the
 documented CPU environment; it excludes model loading, SVG parsing and exports.
 
-Independent Shapely verification covers 12 returned layouts and 125 continuous
+Historical baseline Shapely verification covers 12 returned layouts and 125 continuous
 0.5 m route corridors: no recorded furniture/corridor violations. The test
 calibration of actual plans assumes image width 10 m solely for validation;
 it is not a real physical measurement. No accessibility certificate, global
@@ -118,7 +173,7 @@ cd TermProj_infgi
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/prepare_all.py
+python scripts/prepare_inference.py
 python dev_server.py
 ```
 
@@ -127,9 +182,21 @@ and install `requirements-windows.txt` (Python 3.14 validated). Open
 <http://127.0.0.1:3000>. Model downloads are explicit developer setup; inference
 never downloads missing weights silently. Checkpoint URL/hash and original
 data acquisition are documented in `floorplan_backend/README.md`.
+This setup verifies/downloads only the official checkpoint; it keeps the shipped
+demo images, geometry and historical evaluations intact. The legacy
+`scripts/prepare_all.py` regenerates the original baseline demonstrations and is
+not needed to run the application.
 
 When HTML and the service use different hosts, configure exact allowed origins
 in `FIELDWORK_ALLOWED_ORIGINS` and enter the service address in the app.
+
+The recognition service accepts only a frozen profile whose paired-test gates,
+data/policy/selection links and inference sources still validate. Missing,
+rejected or changed evidence falls back to the original decoder. Set
+`FIELDWORK_RECOGNITION_MODE=baseline` in the process environment to select the
+original decoder explicitly. The original `floorplan_backend.inference` Python
+entry point remains the historical baseline. This recognition change adds no
+new Python or browser packages.
 
 ## Reproduce and package
 
