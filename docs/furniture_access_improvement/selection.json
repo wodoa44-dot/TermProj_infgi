@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "frozenAtUtc": "2026-12-06T12:01:46.645656+00:00",
+  "scope": "Candidate frozen after targeted diagnosis and nine-output development check; all subsequent tasks are repeated regression, not unseen holdout.",
+  "protocolSha256": "a1f70ef39f316cdca4763df6dfa8a2d6ba9d44dbed6a370eae01ee37e211f705",
+  "casesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741",
+  "baselineSourceSha256": "dba8d5c57f77fa1f9fe8e4732098a9e5e0b5afc91140f5dcdb1684d0dbd1c1fd",
+  "candidateSourceSha256": "ceb568c616c16ae95f027a970b829ff531ae62544d3414e6126e8ec08884f104",
+  "clippingRuntimeSha256": "7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688",
+  "sourceSha256": {
+    "scripts/compare_furniture_access.cjs": "1d69355955212b3fd4166fb2ce82f0f0540121803cba826cbeae5919697ca88f",
+    "scripts/compare_arrangements.cjs": "5174d6c920b8eb23a250a037b6572385f9584c19a6e23b47e573201a332caa6c",
+    "scripts/evaluate_furniture_access.py": "67dc25df370d6ff457239bee53f93f3fd09e6552227ebda5cddebe410c5e96b3",
+    "scripts/arrangement_oracle.py": "92f411ffa2cb4d755643e194dcc4d7df6f322ff76344e91127b203293b2c5920"
+  },
+  "options": {
+    "seeds": [
+      2039,
+      2040,
+      2041
+    ],
+    "restarts": 24,
+    "maxCandidateTrials": 20,
+    "qualityCandidates": 4,
+    "walkwayM": 0.5
+  }
+}

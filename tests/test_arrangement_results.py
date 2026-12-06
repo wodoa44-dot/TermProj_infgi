@@ -142,7 +142,8 @@ def test_adaptive_policy_is_bound_and_preserves_the_failed_original_development_
     assert selection["developmentComparisonSha256"]==digest(directory/"comparison.json")
     assert selection["developmentApplicationDecisionSha256"]==digest(directory/"application_decision.json")
     assert selection["decisionPolicySha256"]==decision["policySha256"]==digest(METADATA/"decision_policy.json")
-    assert policy["candidateSourceSha256"]==selection["selectedCandidateSha256"]==comparison["candidateSourceSha256"]==digest(ROOT/"dist/optimizer.js")
+    # Historical measurements remain bound to their exact archived source.
+    assert policy["candidateSourceSha256"]==selection["selectedCandidateSha256"]==comparison["candidateSourceSha256"]==digest(ROOT/"dist/optimizer-before-access.js")
     for key in ("baselineSourceSha256","protocolSha256","casesSha256"):
         assert policy[key]==selection[key]==comparison[key]
     assert selection["options"]==comparison["options"]
