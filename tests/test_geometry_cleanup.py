@@ -134,6 +134,8 @@ def test_published_cleanup_keeps_the_evaluated_masks_and_original_records():
     assert sha256_bytes(before.read_bytes())==report["beforeManifestSha256"]==refresh["refreshedManifestSha256"]
     assert sha256_bytes(after.read_bytes())==report["afterManifestSha256"]
     assert sha256_bytes((directory/"demo_refresh.json").read_bytes())==report["demoRefreshSha256"]
+    assert sha256_bytes((ROOT/"dist/data/floorplans_baseline.json").read_bytes())==refresh["baselineManifestSha256"]
+    assert sha256_bytes((ROOT/"RoomPlannerBaseline.html").read_bytes())==refresh["baselineHtmlSha256"]
     assert report["counts"]["invalidBefore"]>0 and report["counts"]["invalidAfter"]==0
     originals={s["id"]:s for s in read(before)["samples"]}
     for delivered in read(after)["samples"]:
