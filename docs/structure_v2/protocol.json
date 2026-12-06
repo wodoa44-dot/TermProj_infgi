@@ -30,6 +30,7 @@
     "hawpMinimumLineWorkPixels": 12,
     "hawpMaximumAngleDeviationDegrees": 12,
     "hawpMinimumScore": 0.5,
+    "inkGrayThreshold": 200,
     "gapMinimumInkSupport": 0.35
   },
   "selection": "Per candidate arm, rank development by all existing promotion gates, then common centerline F1, junction F1 and Wall IoU. Freeze code, report and selected profiles before regression. HAWP-only thresholds rank by the same structural measures but cannot pass opening-preservation deployment gates.",
