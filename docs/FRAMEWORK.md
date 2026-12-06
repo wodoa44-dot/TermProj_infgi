@@ -4,13 +4,26 @@ Open [Framework.html](https://wodoa44-dot.github.io/TermProj_infgi/Framework.htm
 for the self-contained expandable diagram. The source map below distinguishes
 the pretrained neural model, user-reviewed assumptions and explicit search.
 
+The optional [line-structure framework and actual ensemble comparison](https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html)
+adds a second actual pretrained HAWPv3 branch and activates the existing
+CubiCasa Wall-junction/opening-endpoint outputs. Its candidate Wall masks did
+not pass the recorded gates. The app exposes their evidence for inspection
+while retaining established geometry; room-function recommendation is deferred.
+
 ```mermaid
 flowchart TD
   A[Floorplan RGB image] --> B[CubiCasa5K official source and pretrained checkpoint]
   B --> C[44 channels: junction, room and icon outputs]
+  A --> H[Optional pretrained HAWPv3 line model]
+  C --> PTS[13 Wall junction and 4 opening endpoint maps]
+  PTS --> FUS[Typed anchors and semantic line agreement]
+  H --> FUS
+  FUS --> VEC[Wall vectors and opening protection]
+  VEC --> GATE[Independent SVG release gates]
   C --> D[Semantic masks and cleaned polygons]
   P[Embedded real sample predictions] --> D
   D --> E[Review scale, geometry, room labels and Door operation]
+  GATE --> E
   M[Manual measured room and corrections] --> E
   E --> F[Room-Door approach graph and metric boundary/window anchors]
   U[Furniture sizes, copies, room choices, fronts, locks and parsed preferences] --> G
@@ -36,8 +49,10 @@ flowchart TD
 | Evaluation | `scripts/compare_operation_space.cjs`, `scripts/operation_oracle.py`, `scripts/evaluate_operation_space.py` | Frozen physical inputs and timed three-arm outputs; independent GEOS/analytic geometry, routes, omissions and actual measured aggregates. |
 | User-facing output | `RoomPlanner.html`, `OperationSpaceComparison.html`, `Framework.html` | Account-free, API-free browser artifacts with embedded runtime assets. |
 
-The AI contribution is floorplan segmentation from actual source and pretrained
-weights. Architectural candidate generation and furniture placement are explicit
+The neural contributions are floorplan semantics/typed-junction prediction and
+the optional independently pretrained HAWP line branch. Their source and weights
+are verified. Candidate reconstructed walls failed the current release gates,
+so the established geometry remains active. Architectural candidate generation and furniture placement are explicit
 application methods. Model ground-truth metrics and layout-operation metrics
 are evaluated separately; a better layout score is not improved model accuracy.
 See [operation method and results](OPERATION_SPACE_IMPROVEMENT.md),

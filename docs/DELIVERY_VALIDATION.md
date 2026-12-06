@@ -1,5 +1,8 @@
 # Room Planner-only delivery validation, December 4, 2026
 
+December 7 structural experiment: [actual two-model line/junction recognition,
+negative results and preserved-geometry release policy](STRUCTURE_RECOGNITION.md).
+
 Latest December 6 increment: [floorplan-aware operation-space method and
 validation](OPERATION_SPACE_IMPROVEMENT.md). It adds reviewed Door swings,
 directional fronts, architectural proposals, an independent three-arm

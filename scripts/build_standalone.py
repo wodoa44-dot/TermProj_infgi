@@ -21,6 +21,8 @@ def js(value):
 
 def main():
     data={"data/floorplans.json":json.loads((DIST/"data/floorplans.json").read_text(encoding="utf-8"))}
+    structure_path=DIST/"data/structure_samples.json"
+    if structure_path.is_file():data["data/structure_samples.json"]=json.loads(structure_path.read_text(encoding="utf-8"))
     (DIST/"data/bundle.js").write_text("window.FIELDWORK_DATA="+js(data)+";",encoding="utf-8",newline="\n")
     images={}
     def inline(value):
@@ -58,7 +60,7 @@ def main():
     launcher='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=RoomPlanner.html"><title>Room Planner</title></head><body><p><a href="RoomPlanner.html">Open Room Planner</a></p></body></html>\n'
     for filename in ["index.html","Fieldwork.html"]:(ROOT/filename).write_text(launcher,encoding="utf-8",newline="\n")
     (ROOT/".nojekyll").touch()
-    evidence={"file":"RoomPlanner.html","bytes":output.stat().st_size,"sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"embedded_photos_and_masks":len(images),"inline_scripts":len(scripts),"external_scripts":False,"manual_runtime_downloads":False,"notes":"CubiCasa sample predictions are precomputed. New-image inference uses the optional Python service; furniture optimization runs in the browser."}
+    evidence={"file":"RoomPlanner.html","bytes":output.stat().st_size,"sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"embedded_photos_and_masks":len(images),"inline_scripts":len(scripts),"external_scripts":False,"manual_runtime_downloads":False,"notes":"CubiCasa sample geometry and optional CubiCasa/HAWP structural evidence are precomputed. New-image neural analysis uses the optional Python service; furniture optimization runs in the browser."}
     (ROOT/"docs/standalone_build.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf-8",newline="\n")
     print(json.dumps(evidence,indent=2))
 

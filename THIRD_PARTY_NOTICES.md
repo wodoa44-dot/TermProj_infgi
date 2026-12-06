@@ -49,3 +49,23 @@ The standalone HTML includes these full notices. No CDN is required.
 Other installed Python libraries retain their respective upstream licenses;
 environment pins do not change model/data rights. No general license is
 inferred for all artifacts from any one component's software license.
+# HAWPv3 structural line analysis
+
+The optional line branch uses the official HAWPv3 implementation by Nan Xue
+and collaborators, pinned at `92ae446875ef9296fc95de7313519aabd638ebb5`:
+<https://github.com/cherubicXN/hawp>. Its inference subset is in
+`floorplan_backend/vendor/hawp_inference`, with the original MIT license and a
+per-file provenance manifest. Training-only CUDA encoding/registries are omitted;
+retained inference arithmetic and the complete pretrained state are preserved.
+
+The author-published `hawpv3-imagenet-03a84.pth` checkpoint is linked by the
+official HAWPv3 documentation. It was trained on 100k ImageNet images, not on
+floorplans. The official MD5 and measured SHA256/download URL are recorded in
+`docs/structure_improvement/models.json`. No separate checkpoint license text is
+provided there. Checkpoint files are not redistributed in Git and downloads are
+explicit developer setup. Self-contained browser reports embed actual predictions.
+
+The added `CubiCasa5k/floortrans/post_prosessing.py` uses the official
+algorithms at the already pinned CubiCasa commit, with canonical source packaging,
+and retains the existing CubiCasa source-license terms. No algorithm is changed. Structural use does not infer physical scale or
+Door hinges. Floorplan image adaptations retain their existing attribution.

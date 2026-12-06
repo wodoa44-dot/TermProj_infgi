@@ -1,10 +1,10 @@
 {
   "file": "RoomPlanner.html",
-  "bytes": 2360912,
-  "sha256": "a19a3f5a855917f497ae83692662a4c1ff55b52f94cc2cc9b24c65848dd796c9",
+  "bytes": 2537610,
+  "sha256": "08c8deacfe6f8a8f4595ae237ab2c9b840516b6135c3f65e3ee3505b910b2bf9",
   "embedded_photos_and_masks": 9,
-  "inline_scripts": 8,
+  "inline_scripts": 9,
   "external_scripts": false,
   "manual_runtime_downloads": false,
-  "notes": "CubiCasa sample predictions are precomputed. New-image inference uses the optional Python service; furniture optimization runs in the browser."
+  "notes": "CubiCasa sample geometry and optional CubiCasa/HAWP structural evidence are precomputed. New-image neural analysis uses the optional Python service; furniture optimization runs in the browser."
 }

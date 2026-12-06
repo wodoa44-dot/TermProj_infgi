@@ -6,6 +6,7 @@ measured furniture editing and constrained automatic arrangement.
 ## Open without installation
 
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
+- [Inspect line/junction architectures and the actual pretrained ensemble](https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html).
 - [Inspect the floorplan-aware operation-space comparison](https://wodoa44-dot.github.io/TermProj_infgi/OperationSpaceComparison.html).
 - [Follow the complete model-to-application framework](https://wodoa44-dot.github.io/TermProj_infgi/Framework.html).
 - [Inspect the furniture-access repair](https://wodoa44-dot.github.io/TermProj_infgi/FurnitureAccessComparison.html).
@@ -63,6 +64,41 @@ arrangement scores and application buttons until arrangements are generated agai
 
 ## Actual model and evidence
 
+### Current structural-recognition experiment: implemented, not promoted
+
+The current focus is recognizing the drawing's lines, junctions and openings.
+Room-function furniture recommendation is deferred. The existing CubiCasa
+Wall-junction/opening-endpoint head is now connected to a structural decoder,
+and an actual separate pretrained HAWPv3 line model supplies ensemble evidence.
+The [architecture/output/result viewer](https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html)
+embeds all 20 regression examples, two real model architectures, observed
+tensor shapes, original-image overlays, SVG truth and every release gate.
+
+Twenty development images selected parameters before a separate twenty-image
+reused-test regression. The new candidates reduced measured accuracy:
+
+| Reused-test result | Established semantic decoder | Junction fusion | HAWP ensemble |
+| --- | ---: | ---: | ---: |
+| Wall IoU | 0.744911 | 0.735768 | 0.735719 |
+| Mean common centerline F1 | 0.961998 | 0.956108 | 0.955677 |
+| Mean common junction F1 | 0.508348 | 0.434626 | 0.436523 |
+
+Both candidates failed the predeclared development and regression gates.
+**Established Wall geometry remains active.** Enable **Show neural line
+evidence** to inspect actual predictions on the three original app samples;
+candidate geometry application is disabled. Optional uploaded-image structural
+analysis also retains established geometry when gates fail. Browser samples
+require no additional download. New-image two-model inference explicitly adds
+`python scripts/prepare_structure_assets.py` to the optional Python setup.
+
+The HAWP source is vendored with its MIT license and strict full-checkpoint
+loading. Its official 47,315,279-byte checkpoint was verified and actually run
+on CPU. The source, weights, domains, limits and exact reproduction are in
+[STRUCTURE_RECOGNITION.md](docs/STRUCTURE_RECOGNITION.md). No new training,
+backbone invention, unseen-benchmark result or positive accuracy gain is claimed.
+
+### Established CubiCasa model analysis
+
 Follow the actual input, preprocessing, network, masks, polygons and evaluation
 in the standalone [model-analysis report](https://wodoa44-dot.github.io/TermProj_infgi/ModelAnalysis.html).
 Its six learning stages include real tensor shapes, a class-metric inspector,
@@ -76,7 +112,7 @@ Masks become room/wall/door/window/fixture polygons in original-image pixels.
 Furniture placement is downstream application geometry, not a model prediction.
 No training, fine-tuning or generative VLM is claimed.
 
-### Current method: architectural anchors, operation spaces and circulation
+### Existing placement method: architectural anchors, operation spaces and circulation
 
 The [interactive framework](https://wodoa44-dot.github.io/TermProj_infgi/Framework.html)
 connects the actual CNN source/weights, tensors, reviewed JSON, room-Door approach
