@@ -1,6 +1,7 @@
 # Evaluation decisions bind exact JSON bytes across Windows/Linux checkouts.
 docs/model_evaluation/*.json text eol=lf
 docs/model_inspection.json text eol=lf
+ModelAnalysis.html text eol=lf
 # Preserve the recorded Python source hashes on fresh Windows checkouts.
 floorplan_backend/*.py text eol=lf
 floorplan_backend/**/*.py text eol=lf
