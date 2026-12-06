@@ -1,0 +1,137 @@
+{
+  "observedAtUtc": "2026-12-06T18:39:26.447745+00:00",
+  "image": "dist/data/floorplan/cubicasa_01.png",
+  "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+  "originalImageSize": [
+    2319,
+    1555
+  ],
+  "upstreamCommit": "92ae446875ef9296fc95de7313519aabd638ebb5",
+  "model": {
+    "inferenceSeconds": 10.617085000034422,
+    "inputShape": [
+      1,
+      1,
+      512,
+      512
+    ],
+    "parameterCount": 11730496,
+    "checkpointSha256": "b722673e5f8de6b8a5fc44b560a96f97cafa367f8958f436d2e93c74f0619dc1",
+    "threshold": 0.05,
+    "scope": "Actual pretrained generic line inference; model loading excluded"
+  },
+  "retainedLineCount": 515,
+  "modules": [
+    {
+      "module": "backbone",
+      "input": [
+        [
+          1,
+          1,
+          512,
+          512
+        ]
+      ],
+      "output": [
+        [
+          [
+            1,
+            9,
+            128,
+            128
+          ],
+          [
+            1,
+            9,
+            128,
+            128
+          ]
+        ],
+        [
+          1,
+          256,
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "module": "fc1",
+      "input": [
+        [
+          1,
+          256,
+          128,
+          128
+        ]
+      ],
+      "output": [
+        1,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "module": "fc3",
+      "input": [
+        [
+          1,
+          256,
+          128,
+          128
+        ]
+      ],
+      "output": [
+        1,
+        4,
+        128,
+        128
+      ]
+    },
+    {
+      "module": "fc4",
+      "input": [
+        [
+          1,
+          256,
+          128,
+          128
+        ]
+      ],
+      "output": [
+        1,
+        4,
+        128,
+        128
+      ]
+    },
+    {
+      "module": "fc2",
+      "input": [
+        [
+          1192,
+          496
+        ]
+      ],
+      "output": [
+        1192,
+        1024
+      ]
+    },
+    {
+      "module": "fc2_head",
+      "input": [
+        [
+          1192,
+          1024
+        ]
+      ],
+      "output": [
+        1192,
+        2
+      ]
+    }
+  ],
+  "scope": "Actual model analysis; separate from comparative ground-truth evaluation."
+}

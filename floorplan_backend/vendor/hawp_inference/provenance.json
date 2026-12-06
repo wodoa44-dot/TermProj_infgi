@@ -1,0 +1,50 @@
+{
+  "repository": "https://github.com/cherubicXN/hawp",
+  "commit": "92ae446875ef9296fc95de7313519aabd638ebb5",
+  "files": [
+    {
+      "upstreamPath": "hawp/fsl/backbones/stacked_hg.py",
+      "localPath": "floorplan_backend/vendor/hawp_inference/stacked_hg.py",
+      "upstreamSha256": "697d645041b5bacdfd8bd149d4cb34dbae000e1824d119e24f69fe5868c981d4",
+      "localSha256": "697d645041b5bacdfd8bd149d4cb34dbae000e1824d119e24f69fe5868c981d4",
+      "changes": "None"
+    },
+    {
+      "upstreamPath": "hawp/fsl/backbones/multi_task_head.py",
+      "localPath": "floorplan_backend/vendor/hawp_inference/multi_task_head.py",
+      "upstreamSha256": "4609ec361cb7b8718b732a119801232b0a8ff690ca6901d8c11f2bae0ec25564",
+      "localSha256": "4609ec361cb7b8718b732a119801232b0a8ff690ca6901d8c11f2bae0ec25564",
+      "changes": "None"
+    },
+    {
+      "upstreamPath": "hawp/ssl/models/base.py",
+      "localPath": "floorplan_backend/vendor/hawp_inference/base.py",
+      "upstreamSha256": "feea6dd871fd94f385eb95974df52b5283fd5995c327080a28d6559b2f64a63f",
+      "localSha256": "feea6dd871fd94f385eb95974df52b5283fd5995c327080a28d6559b2f64a63f",
+      "changes": "None"
+    },
+    {
+      "upstreamPath": "hawp/ssl/models/heatmap_decoder.py",
+      "localPath": "floorplan_backend/vendor/hawp_inference/heatmap_decoder.py",
+      "upstreamSha256": "15c45853b309351ac31ced45c068e2f686c3c229a8751d108572e9011d99144d",
+      "localSha256": "15c45853b309351ac31ced45c068e2f686c3c229a8751d108572e9011d99144d",
+      "changes": "None"
+    },
+    {
+      "upstreamPath": "LICENSE",
+      "localPath": "floorplan_backend/vendor/hawp_inference/LICENSE",
+      "upstreamSha256": "de29724b40426ec422c5c13d4ecab16a04dced5f6dd753921202a589f9c7d5e0",
+      "localSha256": "de29724b40426ec422c5c13d4ecab16a04dced5f6dd753921202a589f9c7d5e0",
+      "changes": "None"
+    },
+    {
+      "upstreamPath": "hawp/ssl/models/detector.py",
+      "localPath": "floorplan_backend/vendor/hawp_inference/detector.py",
+      "upstreamSha256": "b5742d6928087bf00b516cd661665294bf1d7504cf749a1424071089689b5ac6",
+      "localSha256": "6124c1332aae81e4f6aa19e44cd7be085f24516a305add6866213e0be21aa0af",
+      "changes": "Retain __init__, wireframe_matcher and forward_test; omit training CUDA encoder and registry; plain output dict; explicit inference-only forward. Arithmetic in retained inference methods unchanged."
+    }
+  ],
+  "localHashFormat": "SHA256 of UTF-8 source with canonical LF; copied neural calculations retain upstream arithmetic.",
+  "additionalAdapter": "backbone.py builds the official Hourglass with the resolved configuration; hawp_model.py strictly loads the complete state and preserves official grayscale and coordinate scaling."
+}

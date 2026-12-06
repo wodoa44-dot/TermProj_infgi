@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "name": "CubiCasa5K",
+      "architecture": "hg_furukawa_original",
+      "parameters": 17354456,
+      "source": "https://github.com/CubiCasa/CubiCasa5k",
+      "commit": "c34440266665a11f4484eb06cd2e4b7d72ad76c1",
+      "weightsSha256": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2",
+      "input": "RGB, bounded max side768, [-1,1]",
+      "outputs": "21 learned heatmaps, 12 room logits, 11 icon logits",
+      "activeStructuralChannels": "0:13 Wall junction types; 13:17 opening endpoints. 17:21 icon corners remain unused by this decoder.",
+      "sourceAndWeightLicense": "CC BY-NC4.0; adapted images CC BY-NC-SA4.0"
+    },
+    {
+      "name": "HAWPv3 ImageNet",
+      "architecture": "Two-stack hourglass, holistic attraction fields, junction matching and learned line verification",
+      "parameters": 11730496,
+      "source": "https://github.com/cherubicXN/hawp",
+      "commit": "92ae446875ef9296fc95de7313519aabd638ebb5",
+      "weightsUrl": "https://github.com/cherubicXN/hawp-torchhub/releases/download/HAWPv3/hawpv3-imagenet-03a84.pth",
+      "weightsBytes": 47315279,
+      "weightsMd5": "03a8400e9474320f2b42973d1ba19487",
+      "weightsSha256": "b722673e5f8de6b8a5fc44b560a96f97cafa367f8958f436d2e93c74f0619dc1",
+      "input": "Official grayscale512x512, [0,1]",
+      "outputs": "Scored generic line segments in original image pixels",
+      "trainingDomain": "Official checkpoint trained on100k ImageNet images, not CubiCasa floorplans",
+      "sourceLicense": "MIT",
+      "weightLicenseNote": "Author-published checkpoint linked by official repository. No separate checkpoint license text is supplied there; weights are not redistributed in Git.",
+      "inferencePort": "Vendored inference-only subset; training-only CUDA encoder omitted, numerical inference methods retained, complete state loaded strict=True."
+    }
+  ],
+  "modelWeightFilesCommitted": false,
+  "newRuntimePythonDependencies": false,
+  "browserInferenceClaimed": false
+}

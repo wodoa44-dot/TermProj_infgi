@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "partition": "development",
+  "frozenAtUtc": "2026-12-06T18:39:02.346563+00:00",
+  "developmentReportSha256": "cc5e530c4e5890eb7123b52c8861a7414c3ae4d6930145365ccc65faa749d4a3",
+  "manifestSha256": "dc04a5c5315e40b87142f836100c7858bfff4c8cdfd6bfa4aab1458d46923ad8",
+  "protocolSha256": "98cf7d08d39f5b8f53a3083389ee496e32325bc0a1e5ebd7403fe6aca44b5871",
+  "sourceSha256": {
+    "floorplan_backend/structure_evidence.py": "167b948b806eef384a0a30e9478013aeb35d48391658100896fda17da57c488c",
+    "floorplan_backend/hawp_model.py": "e25bb3fedc98a72a6c7b7380643cb2961c9dfa73a39ff5fff15028315a5bd5c8",
+    "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+    "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+    "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+    "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+    "floorplan_backend/vendor/hawp_inference/__init__.py": "1dbf2a32f63a573d7aa7c6d4a151f5c8e7ca293d3d7530ba59ad1f9af16e6376",
+    "floorplan_backend/vendor/hawp_inference/backbone.py": "9c3c5e226b0f6a0974ff46576bb25da6f8064d0a6c968f1100107377adf17b9b",
+    "floorplan_backend/vendor/hawp_inference/base.py": "feea6dd871fd94f385eb95974df52b5283fd5995c327080a28d6559b2f64a63f",
+    "floorplan_backend/vendor/hawp_inference/detector.py": "6124c1332aae81e4f6aa19e44cd7be085f24516a305add6866213e0be21aa0af",
+    "floorplan_backend/vendor/hawp_inference/heatmap_decoder.py": "15c45853b309351ac31ced45c068e2f686c3c229a8751d108572e9011d99144d",
+    "floorplan_backend/vendor/hawp_inference/multi_task_head.py": "4609ec361cb7b8718b732a119801232b0a8ff690ca6901d8c11f2bae0ec25564",
+    "floorplan_backend/vendor/hawp_inference/stacked_hg.py": "697d645041b5bacdfd8bd149d4cb34dbae000e1824d119e24f69fe5868c981d4",
+    "floorplan_backend/structure_decoder.py": "7d5ac3773c922bfa31d0ce3edcd0aa30428377d64b6020eea06972e754969642",
+    "floorplan_backend/structure_metrics.py": "e84ee1faa458a8d996c2a55631127526091ba0d726c6e8e5a58dc0bf81bf07f0",
+    "floorplan_backend/evaluate_structure.py": "677c1a38b3f804f3186a087bcc32488563ce989d4702387712dd921cfd7a3551",
+    "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+    "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/post_prosessing.py": "d2a6e185563745c384b4e465cf74d6ceef9771e2cc6c9e5d247f510854959a46"
+  },
+  "selected": {
+    "junction": {
+      "profile": {
+        "junction_threshold": 0.4,
+        "line_support": 0.85
+      },
+      "developmentGates": {
+        "wallIoUWithinBudget": false,
+        "centerlineGain": false,
+        "junctionWithinBudget": false,
+        "openingMasksUnchanged": true,
+        "noNewWallInsidePredictedOpenings": true
+      },
+      "developmentMetrics": {
+        "method": "junction",
+        "profile": {
+          "junction_threshold": 0.4,
+          "line_support": 0.85
+        },
+        "imageCount": 20,
+        "wallIoU": 0.7507870880086205,
+        "meanWallIoU": 0.7777218785419927,
+        "centerlineF1": 0.9573195203129918,
+        "junctionF1": 0.35434023443652496,
+        "spuriousConnectionPairs": 0,
+        "missedConnectionPairs": 353,
+        "allOpeningMasksUnchanged": true,
+        "newWallPixelsInsidePredictedOpenings": 0,
+        "wallPixelsInsideTrueOpenings": 608809,
+        "medianDecodeSeconds": 0.45590905006974936,
+        "addedWallPixels": 93625,
+        "removedWallPixels": 71172,
+        "acceptedHawpLines": 0
+      }
+    },
+    "ensemble": {
+      "profile": {
+        "junction_threshold": 0.4,
+        "line_support": 0.85
+      },
+      "developmentGates": {
+        "wallIoUWithinBudget": false,
+        "centerlineGain": false,
+        "junctionWithinBudget": false,
+        "openingMasksUnchanged": true,
+        "noNewWallInsidePredictedOpenings": true
+      },
+      "developmentMetrics": {
+        "method": "ensemble",
+        "profile": {
+          "junction_threshold": 0.4,
+          "line_support": 0.85
+        },
+        "imageCount": 20,
+        "wallIoU": 0.7504204406867817,
+        "meanWallIoU": 0.7774750289089185,
+        "centerlineF1": 0.9573033699168789,
+        "junctionF1": 0.3599370815038926,
+        "spuriousConnectionPairs": 0,
+        "missedConnectionPairs": 381,
+        "allOpeningMasksUnchanged": true,
+        "newWallPixelsInsidePredictedOpenings": 0,
+        "wallPixelsInsideTrueOpenings": 609171,
+        "medianDecodeSeconds": 0.45539214997552335,
+        "addedWallPixels": 98749,
+        "removedWallPixels": 71742,
+        "acceptedHawpLines": 28
+      }
+    }
+  },
+  "scope": "Development-only parameter selection. Failed gates remain failed; test is measured regardless and cannot silently promote a failed candidate."
+}
