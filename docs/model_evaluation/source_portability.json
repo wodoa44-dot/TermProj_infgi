@@ -1,0 +1,55 @@
+{
+  "scope": "Frozen JSON/HTML byte hashes and Python-source identity with universal-newline equivalence; no new inference.",
+  "frozenReportsVerified": [
+    "manifest.json",
+    "development_768.json",
+    "development_1024.json",
+    "selection.json",
+    "holdout_selected.json"
+  ],
+  "standaloneHtmlVerified": true,
+  "sources": {
+    "floorplan_backend/evaluate.py": {
+      "recordedRawSha256": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+      "canonicalLfSha256": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+      "matchedRepresentation": "exact",
+      "lineEndingNote": "Only LF/CRLF conversion; no token or model-weight change"
+    },
+    "floorplan_backend/inference.py": {
+      "recordedRawSha256": "261902ab93310c78fa928bf8031f24964896977f8563579cf18fea4cdf9a68af",
+      "canonicalLfSha256": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+      "matchedRepresentation": "exact",
+      "lineEndingNote": "Only LF/CRLF conversion; no token or model-weight change"
+    },
+    "floorplan_backend/build_demo.py": {
+      "recordedRawSha256": "84338f10ee68e24b6e383a10dc8a9fa70406482ebfacb723923db8e77c6848d0",
+      "canonicalLfSha256": "0075cbeeead3624ac1a656e10df087b93b12b5f372b91c632b557786289cd73e",
+      "matchedRepresentation": "exact",
+      "lineEndingNote": "Only LF/CRLF conversion; no token or model-weight change"
+    },
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/models/hg_furukawa_original.py": {
+      "recordedRawSha256": "b13eba435ab2a4983c378bcca4cd2778a77c3c05884fe5b81505c452718ec289",
+      "canonicalLfSha256": "05a07265d9ec8cade5228b834645af00c655e1413b21d02b0b3183d041f7752a",
+      "matchedRepresentation": "exact",
+      "lineEndingNote": "Only LF/CRLF conversion; no token or model-weight change"
+    },
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/models/model_1427.py": {
+      "recordedRawSha256": "68cec069950adc9bcf7fd51edbc370e09ab4f0ade7f4b619f81ca4b56208aa40",
+      "canonicalLfSha256": "1b602dc086d3ea7f0eaefb480156c10e6e09bae073c08976c43fb0493613b921",
+      "matchedRepresentation": "exact",
+      "lineEndingNote": "Only LF/CRLF conversion; no token or model-weight change"
+    },
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/house.py": {
+      "recordedRawSha256": "fa91c6e91ae6a3802f4598f43515993fd6bfc326e8c885ff3d97d21bd2223401",
+      "canonicalLfSha256": "df448596b5ef80892eeb771139c258e8845804c1ed182625176f11f4f58252d1",
+      "matchedRepresentation": "exact",
+      "lineEndingNote": "Only LF/CRLF conversion; no token or model-weight change"
+    },
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/svg_utils.py": {
+      "recordedRawSha256": "d6ac2086264a9ee201e57a68727dc1f7e9402048e1c413d89902bc01a6af9a65",
+      "canonicalLfSha256": "936e4c0e3744bd051bf0d953a94828171a5d8d71387d3d54720e7b10555c7e03",
+      "matchedRepresentation": "exact",
+      "lineEndingNote": "Only LF/CRLF conversion; no token or model-weight change"
+    }
+  }
+}

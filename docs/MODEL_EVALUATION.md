@@ -50,7 +50,11 @@ conditions, timestamp, selected input size and exact hashes of both development
 reports. The holdout runner requires that file and cannot silently override
 its selected input size. The holdout report binds the manifest and selection
 hashes. Targeted Git attributes and explicit LF JSON writes preserve these
-bindings across Windows and Linux checkouts.
+bindings across Windows and Linux checkouts. Python source hashes retain the
+actual run's raw line endings; [source_portability.json](model_evaluation/source_portability.json)
+maps them to canonical LF source hashes. `python scripts/verify_model_evidence.py`
+checks exact JSON/HTML bytes and Python LF/CRLF equivalence without rewriting
+the frozen results.
 
 No alternate resolution is evaluated on holdout to choose a more flattering
 score. Hashes and timestamps establish the recorded chain, not an external

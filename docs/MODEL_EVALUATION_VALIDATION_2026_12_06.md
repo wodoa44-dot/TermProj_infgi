@@ -41,8 +41,13 @@ python -m pytest -q tests/test_model_evaluation.py tests/test_evaluation_selecti
 ```
 
 Python syntax and the generated HTML's JavaScript syntax were checked.
-Tracked evaluation JSON and model source are pinned to LF line endings for
-portable recorded hashes. The original PNG/SVG evaluation data and full-size
+Tracked evaluation JSON is pinned to LF for exact frozen hashes. Source hashes
+record the actual run's raw bytes; several original Python files used CRLF.
+Git stores their LF equivalent. The [source portability map](model_evaluation/source_portability.json)
+records both raw and canonical LF hashes. `python scripts/verify_model_evidence.py`
+accepts Python LF/CRLF equivalence and rejects changed code; it also verifies
+exact frozen JSON and HTML hashes. No frozen measurement was rewritten.
+The original PNG/SVG evaluation data and full-size
 masks remain under the ignored developer data directory and are reproducible
 with the checked-in acquisition script and manifest.
 
