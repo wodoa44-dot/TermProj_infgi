@@ -2,6 +2,10 @@
 docs/model_evaluation/*.json text eol=lf
 docs/model_inspection.json text eol=lf
 ModelAnalysis.html text eol=lf
+docs/recognition_improvement/*.json text eol=lf
+RecognitionComparison.html text eol=lf
+docs/rotation_improvement/*.json text eol=lf
+RotationComparison.html text eol=lf
 # Pin canonical source bytes; original-run CRLF hashes have a portability map.
 floorplan_backend/*.py text eol=lf
 floorplan_backend/**/*.py text eol=lf

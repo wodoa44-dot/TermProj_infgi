@@ -1,0 +1,263 @@
+{
+  "seed": 2040,
+  "selection": {
+    "seed": 2040,
+    "count_per_partition": 20,
+    "method": "Same 20 official validation examples; fresh equal-category test selection independent of scores",
+    "excluded_previous_folders": [
+      "colorful/11261",
+      "colorful/11395",
+      "colorful/11962",
+      "colorful/12627",
+      "colorful/12830",
+      "colorful/12871",
+      "colorful/12981",
+      "colorful/13226",
+      "colorful/14927",
+      "colorful/1554",
+      "colorful/4719",
+      "colorful/6082",
+      "colorful/6226",
+      "colorful/9245",
+      "high_quality/14027",
+      "high_quality/14041",
+      "high_quality/14127",
+      "high_quality/20188",
+      "high_quality/3529",
+      "high_quality/477",
+      "high_quality/4815",
+      "high_quality/4860",
+      "high_quality/5773",
+      "high_quality/5845",
+      "high_quality/5968",
+      "high_quality/6058",
+      "high_quality/6702",
+      "high_quality/8816",
+      "high_quality_architectural/1041",
+      "high_quality_architectural/1191",
+      "high_quality_architectural/1279",
+      "high_quality_architectural/1696",
+      "high_quality_architectural/1801",
+      "high_quality_architectural/2530",
+      "high_quality_architectural/2536",
+      "high_quality_architectural/3256",
+      "high_quality_architectural/6042",
+      "high_quality_architectural/642",
+      "high_quality_architectural/7037",
+      "high_quality_architectural/7715",
+      "high_quality_architectural/9096",
+      "high_quality_architectural/9282",
+      "high_quality_architectural/9787"
+    ],
+    "excluded_previous_image_hashes": [
+      "0d7c1b4b2e072a99351c5fab3ff3fe248152b2b8d77f567aef4cb0e790e7bbbe",
+      "0e10d760c0416a7729b8d87374064977bd4e3d9a61638caf959d9b68360a7036",
+      "12f5e9bf30925f2d0425436f49f9d8017756e1efc6b334b3095ca37345d576dc",
+      "179d338bfed7de254d5f1aed0193cb0a649b331abc90a9006dc2e7f53e9f36ea",
+      "199d2392a06a11cc7714fe4ca6d8a3af8711be9b8456d1a063337ef9788fd228",
+      "1f722ee8b7c76365247482ece83a5cb97d240446cef4785cd4b693347fbd29c5",
+      "226fab12d7ea051703318818295c9047014d47ca07facf67c77645a0f63c06f7",
+      "23384de981adf23ff918fd910cc74514deadb4d62cca9b351ddf05feb50165ec",
+      "28f72bc1c8585cb69f4f65a39b3100ea8abc6b0eaa5804c2d62ac2e966a837d9",
+      "2c9092e12dd22207b1ab41d7660534d73f4b341121d279685307ba20597da5d6",
+      "34e2a685abda740372c104ba95078ffca47255f34a57bf2edd8d4396dbaa81ac",
+      "39bd0b4a28445dda743dce8f2a9d2052a58586f1f282aeb55b162d0530a4dcd9",
+      "44711f2c4dcdc95687f8eb976a33a2b775d2322daf1f1685ad79e5bf84f04112",
+      "4729fdf055018c3662bee6cde2b58b1060015b217143532842f7aedeb29f9c3b",
+      "48bfabf2a620ccea13b702f0281f2b7551c40ff016c6bda500353472719e357d",
+      "4d6c699e5e90d46d0feb11c500e7a43edf50a609411d2f58ee1090283dfbd47f",
+      "512cca59b94a0bbb3da8f0a632ab41dbce56d2fec4f8c85dce967b445ed9799b",
+      "5e2e57d0b0e15e2b498e12c679e53b5f3e5b441aab22228e1813be497d0662d6",
+      "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "622c6adb50992be44ff711825d9d0f0ec57cc82297650873f561e0c4a52409a7",
+      "6811ae71416f3bd786199ec63303238e583e573aebe5cc9cf4bd15d562ce3ca0",
+      "683da9b1eff21be92dd35c042beda6ec2c373fcc33d043e61d5cba2267719949",
+      "79ff1fb15a96de743dcd4b0fa789af3f212c7cfb5af1d73f3bc7efe215ce407e",
+      "7d73cf2229a6eb3f1974b214b9b15040efeaf41dfe55cb031d7d35552f336f85",
+      "81edf697cbc120f8bce8df7ac9d3bc6fe6a1fa57670af64ccffbe7ad6e2e4d33",
+      "920327286ead621903e1b74980d43695792aa19978b43ff539c18669d05d9a73",
+      "a130f836c72317434d533702db76fc6f960745d353bedc91b224750ddd488709",
+      "a13a6a56832deab43c0d7756df9f80a924db7c3a913375353d90fc6355cabfb9",
+      "a41b7676f1287a172ccb656398a8fce1bd298c920881f0352040ed6d232c0aab",
+      "a5a7bc821d142a13652d482d42e1ab427b58c57fcea7f240bdde1019c7345127",
+      "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "b343c12bfce4e1ffcac429a61f1b551cc77ea9bd2e0b457684292a8e55ed77b9",
+      "b7608cf3e252334e40ca857967570fc671d157fbffefc94be6484d259b4a7431",
+      "bd9688b32a2313b123e2757256f42da2aeb68793274d932c8ff1cd36658b1aab",
+      "c0f15cae46a6f7065d34492b9bbb11067ce0e77633a73f5c54396c95ef2f3982",
+      "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "d9e06091731e5a8ece5ec11613082c7d84344a926b7957d4b6f78d40de37aa4a",
+      "dcb135d3aa16d95925e34cd7d10a84cb72a8d1e120f7ca8575b4feab079bb458",
+      "e075c7fa17c32734dd7b6e85a8fa0ce14edf70ae13142aa75dcdc9b6a75e1002",
+      "e15d3a1170dd5a3b9c4064e2880c0dfc7f9a2ba8370859caac954c4194114fcd",
+      "ed2c994e2fbed579508659c9df5bd4322df7a90352e9af61c4665ee79b3f0fa8",
+      "f3ea2300a34069275fca5cd6413d9bcdb015384761c9ae5b3caa1321a264dbbf",
+      "fe92eddb0d2f11f4a25221136df4575a7afc5e47b14163c6f26b96719644e071"
+    ],
+    "previous_manifest_sha256": "66b0eb8e054cf5d1a909e2c4ffdab91bec5232d0b9181ceb1d8bb306c8ff4920",
+    "official_split_file": "../model_evaluation/official_splits.json",
+    "limitation": "Small category-balanced subsets; previously used test examples are excluded, but no population guarantee is claimed"
+  },
+  "samples": [
+    {
+      "id": "newtest_01",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12202",
+      "category": "colorful",
+      "files": []
+    },
+    {
+      "id": "newtest_02",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/4767",
+      "category": "high_quality",
+      "files": []
+    },
+    {
+      "id": "newtest_03",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/1235",
+      "category": "high_quality_architectural",
+      "files": []
+    },
+    {
+      "id": "newtest_04",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/13589",
+      "category": "colorful",
+      "files": []
+    },
+    {
+      "id": "newtest_05",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/3162",
+      "category": "high_quality",
+      "files": []
+    },
+    {
+      "id": "newtest_06",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/6123",
+      "category": "high_quality_architectural",
+      "files": []
+    },
+    {
+      "id": "newtest_07",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12946",
+      "category": "colorful",
+      "files": []
+    },
+    {
+      "id": "newtest_08",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/5703",
+      "category": "high_quality",
+      "files": []
+    },
+    {
+      "id": "newtest_09",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/1228",
+      "category": "high_quality_architectural",
+      "files": []
+    },
+    {
+      "id": "newtest_10",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12094",
+      "category": "colorful",
+      "files": []
+    },
+    {
+      "id": "newtest_11",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/5807",
+      "category": "high_quality",
+      "files": []
+    },
+    {
+      "id": "newtest_12",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/6408",
+      "category": "high_quality_architectural",
+      "files": []
+    },
+    {
+      "id": "newtest_13",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/13019",
+      "category": "colorful",
+      "files": []
+    },
+    {
+      "id": "newtest_14",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/6624",
+      "category": "high_quality",
+      "files": []
+    },
+    {
+      "id": "newtest_15",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/4813",
+      "category": "high_quality_architectural",
+      "files": []
+    },
+    {
+      "id": "newtest_16",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/13500",
+      "category": "colorful",
+      "files": []
+    },
+    {
+      "id": "newtest_17",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/3954",
+      "category": "high_quality",
+      "files": []
+    },
+    {
+      "id": "newtest_18",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/5064",
+      "category": "high_quality_architectural",
+      "files": []
+    },
+    {
+      "id": "newtest_19",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12769",
+      "category": "colorful",
+      "files": []
+    },
+    {
+      "id": "newtest_20",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/6521",
+      "category": "high_quality",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "max_side": 768,
+  "bias_grid": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "target_class_ids": {
+    "rooms": 2,
+    "icons": 2
+  },
+  "weights": "Unchanged official CubiCasa checkpoint",
+  "minimum_development_gain": {
+    "Wall": 0.002,
+    "Door": 0.01
+  },
+  "minimum_precision": {
+    "Wall": 0.8,
+    "Door": 0.7
+  },
+  "maximum_precision_drop": {
+    "Wall": 0.05,
+    "Door": 0.08
+  },
+  "maximum_non_target_miou_drop": 0.01,
+  "non_target_definition": "Classes excluding background/empty 0 and target 2; undefined IoUs excluded",
+  "selection": "Maximize equal mean Wall/Door IoU among pairs satisfying all development conditions; ties prefer smaller total absolute bias",
+  "deployment": "Promote only if both fresh-test target IoUs improve without violating the declared precision/non-target budgets; otherwise retain baseline and report limitations",
+  "bootstrap": "1000 paired image resamples, same image indices for before and after; descriptive subset variability",
+  "timing": "Full live baseline and refined calls compared serially on preselected development indices 0,9,19 after warmup; cache decode time is reported separately"
+}
