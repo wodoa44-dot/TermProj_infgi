@@ -93,7 +93,9 @@ function plannerWalkwayM(){
 function plannerNavigationText(nav){
   if(!nav)return "Walking metrics are unavailable for this saved layout.";
   if(!Number.isFinite(nav.quality))return `Legacy connectivity ${plannerPercent(nav.connectivity)}. This older metric is not circulation quality; generate again for current walking metrics.`;
-  return `Circulation quality ${plannerPercent(nav.quality)} · door approach ${plannerPercent(nav.doorApproachCoverage)} · door route efficiency ${plannerPercent(nav.doorRouteEfficiency)} · walkable area retained ${plannerPercent(nav.walkableRetention)} · mean furniture access ${plannerMeters(nav.meanAccessDistanceM)}.${!Number.isFinite(nav.doorRouteEfficiency)?" No door routes evaluated.":""}${nav.unavailableDoorCount>0?` ${nav.unavailableDoorCount} marked door(s) have no evaluable approach ports.`:""}`;
+  const certification=nav.accessCertification;
+  const finalAccess=certification?` Final furniture access ${certification.passed?"passed":"requires review"} on ${plannerMeters(certification.actualGridStepM)} grid; any reachable side.`:" Final finer-grid furniture access is not recorded for this result; generate again.";
+  return `Circulation quality ${plannerPercent(nav.quality)} · door approach ${plannerPercent(nav.doorApproachCoverage)} · door route efficiency ${plannerPercent(nav.doorRouteEfficiency)} · walkable area retained ${plannerPercent(nav.walkableRetention)} · mean furniture access ${plannerMeters(nav.meanAccessDistanceM)}.${!Number.isFinite(nav.doorRouteEfficiency)?" No door routes evaluated.":""}${nav.unavailableDoorCount>0?` ${nav.unavailableDoorCount} marked door(s) have no evaluable approach ports.`:""}${finalAccess}`;
 }
 function plannerMissingGeometry(){
   const missing=[];

@@ -44,6 +44,11 @@ vm.runInNewContext(app+planner+String.raw`
     assert.match(plannerNavigationText({connectivity:1}),/Legacy connectivity 100\.0%/);
     assert.match(plannerNavigationText(actual.navigation),/Circulation quality/);
   });
+  check('final access certification and older saved scores are distinguished',()=>{
+    assert.match(plannerNavigationText(actual.navigation),/Final furniture access passed on 0\.10 m grid/);
+    assert.match(plannerNavigationText({...actual.navigation,accessCertification:null}),/not recorded for this result; generate again/);
+    assert.match(plannerNavigationText({...actual.navigation,accessCertification:{passed:false,actualGridStepM:.1}}),/Final furniture access requires review/);
+  });
   check('cards retain original requests and all unplaced reasons',()=>{
     plannerExtra.requests=[...floorState.furniture,{id:'large'}];
     showAlternatives({walkwayM:.6,alternatives:[{objective:'circulation',items:floorState.furniture,unplaced:[{id:'large',label:'Large desk',reason:'Cannot fit in supplied room'}],score:70,components:{placement:.5,circulation:actual.navigation.quality,balance:.7,preference:.5},navigation:actual.navigation}]});
