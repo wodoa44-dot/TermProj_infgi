@@ -16,7 +16,7 @@ def load(directory):
     protocol=read(ROOT/comparison["protocolPath"]);selection=read(ROOT/comparison["selectionPath"])
     for name,expected in comparison["sourceSha256"].items():
         if hashlib.sha256((ROOT/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()!=expected:raise ValueError("Source changed: "+name)
-    for path,key in [(ROOT/comparison["protocolPath"],"protocolSha256"),(ROOT/comparison["casesPath"],"casesSha256"),(ROOT/protocol["baselineSource"],"baselineSourceSha256"),(ROOT/"dist/optimizer.js","candidateSourceSha256")]:
+    for path,key in [(ROOT/comparison["protocolPath"],"protocolSha256"),(ROOT/comparison["casesPath"],"casesSha256"),(ROOT/protocol["baselineSource"],"baselineSourceSha256"),(ROOT/"dist/optimizer-before-operation.js","candidateSourceSha256")]:
         if sha(path)!=comparison[key] or selection[key]!=comparison[key]:raise ValueError("Source/input/selection binding changed: "+key)
     if sha(ROOT/comparison["selectionPath"])!=comparison["selectionSha256"]:raise ValueError("Selection bytes changed")
     if sha(directory/"comparison.json")!=summary["bindings"]["comparisonSha256"] or sha(directory/"oracle.json")!=summary["bindings"]["oracleSha256"]:raise ValueError("Summary bindings changed")

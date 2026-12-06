@@ -1,5 +1,11 @@
 # Room Planner-only delivery validation, December 4, 2026
 
+Latest December 6 increment: [floorplan-aware operation-space method and
+validation](OPERATION_SPACE_IMPROVEMENT.md). It adds reviewed Door swings,
+directional fronts, architectural proposals, an independent three-arm
+comparison and desktop settings scrolling. Earlier measurements below remain
+the historical delivery record.
+
 The retained CubiCasa evaluation uses three original test SVGs. Model source,
 checkpoint hash, aggregate confusion matrices and original/predicted images
 remain available. The model measurements are from December 1, 2026, not

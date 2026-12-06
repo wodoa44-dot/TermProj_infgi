@@ -1,0 +1,44 @@
+# Model-to-application framework
+
+Open [Framework.html](https://wodoa44-dot.github.io/TermProj_infgi/Framework.html)
+for the self-contained expandable diagram. The source map below distinguishes
+the pretrained neural model, user-reviewed assumptions and explicit search.
+
+```mermaid
+flowchart TD
+  A[Floorplan RGB image] --> B[CubiCasa5K official source and pretrained checkpoint]
+  B --> C[44 channels: junction, room and icon outputs]
+  C --> D[Semantic masks and cleaned polygons]
+  P[Embedded real sample predictions] --> D
+  D --> E[Review scale, geometry, room labels and Door operation]
+  M[Manual measured room and corrections] --> E
+  E --> F[Room-Door approach graph and metric boundary/window anchors]
+  U[Furniture sizes, copies, room choices, fronts, locks and parsed preferences] --> G
+  F --> G[Architectural candidates plus uniform fallback]
+  G --> H[Hard footprint, swing and front-zone checks]
+  H --> I[Full-width circulation and final front access]
+  I --> J[Rank and match distinct layouts]
+  J --> K[2D, interactive projected 3D, routes, save and export]
+  J --> O[Independent offline GEOS and analytic-sector evaluation]
+```
+
+| Stage | Actual source | Input and output |
+| --- | --- | --- |
+| Source and pretrained weights | `floorplan_backend/README.md`, `scripts/prepare_inference.py` | Pinned upstream CubiCasa5K source and official checkpoint, license, download URL and SHA256. |
+| Neural inference | `floorplan_backend/inference.py`, `floorplan_backend/recognition_service.py` | Normalized RGB `[1,3,H,W]` to 21 junction, 12 room and 11 icon channels. Junction channels remain unused by the exporter. The accepted recognition profile reuses the same CNN with fixed decoding. |
+| Vector geometry | `floorplan_backend/geometry_cleanup.py` | Semantic contours and holes in original-image pixels. No physical scale or hinge prediction. |
+| Embedded sample path | `dist/data/floorplans.json`, `scripts/build_standalone.py` | Three actual precomputed model predictions and their images embedded in HTML. New-image CNN inference uses the optional Python service. |
+| Review and editing | `dist/app.js`, `dist/planner-ui.js`, `dist/operation-ui.js` | Known-length calibration, corrected geometry, Door hinge/tip/sweep and furniture-front dimensions. Stable UI Door IDs do not change source polygons. |
+| Floorplan representation | `dist/floorplan-method.js`, `dist/optimizer.js` | Semantic room labels/areas, Door approach membership, entry/reference and wall/window anchors. The displayed graph projects the navigation terminals; it is not a GNN. |
+| Structured requirements | `dist/optimizer.js` | Explicit English grammar to room, placement and walkway rules, with unsupported clauses shown. No LLM/VLM is present. |
+| Operation and hard constraints | `dist/usage-geometry.js`, `dist/optimizer.js` | Conservative swept reserve, open-leaf obstacle, clear front rectangle and unchanged footprint/lock checks. |
+| Search and certification | `dist/optimizer.js` | Seeded multi-start candidate search, full-width walking graphs, final target 0.10 m access and copy-matched alternatives. |
+| Evaluation | `scripts/compare_operation_space.cjs`, `scripts/operation_oracle.py`, `scripts/evaluate_operation_space.py` | Frozen physical inputs and timed three-arm outputs; independent GEOS/analytic geometry, routes, omissions and actual measured aggregates. |
+| User-facing output | `RoomPlanner.html`, `OperationSpaceComparison.html`, `Framework.html` | Account-free, API-free browser artifacts with embedded runtime assets. |
+
+The AI contribution is floorplan segmentation from actual source and pretrained
+weights. Architectural candidate generation and furniture placement are explicit
+application methods. Model ground-truth metrics and layout-operation metrics
+are evaluated separately; a better layout score is not improved model accuracy.
+See [operation method and results](OPERATION_SPACE_IMPROVEMENT.md),
+[model analysis](MODEL_ANALYSIS.md) and [licenses](../THIRD_PARTY_NOTICES.md).

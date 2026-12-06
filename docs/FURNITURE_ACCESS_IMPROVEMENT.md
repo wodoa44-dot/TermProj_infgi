@@ -141,6 +141,12 @@ model download, ChatGPT account or API key. New-image neural inference retains
 the existing optional Python setup; sample neural predictions are precomputed
 and furniture optimization runs live in JavaScript.
 
+This document describes the release at commit `1818742`. The current app adds
+reviewed operation spaces and architectural proposals. For this historical
+experiment's exact runner/source bindings, check out `1818742` in a separate
+worktree before using the commands below. The current report builder can still
+package the archived access-repair sources without rerunning that experiment.
+
 Developers use the existing repository Python requirements and Node. No new
 dependency or checkpoint is required for this repair. Choose a fresh result
 directory; measurement and evaluation tools refuse to overwrite frozen results:

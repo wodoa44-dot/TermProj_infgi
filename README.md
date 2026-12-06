@@ -6,6 +6,8 @@ measured furniture editing and constrained automatic arrangement.
 ## Open without installation
 
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
+- [Inspect the floorplan-aware operation-space comparison](https://wodoa44-dot.github.io/TermProj_infgi/OperationSpaceComparison.html).
+- [Follow the complete model-to-application framework](https://wodoa44-dot.github.io/TermProj_infgi/Framework.html).
 - [Inspect the furniture-access repair](https://wodoa44-dot.github.io/TermProj_infgi/FurnitureAccessComparison.html).
 - Open **RoomPlanner.html** after cloning. Sample images, predicted geometry,
   layout search and required browser libraries are embedded. No ChatGPT login,
@@ -22,24 +24,33 @@ Git history; historical files are not copied into the current application.
    a rectangular room from measured dimensions.
 2. Calibrate two points against a known length. Physical scale is never guessed.
    Correct rooms, walls, door-clearance areas, windows and fixed fixtures.
-3. Add furniture and edit dimensions, copies, assigned room, allowed rotation
-   and placement preference. Lock a reviewed item's position and rotation to
-   keep it fixed while arranging other furniture. Unlock it before moving it.
-4. Generate up to three distinct candidate alternatives: space, circulation and
+3. Review each known Door swing by marking its hinge and closed leaf tip,
+   then enter the signed opening angle, reserve margin and leaf thickness.
+   Select the physical entrance/reference when known. Unreviewed swings stay
+   explicitly unknown; the CNN does not infer hinges or the entrance.
+4. Add furniture and edit dimensions, copies, assigned room, allowed rotation,
+   front edge, front-use width/depth and placement preference. Lock a reviewed
+   item's position and rotation to keep it fixed while arranging other items.
+5. Generate up to three distinct candidate alternatives: space, circulation and
    balance. Hard constraints exclude room holes/exterior, walls, doors, fixed
    fixtures and furniture collisions. Walking BFS checks full-width squares
-   and swept edge rectangles in the room/door polygon union.
-5. Review scores, walking routes and unplaced requests. A bounded search may
+   and swept edge rectangles in the room/door polygon union. Reviewed swings
+   reserve furniture-free floor; the fully open leaf blocks walking. A complete
+   reachable walking square must fit inside each configured front-use rectangle.
+6. Review scores, walking routes and unplaced requests. A bounded search may
    find fewer alternatives; this is not a proof of infeasibility.
-6. Edit/rearrange, orbit/zoom the projected 3D view, save/load locally, restore
+7. Edit/rearrange, orbit/zoom the projected 3D view, save/load locally, restore
    exported JSON, or export self-contained 2D SVG. Generated scores and
    unplaced requests are retained in saved optimization records.
 
 Supported English grammar: `desk near window; bed in bedroom; keep 0.6 m walkway`.
 Preferences: `near window`, `against wall`, `centered`. Unsupported clauses are
 reported. This explicit parser is not an LLM/VLM. Furniture heights are
-illustrative. Predicted geometry and scale must be reviewed; door swings and
-unrecognized obstacles require manual clearance regions.
+illustrative. Predicted geometry, scale and operation dimensions require review.
+New furniture has editable front-use defaults; these are design assumptions,
+not ergonomic standards. Older items without configured fronts retain labeled
+any-side access. On wide screens, the left settings pane scrolls independently
+while the plan stays in view. Narrow screens retain normal page scrolling.
 
 To retain a preferred position, select the item and enable **Lock position and
 rotation**. Generate arrangements again to place the remaining furniture around
@@ -65,7 +76,52 @@ Masks become room/wall/door/window/fixture polygons in original-image pixels.
 Furniture placement is downstream application geometry, not a model prediction.
 No training, fine-tuning or generative VLM is claimed.
 
-### Furniture access repair: two published exceptions resolved
+### Current method: architectural anchors, operation spaces and circulation
+
+The [interactive framework](https://wodoa44-dot.github.io/TermProj_infgi/Framework.html)
+connects the actual CNN source/weights, tensors, reviewed JSON, room-Door approach
+graph, candidate generation, hard checks and browser outputs. The graph exposes
+semantic rooms and their usable Door approach ports from the same navigation
+terminals used for circulation. It is a geometric representation, not a GNN.
+
+Candidates now use meaningful room-boundary segments, inward normals,
+wall-relative rotation and projected window anchors. Explicit room-function
+priors prefer Bedroom for an unassigned bed and Living room for an unassigned
+sofa. User room/rotation assignments win. Uniform grid proposals remain available.
+Reviewed operation spaces and the existing full-width route checks reject
+infeasible positions before final scoring and diversity selection.
+
+The [actual three-arm report](https://wodoa44-dot.github.io/TermProj_infgi/OperationSpaceComparison.html)
+separates the contribution of operation constraints from architectural proposals.
+Fifteen known tasks (12 synthetic, 3 existing model predictions), three fixed
+seeds and identical physical inputs produce 135 timed optimizer calls. Search
+upper limits are equal; candidate spaces and compute differ. This is controlled
+repair/ablation evidence, not an unseen floorplan benchmark.
+
+| Actual repeated measurement | Previous any-side | Operations + grid | Operations + architectural anchors |
+| --- | ---: | ---: | ---: |
+| Independently operational / returned alternatives | 2/129 | 117/117 | 117/117 |
+| Best returned / original requests across runs | 153/153 | 147/153 | 147/153 |
+| Correct refusals of invalid/impossible case-seed runs | 0/6 | 6/6 | 6/6 |
+| Mean wall-angle error in the angled-bedroom task | 23.00 degrees | 23.00 degrees | 2.56 degrees |
+| Room-function preference matches / eligible returned items | 1/18 | 4/18 | 12/18 |
+| Median optimizer duration | 0.805 s | 1.276 s | 1.607 s |
+
+Every returned revised alternative passes independent footprint, swing,
+front-use and open-leaf route checks. The six refused request instances belong
+to deliberately invalid/impossible tasks; they remain in the denominator.
+Architectural anchors improve the stated drawing objectives but do not increase
+packing or functional completion over operation-constrained grid search here.
+All three known model plans retain unknown hinges and an assumed test scale;
+their CNN accuracy is unchanged. User-selected front dimensions and shared
+front-use floor do not establish comfort, simultaneous use or accessibility.
+
+- [Method, full measurements, limits and reproduction](docs/OPERATION_SPACE_IMPROVEMENT.md)
+- [Source-to-framework map](docs/FRAMEWORK.md)
+- [Complete independent measurements](docs/operation_space_improvement/comparison_v1/summary.json)
+- [Frozen previous complete app](RoomPlannerBeforeOperation.html)
+
+### Historical furniture access repair: two published exceptions resolved
 
 The latest [standalone access walkthrough](https://wodoa44-dot.github.io/TermProj_infgi/FurnitureAccessComparison.html)
 shows the two known failures, per-item independent routes, actual replacements
@@ -104,7 +160,7 @@ completion is not claimed. Maximum revised duration was 9.806 s, with no
 errors or timeouts under the unchanged 15 s worker limit. Extra final checks
 increase compute; equal search budgets do not imply equal cost.
 
-The final app graph is bounded to 160 cells per axis, so very large plans can
+That release's final app graph is bounded to 160 cells per axis, so very large plans can
 use a larger actual step, which is displayed. Any reachable side counts as
 furniture access; front-facing ergonomics, complete door swings and accessibility
 compliance are not established. Three known real-image predictions and fifteen
@@ -316,6 +372,8 @@ node tests/test_navigation_quality.cjs
 node tests/test_arrangement_diversity.cjs
 node tests/test_planner_metrics.cjs
 node tests/test_furniture_access.cjs
+node tests/test_operation_space.cjs
+node tests/test_door_identifiers.cjs
 node scripts/validate_layouts.cjs
 python tests/test_layout_shapely.py
 node scripts/validate_locked_layouts.cjs
