@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-06T07:11:15.267340+00:00",
+  "purpose": "Actual CPU tensor-path inspection on one existing real sample; not an accuracy benchmark.",
+  "model": {
+    "architecture": "hg_furukawa_original",
+    "source_commit": "c34440266665a11f4484eb06cd2e4b7d72ad76c1",
+    "source_url": "https://github.com/CubiCasa/CubiCasa5k/blob/c34440266665a11f4484eb06cd2e4b7d72ad76c1/floortrans/models/hg_furukawa_original.py",
+    "source_sha256": "b13eba435ab2a4983c378bcca4cd2778a77c3c05884fe5b81505c452718ec289",
+    "checkpoint_sha256": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2",
+    "checkpoint_bytes": 208651193,
+    "total_parameters": 17354456,
+    "parameters_with_requires_grad_flag": 17354456,
+    "buffer_elements": 40294,
+    "evaluation_mode": true,
+    "strict_complete_checkpoint_loading": true,
+    "training_or_finetuning_performed": false,
+    "gradient_note": "Inference runs inside torch.inference_mode(); requires_grad flags do not mean training occurred."
+  },
+  "runtime": {
+    "python": "3.14.2",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.4.0",
+    "pillow": "12.0.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "device": "cpu",
+    "threads": 4
+  },
+  "sample": {
+    "path": "dist/data/floorplan/cubicasa_01.png",
+    "sha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+    "original_image_size": {
+      "width": 2319,
+      "height": 1555
+    },
+    "max_side": 768,
+    "normalization": "2 * float32_RGB / 255 - 1",
+    "physical_scale": "Not inferred; user calibration is required."
+  },
+  "input": {
+    "shape": [
+      1,
+      3,
+      515,
+      768
+    ],
+    "dtype": "torch.float32",
+    "device": "cpu",
+    "minimum": -0.6392157077789307,
+    "maximum": 1.0,
+    "mean": 0.8272626399993896,
+    "all_finite": true
+  },
+  "output": {
+    "shape": [
+      1,
+      44,
+      516,
+      768
+    ],
+    "dtype": "torch.float32",
+    "device": "cpu",
+    "minimum": -38.72183609008789,
+    "maximum": 25.658021926879883,
+    "mean": -2.6486265659332275,
+    "all_finite": true
+  },
+  "output_groups": {
+    "junction_heatmaps": {
+      "shape": [
+        1,
+        21,
+        516,
+        768
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "minimum": 6.274258998635596e-13,
+      "maximum": 0.844372034072876,
+      "mean": 0.001038084039464593,
+      "all_finite": true,
+      "channel_slice": "0:21",
+      "activation": "sigmoid applied inside the official forward method",
+      "used_by_current_exporter": false
+    },
+    "room_logits": {
+      "shape": [
+        1,
+        12,
+        516,
+        768
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "minimum": -38.72183609008789,
+      "maximum": 25.658021926879883,
+      "mean": -3.7659459114074707,
+      "all_finite": true,
+      "channel_slice": "21:33",
+      "activation": "raw logits; semantic softmax is applied in predict_masks",
+      "used_by_current_exporter": true
+    },
+    "icon_logits": {
+      "shape": [
+        1,
+        11,
+        516,
+        768
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "minimum": -30.334611892700195,
+      "maximum": 18.3404598236084,
+      "mean": -6.488182544708252,
+      "all_finite": true,
+      "channel_slice": "33:44",
+      "activation": "raw logits; semantic softmax is applied in predict_masks",
+      "used_by_current_exporter": true
+    }
+  },
+  "salient_module_trace": [
+    {
+      "order": 1,
+      "module": "conv1_",
+      "type": "Conv2d",
+      "input_shape": [
+        1,
+        3,
+        515,
+        768
+      ],
+      "output_shape": [
+        1,
+        64,
+        258,
+        384
+      ]
+    },
+    {
+      "order": 2,
+      "module": "maxpool",
+      "type": "MaxPool2d",
+      "input_shape": [
+        1,
+        64,
+        258,
+        384
+      ],
+      "output_shape": [
+        1,
+        64,
+        129,
+        192
+      ]
+    },
+    {
+      "order": 3,
+      "module": "r04",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        128,
+        129,
+        192
+      ],
+      "output_shape": [
+        1,
+        256,
+        129,
+        192
+      ]
+    },
+    {
+      "order": 4,
+      "module": "maxpool1",
+      "type": "MaxPool2d",
+      "input_shape": [
+        1,
+        256,
+        129,
+        192
+      ],
+      "output_shape": [
+        1,
+        256,
+        64,
+        96
+      ]
+    },
+    {
+      "order": 5,
+      "module": "r13_a",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        256,
+        64,
+        96
+      ],
+      "output_shape": [
+        1,
+        256,
+        64,
+        96
+      ]
+    },
+    {
+      "order": 6,
+      "module": "r13_b",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        256,
+        129,
+        192
+      ],
+      "output_shape": [
+        1,
+        512,
+        129,
+        192
+      ]
+    },
+    {
+      "order": 7,
+      "module": "maxpool2",
+      "type": "MaxPool2d",
+      "input_shape": [
+        1,
+        256,
+        64,
+        96
+      ],
+      "output_shape": [
+        1,
+        256,
+        32,
+        48
+      ]
+    },
+    {
+      "order": 8,
+      "module": "r23_a",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        256,
+        32,
+        48
+      ],
+      "output_shape": [
+        1,
+        256,
+        32,
+        48
+      ]
+    },
+    {
+      "order": 9,
+      "module": "r23_b",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        256,
+        64,
+        96
+      ],
+      "output_shape": [
+        1,
+        512,
+        64,
+        96
+      ]
+    },
+    {
+      "order": 10,
+      "module": "maxpool3",
+      "type": "MaxPool2d",
+      "input_shape": [
+        1,
+        256,
+        32,
+        48
+      ],
+      "output_shape": [
+        1,
+        256,
+        16,
+        24
+      ]
+    },
+    {
+      "order": 11,
+      "module": "r33_a",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        256,
+        16,
+        24
+      ],
+      "output_shape": [
+        1,
+        256,
+        16,
+        24
+      ]
+    },
+    {
+      "order": 12,
+      "module": "r33_b",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        256,
+        32,
+        48
+      ],
+      "output_shape": [
+        1,
+        512,
+        32,
+        48
+      ]
+    },
+    {
+      "order": 13,
+      "module": "maxpool4",
+      "type": "MaxPool2d",
+      "input_shape": [
+        1,
+        256,
+        16,
+        24
+      ],
+      "output_shape": [
+        1,
+        256,
+        8,
+        12
+      ]
+    },
+    {
+      "order": 14,
+      "module": "r45_a",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        512,
+        8,
+        12
+      ],
+      "output_shape": [
+        1,
+        512,
+        8,
+        12
+      ]
+    },
+    {
+      "order": 15,
+      "module": "r43_b",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        256,
+        16,
+        24
+      ],
+      "output_shape": [
+        1,
+        512,
+        16,
+        24
+      ]
+    },
+    {
+      "order": 16,
+      "module": "upsample4",
+      "type": "ConvTranspose2d",
+      "input_shape": [
+        1,
+        512,
+        8,
+        12
+      ],
+      "output_shape": [
+        1,
+        512,
+        16,
+        24
+      ]
+    },
+    {
+      "order": 17,
+      "module": "r4_",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        512,
+        16,
+        24
+      ],
+      "output_shape": [
+        1,
+        512,
+        16,
+        24
+      ]
+    },
+    {
+      "order": 18,
+      "module": "upsample3",
+      "type": "ConvTranspose2d",
+      "input_shape": [
+        1,
+        512,
+        16,
+        24
+      ],
+      "output_shape": [
+        1,
+        512,
+        32,
+        48
+      ]
+    },
+    {
+      "order": 19,
+      "module": "r3_",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        512,
+        32,
+        48
+      ],
+      "output_shape": [
+        1,
+        512,
+        32,
+        48
+      ]
+    },
+    {
+      "order": 20,
+      "module": "upsample2",
+      "type": "ConvTranspose2d",
+      "input_shape": [
+        1,
+        512,
+        32,
+        48
+      ],
+      "output_shape": [
+        1,
+        512,
+        64,
+        96
+      ]
+    },
+    {
+      "order": 21,
+      "module": "r2_",
+      "type": "Residual",
+      "input_shape": [
+        1,
+        512,
+        64,
+        96
+      ],
+      "output_shape": [
+        1,
+        512,
+        64,
+        96
+      ]
+    },
+    {
+      "order": 22,
+      "module": "upsample1",
+      "type": "ConvTranspose2d",
+      "input_shape": [
+        1,
+        512,
+        64,
+        96
+      ],
+      "output_shape": [
+        1,
+        512,
+        128,
+        192
+      ]
+    },
+    {
+      "order": 23,
+      "module": "conv2_",
+      "type": "Conv2d",
+      "input_shape": [
+        1,
+        512,
+        129,
+        192
+      ],
+      "output_shape": [
+        1,
+        512,
+        129,
+        192
+      ]
+    },
+    {
+      "order": 24,
+      "module": "conv3_",
+      "type": "Conv2d",
+      "input_shape": [
+        1,
+        512,
+        129,
+        192
+      ],
+      "output_shape": [
+        1,
+        256,
+        129,
+        192
+      ]
+    },
+    {
+      "order": 25,
+      "module": "conv4_",
+      "type": "Conv2d",
+      "input_shape": [
+        1,
+        256,
+        129,
+        192
+      ],
+      "output_shape": [
+        1,
+        44,
+        129,
+        192
+      ]
+    },
+    {
+      "order": 26,
+      "module": "upsample",
+      "type": "ConvTranspose2d",
+      "input_shape": [
+        1,
+        44,
+        129,
+        192
+      ],
+      "output_shape": [
+        1,
+        44,
+        516,
+        768
+      ]
+    },
+    {
+      "order": 27,
+      "module": "sigmoid",
+      "type": "Sigmoid",
+      "input_shape": [
+        1,
+        21,
+        516,
+        768
+      ],
+      "output_shape": [
+        1,
+        21,
+        516,
+        768
+      ]
+    }
+  ],
+  "skip_connections": [
+    {
+      "deep": "upsample4",
+      "lateral": "r43_b",
+      "fused_output": "r4_"
+    },
+    {
+      "deep": "upsample3",
+      "lateral": "r33_b",
+      "fused_output": "r3_"
+    },
+    {
+      "deep": "upsample2",
+      "lateral": "r23_b",
+      "fused_output": "r2_"
+    },
+    {
+      "deep": "upsample1",
+      "lateral": "r13_b",
+      "fused_output": "conv2_"
+    }
+  ],
+  "skip_connection_note": "The official _upsample_add bilinearly resizes a deep feature only when needed, then adds its same-size lateral feature. Hooks show modules around additions, not a new model graph.",
+  "decoded_masks": {
+    "shape": [
+      1555,
+      2319
+    ],
+    "room_classes_present": [
+      {
+        "class_id": 0,
+        "name": "Background",
+        "pixels": 1433184
+      },
+      {
+        "class_id": 1,
+        "name": "Outdoor",
+        "pixels": 282697
+      },
+      {
+        "class_id": 2,
+        "name": "Wall",
+        "pixels": 285109
+      },
+      {
+        "class_id": 3,
+        "name": "Kitchen",
+        "pixels": 161739
+      },
+      {
+        "class_id": 4,
+        "name": "Living room",
+        "pixels": 554133
+      },
+      {
+        "class_id": 5,
+        "name": "Bedroom",
+        "pixels": 428738
+      },
+      {
+        "class_id": 6,
+        "name": "Bathroom",
+        "pixels": 103409
+      },
+      {
+        "class_id": 7,
+        "name": "Hallway",
+        "pixels": 121666
+      },
+      {
+        "class_id": 8,
+        "name": "Railing",
+        "pixels": 12021
+      },
+      {
+        "class_id": 9,
+        "name": "Storage",
+        "pixels": 31630
+      },
+      {
+        "class_id": 10,
+        "name": "Garage",
+        "pixels": 2992
+      },
+      {
+        "class_id": 11,
+        "name": "Other room",
+        "pixels": 188727
+      }
+    ],
+    "icon_classes_present": [
+      {
+        "class_id": 0,
+        "name": "Empty",
+        "pixels": 3370607
+      },
+      {
+        "class_id": 1,
+        "name": "Window",
+        "pixels": 66072
+      },
+      {
+        "class_id": 2,
+        "name": "Door",
+        "pixels": 20008
+      },
+      {
+        "class_id": 3,
+        "name": "Closet",
+        "pixels": 81141
+      },
+      {
+        "class_id": 4,
+        "name": "Electrical appliance",
+        "pixels": 17041
+      },
+      {
+        "class_id": 5,
+        "name": "Toilet",
+        "pixels": 5776
+      },
+      {
+        "class_id": 6,
+        "name": "Sink",
+        "pixels": 6942
+      },
+      {
+        "class_id": 7,
+        "name": "Sauna bench",
+        "pixels": 20894
+      },
+      {
+        "class_id": 8,
+        "name": "Fireplace",
+        "pixels": 17564
+      }
+    ],
+    "room_softmax_maximum_range": [
+      0.2569745182991028,
+      1.0
+    ],
+    "icon_softmax_maximum_range": [
+      0.29609566926956177,
+      1.0
+    ],
+    "confidence_note": "Softmax values are not calibrated geometry-correctness probabilities."
+  },
+  "polygon_export": {
+    "feature_counts": {
+      "rooms": 16,
+      "walls": 16,
+      "doors": 17,
+      "windows": 28,
+      "fixtures": 26
+    },
+    "hole_counts": {
+      "rooms": 24,
+      "walls": 8,
+      "doors": 1,
+      "windows": 4,
+      "fixtures": 0
+    },
+    "vertex_counts": {
+      "rooms": 666,
+      "walls": 377,
+      "doors": 415,
+      "windows": 813,
+      "fixtures": 827
+    },
+    "coordinate_system": "Original image pixels; origin at top left.",
+    "layout_optimizer_called": false
+  },
+  "timing_seconds": {
+    "model_load_call": 1.71402,
+    "model_load_scope": "load_model call in this process; architecture construction, checkpoint load and CPU eval setup if not already cached; no download.",
+    "instrumented_predict_wall": 8.621326,
+    "instrumented_predict_scope": "Image decoding, resize/normalization, cached load, network with hooks and tensor reductions, full-resolution semantic decoding; not a clean forward benchmark.",
+    "polygon_export": 3.175521,
+    "polygon_export_scope": "build_sample contour finding, simplification, hole retention, tiny-component filtering and per-region confidence; no JSON serialization or layout search.",
+    "uninstrumented_network_and_semantic_repeats": [
+      7.158,
+      5.305,
+      5.836
+    ],
+    "uninstrumented_network_and_semantic_median": 5.836,
+    "uninstrumented_network_and_semantic_scope": "Existing predict_masks inferenceSeconds: network forward, full-resolution interpolation, softmax and argmax; excludes image/model loading, contour export and HTTP overhead. Values inherit that function's millisecond rounding.",
+    "uninstrumented_predict_wall_repeats": [
+      7.320169,
+      5.513366,
+      6.227339
+    ],
+    "repeat_masks_identical": true,
+    "measurement_limit": "Single input on this CPU, potentially sharing resources with other tasks; not a general performance benchmark or browser latency."
+  },
+  "limits": [
+    "No ground-truth accuracy metric is calculated by this inspection.",
+    "The 21 junction heatmaps are emitted but not used by this semantic-contour exporter.",
+    "Semantic regions and simplified polygons can contain errors, thin-object loss or invalid/self-touching rings.",
+    "No room dimensions, door swing, furniture layout, natural-language understanding or layout-quality score is produced by this neural model."
+  ]
+}
