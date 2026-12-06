@@ -64,3 +64,7 @@ docs/structure_improvement/*.ndjson text eol=lf
 docs/structure_improvement/**/*.ndjson text eol=lf
 dist/structure-ui.js text eol=lf
 dist/data/structure_samples.json text eol=lf
+docs/structure_v2/*.json text eol=lf
+docs/structure_v2/*.ndjson text eol=lf
+dist/data/topology_samples.json text eol=lf
+TopologyComparison.html text eol=lf

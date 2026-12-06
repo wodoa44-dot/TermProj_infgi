@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "baseCommit": "a23ce4bd198658e0309e217058f426b9e49b5da7",
+  "objective": "Diagnose failed vector reconstruction, retain local wall geometry and improve line/junction topology; include a genuinely independent HAWP-only control.",
+  "data": "Exactly the previous 20 development and 20 reused-test regression images and SVG hashes. No new unseen-test claim. Development-only ablation guides implementation; new profile selection precedes regression.",
+  "unchangedNeuralInputs": "Same verified pretrained weights and actual image/source-bound caches. CubiCasa four-view semantics at max side 768, first shared-view junctions, HAWPv3 official grayscale 512-square inference. No training or extra neural input transform in this comparison.",
+  "diagnosis": [
+    "Baseline, old vector-only, old gap-only, old junction and old ensemble on development.",
+    "Count additions/removals separately against SVG truth to distinguish harmful width replacement from useful gap repair.",
+    "Keep every image and failure; do not tune on regression."
+  ],
+  "arms": ["baseline", "old_junction", "old_ensemble", "hawp_raw", "hawp_only", "junction_v2", "ensemble_v2"],
+  "hawpOnly": {
+    "inputs": "HAWP original-image coordinates and line scores only; no CubiCasa labels, junctions, opening masks or truth at decoding.",
+    "rawThreshold": 0.05,
+    "scoreThresholdGrid": [0.05, 0.5, 0.9],
+    "workBrushPixels": 3,
+    "interpretation": "HAWP predicts generic lines, not wall classes or thickness. Common skeleton metrics include all detected strokes; Wall IoU is explicitly a fixed-width line-raster proxy. HAWP-only has no door/window semantics and is not independently deployable as a floorplan obstacle model."
+  },
+  "newDecoder": {
+    "approach": "Retain semantic contour widths and existing junction neighborhoods. Fuse line evidence without pulling every HAWP endpoint to a nearest typed point. Only bounded, supported local mask changes; no constant-width replacement of full wall strips.",
+    "junctionThreshold": 0.4,
+    "semanticLineSupport": 0.85,
+    "maxGapGridWorkPixels": [3, 6],
+    "boundaryCleanupGrid": [false, true],
+    "openingMarginWorkPixels": 3,
+    "junctionProtectionWorkPixels": 5,
+    "lineCorridorRadiusWorkPixels": 4,
+    "smallUnsupportedComponentMaxPixels": 16,
+    "hawpMinimumLineWorkPixels": 12,
+    "hawpMaximumAngleDeviationDegrees": 12,
+    "hawpMinimumScore": 0.5,
+    "gapMinimumInkSupport": 0.35
+  },
+  "selection": "Per candidate arm, rank development by all existing promotion gates, then common centerline F1, junction F1 and Wall IoU. Freeze code, report and selected profiles before regression. HAWP-only thresholds rank by the same structural measures but cannot pass opening-preservation deployment gates.",
+  "metrics": "Unchanged original-resolution Wall IoU, common mask skeleton centerline/junction precision/recall/F1 at 0.5%, 1%, 2% diagonal, complete one-to-one denominators and matched-node connectivity. Report all additions/removals, door/window changes and exported polygon validity. Cache reuse and decode timings are explicit; no equal-compute speed claim.",
+  "promotion": {
+    "wallIoUMinDelta": -0.003,
+    "centerlineF1MinDelta": 0.005,
+    "junctionF1MinDelta": -0.01,
+    "doorAndWindowMasksUnchanged": true,
+    "noInvalidGeometry": true,
+    "scope": "Same gates as the previous experiment. Improvement over the failed old ensemble alone does not justify replacing the stronger established baseline."
+  }
+}
