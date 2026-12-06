@@ -195,3 +195,12 @@ and a 0.60 m walking requirement, plus independent left-pane scrolling. The
 manual room explicitly has no Wall/Door geometry, so its missing checks remain
 labeled rather than claimed as passed. Full details and current artifact hashes
 are in [validation.json](structure_improvement/validation.json).
+
+Public delivery was also verified after the successful GitHub Pages release:
+eight canonical public resources returned HTTP 200 and exactly matched the
+committed bytes. The public app and report were then checked in a browser,
+including the real sample evidence overlay, failed promotion gates, disabled
+geometry application, independent left-pane scrolling and empty error logs.
+These delivery observations are recorded in
+[public_delivery.json](structure_improvement/public_delivery.json); they do not
+claim that GitHub Pages hosts Python or performs fresh neural inference.

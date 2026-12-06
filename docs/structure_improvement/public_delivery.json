@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "verifiedAtUtc": "2026-12-06T19:22:08.142490+00:00",
+  "releaseCommit": "abb919099d1c12fba943200e2c4ae05fccb94a76",
+  "deployment": {
+    "runId": 47690849030,
+    "conclusion": "success",
+    "url": "https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47690849030"
+  },
+  "checks": [
+    {
+      "path": "RoomPlanner.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+      "status": 200,
+      "bytes": 2537610,
+      "sha256": "08c8deacfe6f8a8f4595ae237ab2c9b840516b6135c3f65e3ee3505b910b2bf9",
+      "exactMatch": true
+    },
+    {
+      "path": "StructureComparison.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html",
+      "status": 200,
+      "bytes": 6009529,
+      "sha256": "5de27c34fac92c814d16515b406a4956f46d545a438966756464a91c8f367aa9",
+      "exactMatch": true
+    },
+    {
+      "path": "Framework.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/Framework.html",
+      "status": 200,
+      "bytes": 16725,
+      "sha256": "0fe2b5fea9cb5399981e6223e2f01d60479e01947093658346710aebd5db9b19",
+      "exactMatch": true
+    },
+    {
+      "path": "RoomPlannerBeforeStructure.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerBeforeStructure.html",
+      "status": 200,
+      "bytes": 2360912,
+      "sha256": "a19a3f5a855917f497ae83692662a4c1ff55b52f94cc2cc9b24c65848dd796c9",
+      "exactMatch": true
+    },
+    {
+      "path": "dist/data/structure_samples.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/dist/data/structure_samples.json",
+      "status": 200,
+      "bytes": 487303,
+      "sha256": "befc49cb28795d0f875525da592c367eda7281914699bc4ae6b4857bc7664639",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/structure_improvement/decision.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/structure_improvement/decision.json",
+      "status": 200,
+      "bytes": 4356,
+      "sha256": "cb8868f8fcf7a6a872d72fc629cb5d35ba168faef167eb0fef8952aaa7fe3ec1",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/structure_improvement/regression.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/structure_improvement/regression.json",
+      "status": 200,
+      "bytes": 255608,
+      "sha256": "ee38686921381e9e920ca52c83d064ce602f3250645ae85b1bb78fd66dc80d9e",
+      "exactMatch": true
+    },
+    {
+      "path": "floorplan_backend/hawp_model.py",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/floorplan_backend/hawp_model.py",
+      "status": 200,
+      "bytes": 4376,
+      "sha256": "e25bb3fedc98a72a6c7b7380643cb2961c9dfa73a39ff5fff15028315a5bd5c8",
+      "exactMatch": true
+    }
+  ],
+  "browserChecks": {
+    "surface": "ChatGPT in-app browser",
+    "reportUrl": "https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html#architecture",
+    "appUrl": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+    "observations": [
+      "Public architecture stage displays both pretrained models, their actual parameter counts and evidence-fusion roles.",
+      "Public results stage displays 20 reused-test images per arm, recorded metrics and failed promotion gates.",
+      "Public planner sample 01 displays 36 typed wall-junction proposals, 69 opening endpoints and 37 supported lines; zero HAWP lines are retained from 515 raw proposals.",
+      "Checking Show neural line evidence renders the actual colored neural evidence on the public sample image.",
+      "Both Apply evaluated Wall geometry and Restore established walls are disabled before any promoted geometry is applied.",
+      "Scrolling inside the left settings pane changes its visible section while the page heading and right drawing remain stationary."
+    ],
+    "consoleErrors": {
+      "app": [],
+      "report": []
+    },
+    "scope": "Public HTML interaction and embedded sample evidence were checked. No public Python inference host or fresh public-server neural inference is claimed."
+  },
+  "scope": "Canonical public URLs returned exact committed bytes; the public app and report also passed the browser observations recorded here."
+}
