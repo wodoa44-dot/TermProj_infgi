@@ -1,0 +1,10 @@
+{
+  "parentCommit": "f7f508c",
+  "baselineSource": "dist/optimizer-baseline.js",
+  "baselineSourceSha256": "30a0fb4a5c94a1145167b2aa3c1d52fc1fa35156078b0edef2662a0088742c38",
+  "baselineHtml": "RoomPlannerBeforeArrangement.html",
+  "baselineHtmlSha256": "586574f4ad358a6ab64abed6dea49c93b09577b6e44676d3e4c356e2a9118b4b",
+  "planManifest": "dist/data/floorplans.json",
+  "planManifestSha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0",
+  "scope": "Published optimizer and current cleaned neural predictions frozen before furniture-search changes. No model or predicted-plan changes in this experiment."
+}

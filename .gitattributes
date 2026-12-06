@@ -10,6 +10,16 @@ docs/conservative_improvement/*.json text eol=lf
 ConservativeComparison.html text eol=lf
 RoomPlannerBaseline.html text eol=lf
 RoomPlanner.html text eol=lf
+RoomPlannerBeforeArrangement.html text eol=lf
+ArrangementComparison.html text eol=lf
+docs/arrangement_improvement/*.json text eol=lf
+dist/optimizer.js text eol=lf
+dist/optimizer-baseline.js text eol=lf
+dist/planner-ui.js text eol=lf
+scripts/compare_arrangements.cjs text eol=lf
+scripts/arrangement_oracle.py text eol=lf
+scripts/prepare_arrangement_cases.py text eol=lf
+scripts/build_arrangement_comparison.py text eol=lf
 docs/standalone_build.json text eol=lf
 dist/data/floorplans*.json text eol=lf
 # This snapshot binds the original working-copy bytes, including CRLF.
