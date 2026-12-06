@@ -43,6 +43,7 @@
   }
   function validate(plan,items,ppm,options={}) {
     const errors=[];
+    if(options.grid?.stats)options.grid.stats.validateCalls++;
     if(!Number.isFinite(ppm)||ppm<=0)return {valid:false,errors:["A measured scale is required."]};
     const rooms=plan.rooms||[], shapes=items.map(i=>corners(i,ppm));
     items.forEach((item,k)=>{
@@ -102,7 +103,7 @@
         if(coveredByWalkingRegion(shape,regions)){links[id]|=forward;links[to]|=reverse;edges.push({from:id,to,forward,reverse,shape,bounds:bounds(shape)});}
       }
     }
-    return {nx,ny,step,radius,points,free,roomAt,links,squares,edges};
+    return {nx,ny,step,radius,points,free,roomAt,links,squares,edges,ppm,walkwayM,stats:{gridBuilds:1,candidateProbes:0,viableCandidates:0,candidateTrials:0,validateCalls:0,navigationCalls:0,navigationCacheHits:0,bfsExpansions:0}};
   }
   function neighbors(grid,id,links) {
     const result=[],flags=links[id];
@@ -114,57 +115,140 @@
     for(let start=0;start<free.length;start++)if(free[start]&&labels[start]<0) {
       const queue=[start],label=groups.length;labels[start]=label;
       for(let at=0;at<queue.length;at++) {
-        const id=queue[at];
+        const id=queue[at];if(grid.stats)grid.stats.bfsExpansions++;
         for(const n of neighbors(grid,id,links))if(free[n]&&labels[n]<0) {labels[n]=label;queue.push(n);}
       }
       groups.push(queue);
     }
     return {labels,groups};
   }
-  function navigate(plan,items,ppm,walkwayM=.5,givenGrid) {
-    const grid=givenGrid||makeGrid(plan,ppm,walkwayM),free=grid.free.slice(),links=grid.links.slice(),errors=[];
-    const cacheKey=items.map(i=>[i.id,i.x,i.y,i.widthM,i.depthM,i.rotation||0].join(":")).sort().join("|");
-    if(grid.navigationCache?.has(cacheKey))return grid.navigationCache.get(cacheKey);
-    const furniture=items.map(item=>{const shape=corners(item,ppm);return {shape,bounds:bounds(shape)};});
-    for(const item of furniture) {
-      grid.squares.forEach((square,k)=>{if(free[k]&&boxesOverlap(square.bounds,item.bounds)&&overlap(square.shape,item.shape))free[k]=0;});
+  function flood(grid,free,links,starts) {
+    // Multi-source BFS chooses shortest routes between whole access regions,
+    // rather than arbitrary first cells in a row-major list.
+    const distance=new Int32Array(free.length).fill(-1),parent=new Int32Array(free.length).fill(-1),queue=[];
+    for(const id of starts)if(free[id]&&distance[id]<0){distance[id]=0;parent[id]=id;queue.push(id);}
+    for(let at=0;at<queue.length;at++) {
+      const id=queue[at];if(grid.stats)grid.stats.bfsExpansions++;
+      for(const next of neighbors(grid,id,links))if(free[next]&&distance[next]<0){distance[next]=distance[id]+1;parent[next]=id;queue.push(next);}
     }
+    return {distance,parent};
+  }
+  function closestTarget(search,targets) {
+    let best=-1;
+    for(const id of targets)if(search.distance[id]>=0&&(best<0||search.distance[id]<search.distance[best]||search.distance[id]===search.distance[best]&&id<best))best=id;
+    return best;
+  }
+  function traced(search,goal,grid) {
+    if(goal<0)return [];
+    const route=[goal];
+    while(search.parent[route[route.length-1]]!==route[route.length-1])route.push(search.parent[route[route.length-1]]);
+    return route.reverse().map(id=>grid.points[id]);
+  }
+  function doorAxis(door) {
+    const points=poly(door),center=points.reduce((sum,p)=>[sum[0]+p[0]/points.length,sum[1]+p[1]/points.length],[0,0]);
+    let vector=[1,0],length=0;
+    points.forEach((a,i)=>{const b=points[(i+1)%points.length],dx=b[0]-a[0],dy=b[1]-a[1],size=Math.hypot(dx,dy);if(size>length){length=size;vector=[dx/size,dy/size];}});
+    return {center,normal:[-vector[1],vector[0]]};
+  }
+  function prepareNavigation(plan,grid) {
+    if(grid.terminals)return grid.terminals;
+    const baseline=grid.baseline||(grid.baseline=components(grid,grid.free)),seenDoors=new Set(),seenRooms=new Set();
+    const heat=new Float64Array(grid.free.length),groups=[];
+    baseline.groups.forEach((cells,groupId)=>{
+      if(cells.length<3)return;
+      const rooms=[...new Set(cells.map(id=>grid.roomAt[id]).filter(id=>id>=0))].map(index=>({kind:"room",targetId:plan.rooms[index].id,label:plan.rooms[index].name||plan.rooms[index].id,cells:cells.filter(id=>grid.roomAt[id]===index&&contained(grid.squares[id].shape,plan.rooms[index]))})).filter(target=>target.cells.length);
+      rooms.forEach(target=>seenRooms.add(target.targetId));
+      const ports=[];
+      (plan.doors||[]).forEach((door,index)=>{
+        const axis=doorAxis(door),sides=new Map();
+        for(const id of cells)if(grid.roomAt[id]>=0&&contained(grid.squares[id].shape,plan.rooms[grid.roomAt[id]])&&distanceToShape(grid.points[id],poly(door))<=grid.radius+grid.step*1.5) {
+          const p=grid.points[id],side=(p[0]-axis.center[0])*axis.normal[0]+(p[1]-axis.center[1])*axis.normal[1]>=0?1:-1,key=grid.roomAt[id]+":"+side;
+          if(!sides.has(key))sides.set(key,[]);sides.get(key).push(id);
+        }
+        for(const [side,near] of sides) {
+          seenDoors.add(index);ports.push({kind:"door",targetId:`${door.id||"door-"+index}/approach-${side}`,label:`Door ${index+1}, approach ${side}`,cells:near,sort:[axis.center[0],axis.center[1],side]});
+        }
+      });
+      ports.sort((a,b)=>a.sort[0]-b.sort[0]||a.sort[1]-b.sort[1]||(String(a.sort[2])<String(b.sort[2])?-1:String(a.sort[2])>String(b.sort[2])?1:0));
+      if(!rooms.length&&!ports.length)return;
+      const mean=cells.reduce((sum,id)=>[sum[0]+grid.points[id][0]/cells.length,sum[1]+grid.points[id][1]/cells.length],[0,0]);
+      const anchor=cells.reduce((best,id)=>Math.hypot(grid.points[id][0]-mean[0],grid.points[id][1]-mean[1])<Math.hypot(grid.points[best][0]-mean[0],grid.points[best][1]-mean[1])?id:best,cells[0]);
+      const root=ports[0]||{kind:"reference",targetId:`component-${groupId}`,label:"Room reference (no door)",cells:[anchor]};
+      const search=flood(grid,grid.free,grid.links,root.cells),entry={groupId,cells,rooms,ports,root,anchor,search};
+      // Empty-plan shortest paths are a cheap proposal guide only. Exact
+      // walking checks and furnished route quality decide every chosen pose.
+      for(const target of [...ports.slice(1),...rooms]) {
+        let ids=target.cells;
+        if(target.kind==="room")ids=[ids.reduce((best,id)=>Math.hypot(grid.points[id][0]-mean[0],grid.points[id][1]-mean[1])<Math.hypot(grid.points[best][0]-mean[0],grid.points[best][1]-mean[1])?id:best,ids[0])];
+        const goal=closestTarget(search,ids);if(goal<0)continue;
+        for(let id=goal;;id=search.parent[id]){heat[id]++;if(search.parent[id]===id)break;}
+      }
+      groups.push(entry);
+    });
+    grid.terminals={groups,heat,heatTotal:heat.reduce((a,b)=>a+b,0),unavailableDoorCount:(plan.doors||[]).length-seenDoors.size,unavailableRoomCount:(plan.rooms||[]).length-seenRooms.size};
+    return grid.terminals;
+  }
+  function navigate(plan,items,ppm,walkwayM=.5,givenGrid) {
+    const grid=givenGrid||makeGrid(plan,ppm,walkwayM);grid.stats.navigationCalls++;
+    const cacheKey=items.map(i=>[i.id,i.roomId,i.x,i.y,i.widthM,i.depthM,i.rotation??0].join(":")).sort().join("|");
+    if(grid.navigationCache?.has(cacheKey)){grid.stats.navigationCacheHits++;return grid.navigationCache.get(cacheKey);}
+    const free=grid.free.slice(),links=grid.links.slice(),errors=[],terminals=prepareNavigation(plan,grid);
+    const furniture=items.map(item=>{const shape=corners(item,ppm);return {shape,bounds:bounds(shape)};});
+    for(const item of furniture)grid.squares.forEach((square,id)=>{if(free[id]&&boxesOverlap(square.bounds,item.bounds)&&overlap(square.shape,item.shape))free[id]=0;});
     for(const edge of grid.edges)if(free[edge.from]&&free[edge.to]&&furniture.some(item=>boxesOverlap(edge.bounds,item.bounds)&&overlap(edge.shape,item.shape))) {
       links[edge.from]&=~edge.forward;links[edge.to]&=~edge.reverse;
     }
-    const baseline=grid.baseline||(grid.baseline=components(grid,grid.free)),current=components(grid,free,links),routes=[];
-    if(!grid.baselineTargets)grid.baselineTargets=baseline.groups.map(group=>{
-      const roomIds=[...new Set(group.map(k=>grid.roomAt[k]).filter(k=>k>=0))];
-      const targets=roomIds.map(r=>group.filter(k=>grid.roomAt[k]===r));
-      (plan.doors||[]).forEach(door=>{const near=group.filter(k=>distanceToShape(grid.points[k],poly(door))<=grid.radius+grid.step*1.5);if(near.length)targets.push(near);});
-      return targets;
+    const current=components(grid,free,links),assigned=new Map(terminals.groups.map(group=>[group.groupId,[]]));
+    items.forEach((item,index)=>{
+      const roomIndex=(plan.rooms||[]).findIndex(room=>room.id===item.roomId),shape=furniture[index].shape;
+      const choices=terminals.groups.map(group=>({group,cells:group.cells.filter(id=>(roomIndex<0||grid.roomAt[id]===roomIndex&&contained(grid.squares[id].shape,plan.rooms[roomIndex]))&&distanceToShape(grid.points[id],shape)<=grid.radius+grid.step*1.5)})).filter(choice=>choice.cells.length).sort((a,b)=>b.cells.length-a.cells.length||a.group.groupId-b.group.groupId);
+      if(!choices.length){errors.push(`${item.id}: no baseline walking region can reach this furniture footprint.`);return;}
+      const choice=choices[0];assigned.get(choice.group.groupId).push({kind:"furniture",targetId:item.id,label:item.label||item.id,cells:choice.cells});
     });
-    // Preserve a common component for each originally reachable room/door and furniture access.
-    baseline.groups.forEach((group,groupId)=>{
-      if(group.length<3)return;
-      const targets=grid.baselineTargets[groupId].map(target=>target.filter(k=>free[k]));
-      items.forEach(item=>{
-        const box=corners(item,ppm),p=[item.x,item.y];
-        const originalNear=group.filter(k=>Math.hypot(grid.points[k][0]-p[0],grid.points[k][1]-p[1])<Math.max(item.widthM,item.depthM)*ppm+grid.step);
-        if(!originalNear.length)return;
-        const access=group.filter(k=>free[k]&&distanceToShape(grid.points[k],box)<=grid.radius+grid.step*1.8);
-        if(access.length)targets.push(access);else if(groupId===baseline.labels[nearest(grid,p)])targets.push([]);
-      });
-      if(targets.some(t=>!t.length)) {errors.push("A room, door or furniture access point has no walking clearance.");return;}
-      if(!targets.length)return;
-      let common=new Set(targets[0].map(k=>current.labels[k]));
-      targets.slice(1).forEach(t=>{const next=new Set(t.map(k=>current.labels[k]));common=new Set([...common].filter(x=>next.has(x)));});
-      if(!common.size){errors.push("Furniture disconnects previously reachable rooms, doors or access points.");return;}
-      const label=[...common].sort((a,b)=>current.groups[b].length-current.groups[a].length)[0];
-      const start=targets[0].find(k=>current.labels[k]===label);
-      targets.slice(1).forEach(t=>{const goal=t.find(k=>current.labels[k]===label);routes.push(shortest(grid,free,start,goal,links).map(k=>grid.points[k]));});
-    });
-    if(!baseline.groups.some(g=>g.length>=3))errors.push("No traversable grid exists at this scale and walking width.");
-    const total=free.reduce((a,b)=>a+b,0),largest=Math.max(0,...current.groups.map(g=>g.length));
-    const result={errors:[...new Set(errors)],routes,walkwayM,gridStepM:grid.step/ppm,freeAreaM2:total*grid.step**2/ppm**2,connectivity:total?largest/total:0,baselineComponents:baseline.groups.filter(g=>g.length>=3).length,clearanceMethod:"Complete walking-square and swept-edge polygon containment; furniture intersections checked on cells and edges. Finite grid may miss feasible continuous paths."};
-    grid.navigationCache??=new Map();
-    if(grid.navigationCache.size>=128)grid.navigationCache.delete(grid.navigationCache.keys().next().value);
-    grid.navigationCache.set(cacheKey,result);
+    const routes=[],routeDetails=[],coverage=[],accessDistances=[];let emptyDoorDistance=0,furnishedDoorDistance=0,retained=0,original=0,doorRouteTasks=0;
+    for(const group of terminals.groups) {
+      original+=group.cells.length;
+      const targets=[...group.rooms,...group.ports,...assigned.get(group.groupId)].map(target=>({...target,available:target.cells.filter(id=>free[id])}));
+      if(targets.some(target=>!target.available.length)){errors.push("A room, door approach or furniture access point has no walking clearance.");coverage.push(0);continue;}
+      let common=new Set(targets[0]?.available.map(id=>current.labels[id])||[]);
+      for(const target of targets.slice(1)){const labels=new Set(target.available.map(id=>current.labels[id]));common=new Set([...common].filter(label=>labels.has(label)));}
+      if(!common.size){errors.push("Furniture disconnects previously reachable rooms, door approaches or access points.");coverage.push(0);continue;}
+      const label=[...common].sort((a,b)=>current.groups[b].length-current.groups[a].length||a-b)[0];retained+=current.groups[label].length;
+      let starts=group.root.cells.filter(id=>free[id]&&current.labels[id]===label);
+      if(!group.ports.length) {
+        // A no-door room gets a drawing reference, not a claimed entrance.
+        const reference=grid.points[group.anchor],cells=current.groups[label];
+        starts=[cells.reduce((best,id)=>Math.hypot(grid.points[id][0]-reference[0],grid.points[id][1]-reference[1])<Math.hypot(grid.points[best][0]-reference[0],grid.points[best][1]-reference[1])?id:best,cells[0])];
+      }
+      const search=flood(grid,free,links,starts);
+      for(const target of targets) {
+        const goal=closestTarget(search,target.available.filter(id=>current.labels[id]===label)),points=traced(search,goal,grid),distanceM=goal<0?null:search.distance[goal]*grid.step/ppm;
+        if(goal<0){errors.push(`${target.label}: no route from the reference approach.`);continue;}
+        if(target.kind==="door") {
+          coverage.push(target.cells.filter(id=>free[id]&&current.labels[id]===label).length/target.cells.length);
+          const emptyGoal=closestTarget(group.search,target.cells),baselineDistanceM=emptyGoal<0?null:group.search.distance[emptyGoal]*grid.step/ppm;
+          if(baselineDistanceM>0){emptyDoorDistance+=baselineDistanceM;furnishedDoorDistance+=distanceM;doorRouteTasks++;}
+          if(target.targetId===group.root.targetId)continue;
+          routeDetails.push({kind:target.kind,targetId:target.targetId,label:target.label,distanceM,baselineDistanceM,points});
+        } else {
+          if(target.kind==="furniture"&&group.ports.length)accessDistances.push(distanceM);
+          routeDetails.push({kind:target.kind,targetId:target.targetId,label:target.label,distanceM,points});
+        }
+        routes.push(points);
+      }
+    }
+    if(!terminals.groups.length)errors.push("No traversable grid exists at this scale and walking width.");
+    const total=free.reduce((a,b)=>a+b,0),largest=Math.max(0,...current.groups.map(group=>group.length));
+    const walkableRetention=original?retained/original:0,doorRouteEfficiency=doorRouteTasks&&furnishedDoorDistance?Math.min(1,emptyDoorDistance/furnishedDoorDistance):null;
+    const doorApproachCoverage=coverage.length&&terminals.groups.some(group=>group.ports.length)?Math.min(...coverage):null;
+    const meanAccessDistanceM=accessDistances.length?accessDistances.reduce((a,b)=>a+b,0)/accessDistances.length:null;
+    const diagonalM=Math.hypot(plan.imageSize.width,plan.imageSize.height)/ppm,accessScore=meanAccessDistanceM===null?null:1/(1+meanAccessDistanceM/diagonalM);
+    const terms=[[walkableRetention,.20],[doorRouteEfficiency,.45],[doorApproachCoverage,.25],[accessScore,.10]].filter(([value])=>value!==null),weight=terms.reduce((sum,[,w])=>sum+w,0);
+    const quality=errors.length?0:terms.reduce((sum,[value,w])=>sum+value*w,0)/(weight||1);
+    const result={errors:[...new Set(errors)],routes,routeDetails,walkwayM,gridStepM:grid.step/ppm,freeAreaM2:total*grid.step**2/ppm**2,connectivity:total?largest/total:0,baselineComponents:terminals.groups.length,quality,doorRouteEfficiency,doorApproachCoverage,walkableRetention,meanAccessDistanceM,doorRouteTasks,unavailableDoorCount:terminals.unavailableDoorCount,unavailableRoomCount:terminals.unavailableRoomCount,
+      qualityMethod:"Fixed baseline door-side approach regions; multi-source shortest reference-door routes, minimum approach coverage, fixed-denominator retained walking cells and any-side furniture access. No-door route metrics are unavailable.",
+      clearanceMethod:"Complete walking-square and swept-edge polygon containment; furniture intersections checked on cells and edges. Finite grid may miss feasible continuous paths."};
+    grid.navigationCache??=new Map();if(grid.navigationCache.size>=128)grid.navigationCache.delete(grid.navigationCache.keys().next().value);grid.navigationCache.set(cacheKey,result);
     return result;
   }
   function distanceToShape(p,shape) {
@@ -190,22 +274,88 @@
     }
     return {parser:"Explicit English grammar v1; no LLM/VLM",rules,unsupported};
   }
-  function scorePlacement(item,room,plan,ppm,objective,placed) {
-    const b=bounds(poly(room)),d=Math.min(item.x-b.x0,b.x1-item.x,item.y-b.y0,b.y1-item.y)/ppm,center=Math.hypot(item.x-(b.x0+b.x1)/2,item.y-(b.y0+b.y1)/2)/ppm;
-    let score=objective==="space"?-d:objective==="circulation"?center:-Math.abs(center-1.2);
-    if(item.preference==="against wall")score-=d*2;
-    if(item.preference==="centered")score-=center*2;
-    if(item.preference==="near window"&&(plan.windows||[]).length)score-=Math.min(...plan.windows.map(w=>distanceToShape([item.x,item.y],poly(w))))/ppm*2;
-    if(objective==="balance"&&placed.length)score+=Math.min(...placed.map(o=>Math.hypot(item.x-o.x,item.y-o.y)))/ppm*.2;
-    return score;
+  function roomReference(room,plan,grid) {
+    grid.roomReferences??=new Map();if(grid.roomReferences.has(room.id))return grid.roomReferences.get(room.id);
+    const index=plan.rooms.indexOf(room),ids=grid.points.map((_,id)=>id).filter(id=>grid.free[id]&&grid.roomAt[id]===index);
+    let point;
+    if(ids.length){const mean=ids.reduce((sum,id)=>[sum[0]+grid.points[id][0]/ids.length,sum[1]+grid.points[id][1]/ids.length],[0,0]);point=grid.points[ids.reduce((best,id)=>Math.hypot(...grid.points[id].map((x,k)=>x-mean[k]))<Math.hypot(...grid.points[best].map((x,k)=>x-mean[k]))?id:best,ids[0])];}
+    else point=poly(room).reduce((sum,p)=>[sum[0]+p[0]/poly(room).length,sum[1]+p[1]/poly(room).length],[0,0]);
+    grid.roomReferences.set(room.id,point);return point;
+  }
+  function polygonGap(shape,feature) {
+    return Math.min(...shape.map(p=>distanceToShape(p,poly(feature))),...poly(feature).map(p=>distanceToShape(p,shape)));
+  }
+  function candidateInfo(item,room,plan,ppm,grid) {
+    grid.candidateInfo??=new WeakMap();if(grid.candidateInfo.has(item))return grid.candidateInfo.get(item);
+    const shape=corners(item,ppm),box=bounds(shape),reference=roomReference(room,plan,grid),terminals=prepareNavigation(plan,grid);
+    const boundaries=(plan.walls||[]).length?plan.walls:[room,...(room.holes||[]).map(polygon=>({polygon}))];
+    const wallGap=Math.min(...boundaries.map(feature=>polygonGap(shape,feature)))/ppm;
+    const windowGap=(plan.windows||[]).length?Math.min(...plan.windows.map(feature=>polygonGap(shape,feature)))/ppm:null;
+    const centerDistance=Math.hypot(item.x-reference[0],item.y-reference[1])/ppm;
+    let lost=0,flow=0;const blocked=new Set();
+    const x0=Math.max(0,Math.floor((box.x0-grid.radius)/grid.step-.5)),x1=Math.min(grid.nx-1,Math.ceil((box.x1+grid.radius)/grid.step-.5));
+    const y0=Math.max(0,Math.floor((box.y0-grid.radius)/grid.step-.5)),y1=Math.min(grid.ny-1,Math.ceil((box.y1+grid.radius)/grid.step-.5));
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=y*grid.nx+x;if(grid.free[id]&&overlap(shape,grid.squares[id].shape)){lost++;flow+=terminals.heat[id];blocked.add(id);}}
+    let approach=0;for(const group of terminals.groups)for(const port of group.ports)approach=Math.max(approach,port.cells.filter(id=>blocked.has(id)).length/port.cells.length);
+    let preference=null;
+    if(item.preference==="against wall")preference=1/(1+wallGap);
+    if(item.preference==="centered")preference=1/(1+centerDistance);
+    if(item.preference==="near window"&&windowGap!==null)preference=1/(1+windowGap);
+    const baselineCount=terminals.groups.reduce((sum,group)=>sum+group.cells.length,0);
+    const result={wallScore:1/(1+wallGap),centerScore:1/(1+centerDistance),preference,freeLoss:baselineCount?lost/baselineCount:1,flowLoss:terminals.heatTotal?flow/terminals.heatTotal:0,approachLoss:approach};
+    grid.candidateInfo.set(item,result);return result;
+  }
+  function scorePlacement(item,room,plan,ppm,objective,placed,grid) {
+    const info=candidateInfo(item,room,plan,ppm,grid),preference=info.preference??.5;
+    if(objective==="space")return 2*info.wallScore+2*(1-info.freeLoss)+1.5*(1-info.flowLoss)+1.5*(1-info.approachLoss)+preference*.8;
+    if(objective==="circulation")return 4*(1-info.flowLoss)+3*(1-info.approachLoss)+(1-info.freeLoss)+info.wallScore*.4+preference*.6;
+    const separation=placed.length?Math.min(1,Math.min(...placed.map(other=>Math.hypot(item.x-other.x,item.y-other.y)/ppm))/2):0;
+    return 1.2*info.centerScore+2*(1-info.flowLoss)+2*(1-info.approachLoss)+info.wallScore*.6+preference*1.5+separation*.2;
   }
   function random(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+  function shuffle(array,rng) {
+    // Fisher-Yates gives a deterministic permutation with a valid ordering.
+    for(let index=array.length-1;index>0;index--){const other=Math.floor(rng()*(index+1));[array[index],array[other]]=[array[other],array[index]];}return array;
+  }
+  function matchingCost(cost) {
+    // Minimum assignment keeps identical chair/copy ID swaps from inventing
+    // spatially different alternatives. At most24 items: cubic bounded work.
+    const n=cost.length,u=new Float64Array(n+1),v=new Float64Array(n+1),p=new Int32Array(n+1),way=new Int32Array(n+1);
+    for(let i=1;i<=n;i++) {
+      p[0]=i;let column=0;const min=new Float64Array(n+1).fill(Infinity),used=new Uint8Array(n+1);
+      do {used[column]=1;const row=p[column];let delta=Infinity,next=0;
+        for(let j=1;j<=n;j++)if(!used[j]){const value=cost[row-1][j-1]-u[row]-v[j];if(value<min[j]){min[j]=value;way[j]=column;}if(min[j]<delta){delta=min[j];next=j;}}
+        for(let j=0;j<=n;j++)if(used[j]){u[p[j]]+=delta;v[j]-=delta;}else min[j]-=delta;column=next;
+      } while(p[column]!==0);
+      do {const next=way[column];p[column]=p[next];column=next;}while(column!==0);
+    }
+    return -v[0];
+  }
   function different(a,b,ppm) {
-    // Fixed furniture cannot contribute displacement or dilute differences
-    // between the remaining movable requests.
-    const common=a.items.filter(i=>i.locked!==true&&b.items.some(j=>j.id===i.id&&j.locked!==true));
-    if(!common.length)return false;
-    return common.reduce((s,i)=>{const j=b.items.find(j=>j.id===i.id);return s+Math.hypot(i.x-j.x,i.y-j.y)/ppm+((i.rotation-j.rotation)%180?.3:0);},0)/common.length>=.3;
+    const key=item=>[item.type,item.widthM,item.depthM,item.roomId].join(":"),group=items=>{
+      const result=new Map();for(const item of items.filter(item=>item.locked!==true)){const label=key(item);if(!result.has(label))result.set(label,[]);result.get(label).push(item);}return result;
+    };
+    const first=group(a.items),second=group(b.items);let count=0,total=0;
+    if([...first.keys()].some(k=>first.get(k).length!==(second.get(k)||[]).length)||[...second.keys()].some(k=>!first.has(k)))return true;
+    for(const [label,items] of first) {
+      count+=items.length;
+      total+=matchingCost(items.map(item=>second.get(label).map(other=>{
+        const period=Math.abs(item.widthM-item.depthM)<EPS?90:180,delta=Math.abs(((item.rotation??0)-(other.rotation??0))%period);
+        return Math.hypot(item.x-other.x,item.y-other.y)/ppm+(Math.min(delta,period-delta)>EPS?.3:0);
+      })));
+    }
+    return count>0&&total/count>=.3;
+  }
+  function layoutComponents(placed,requested,plan,ppm,grid,nav) {
+    const byRoom=new Map(),preferences=[];
+    for(const item of placed) {
+      const room=plan.rooms.find(room=>room.id===item.roomId);if(!room)continue;
+      if(!byRoom.has(room.id))byRoom.set(room.id,[]);byRoom.get(room.id).push(item);
+      if(item.preference){const score=candidateInfo(item,room,plan,ppm,grid).preference;if(score!==null)preferences.push(score);}
+    }
+    let weightedError=0,count=0;
+    for(const [roomId,items] of byRoom){const room=plan.rooms.find(room=>room.id===roomId),center=roomReference(room,plan,grid),average=items.reduce((sum,item)=>[sum[0]+item.x/items.length,sum[1]+item.y/items.length],[0,0]);weightedError+=Math.hypot(average[0]-center[0],average[1]-center[1])/ppm*items.length;count+=items.length;}
+    return {placement:placed.length/(requested||1),circulation:nav.quality,balance:count?1/(1+weightedError/count):0,preference:preferences.length?preferences.reduce((a,b)=>a+b,0)/preferences.length:null,occupiedAreaM2:placed.reduce((sum,item)=>sum+item.widthM*item.depthM,0)};
   }
   function optimize(plan,input,ppm,options={}) {
     if(!plan.rooms?.length||!Number.isFinite(ppm)||ppm<=0)throw Error("Define rooms and a measured scale first.");
@@ -213,7 +363,9 @@
     const parsed=parseRequirements(options.requirements||""),walkwayM=parsed.rules.find(r=>r.walkwayM)?.walkwayM||options.walkwayM||.5,grid=makeGrid(plan,ppm,walkwayM),base=[];
     const items=input.map(i=>{
       const roomRule=parsed.rules.find(r=>r.type===i.type&&r.roomName),pref=parsed.rules.find(r=>r.type===i.type&&r.preference);
-      const item={...i,roomId:roomRule?(plan.rooms.find(r=>(r.name||"").toLowerCase()===roomRule.roomName)?.id||"__unavailable__"):i.roomId,preference:pref?.preference||i.preference};
+      const item={...i};
+      if(roomRule)item.roomId=plan.rooms.find(r=>(r.name||"").toLowerCase()===roomRule.roomName)?.id||"__unavailable__";
+      if(pref)item.preference=pref.preference;
       // "Any detected room" is an input choice, not missing output metadata.
       // Attach the exact containing room to fixed items without moving them.
       if(item.locked===true&&!item.roomId&&[item.x,item.y,item.widthM,item.depthM,item.rotation??0].every(Number.isFinite)&&item.widthM>0&&item.depthM>0) {
@@ -229,48 +381,60 @@
       const checked=validate(plan,locked,ppm,{walkwayM,grid});
       if(!checked.valid) {
         const lockedErrors=checked.errors.map(reason=>`Locked furniture: ${reason}`);
-        return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives:[],parsed,walkwayM,attempts:0,lockedCount:locked.length,blockedByLockedItems:true,lockedErrors,
+        return {algorithm:"Seeded multi-start search with hard polygon constraints and door-aware route-quality selection",alternatives:[],parsed,walkwayM,attempts:0,lockedCount:locked.length,blockedByLockedItems:true,lockedErrors,work:{...grid.stats},
           explanation:`Locked furniture prevents optimization. ${lockedErrors.join(" ")} Correct its position or unlock it before generating arrangements.`,
           unplaced:items.map(i=>({id:i.id,label:i.label,reason:`Cannot generate a feasible arrangement until the locked furniture is corrected. ${lockedErrors.join(" ")}`}))};
       }
     }
-    const attempts=locked.length&&!movable.length?1:options.restarts||24;
+    const requestedRestarts=options.restarts??24,seed=options.seed??2039,maxTrials=options.maxCandidateTrials??20,qualityCandidates=options.qualityCandidates??4;
+    if(!Number.isInteger(requestedRestarts)||requestedRestarts<1||requestedRestarts>96)throw Error("Use 1–96 bounded restarts.");
+    if(!Number.isInteger(maxTrials)||maxTrials<1||maxTrials>20||!Number.isInteger(qualityCandidates)||qualityCandidates<1||qualityCandidates>maxTrials)throw Error("Use 1–20 candidate trials and a feasible-candidate limit within that budget.");
+    const attempts=locked.length&&!movable.length?1:requestedRestarts;
+    prepareNavigation(plan,grid);
     const candidateLists=new Map();
     for(const item of movable) {
       const candidates=[];
       for(const room of plan.rooms.filter(r=>!item.roomId||r.id===item.roomId)) {
         const b=bounds(poly(room)),step=Math.max(ppm*.28,(b.x1-b.x0)/24,(b.y1-b.y0)/24),rotations=item.allowRotation===false?[item.rotation||0]:[0,90];
         for(const rotation of rotations)for(let y=b.y0+step/2;y<b.y1;y+=step)for(let x=b.x0+step/2;x<b.x1;x+=step) {
-          const c={...item,x,y,rotation,roomId:room.id};
-          if(validate(plan,[c],ppm,{navigation:false}).valid)candidates.push(c);
+          const c={...item,x,y,rotation,roomId:room.id};grid.stats.candidateProbes++;
+          if(validate(plan,[c],ppm,{navigation:false,grid}).valid){candidates.push(c);grid.stats.viableCandidates++;}
         }
       }
       candidateLists.set(item.id,candidates);
     }
     for(let run=0;run<attempts;run++) {
-      const objective=["space","circulation","balance"][run%3],rng=random((options.seed||2039)+run*97),placed=locked.map(i=>({...i})),unplaced=[];
+      const objective=["space","circulation","balance"][run%3],rng=random(seed+run*97),placed=locked.map(i=>({...i})),unplaced=[];
       const order=[...movable].sort((a,b)=>b.widthM*b.depthM-a.widthM*a.depthM);
-      if(run>2)order.sort(()=>rng()-.5);
+      if(run>2)shuffle(order,rng);
       for(const item of order) {
-        const candidates=candidateLists.get(item.id).filter(c=>!placed.some(o=>overlap(corners(c,ppm),corners(o,ppm)))).map(c=>({c,value:scorePlacement(c,plan.rooms.find(r=>r.id===c.roomId),plan,ppm,objective,placed)+rng()*(run<3?.03:1)})).sort((a,b)=>b.value-a.value);
-        let chosen=null;
-        for(const {c} of candidates.slice(0,20))if(!navigate(plan,[...placed,c],ppm,walkwayM,grid).errors.length){chosen=c;break;}
+        const candidates=candidateLists.get(item.id).filter(c=>!placed.some(o=>overlap(corners(c,ppm),corners(o,ppm)))).map(c=>({c,value:scorePlacement(c,plan.rooms.find(r=>r.id===c.roomId),plan,ppm,objective,placed,grid)+rng()*(run<3?.015:.25)})).sort((a,b)=>b.value-a.value);
+        let chosen=null,bestValue=-Infinity,feasible=0;
+        for(const {c} of candidates.slice(0,maxTrials)) {
+          grid.stats.candidateTrials++;
+          const navigation=navigate(plan,[...placed,c],ppm,walkwayM,grid);
+          if(navigation.errors.length)continue;
+          const info=candidateInfo(c,plan.rooms.find(room=>room.id===c.roomId),plan,ppm,grid);
+          const value=navigation.quality*(objective==="circulation"?4:2)+(info.preference??.5)*(objective==="balance"?1.5:1)+info.wallScore*(objective==="space"?.8:.1);
+          if(value>bestValue){bestValue=value;chosen=c;}if(++feasible>=qualityCandidates)break;
+        }
         if(chosen)placed.push(chosen);else unplaced.push({id:item.id,label:item.label,reason:candidates.length?"No tested position preserves walking clearance and access.":"No collision-free sampled position fits the requested room, size and rotation."});
       }
       const validation=validate(plan,placed,ppm,{walkwayM,grid}),nav=validation.navigation;
       if(!validation.valid)continue;
-      const area=placed.reduce((a,i)=>a+i.widthM*i.depthM,0),space=placed.length/(items.length||1),circulation=nav.connectivity,balance=placed.length?1/(1+Math.hypot(placed.reduce((a,i)=>a+i.x,0)/placed.length-plan.imageSize.width/2,placed.reduce((a,i)=>a+i.y,0)/placed.length-plan.imageSize.height/2)/ppm):0;
-      const weights=objective==="space"?[.7,.2,.1]:objective==="circulation"?[.35,.55,.1]:[.4,.3,.3];
-      base.push({objective,items:placed,unplaced,score:100*(space*weights[0]+circulation*weights[1]+balance*weights[2]),components:{placement:space,circulation,balance,occupiedAreaM2:area},navigation:nav,validation,seed:(options.seed||2039)+run*97});
+      const resultComponents=layoutComponents(placed,items.length,plan,ppm,grid,nav);
+      const weights=objective==="space"?{placement:.55,circulation:.25,preference:.15,balance:.05}:objective==="circulation"?{placement:.40,circulation:.45,preference:.10,balance:.05}:{placement:.40,circulation:.25,preference:.15,balance:.20};
+      const available=Object.entries(weights).filter(([key])=>resultComponents[key]!==null),weight=available.reduce((sum,[,value])=>sum+value,0);
+      base.push({objective,items:placed,unplaced,score:100*available.reduce((sum,[key,value])=>sum+resultComponents[key]*value,0)/weight,components:resultComponents,navigation:nav,validation,seed:seed+run*97});
     }
     base.sort((a,b)=>b.items.length-a.items.length||b.score-a.score);
-    const alternatives=[];
+    const alternatives=[],maxPlaced=base[0]?.items.length||0,pool=base.filter(candidate=>candidate.items.length===maxPlaced);
     for(const objective of ["space","circulation","balance"]) {
-      const found=base.find(a=>a.objective===objective&&a.items.length&&alternatives.every(b=>different(a,b,ppm)));
+      const found=pool.find(a=>a.objective===objective&&a.items.length&&alternatives.every(b=>different(a,b,ppm)));
       if(found)alternatives.push(found);
     }
-    for(const a of base)if(alternatives.length<3&&a.items.length&&alternatives.every(b=>different(a,b,ppm)))alternatives.push(a);
-    return {algorithm:"Seeded multi-start greedy search with hard polygon constraints and grid BFS",alternatives,parsed,walkwayM,attempts,lockedCount:locked.length,explanation:locked.length&&!movable.length?"All requested furniture is locked. One unchanged feasible layout is available; unlock an item to generate different placements.":alternatives.length<3?"The bounded search found fewer than three distinct feasible layouts. Try fewer/smaller items, review model geometry, or reduce walking width. This is not a proof of mathematical infeasibility.":"Three layouts differ by at least 0.30 m mean displacement/rotation penalty among movable furniture. Scores are explicit heuristic preferences, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No feasible layout found within the search budget."}))};
+    for(const a of pool)if(alternatives.length<3&&a.items.length&&alternatives.every(b=>different(a,b,ppm)))alternatives.push(a);
+    return {algorithm:"Seeded multi-start search with hard polygon constraints and door-aware route-quality selection",alternatives,parsed,walkwayM,attempts,work:{...grid.stats},searchBudget:{restarts:attempts,maxCandidateTrials:maxTrials,feasibleCandidateLimit:qualityCandidates},lockedCount:locked.length,explanation:locked.length&&!movable.length?"All requested furniture is locked. One unchanged feasible layout is available; unlock an item to generate different placements.":alternatives.length<3?"The bounded search found fewer than three distinct feasible layouts. Try fewer/smaller items, review model geometry, or reduce walking width. This is not a proof of mathematical infeasibility.":"Returned layouts differ by at least 0.30 m minimum-matched displacement/rotation penalty among movable furniture; identical copy swaps do not count. Scores combine request completion, measured grid circulation, available preferences and room-relative balance; they are explicit heuristics, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No feasible layout found within the search budget."}))};
   }
   return {inside,inFeature,intersects,overlap,hits,corners,contained,validate,makeGrid,navigate,parseRequirements,optimize,different};
 });
