@@ -1,0 +1,62 @@
+{
+  "partition": "development",
+  "frozen_at_utc": "2026-12-06T08:43:28.238672+00:00",
+  "manifestSha256": "643761b4bf0409d3eebfc4d3c8e5a74d0f623106883595f5602dea0256f05ab0",
+  "protocolSha256": "ef4fdb699c5a29310e36dcd084d6c6925cce10f4697fd3628e0e564a1906fffc",
+  "testPlanSha256": "aee8e15b4a75970875c014c2c38ec5e1d4efe3b523b63191edfb4989c722793d",
+  "developmentReportSha256": "eaab05e141e2874262c8e2c994d563801cd4ffc857d2fe081e8817230d451485",
+  "developmentReuse": {
+    "reportPath": "docs/rotation_improvement/development_grid.json",
+    "reportSha256": "ba83f053224ae31bee02b0fc4abd27e990eed62ea50feb2059b313a29ba3af3e",
+    "measurementManifestSha256": "c9934eccaf63055dc5ad9ccd875e54944c49967b30b6a96acf29ea73a9aa8dcd",
+    "measurementProtocolSha256": "2420e5c6828caab699011496b1436b27039dab3500a555999e33e5352dd87a4e",
+    "measurementSourceSha256": {
+      "floorplan_backend/rotation_evaluation.py": "2698416d817b87f67af0bd0b66c1c79ff14da77a87a07d481833e8e670f6b19a",
+      "floorplan_backend/prepare_rotation.py": "7370574037757c0a1e232a400e3a9e4bee1b3bea676ebb68f51ef9dd0a834ab2",
+      "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+      "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+      "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+      "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+      "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/house.py": "df448596b5ef80892eeb771139c258e8845804c1ed182625176f11f4f58252d1",
+      "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/svg_utils.py": "936e4c0e3744bd051bf0d953a94828171a5d8d71387d3d54720e7b10555c7e03"
+    },
+    "measurementEnvironment": {
+      "python": "3.14.2",
+      "system": "Windows-11-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+      "packages": {
+        "torch": "2.11.0",
+        "torchvision": "0.26.0",
+        "numpy": "2.4.0",
+        "Pillow": "12.0.0",
+        "opencv-python-headless": "5.1.0.95",
+        "scipy": "1.16.3",
+        "scikit-image": "0.26.0",
+        "shapely": "2.1.2"
+      }
+    },
+    "measurementGeneratedAtUtc": "2026-12-06T08:28:47.606773+00:00",
+    "scope": "Exact already-measured V2development head metrics, identities and pixel confusions are reused. No new forward, prediction or timing measurement occurred in this V3selection phase."
+  },
+  "sourceSha256": {
+    "floorplan_backend/rotation_evaluation.py": "2698416d817b87f67af0bd0b66c1c79ff14da77a87a07d481833e8e670f6b19a",
+    "floorplan_backend/prepare_rotation.py": "7370574037757c0a1e232a400e3a9e4bee1b3bea676ebb68f51ef9dd0a834ab2",
+    "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+    "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+    "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+    "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/house.py": "df448596b5ef80892eeb771139c258e8845804c1ed182625176f11f4f58252d1",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/loaders/svg_utils.py": "936e4c0e3744bd051bf0d953a94828171a5d8d71387d3d54720e7b10555c7e03",
+    "floorplan_backend/conservative_evaluation.py": "f74ae3a1c7654d6c068aaac776dfb252e61e1e88700b59b8d7c55d57d96e6e6e",
+    "floorplan_backend/prepare_conservative.py": "af1a03c0c3b437e7b85911cfddbcd949981d00c7b4ccc30a31ef87f5d7e39018",
+    "floorplan_backend/acquire_recognition_mirror.py": "e595e6c6b0ba5448f08c8424c4fbc767c668327cdd58b4dfce28488e0993ea22",
+    "floorplan_backend/prepare_evaluation.py": "0eb56240ee1af06f8b3e385894a11db05c8ac5925f297ef7bccaaa76a0881114"
+  },
+  "profile": {
+    "max_side": 768,
+    "wall_alpha": 1.0,
+    "door_bias": 0.5
+  },
+  "eligible": true,
+  "rationale": "Highest equal target IoU among the25 cached development pairs passing the newly frozen conservative budgets; no third-test inference consulted"
+}
