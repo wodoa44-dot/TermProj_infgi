@@ -69,12 +69,15 @@ def health():
             "uploads":"Processed temporarily and deleted after inference."}
 
 @app.post("/api/floorplan/analyze")
-async def analyze_floorplan_image(image: Annotated[UploadFile, File()], include_structure: bool = Query(False)) -> dict:
+async def analyze_floorplan_image(image: Annotated[UploadFile, File()], include_structure: bool = Query(False),
+                                  structure_version: int = Query(1, ge=1, le=2)) -> dict:
     """Return predicted geometry in original image pixels without assuming a scale."""
     normalized = await decode_upload(image)
     from floorplan_backend.recognition_service import analyze_current_floorplan as analyze_floorplan
     if include_structure:
         from floorplan_backend.structure_service import analyze_with_structure as analyze_floorplan
+        if structure_version == 2:
+            from floorplan_backend.topology_service import analyze_with_topology as analyze_floorplan
 
     started = time.perf_counter()
     try:

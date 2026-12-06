@@ -261,7 +261,10 @@ async function analyzeFloorImage() {
   setStatus("floor-model-status", "Waiting for a live model result. Manual editing remains available.");
   try {
     const inferenceEndpoint = new URL(endpointFor(floorState.manifest, "/api/floorplan/analyze"), window.location.href);
-    if (element("structure-live-analysis")?.checked) inferenceEndpoint.searchParams.set("include_structure", "true");
+    if (element("structure-live-analysis")?.checked) {
+      inferenceEndpoint.searchParams.set("include_structure", "true");
+      inferenceEndpoint.searchParams.set("structure_version", "2");
+    }
     const response = await postImage(inferenceEndpoint.href, uploadedFile);
     if (floorState.plan !== originalPlan || floorState.uploadedFile !== uploadedFile) return;
     const plan = response.plan || response;
