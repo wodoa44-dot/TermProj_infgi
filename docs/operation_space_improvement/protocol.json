@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeImplementationUtc": "2026-12-06T12:41:29.155559+00:00",
+  "baseCommit": "1818742",
+  "baselineSource": "dist/optimizer-before-operation.js",
+  "baselineSourceSha256": "ceb568c616c16ae95f027a970b829ff531ae62544d3414e6126e8ec08884f104",
+  "baselineHtml": "RoomPlannerBeforeOperation.html",
+  "baselineHtmlSha256": "856259df3f1a45f7b992212e49e108d278b1b489132b33c6d570331c9f4491dc",
+  "sourcePlanManifestSha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0",
+  "scope": "New deterministic operation-space constraints; no CNN training, hinge detection or language model.",
+  "inputs": [
+    "same geometry, scale, reviewed swing metadata, front zones, original requests and locks per pair",
+    "fixed seeds 2039/2040/2041, 24 restarts, max20 dynamic trials per item, quality shortlist4, walkway0.5m"
+  ],
+  "semantics": [
+    "Door sweep: user-marked hinge and closed tip plus signed opening angle; conservative circumscribed 2-degree sweep polygon with explicit furniture reserve margin.",
+    "Keep previous footprint, hole/exterior, wall, door-mask, fixture, furniture and full-width route constraints.",
+    "Reserve swept movement against furniture and front-use zones; open leaf is a walking obstacle, not the whole temporary sweep.",
+    "Front use: reviewed local side, width and depth; complete clear zone inside assigned room and a full walking square reached in that zone.",
+    "Front-use zones may overlap each other as shared floor; simultaneous use by multiple people is not claimed.",
+    "Unknown swings and old any-side requests are explicitly unevaluated for the new operation checks."
+  ],
+  "evaluation": [
+    "Independent GEOS geometry with analytic circular sectors for swing collisions; unchanged legacy footprint and route checks.",
+    "Assess every returned alternative and every original request, including omissions; do not use heuristic scores as quality evidence.",
+    "Require no new collision/door sweep/front-zone violations among returned revised alternatives and preserve exact locks.",
+    "Report completeness, number of independently valid alternatives, all missing requests and runtime; stronger constraints may legitimately reduce packing.",
+    "Previously inspected plans and new synthetic fixtures are controlled repair evidence, not a new model generalization benchmark."
+  ]
+}
