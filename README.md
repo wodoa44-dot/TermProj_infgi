@@ -51,6 +51,12 @@ arrangement scores and application buttons until arrangements are generated agai
 
 ## Actual model and evidence
 
+Follow the actual input, preprocessing, network, masks, polygons and evaluation
+in the standalone [model-analysis report](https://wodoa44-dot.github.io/TermProj_infgi/ModelAnalysis.html).
+Its six learning stages include real tensor shapes, a class-metric inspector,
+original/prediction/ground-truth/error comparisons and frozen evaluation evidence.
+All report assets are embedded; it performs no live neural inference.
+
 The original **CubiCasa5K hg_furukawa_original** source and official pretrained
 checkpoint execute on CPU. Input is a normalized RGB tensor; the 44 output
 channels contain 21 junction heatmaps, 12 room logits and 11 icon logits.
@@ -58,12 +64,29 @@ Masks become room/wall/door/window/fixture polygons in original-image pixels.
 Furniture placement is downstream application geometry, not a model prediction.
 No training, fine-tuning or generative VLM is claimed.
 
-Fixed evaluation: the first three original samples in the official 400-image
+Historical demonstration: the first three original samples in the official 400-image
 test split, compared against their original SVG annotations. Measured room
 mIoU **0.643775**, icon mIoU **0.604836**, door IoU **0.625563**. This small
 subset is not a complete benchmark or a furniture-layout quality measurement.
 The checkpoint and architecture are unchanged; a documented NumPy 2 scalar
 compatibility adjustment affects only the annotation parser.
+
+The expanded December 6 evaluation uses 20 fixed official validation images
+to compare 768 and 1024 input limits, then 20 separate official test images
+with a setting frozen from development only. It excludes the original three
+test examples. Selection, actual file hashes, per-image/per-class confusion
+matrices, timing scopes and the unchanged checkpoint hash are recorded. The
+predeclared rule retains **768**; a larger input improved some small-object
+classes but reduced the combined non-background objective on development.
+These are category-balanced convenience subsets, not the full benchmark or
+verified performance on Korean apartment plans. See the
+[evaluation method and actual results](docs/MODEL_EVALUATION.md).
+
+The separate 20-image holdout at the frozen 768 setting measured room mIoU
+**0.612536**, icon mIoU **0.588418**, door IoU **0.523384** and window IoU
+**0.709466**. These are pixel-region metrics, not door-instance detection rates.
+Recorded median network-plus-semantic-decoding time was **5.7045 s** on the
+documented CPU environment; it excludes model loading, SVG parsing and exports.
 
 Independent Shapely verification covers 12 returned layouts and 125 continuous
 0.5 m route corridors: no recorded furniture/corridor violations. The test
@@ -72,6 +95,10 @@ it is not a real physical measurement. No accessibility certificate, global
 optimum or furnished-scene ground truth is claimed.
 
 - [Model input/output and inference analysis](docs/MODEL_ANALYSIS.md)
+- [Step-by-step model walkthrough](docs/MODEL_WALKTHROUGH.md)
+- [Expanded evaluation protocol and reproduction](docs/MODEL_EVALUATION.md)
+- [Independent split/metric review](docs/EVALUATION_PROTOCOL_REVIEW.md)
+- [December 6 model-evaluation validation](docs/MODEL_EVALUATION_VALIDATION_2026_12_06.md)
 - [Model and data provenance](floorplan_backend/README.md)
 - [Raw model evaluation](dist/data/floorplan_evaluation.json)
 - [Independent layout checks](docs/LAYOUT_VALIDATION.md)
@@ -122,6 +149,16 @@ python scripts/build_standalone.py
 No Node packages are needed for these browser tests. Model API tests use actual
 prepared checkpoints; missing assets cause explicit skips. Geometry fixtures
 are labeled synthetic. Browser/layout checks and model accuracy are separate.
+
+To inspect the actual neural pipeline without replacing the published record:
+
+```bash
+python -m floorplan_backend.inspect_model --output .cache/model_inspection_rerun.json
+```
+
+Expanded evaluation acquisition, development comparison, selection and holdout
+commands are in [MODEL_EVALUATION.md](docs/MODEL_EVALUATION.md). Developers acquire
+the original PNG/SVG files explicitly; HTML users do not install those assets.
 
 Optional Docker configuration:
 

@@ -190,13 +190,68 @@ per-image mIoUs. Icon pixel accuracy is dominated by Empty, so inspect
 foreground and per-class metrics. Simplified polygons do not replace raw masks
 in semantic evaluation.
 
-Expanded development/holdout evaluation is **pending at the time this document
-was written**. Planned reports under `docs/model_evaluation/` compare input-size
-settings on a fixed development subset, then evaluate a selected setting on a
-separate holdout. A manifest must identify official split paths and exclude
-the original three demonstrations from the new holdout. Planned sample counts,
-runs and intervals are not measured results until generated reports are
-verified.
+## Expanded development and separate holdout results, December 6
+
+The [fixed manifest](model_evaluation/manifest.json) contains **20 official
+validation images for development and 20 separate official test images for
+holdout**. Image/annotation hashes are retained. The partitions do not share an
+image, and the new holdout excludes the original three demonstration folders.
+The two development configurations use the same 20 inputs: this is 40 unique
+images and 60 image/configuration evaluations, not 60 unique images.
+
+| Actual run | Images | Room mIoU | Icon mIoU | Median inference |
+|---|---:|---:|---:|---:|
+| [Development, 768 px](model_evaluation/development_768.json) | 20 | 0.681593 | 0.597316 | 5.2650 s |
+| [Development, 1024 px](model_evaluation/development_1024.json) | 20 | 0.667599 | 0.563579 | 7.3935 s |
+| [Separate holdout, selected 768 px](model_evaluation/holdout_selected.json) | 20 | 0.612536 | 0.588418 | 5.7045 s |
+
+The [frozen development decision](model_evaluation/selection.json) retained
+768 px. Its combined non-background room/icon mIoU was 0.607092 at 768 and
+0.5823725 at 1024, a change of **-2.472 percentage points**; the median time
+ratio was **1.404**. The higher setting did not pass the required combined-score
+gain. Individual classes behaved differently: wall and door IoU improved at
+1024 in development, so it would be incorrect to claim that every class became
+worse. The decision references both development-report hashes; the holdout
+report binds the exact frozen selection hash and does not choose a new setting.
+
+This compares input resolution, **not different architectures or fine-tuned
+weights**. The checkpoint and the application's existing 768-pixel default
+remain unchanged. No model improvement is claimed. Development and holdout
+contain different images, so their numerical difference is not a paired
+improvement test.
+
+On the separate holdout, **Door IoU was 0.523384**, **Window IoU 0.709466**
+and **Wall IoU 0.720200**. Door pixel precision/recall were **0.808191 /
+0.597617**. These are pixel-label metrics, not whole-door detection rates.
+Icon pixel accuracy was 0.977665, illustrating why a high background-dominated
+accuracy must not replace per-class inspection.
+
+The report includes all class IoU, precision, recall, support/predicted pixel
+counts, per-image results, source/environment hashes, actual color comparisons
+and original-resolution raw masks. Image-resampling intervals use 1,000
+repetitions, seed 2039. The descriptive 95% percentile ranges for aggregate
+mIoU were **[0.525204, 0.713768]** for rooms and **[0.505650, 0.650744]** for
+icons. These describe variability within this fixed convenience subset;
+they are not population-generalization coverage guarantees.
+
+Inference times include network forward, full-resolution interpolation,
+softmax and class selection, excluding image/model loading, contour export
+and HTTP overhead. The holdout p95 was 11.49265 s. Timings describe this
+recorded CPU environment, not browser latency or a hardware speed claim.
+
+Open [the standalone learning report](../ModelAnalysis.html) for six learning
+stages, the observed module shapes, all per-class and per-image results, and
+embedded real comparison cases. Gallery examples are selected after scoring
+to show low/middle/high results; that choice does not change the evaluated
+sample or any metric. Rebuild it from completed evidence with:
+
+```bash
+python scripts/build_model_analysis.py
+```
+
+The builder verifies manifest, image/checkpoint and frozen-decision hashes
+before embedding the report; incomplete evidence stops generation. The
+original three-image demonstration and its metrics above remain separate.
 
 Model accuracy, polygon quality, physical measurement, layout feasibility and
 human preference are separate questions. Passing geometry tests does not

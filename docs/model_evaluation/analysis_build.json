@@ -1,0 +1,23 @@
+{
+  "file": "ModelAnalysis.html",
+  "bytes": 1320449,
+  "sha256": "4b614436bf8f657d4d0a275587f1a8ff3fc7fbc5bc6000d9daf4ecc6375310cd",
+  "embedded_images": 8,
+  "comparison_cases": 6,
+  "external_scripts_or_styles": false,
+  "live_browser_neural_inference": false,
+  "actual_evaluation_predictions": 60,
+  "distinct_new_images": 40,
+  "reports": {
+    "manifest.json": "66b0eb8e054cf5d1a909e2c4ffdab91bec5232d0b9181ceb1d8bb306c8ff4920",
+    "development_768.json": "adc85c6a8924c7bf51c3a8925b41ef49e3ca7fc77b774015e2268a837aeabf91",
+    "development_1024.json": "b51b8cf4c909ef8ff53c639dd16898e84d0ad841c978c3d7d86756978ae77e2f",
+    "selection.json": "8206e7a089c0eeb72348a5b2d273aef2d020a94261c185f986477d98f5a77525",
+    "holdout_selected.json": "67bb37250640c3c7b99fa8a1566c4a02074eb120b4bcabb7c7ffe348573bdf36"
+  },
+  "validation_date": "2026-12-06",
+  "local_python_checks_passed": 55,
+  "committed_application_evaluation_checks": 51,
+  "independent_protocol_checks_passed": 9,
+  "browser_verified": "Six stage navigation, normalization, module and case selection, scale calculation, evaluation selection; no console errors"
+}

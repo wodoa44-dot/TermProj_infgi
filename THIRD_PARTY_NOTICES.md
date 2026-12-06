@@ -14,6 +14,14 @@ predicted overlays and derived annotation masks are adaptations under the
 same noncommercial/share-alike conditions. Provenance, archive members and
 hashes are retained in `floorplan_backend/provenance.json`.
 
+The expanded model analysis also uses 20 official validation and 20 additional
+official test examples, identified by archive member and SHA256 in
+`docs/model_evaluation/manifest.json`. Original evaluation files are acquired
+by the developer setup script. The selected resized/colorized/error comparisons
+embedded in `ModelAnalysis.html` are adaptations under the same CC BY-NC-SA 4.0
+terms. Their selection for explanation does not change which images contribute
+to the recorded evaluation metrics.
+
 ## CubiCasa5K source and checkpoint
 
 https://github.com/CubiCasa/CubiCasa5k

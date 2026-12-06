@@ -146,7 +146,17 @@ IoU = correctly predicted Door pixels
 Keep per-class results: Empty dominates icon pixel counts, so overall pixel
 accuracy can hide missed doors. A class absent in both masks is undefined,
 not automatically perfect. The original three-image demonstration remains
-small; expanded evaluation must identify its actual splits and completed runs.
+small. The completed expanded evaluation uses 20 official validation images
+to compare 768/1024-pixel settings, then 20 separate official test images for
+the frozen selected 768 setting. The higher resolution did not improve the
+development selection score, so the checkpoint and application default were
+not changed. This is a setting comparison, not newly trained weights.
+
+The separate holdout measured room mIoU 0.612536 and icon mIoU 0.588418.
+Door IoU was 0.523384 despite icon pixel accuracy of 0.977665. The contrast
+shows why checking doors matters more than quoting only background-dominated
+accuracy. These values come from the completed reports, not the one-input
+tensor inspection. The original three-image demonstration remains separate.
 
 The model inspection verifies shapes/ranges/checkpoint execution, not accuracy.
 The layout oracle verifies geometry/routes, not CNN accuracy. Human preference
@@ -167,3 +177,7 @@ these observations are not browser latency or a cross-machine speed comparison.
 
 These notes support understanding and source review. The team prepares and
 understands its own course presentation; no slide deck is generated here.
+
+Open [ModelAnalysis.html](../ModelAnalysis.html) to work through six interactive
+stages and real evaluation comparisons without installing dependencies. It
+shows recorded results; it does not run the CNN in your browser.
