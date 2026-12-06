@@ -260,7 +260,9 @@ async function analyzeFloorImage() {
   button.textContent = "Analyzing floor plan…";
   setStatus("floor-model-status", "Waiting for a live model result. Manual editing remains available.");
   try {
-    const response = await postImage(endpointFor(floorState.manifest, "/api/floorplan/analyze"), uploadedFile);
+    const inferenceEndpoint = new URL(endpointFor(floorState.manifest, "/api/floorplan/analyze"), window.location.href);
+    if (element("structure-live-analysis")?.checked) inferenceEndpoint.searchParams.set("include_structure", "true");
+    const response = await postImage(inferenceEndpoint.href, uploadedFile);
     if (floorState.plan !== originalPlan || floorState.uploadedFile !== uploadedFile) return;
     const plan = response.plan || response;
     await loadFloorPlan({ ...plan, model: response.model || plan.model, id: originalPlan.id, name: originalPlan.name, image: plan.image || originalPlan.image, imageSize: plan.imageSize || plan.image_size || originalPlan.imageSize, pixelsPerMeter: floorState.pixelsPerMeter, reference: floorState.reference }, "live", true);
@@ -427,6 +429,7 @@ function refreshFloor(options = {}) {
   element("floor-export").disabled = !floorState.plan;
   element("floor-reset").disabled = !floorState.furniture.length;
   if (typeof updateExtraPlanner === "function") updateExtraPlanner();
+  if (typeof refreshStructureOverlay === "function") refreshStructureOverlay();
 }
 function updateFurnitureProperties() {
   const item = selectedFurniture();

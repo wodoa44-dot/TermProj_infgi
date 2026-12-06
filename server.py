@@ -8,7 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 from typing import Annotated
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile, Query
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -57,13 +57,24 @@ async def decode_upload(upload: UploadFile) -> Image.Image:
 @app.get("/api/health")
 def health():
     weights=ROOT/"floorplan_backend/weights/model_best_val_loss_var.pkl"
-    return {"status":"ok","application":"Room Planner","mode":"local_inference","floorplan":{"status":"ready" if weights.is_file() else "not_prepared","model":"CubiCasa5K / hg_furukawa_original"},"uploads":"Processed temporarily and deleted after inference."}
+    structure_weights=ROOT/"floorplan_backend/weights/hawpv3-imagenet-03a84.pth"
+    structure_ready=weights.is_file() and structure_weights.is_file() and (ROOT/"docs/structure_improvement/decision.json").is_file()
+    # Preserve the established top-level health contract. Optional model
+    # readiness belongs to the existing floorplan application information.
+    return {"status":"ok","application":"Room Planner","mode":"local_inference",
+            "floorplan":{"status":"ready" if weights.is_file() else "not_prepared",
+                         "model":"CubiCasa5K / hg_furukawa_original",
+                         "structure":{"status":"ready" if structure_ready else "not_prepared",
+                                      "mode":"optional","models":["CubiCasa5K","HAWPv3"]}},
+            "uploads":"Processed temporarily and deleted after inference."}
 
 @app.post("/api/floorplan/analyze")
-async def analyze_floorplan_image(image: Annotated[UploadFile, File()]) -> dict:
+async def analyze_floorplan_image(image: Annotated[UploadFile, File()], include_structure: bool = Query(False)) -> dict:
     """Return predicted geometry in original image pixels without assuming a scale."""
     normalized = await decode_upload(image)
     from floorplan_backend.recognition_service import analyze_current_floorplan as analyze_floorplan
+    if include_structure:
+        from floorplan_backend.structure_service import analyze_with_structure as analyze_floorplan
 
     started = time.perf_counter()
     try:
@@ -79,6 +90,8 @@ async def analyze_floorplan_image(image: Annotated[UploadFile, File()]) -> dict:
         sample.pop("image", None)
         return sample
     except FileNotFoundError as exc:
+        if include_structure:
+            raise HTTPException(503, "Prepare both models: python scripts/prepare_inference.py and python scripts/prepare_structure_assets.py. Structural evaluation records must also be present.") from exc
         raise HTTPException(503, "Floor-plan model is missing. Run python scripts/prepare_inference.py.") from exc
     except (RuntimeError, ValueError) as exc:
         logger.exception("Floor-plan inference failed")
