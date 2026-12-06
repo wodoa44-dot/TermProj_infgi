@@ -1,0 +1,59 @@
+{
+  "checkedAtUtc": "2026-12-06T12:25:08.552390+00:00",
+  "releaseCommit": "612cd43a09677623b753f497dd490e4870c5db6e",
+  "pagesBuild": {
+    "id": 47649017733,
+    "conclusion": "success",
+    "url": "https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47649017733"
+  },
+  "httpChecks": [
+    {
+      "path": "RoomPlanner.html",
+      "status": 200,
+      "bytes": 2329651,
+      "sha256": "856259df3f1a45f7b992212e49e108d278b1b489132b33c6d570331c9f4491dc",
+      "matchesLocal": true
+    },
+    {
+      "path": "FurnitureAccessComparison.html",
+      "status": 200,
+      "bytes": 1756422,
+      "sha256": "83d5499e6a937a64977d4bb6de04d2b2a830a1df1c78ead34938ecd4aefd84be",
+      "matchesLocal": true
+    },
+    {
+      "path": "RoomPlannerBeforeAccess.html",
+      "status": 200,
+      "bytes": 2327256,
+      "sha256": "7a726fa64bdefe49deca090592fd4148472b1f311014cec7d75564a9d67ebc12",
+      "matchesLocal": true
+    },
+    {
+      "path": "dist/optimizer.js",
+      "status": 200,
+      "bytes": 38231,
+      "sha256": "ceb568c616c16ae95f027a970b829ff531ae62544d3414e6126e8ec08884f104",
+      "matchesLocal": true
+    },
+    {
+      "path": "dist/optimizer-before-access.js",
+      "status": 200,
+      "bytes": 36300,
+      "sha256": "dba8d5c57f77fa1f9fe8e4732098a9e5e0b5afc91140f5dcdb1684d0dbd1c1fd",
+      "matchesLocal": true
+    },
+    {
+      "path": "docs/furniture_access_improvement/regression/summary.json",
+      "status": 200,
+      "bytes": 500273,
+      "sha256": "7978dadc8f4e59dba0ea638b7fabc27fd870d3564811476304ff939324eb3c32",
+      "matchesLocal": true
+    }
+  ],
+  "browserChecks": {
+    "report": "Public paired overlay verified: old circulation alternative 4/5 usable to regenerated 5/5; both known exception buttons, per-item route selection, second 2/5 to 5/5 case and narrow diagrams were verified locally on identical bytes.",
+    "app": "Public 5 by 4 m measured room, bed plus desk, keep 0.6 m walkway: three candidates and final 0.10 m access passed; missing wall/Door geometry explicitly unevaluated.",
+    "observedSimpleSmokeSeconds": 0.35,
+    "timingScope": "Simple public browser smoke only; not the paired experiment."
+  }
+}

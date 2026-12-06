@@ -187,3 +187,14 @@ diagrams. The actual app also generated three layouts in a measured 5 by 4 m
 room with bed and desk, retained the supported 0.60 m requirement, and displayed
 final access passed on the 0.10 m grid. Missing wall/Door geometry was explicitly
 unevaluated. No saved user layout was overwritten.
+
+## Public delivery
+
+Release `612cd43a09677623b753f497dd490e4870c5db6e` was pushed to the approved
+repository. GitHub Pages [build 47649017733](https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47649017733)
+completed successfully. Direct public HTTP checks for the app, comparison,
+before snapshot, both optimizer versions and final summary returned 200 and
+matched the local bytes exactly. The public comparison overlay and a fresh
+public app generation with 0.60 m width and final 0.10 m access passed were
+verified in the browser. The simple smoke call measured 0.35 s, separately from
+benchmark timing. See [exact public checks](furniture_access_improvement/public_delivery.json).
