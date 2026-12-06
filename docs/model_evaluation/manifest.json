@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": 1,
+  "created_at_utc": "2026-12-06T07:12:11.848107+00:00",
+  "dataset": {
+    "name": "CubiCasa5K",
+    "record": "https://zenodo.org/api/records/2613548",
+    "archive_url": "https://zenodo.org/api/records/2613548/files/cubicasa5k.zip/content",
+    "archive_size_bytes": 5469495706,
+    "archive_checksum": "md5:0ce0b203d1e3c125b51087b219bd23b9",
+    "license": {
+      "id": "cc-by-nc-sa-4.0"
+    },
+    "upstream_commit": "c34440266665a11f4484eb06cd2e4b7d72ad76c1",
+    "download_method": "Verified HTTP byte ranges; per-file ZIP CRC32 and SHA256; no full archive download"
+  },
+  "selection": {
+    "seed": 2039,
+    "count_per_partition": 20,
+    "method": "Seeded equal-allocation round robin across official quality folders; no model-score selection",
+    "excluded_legacy_test_folders": [
+      "high_quality_architectural/1191",
+      "high_quality_architectural/2536",
+      "high_quality_architectural/2530"
+    ],
+    "protocol": "Select and freeze before inference. Compare settings on development only; evaluate holdout only after setting selection.",
+    "limitation": "Small category-balanced convenience subsets, not the official full benchmark or a random sample of all floorplans.",
+    "setting_selection_rule": {
+      "baseline_max_side": 768,
+      "candidate_max_side": 1024,
+      "objective": "Equal mean of pooled non-background room mIoU and icon mIoU",
+      "minimum_combined_gain": 0.01,
+      "maximum_wall_or_door_iou_drop": 0.01,
+      "maximum_median_inference_time_ratio": 2.0,
+      "fallback": "Retain 768 unless every condition passes on development only; no holdout-based setting changes"
+    }
+  },
+  "samples": [
+    {
+      "id": "dev_01",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "colorful/4719",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "development/dev_01/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/4719/F1_scaled.png",
+          "size_bytes": 357686,
+          "crc32": 1049186646
+        },
+        {
+          "path": "development/dev_01/model.svg",
+          "archive_member": "cubicasa5k/colorful/4719/model.svg",
+          "size_bytes": 56407,
+          "crc32": 3812857824
+        }
+      ],
+      "image": "development/dev_01/F1_scaled.png",
+      "image_sha256": "683da9b1eff21be92dd35c042beda6ec2c373fcc33d043e61d5cba2267719949",
+      "annotation": "development/dev_01/model.svg",
+      "annotation_sha256": "29d5f3a13b689ccc0876a553db767e36ac274d0d5d1d7bbf53059525db9793f0"
+    },
+    {
+      "id": "dev_02",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality/6702",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "development/dev_02/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/6702/F1_scaled.png",
+          "size_bytes": 200910,
+          "crc32": 4112191115
+        },
+        {
+          "path": "development/dev_02/model.svg",
+          "archive_member": "cubicasa5k/high_quality/6702/model.svg",
+          "size_bytes": 39321,
+          "crc32": 3277313617
+        }
+      ],
+      "image": "development/dev_02/F1_scaled.png",
+      "image_sha256": "a130f836c72317434d533702db76fc6f960745d353bedc91b224750ddd488709",
+      "annotation": "development/dev_02/model.svg",
+      "annotation_sha256": "2654d5549f3ea3191b759e9550c145257fc244bf3b8f8fbd521c676aaf432662"
+    },
+    {
+      "id": "dev_03",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality_architectural/3256",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "development/dev_03/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/3256/F1_scaled.png",
+          "size_bytes": 289732,
+          "crc32": 3478772296
+        },
+        {
+          "path": "development/dev_03/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/3256/model.svg",
+          "size_bytes": 52771,
+          "crc32": 4049472550
+        }
+      ],
+      "image": "development/dev_03/F1_scaled.png",
+      "image_sha256": "199d2392a06a11cc7714fe4ca6d8a3af8711be9b8456d1a063337ef9788fd228",
+      "annotation": "development/dev_03/model.svg",
+      "annotation_sha256": "c99c9d6010ac3fee8bb1a0b7b4b79c249eba60a46d60b69f35efc67ee0d9699c"
+    },
+    {
+      "id": "dev_04",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "colorful/6082",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "development/dev_04/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/6082/F1_scaled.png",
+          "size_bytes": 164651,
+          "crc32": 250930088
+        },
+        {
+          "path": "development/dev_04/model.svg",
+          "archive_member": "cubicasa5k/colorful/6082/model.svg",
+          "size_bytes": 47007,
+          "crc32": 1161411069
+        }
+      ],
+      "image": "development/dev_04/F1_scaled.png",
+      "image_sha256": "a41b7676f1287a172ccb656398a8fce1bd298c920881f0352040ed6d232c0aab",
+      "annotation": "development/dev_04/model.svg",
+      "annotation_sha256": "79f736c34a57ece1dacb564854b2ff90ac5caccf87a16501e8b83d755dddffe4"
+    },
+    {
+      "id": "dev_05",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality/14027",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "development/dev_05/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/14027/F1_scaled.png",
+          "size_bytes": 331478,
+          "crc32": 2481238475
+        },
+        {
+          "path": "development/dev_05/model.svg",
+          "archive_member": "cubicasa5k/high_quality/14027/model.svg",
+          "size_bytes": 55622,
+          "crc32": 1102110589
+        }
+      ],
+      "image": "development/dev_05/F1_scaled.png",
+      "image_sha256": "28f72bc1c8585cb69f4f65a39b3100ea8abc6b0eaa5804c2d62ac2e966a837d9",
+      "annotation": "development/dev_05/model.svg",
+      "annotation_sha256": "70440ebe004cdacf399ee853b23ab8af97ef5e3904687caa0c32f7fbd14f8f82"
+    },
+    {
+      "id": "dev_06",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality_architectural/9787",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "development/dev_06/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/9787/F1_scaled.png",
+          "size_bytes": 543638,
+          "crc32": 3624490503
+        },
+        {
+          "path": "development/dev_06/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/9787/model.svg",
+          "size_bytes": 103963,
+          "crc32": 2150958510
+        }
+      ],
+      "image": "development/dev_06/F1_scaled.png",
+      "image_sha256": "fe92eddb0d2f11f4a25221136df4575a7afc5e47b14163c6f26b96719644e071",
+      "annotation": "development/dev_06/model.svg",
+      "annotation_sha256": "ba8ba334a1783a0e182376919a34321ec35c5dac06496bba4da9663f292fac86"
+    },
+    {
+      "id": "dev_07",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "colorful/1554",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "development/dev_07/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/1554/F1_scaled.png",
+          "size_bytes": 231144,
+          "crc32": 2356868720
+        },
+        {
+          "path": "development/dev_07/model.svg",
+          "archive_member": "cubicasa5k/colorful/1554/model.svg",
+          "size_bytes": 46819,
+          "crc32": 897895731
+        }
+      ],
+      "image": "development/dev_07/F1_scaled.png",
+      "image_sha256": "79ff1fb15a96de743dcd4b0fa789af3f212c7cfb5af1d73f3bc7efe215ce407e",
+      "annotation": "development/dev_07/model.svg",
+      "annotation_sha256": "666df6e44b40c78352dcb2ee3f63d79f6d322a7eca4375ebda7e2a5f08eef81d"
+    },
+    {
+      "id": "dev_08",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality/5968",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "development/dev_08/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/5968/F1_scaled.png",
+          "size_bytes": 129710,
+          "crc32": 1397841649
+        },
+        {
+          "path": "development/dev_08/model.svg",
+          "archive_member": "cubicasa5k/high_quality/5968/model.svg",
+          "size_bytes": 45297,
+          "crc32": 2688804054
+        }
+      ],
+      "image": "development/dev_08/F1_scaled.png",
+      "image_sha256": "48bfabf2a620ccea13b702f0281f2b7551c40ff016c6bda500353472719e357d",
+      "annotation": "development/dev_08/model.svg",
+      "annotation_sha256": "489e54769ba521314cb4f2998d008909e06e2e5cddda98b463349a36366b1b93"
+    },
+    {
+      "id": "dev_09",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality_architectural/1696",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "development/dev_09/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/1696/F1_scaled.png",
+          "size_bytes": 932181,
+          "crc32": 2066827999
+        },
+        {
+          "path": "development/dev_09/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/1696/model.svg",
+          "size_bytes": 115394,
+          "crc32": 3650654306
+        }
+      ],
+      "image": "development/dev_09/F1_scaled.png",
+      "image_sha256": "5e2e57d0b0e15e2b498e12c679e53b5f3e5b441aab22228e1813be497d0662d6",
+      "annotation": "development/dev_09/model.svg",
+      "annotation_sha256": "4149b368c4e1596c60076e36043031f6c78a5e452999c8c8d78c51dbd3b114ea"
+    },
+    {
+      "id": "dev_10",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "colorful/9245",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "development/dev_10/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/9245/F1_scaled.png",
+          "size_bytes": 361482,
+          "crc32": 1906415608
+        },
+        {
+          "path": "development/dev_10/model.svg",
+          "archive_member": "cubicasa5k/colorful/9245/model.svg",
+          "size_bytes": 52870,
+          "crc32": 3583223372
+        }
+      ],
+      "image": "development/dev_10/F1_scaled.png",
+      "image_sha256": "23384de981adf23ff918fd910cc74514deadb4d62cca9b351ddf05feb50165ec",
+      "annotation": "development/dev_10/model.svg",
+      "annotation_sha256": "eb9f55315cbf3047e39d51b76e2b08c27f12e0ef490708d86e2d77d04a4e2d4b"
+    },
+    {
+      "id": "dev_11",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality/4860",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "development/dev_11/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/4860/F1_scaled.png",
+          "size_bytes": 123220,
+          "crc32": 3410942420
+        },
+        {
+          "path": "development/dev_11/model.svg",
+          "archive_member": "cubicasa5k/high_quality/4860/model.svg",
+          "size_bytes": 38353,
+          "crc32": 2696643031
+        }
+      ],
+      "image": "development/dev_11/F1_scaled.png",
+      "image_sha256": "4729fdf055018c3662bee6cde2b58b1060015b217143532842f7aedeb29f9c3b",
+      "annotation": "development/dev_11/model.svg",
+      "annotation_sha256": "4a8ad9c774cfd6069e6cc8de86acb9b7651e43734b82c9b6a1ea8b08169257a5"
+    },
+    {
+      "id": "dev_12",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality_architectural/9096",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "development/dev_12/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/9096/F1_scaled.png",
+          "size_bytes": 217727,
+          "crc32": 3332915580
+        },
+        {
+          "path": "development/dev_12/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/9096/model.svg",
+          "size_bytes": 139266,
+          "crc32": 4134027661
+        }
+      ],
+      "image": "development/dev_12/F1_scaled.png",
+      "image_sha256": "a5a7bc821d142a13652d482d42e1ab427b58c57fcea7f240bdde1019c7345127",
+      "annotation": "development/dev_12/model.svg",
+      "annotation_sha256": "12bc27c8e883caf64dd8ba23409df7e84d922409deea5c4778f86f1f3f0cb08e"
+    },
+    {
+      "id": "dev_13",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "colorful/14927",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "development/dev_13/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/14927/F1_scaled.png",
+          "size_bytes": 411662,
+          "crc32": 628498189
+        },
+        {
+          "path": "development/dev_13/model.svg",
+          "archive_member": "cubicasa5k/colorful/14927/model.svg",
+          "size_bytes": 35674,
+          "crc32": 620619600
+        }
+      ],
+      "image": "development/dev_13/F1_scaled.png",
+      "image_sha256": "512cca59b94a0bbb3da8f0a632ab41dbce56d2fec4f8c85dce967b445ed9799b",
+      "annotation": "development/dev_13/model.svg",
+      "annotation_sha256": "91144f954b25cc33e882b357acf47b3481c66a79b0ed55f02d2da86c881cd2ef"
+    },
+    {
+      "id": "dev_14",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality/14041",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "development/dev_14/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/14041/F1_scaled.png",
+          "size_bytes": 172087,
+          "crc32": 47810768
+        },
+        {
+          "path": "development/dev_14/model.svg",
+          "archive_member": "cubicasa5k/high_quality/14041/model.svg",
+          "size_bytes": 51749,
+          "crc32": 2444860996
+        }
+      ],
+      "image": "development/dev_14/F1_scaled.png",
+      "image_sha256": "81edf697cbc120f8bce8df7ac9d3bc6fe6a1fa57670af64ccffbe7ad6e2e4d33",
+      "annotation": "development/dev_14/model.svg",
+      "annotation_sha256": "ff8298f74d6ccc33edf2bbc40f5eafdec0eec75bdde7240cc88f0c946953aebb"
+    },
+    {
+      "id": "dev_15",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality_architectural/9282",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "development/dev_15/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/9282/F1_scaled.png",
+          "size_bytes": 389605,
+          "crc32": 709498108
+        },
+        {
+          "path": "development/dev_15/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/9282/model.svg",
+          "size_bytes": 65428,
+          "crc32": 3433308243
+        }
+      ],
+      "image": "development/dev_15/F1_scaled.png",
+      "image_sha256": "7d73cf2229a6eb3f1974b214b9b15040efeaf41dfe55cb031d7d35552f336f85",
+      "annotation": "development/dev_15/model.svg",
+      "annotation_sha256": "cd56dd3725376a69cbe87a65b94c2e3ab461f6df1cf5f1ab90702a72efc13baa"
+    },
+    {
+      "id": "dev_16",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "colorful/6226",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "development/dev_16/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/6226/F1_scaled.png",
+          "size_bytes": 193626,
+          "crc32": 4108135572
+        },
+        {
+          "path": "development/dev_16/model.svg",
+          "archive_member": "cubicasa5k/colorful/6226/model.svg",
+          "size_bytes": 76756,
+          "crc32": 3285181568
+        }
+      ],
+      "image": "development/dev_16/F1_scaled.png",
+      "image_sha256": "44711f2c4dcdc95687f8eb976a33a2b775d2322daf1f1685ad79e5bf84f04112",
+      "annotation": "development/dev_16/model.svg",
+      "annotation_sha256": "12ba1518b333ac51bcb617b47a84a2e9bc5c9accfaf06cd0e8a88dcf0b4ba8c9"
+    },
+    {
+      "id": "dev_17",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality/14127",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "development/dev_17/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/14127/F1_scaled.png",
+          "size_bytes": 46740,
+          "crc32": 1193823509
+        },
+        {
+          "path": "development/dev_17/model.svg",
+          "archive_member": "cubicasa5k/high_quality/14127/model.svg",
+          "size_bytes": 32277,
+          "crc32": 2504314048
+        }
+      ],
+      "image": "development/dev_17/F1_scaled.png",
+      "image_sha256": "39bd0b4a28445dda743dce8f2a9d2052a58586f1f282aeb55b162d0530a4dcd9",
+      "annotation": "development/dev_17/model.svg",
+      "annotation_sha256": "2b98fa35cee6625f8ffd5ddb569aa49dd57a080c85ac7ec6257036d88e5de499"
+    },
+    {
+      "id": "dev_18",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality_architectural/642",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "development/dev_18/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/642/F1_scaled.png",
+          "size_bytes": 404226,
+          "crc32": 3816248288
+        },
+        {
+          "path": "development/dev_18/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/642/model.svg",
+          "size_bytes": 111397,
+          "crc32": 1993241546
+        }
+      ],
+      "image": "development/dev_18/F1_scaled.png",
+      "image_sha256": "34e2a685abda740372c104ba95078ffca47255f34a57bf2edd8d4396dbaa81ac",
+      "annotation": "development/dev_18/model.svg",
+      "annotation_sha256": "d5e29f024f0346e9767c197d0a94aea90834462ae5f1882387675f2294d6f7e9"
+    },
+    {
+      "id": "dev_19",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "colorful/11261",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "development/dev_19/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/11261/F1_scaled.png",
+          "size_bytes": 81642,
+          "crc32": 3054075059
+        },
+        {
+          "path": "development/dev_19/model.svg",
+          "archive_member": "cubicasa5k/colorful/11261/model.svg",
+          "size_bytes": 51629,
+          "crc32": 1373838464
+        }
+      ],
+      "image": "development/dev_19/F1_scaled.png",
+      "image_sha256": "0d7c1b4b2e072a99351c5fab3ff3fe248152b2b8d77f567aef4cb0e790e7bbbe",
+      "annotation": "development/dev_19/model.svg",
+      "annotation_sha256": "b027c7cde23e15727f81fae3a40fc95181da64c48c92b7d0951b80f6661e3aa4"
+    },
+    {
+      "id": "dev_20",
+      "partition": "development",
+      "split": "val",
+      "official_folder": "high_quality/5773",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "development/dev_20/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/5773/F1_scaled.png",
+          "size_bytes": 449921,
+          "crc32": 1625270693
+        },
+        {
+          "path": "development/dev_20/model.svg",
+          "archive_member": "cubicasa5k/high_quality/5773/model.svg",
+          "size_bytes": 54202,
+          "crc32": 994582444
+        }
+      ],
+      "image": "development/dev_20/F1_scaled.png",
+      "image_sha256": "0e10d760c0416a7729b8d87374064977bd4e3d9a61638caf959d9b68360a7036",
+      "annotation": "development/dev_20/model.svg",
+      "annotation_sha256": "57e137cb30dfaa35276b6c57b02ea5ba64a24f82d36389ee6eaf22e7211ed848"
+    },
+    {
+      "id": "test_01",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/13226",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "holdout/test_01/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/13226/F1_scaled.png",
+          "size_bytes": 135012,
+          "crc32": 3475681280
+        },
+        {
+          "path": "holdout/test_01/model.svg",
+          "archive_member": "cubicasa5k/colorful/13226/model.svg",
+          "size_bytes": 53476,
+          "crc32": 1707385161
+        }
+      ],
+      "image": "holdout/test_01/F1_scaled.png",
+      "image_sha256": "12f5e9bf30925f2d0425436f49f9d8017756e1efc6b334b3095ca37345d576dc",
+      "annotation": "holdout/test_01/model.svg",
+      "annotation_sha256": "920dd86ec2a3807701d0deea8dbac2a0d339fb0cf97726973c201ac0bea5bcb0"
+    },
+    {
+      "id": "test_02",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/477",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "holdout/test_02/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/477/F1_scaled.png",
+          "size_bytes": 139925,
+          "crc32": 366041233
+        },
+        {
+          "path": "holdout/test_02/model.svg",
+          "archive_member": "cubicasa5k/high_quality/477/model.svg",
+          "size_bytes": 77463,
+          "crc32": 1050161506
+        }
+      ],
+      "image": "holdout/test_02/F1_scaled.png",
+      "image_sha256": "f3ea2300a34069275fca5cd6413d9bcdb015384761c9ae5b3caa1321a264dbbf",
+      "annotation": "holdout/test_02/model.svg",
+      "annotation_sha256": "e63e6e37abf74d0a97d7fd3a2844586480976566f56093b44066ad82d982f0db"
+    },
+    {
+      "id": "test_03",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/6042",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "holdout/test_03/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/6042/F1_scaled.png",
+          "size_bytes": 270808,
+          "crc32": 1380450954
+        },
+        {
+          "path": "holdout/test_03/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/6042/model.svg",
+          "size_bytes": 76408,
+          "crc32": 3838412609
+        }
+      ],
+      "image": "holdout/test_03/F1_scaled.png",
+      "image_sha256": "4d6c699e5e90d46d0feb11c500e7a43edf50a609411d2f58ee1090283dfbd47f",
+      "annotation": "holdout/test_03/model.svg",
+      "annotation_sha256": "a3124106d968cad5d37c87161c218836c1b57c5d7862c1849c46c6bff3cdf1a6"
+    },
+    {
+      "id": "test_04",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/11395",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "holdout/test_04/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/11395/F1_scaled.png",
+          "size_bytes": 48571,
+          "crc32": 2434072668
+        },
+        {
+          "path": "holdout/test_04/model.svg",
+          "archive_member": "cubicasa5k/colorful/11395/model.svg",
+          "size_bytes": 94952,
+          "crc32": 59746268
+        }
+      ],
+      "image": "holdout/test_04/F1_scaled.png",
+      "image_sha256": "c0f15cae46a6f7065d34492b9bbb11067ce0e77633a73f5c54396c95ef2f3982",
+      "annotation": "holdout/test_04/model.svg",
+      "annotation_sha256": "7c6a3db76f4bd3db2d66722cfddbde7b1575e985329aa38e92c9495b5bdf6ec8"
+    },
+    {
+      "id": "test_05",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/4815",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "holdout/test_05/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/4815/F1_scaled.png",
+          "size_bytes": 204563,
+          "crc32": 1783601757
+        },
+        {
+          "path": "holdout/test_05/model.svg",
+          "archive_member": "cubicasa5k/high_quality/4815/model.svg",
+          "size_bytes": 89251,
+          "crc32": 744158980
+        }
+      ],
+      "image": "holdout/test_05/F1_scaled.png",
+      "image_sha256": "e075c7fa17c32734dd7b6e85a8fa0ce14edf70ae13142aa75dcdc9b6a75e1002",
+      "annotation": "holdout/test_05/model.svg",
+      "annotation_sha256": "bbf5a7f838450274ac909756a3bea0cb88f502ea9622f2d7db21f19af2d397a4"
+    },
+    {
+      "id": "test_06",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/1279",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "holdout/test_06/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/1279/F1_scaled.png",
+          "size_bytes": 191360,
+          "crc32": 3310392145
+        },
+        {
+          "path": "holdout/test_06/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/1279/model.svg",
+          "size_bytes": 104051,
+          "crc32": 1496026305
+        }
+      ],
+      "image": "holdout/test_06/F1_scaled.png",
+      "image_sha256": "622c6adb50992be44ff711825d9d0f0ec57cc82297650873f561e0c4a52409a7",
+      "annotation": "holdout/test_06/model.svg",
+      "annotation_sha256": "3bba8a07c39dedd3ecb493c8984eb458ea607669553af9c5e5a3edbab4bf39b6"
+    },
+    {
+      "id": "test_07",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12627",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "holdout/test_07/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/12627/F1_scaled.png",
+          "size_bytes": 265121,
+          "crc32": 2723030856
+        },
+        {
+          "path": "holdout/test_07/model.svg",
+          "archive_member": "cubicasa5k/colorful/12627/model.svg",
+          "size_bytes": 63345,
+          "crc32": 1219561974
+        }
+      ],
+      "image": "holdout/test_07/F1_scaled.png",
+      "image_sha256": "d9e06091731e5a8ece5ec11613082c7d84344a926b7957d4b6f78d40de37aa4a",
+      "annotation": "holdout/test_07/model.svg",
+      "annotation_sha256": "f7b7dc665eee48c82fd142aea943e41f9952feb14d4ad46ab3d4cafe999777c5"
+    },
+    {
+      "id": "test_08",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/3529",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "holdout/test_08/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/3529/F1_scaled.png",
+          "size_bytes": 244321,
+          "crc32": 53191614
+        },
+        {
+          "path": "holdout/test_08/model.svg",
+          "archive_member": "cubicasa5k/high_quality/3529/model.svg",
+          "size_bytes": 91848,
+          "crc32": 279844608
+        }
+      ],
+      "image": "holdout/test_08/F1_scaled.png",
+      "image_sha256": "6811ae71416f3bd786199ec63303238e583e573aebe5cc9cf4bd15d562ce3ca0",
+      "annotation": "holdout/test_08/model.svg",
+      "annotation_sha256": "e387769b0aa5b7dc02d5bd6efe4135387aed30e110fbce9c3a5a5a86551c574c"
+    },
+    {
+      "id": "test_09",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/7715",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "holdout/test_09/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/7715/F1_scaled.png",
+          "size_bytes": 189301,
+          "crc32": 55799703
+        },
+        {
+          "path": "holdout/test_09/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/7715/model.svg",
+          "size_bytes": 68189,
+          "crc32": 4260408109
+        }
+      ],
+      "image": "holdout/test_09/F1_scaled.png",
+      "image_sha256": "ed2c994e2fbed579508659c9df5bd4322df7a90352e9af61c4665ee79b3f0fa8",
+      "annotation": "holdout/test_09/model.svg",
+      "annotation_sha256": "3ef7f4de3ab4091e7be748b217f75c81d77e658dc3d904f4cc128ccb63537a42"
+    },
+    {
+      "id": "test_10",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12830",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "holdout/test_10/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/12830/F1_scaled.png",
+          "size_bytes": 319894,
+          "crc32": 673454705
+        },
+        {
+          "path": "holdout/test_10/model.svg",
+          "archive_member": "cubicasa5k/colorful/12830/model.svg",
+          "size_bytes": 49961,
+          "crc32": 2731589297
+        }
+      ],
+      "image": "holdout/test_10/F1_scaled.png",
+      "image_sha256": "920327286ead621903e1b74980d43695792aa19978b43ff539c18669d05d9a73",
+      "annotation": "holdout/test_10/model.svg",
+      "annotation_sha256": "5f5d4f83d2fa076c4564406fbc0d2e0be199e7cb4d7639013eca59848e252a0b"
+    },
+    {
+      "id": "test_11",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/6058",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "holdout/test_11/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/6058/F1_scaled.png",
+          "size_bytes": 70306,
+          "crc32": 3662221106
+        },
+        {
+          "path": "holdout/test_11/model.svg",
+          "archive_member": "cubicasa5k/high_quality/6058/model.svg",
+          "size_bytes": 101937,
+          "crc32": 1926538030
+        }
+      ],
+      "image": "holdout/test_11/F1_scaled.png",
+      "image_sha256": "1f722ee8b7c76365247482ece83a5cb97d240446cef4785cd4b693347fbd29c5",
+      "annotation": "holdout/test_11/model.svg",
+      "annotation_sha256": "9806826b53ff4a0257d9b9b2f6edbca605f53d047944d047b2cf3fabeb91d12e"
+    },
+    {
+      "id": "test_12",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/1801",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "holdout/test_12/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/1801/F1_scaled.png",
+          "size_bytes": 469402,
+          "crc32": 2994108379
+        },
+        {
+          "path": "holdout/test_12/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/1801/model.svg",
+          "size_bytes": 114868,
+          "crc32": 1922739798
+        }
+      ],
+      "image": "holdout/test_12/F1_scaled.png",
+      "image_sha256": "226fab12d7ea051703318818295c9047014d47ca07facf67c77645a0f63c06f7",
+      "annotation": "holdout/test_12/model.svg",
+      "annotation_sha256": "7c84126def99e2b34948c1e3ba2847cd9d674e70a6ced33ccff6511d266993d2"
+    },
+    {
+      "id": "test_13",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12871",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "holdout/test_13/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/12871/F1_scaled.png",
+          "size_bytes": 881627,
+          "crc32": 3099221676
+        },
+        {
+          "path": "holdout/test_13/model.svg",
+          "archive_member": "cubicasa5k/colorful/12871/model.svg",
+          "size_bytes": 142103,
+          "crc32": 810769709
+        }
+      ],
+      "image": "holdout/test_13/F1_scaled.png",
+      "image_sha256": "bd9688b32a2313b123e2757256f42da2aeb68793274d932c8ff1cd36658b1aab",
+      "annotation": "holdout/test_13/model.svg",
+      "annotation_sha256": "c60f707c344f2dc7d5208605ad82d015389edcbc3ca930fb822755cee6f0ffaf"
+    },
+    {
+      "id": "test_14",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/20188",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "holdout/test_14/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/20188/F1_scaled.png",
+          "size_bytes": 55095,
+          "crc32": 1962667479
+        },
+        {
+          "path": "holdout/test_14/model.svg",
+          "archive_member": "cubicasa5k/high_quality/20188/model.svg",
+          "size_bytes": 36912,
+          "crc32": 638506345
+        }
+      ],
+      "image": "holdout/test_14/F1_scaled.png",
+      "image_sha256": "179d338bfed7de254d5f1aed0193cb0a649b331abc90a9006dc2e7f53e9f36ea",
+      "annotation": "holdout/test_14/model.svg",
+      "annotation_sha256": "5f073aa0f377c3a02fb73de7e8343cd3923631c43f93e17e299fe11405691ff4"
+    },
+    {
+      "id": "test_15",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/7037",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "holdout/test_15/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/7037/F1_scaled.png",
+          "size_bytes": 448482,
+          "crc32": 4292830132
+        },
+        {
+          "path": "holdout/test_15/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/7037/model.svg",
+          "size_bytes": 92560,
+          "crc32": 2111819883
+        }
+      ],
+      "image": "holdout/test_15/F1_scaled.png",
+      "image_sha256": "2c9092e12dd22207b1ab41d7660534d73f4b341121d279685307ba20597da5d6",
+      "annotation": "holdout/test_15/model.svg",
+      "annotation_sha256": "23760cf7d91b55e208fc9b09e197ddb3d1792d3d1fff8d245824f006af4e159a"
+    },
+    {
+      "id": "test_16",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/11962",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "holdout/test_16/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/11962/F1_scaled.png",
+          "size_bytes": 130465,
+          "crc32": 97025505
+        },
+        {
+          "path": "holdout/test_16/model.svg",
+          "archive_member": "cubicasa5k/colorful/11962/model.svg",
+          "size_bytes": 93331,
+          "crc32": 2676010725
+        }
+      ],
+      "image": "holdout/test_16/F1_scaled.png",
+      "image_sha256": "e15d3a1170dd5a3b9c4064e2880c0dfc7f9a2ba8370859caac954c4194114fcd",
+      "annotation": "holdout/test_16/model.svg",
+      "annotation_sha256": "28b2a14c3258143d60c259bee31f3ffa5c14bbaad503d59467c7b579ef77f0f1"
+    },
+    {
+      "id": "test_17",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/8816",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "holdout/test_17/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/8816/F1_scaled.png",
+          "size_bytes": 177653,
+          "crc32": 582394531
+        },
+        {
+          "path": "holdout/test_17/model.svg",
+          "archive_member": "cubicasa5k/high_quality/8816/model.svg",
+          "size_bytes": 102190,
+          "crc32": 3757862891
+        }
+      ],
+      "image": "holdout/test_17/F1_scaled.png",
+      "image_sha256": "b7608cf3e252334e40ca857967570fc671d157fbffefc94be6484d259b4a7431",
+      "annotation": "holdout/test_17/model.svg",
+      "annotation_sha256": "c40be5a547045a30b18dccb884536eb7fb4ef45ac024b3b6992672bfe9c5e302"
+    },
+    {
+      "id": "test_18",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality_architectural/1041",
+      "category": "high_quality_architectural",
+      "files": [
+        {
+          "path": "holdout/test_18/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality_architectural/1041/F1_scaled.png",
+          "size_bytes": 160368,
+          "crc32": 2212774099
+        },
+        {
+          "path": "holdout/test_18/model.svg",
+          "archive_member": "cubicasa5k/high_quality_architectural/1041/model.svg",
+          "size_bytes": 48724,
+          "crc32": 870730025
+        }
+      ],
+      "image": "holdout/test_18/F1_scaled.png",
+      "image_sha256": "dcb135d3aa16d95925e34cd7d10a84cb72a8d1e120f7ca8575b4feab079bb458",
+      "annotation": "holdout/test_18/model.svg",
+      "annotation_sha256": "fe2f76dcfe36e8f22af28aa2f3a7287c811754c9e240c9f8063ddd012fadf704"
+    },
+    {
+      "id": "test_19",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "colorful/12981",
+      "category": "colorful",
+      "files": [
+        {
+          "path": "holdout/test_19/F1_scaled.png",
+          "archive_member": "cubicasa5k/colorful/12981/F1_scaled.png",
+          "size_bytes": 574725,
+          "crc32": 471759482
+        },
+        {
+          "path": "holdout/test_19/model.svg",
+          "archive_member": "cubicasa5k/colorful/12981/model.svg",
+          "size_bytes": 47795,
+          "crc32": 3099482795
+        }
+      ],
+      "image": "holdout/test_19/F1_scaled.png",
+      "image_sha256": "a13a6a56832deab43c0d7756df9f80a924db7c3a913375353d90fc6355cabfb9",
+      "annotation": "holdout/test_19/model.svg",
+      "annotation_sha256": "2150f65d3de3711ff25864a6c6060b87fb54612e65cd12bd4201e4d59e04e35f"
+    },
+    {
+      "id": "test_20",
+      "partition": "holdout",
+      "split": "test",
+      "official_folder": "high_quality/5845",
+      "category": "high_quality",
+      "files": [
+        {
+          "path": "holdout/test_20/F1_scaled.png",
+          "archive_member": "cubicasa5k/high_quality/5845/F1_scaled.png",
+          "size_bytes": 153166,
+          "crc32": 3449396167
+        },
+        {
+          "path": "holdout/test_20/model.svg",
+          "archive_member": "cubicasa5k/high_quality/5845/model.svg",
+          "size_bytes": 53946,
+          "crc32": 1872382157
+        }
+      ],
+      "image": "holdout/test_20/F1_scaled.png",
+      "image_sha256": "b343c12bfce4e1ffcac429a61f1b551cc77ea9bd2e0b457684292a8e55ed77b9",
+      "annotation": "holdout/test_20/model.svg",
+      "annotation_sha256": "4919c97e69fd68008fe0afbc275e698c0014542a786cbfa3fc1b8446e00ed71e"
+    }
+  ],
+  "official_split_file": "official_splits.json"
+}

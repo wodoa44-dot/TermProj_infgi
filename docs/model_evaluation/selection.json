@@ -1,0 +1,42 @@
+{
+  "partition": "development",
+  "frozen_at_utc": "2026-12-06T07:22:18.861083+00:00",
+  "manifestSha256": "66b0eb8e054cf5d1a909e2c4ffdab91bec5232d0b9181ceb1d8bb306c8ff4920",
+  "selected_max_side": 768,
+  "development_reports": [
+    {
+      "path": "development_768.json",
+      "sha256": "adc85c6a8924c7bf51c3a8925b41ef49e3ca7fc77b774015e2268a837aeabf91"
+    },
+    {
+      "path": "development_1024.json",
+      "sha256": "b51b8cf4c909ef8ff53c639dd16898e84d0ad841c978c3d7d86756978ae77e2f"
+    }
+  ],
+  "rule": {
+    "baseline_max_side": 768,
+    "candidate_max_side": 1024,
+    "objective": "Equal mean of pooled non-background room mIoU and icon mIoU",
+    "minimum_combined_gain": 0.01,
+    "maximum_wall_or_door_iou_drop": 0.01,
+    "maximum_median_inference_time_ratio": 2.0,
+    "fallback": "Retain 768 unless every condition passes on development only; no holdout-based setting changes"
+  },
+  "measured_comparison": {
+    "baseline_combined_non_background_miou": 0.607092,
+    "candidate_combined_non_background_miou": 0.5823725,
+    "gain": -0.024719500000000005,
+    "wall_and_door_iou_drop": {
+      "wall": -0.007804000000000033,
+      "door": -0.04160699999999995
+    },
+    "median_inference_time_ratio": 1.4042735042735044,
+    "conditions": {
+      "combined_gain": false,
+      "wall_and_door": true,
+      "median_runtime": true
+    }
+  },
+  "rationale": "Selected 768 using only the declared development rule. Conditions: {'combined_gain': False, 'wall_and_door': True, 'median_runtime': True}. Holdout scores have not been consulted.",
+  "production_note": "This selects an evaluation candidate; the application default remains unchanged until a separate reviewed integration."
+}
