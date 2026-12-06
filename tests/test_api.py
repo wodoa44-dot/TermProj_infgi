@@ -55,9 +55,11 @@ def test_live_floorplan_outputs_original_coordinates_without_guessed_scale(clien
     from floorplan_backend.recognition_service import validated_profile
     from os import environ
     profile,_=validated_profile()
-    if profile is not None and environ.get("FIELDWORK_RECOGNITION_MODE","").lower()!="baseline":
+    refined=profile is not None and environ.get("FIELDWORK_RECOGNITION_MODE","").lower()!="baseline"
+    if refined:
         assert result["model"]["recognitionProfile"]==profile["profile"]
         assert "four-view" in result["geometrySource"].lower()
+        assert result["geometryCleanup"]["counts"]["invalidAfter"]==0
     assert result["imageSize"]=={"width":width,"height":height}
     assert result["rooms"] and result["walls"] and result["doors"]
     assert "pixelsPerMeter" not in result
@@ -65,6 +67,10 @@ def test_live_floorplan_outputs_original_coordinates_without_guessed_scale(clien
     for key in ["rooms","walls","doors","windows","fixtures"]:
         for feature in result[key]:
             for ring in [feature["polygon"],*feature.get("holes",[])]:assert all(0<=x<width and 0<=y<height for x,y in ring)
+            if refined:
+                from shapely.geometry import Polygon
+                shape=Polygon(feature["polygon"],feature.get("holes",[]))
+                assert shape.is_valid and shape.area>0
 
 def test_real_sample_images_and_masks_are_shipped(client):
     manifest=json.loads((ROOT/"dist/data/floorplans.json").read_text(encoding="utf-8"))

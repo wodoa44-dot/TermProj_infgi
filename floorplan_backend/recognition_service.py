@@ -130,10 +130,13 @@ def analyze_current_floorplan(image_path,max_side=768,device="cpu",sample_id="up
         return result
     from .rotation_wall import compute_rotation_evidence,decode_rotation
     from .inference import build_sample,model_metadata
+    from .geometry_cleanup import cleanup_sample
     offsets=profile["profile"]
     evidence=compute_rotation_evidence(image_path,max_side,device)
     prediction=decode_rotation(evidence,wall_alpha=offsets["wall_alpha"],door_bias=offsets["door_bias"])
-    result={"model":model_metadata(),"sample":build_sample(prediction,sample_id=sample_id,image_url=image_url)}
+    sample=build_sample(prediction,sample_id=sample_id,image_url=image_url)
+    sample,_=cleanup_sample(sample)
+    result={"model":model_metadata(),"sample":sample}
     result["model"]["recognitionMethod"]="Four-view Wall consensus and development-selected Door score adjustment"
     result["model"]["recognitionProfile"]=offsets
     result["model"]["recognitionNote"]=note

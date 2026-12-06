@@ -15,6 +15,7 @@ from .recognition_service import DIRECTORY,validated_profile
 from .rotation_wall import compute_rotation_evidence,decode_rotation
 from .inference import build_sample,ROOM_NAMES,ICON_NAMES,model_metadata
 from .evaluate import load_ground_truth,confusion_matrix_checked,metrics_from_confusion,sha256_file
+from .geometry_cleanup import cleanup_sample
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -34,6 +35,7 @@ def main():
         evidence=compute_rotation_evidence(folder/"F1_scaled.png",max_side=parameters["max_side"])
         result=decode_rotation(evidence,wall_alpha=parameters["wall_alpha"],door_bias=parameters["door_bias"])
         sample=build_sample(result,sample_id=identifier,image_url=original["image"],name=original["name"])
+        sample,geometry_report=cleanup_sample(sample)
         sample["provenance"]=original["provenance"]
         sample["geometrySource"]="Official CubiCasa CNN with validated four-view Wall consensus and Door score adjustment"
         sample["note"]="Precomputed four-view Wall consensus and fixed Door score adjustment. Review detected geometry and set a measured scale. Historical baseline and unchanged original photos are retained."
@@ -50,7 +52,7 @@ def main():
             mask_artifacts[head]={"path":target.relative_to(ROOT).as_posix(),"sha256":sha256_file(target),"bytes":target.stat().st_size}
         updated.append(sample);evaluations.append({"id":identifier,"imageSha256":sha256_file(folder/"F1_scaled.png"),"imageBytes":(folder/"F1_scaled.png").stat().st_size,
             "annotationSha256":sha256_file(folder/"model.svg"),"annotationBytes":(folder/"model.svg").stat().st_size,
-            "artifacts":mask_artifacts,"rooms":metrics["rooms"],"icons":metrics["icons"]})
+            "artifacts":mask_artifacts,"geometryCleanup":geometry_report,"rooms":metrics["rooms"],"icons":metrics["icons"]})
         print("Refreshed actual static prediction: "+identifier,flush=True);del evidence,result,truth
     model={**old["model"],"status":"precomputed","recognitionMethod":"Four-view Wall consensus and development-selected Door score adjustment",
         "recognitionProfile":parameters,"note":"Unchanged official CNN weights; post-inference profile validated on a separate fixed test subset. Physical scale and geometry still require review."}

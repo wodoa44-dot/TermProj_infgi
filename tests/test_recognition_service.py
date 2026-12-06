@@ -111,11 +111,14 @@ def test_promoted_profile_uses_actual_decoder_parameters_without_inference(monke
     calls=[]
     monkeypatch.setattr(rotation,"compute_rotation_evidence",lambda image,side,device:(calls.append((image,side,device)) or {"fixture":"fake evidence"}))
     monkeypatch.setattr(rotation,"decode_rotation",lambda evidence,**values:(calls.append(values) or {"fixture":"fake decoded result"}))
-    monkeypatch.setattr(inference,"build_sample",lambda result,**kwargs:{"id":kwargs["sample_id"]})
+    monkeypatch.setattr(inference,"build_sample",lambda result,**kwargs:{"id":kwargs["sample_id"],
+        "imageSize":{"width":20,"height":20},"rooms":[{"id":"room","polygon":[[1,1],[10,10],[1,10],[10,1]]}]})
     monkeypatch.setattr(inference,"model_metadata",lambda:{"fixture":"No real inference"})
     result=service.analyze_current_floorplan("synthetic-contract.png",sample_id="fixture")
     assert calls==[("synthetic-contract.png",768,"cpu"),{"wall_alpha":1.,"door_bias":.5}]
     assert result["model"]["recognitionProfile"]==parameters
+    assert result["sample"]["geometryCleanup"]["counts"]["invalidBefore"]==1
+    assert result["sample"]["geometryCleanup"]["counts"]["invalidAfter"]==0
 
 
 def test_size_mismatch_uses_baseline_with_specific_explanation(monkeypatch):
@@ -155,11 +158,14 @@ def test_refresh_records_exact_artifact_and_annotation_bytes_without_inference(t
     monkeypatch.setattr(demo,"compute_rotation_evidence",lambda path,**kwargs:(calls.append(kwargs) or {}))
     zero=np.zeros((8,8),dtype=np.uint8)
     monkeypatch.setattr(demo,"decode_rotation",lambda evidence,**kwargs:{"image":image,"room_mask":zero,"icon_mask":zero})
-    monkeypatch.setattr(demo,"build_sample",lambda result,**kwargs:{"id":kwargs["sample_id"]})
+    monkeypatch.setattr(demo,"build_sample",lambda result,**kwargs:{"id":kwargs["sample_id"],
+        "imageSize":{"width":8,"height":8},"rooms":[{"id":"room","polygon":[[1,1],[6,6],[1,6],[6,1]]}]})
     monkeypatch.setattr(demo,"load_ground_truth",lambda *args:(zero,zero))
     demo.main()
     report=json.loads((directory/"demo_refresh.json").read_text());sample=report["samples"][0]
     assert calls==[{"max_side":768}]
+    assert sample["geometryCleanup"]["counts"]["invalidBefore"]==1
+    assert sample["geometryCleanup"]["counts"]["invalidAfter"]==0
     assert (data/"floorplans_baseline.json").read_bytes()==original_bytes
     assert (tmp_path/"RoomPlannerBaseline.html").read_bytes()==original_html
     for field,name in (("image","F1_scaled.png"),("annotation","model.svg")):
