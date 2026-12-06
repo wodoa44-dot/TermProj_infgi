@@ -1,0 +1,14 @@
+{
+  "completed": false,
+  "stoppedAtUtc": "2026-12-06T10:24:15.205264+00:00",
+  "reason": "Separate sandboxed VM work-counter calls hit the15s cap; one development candidate timed out. Partial journal is preserved, not a complete fair-comparison result. Native counter compilation and equivalent geometry caching will be checked on development only.",
+  "sourceSha256": {
+    "dist/optimizer.js": "ee487ed13ebfb4fda14ea14956e4f350578e07397976b44fdb2983c6ff266674",
+    "scripts/compare_arrangements.cjs": "858a8816578163611a10f9de9b81025256c56cf808e5787649dbf4f8dbc3ee90",
+    "scripts/arrangement_oracle.py": "92f411ffa2cb4d755643e194dcc4d7df6f322ff76344e91127b203293b2c5920",
+    "scripts/prepare_arrangement_cases.py": "dcb255b1696dd1cf0e41e7c58212cb5caddbcbcddcc05936d17cb39506e81948"
+  },
+  "protocolSha256": "7e1dd46cf1dd1c205304e1b2c164f72d4a96ebcfff0f22c58151f2f393195e59",
+  "casesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741",
+  "journalSha256": "21794c662951bd15b3c60fa6fe0c3823e52d7d5e0a50fb07d2c5eb7303fda7ab"
+}

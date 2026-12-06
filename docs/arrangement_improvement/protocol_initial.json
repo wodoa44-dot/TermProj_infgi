@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "frozenAtUtc": "2026-12-06T10:18:15.786881+00:00",
+  "baseline": {
+    "parentCommit": "f7f508c",
+    "baselineSource": "dist/optimizer-baseline.js",
+    "baselineSourceSha256": "30a0fb4a5c94a1145167b2aa3c1d52fc1fa35156078b0edef2662a0088742c38",
+    "baselineHtml": "RoomPlannerBeforeArrangement.html",
+    "baselineHtmlSha256": "586574f4ad358a6ab64abed6dea49c93b09577b6e44676d3e4c356e2a9118b4b",
+    "planManifest": "dist/data/floorplans.json",
+    "planManifestSha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0",
+    "scope": "Published optimizer and current cleaned neural predictions frozen before furniture-search changes. No model or predicted-plan changes in this experiment."
+  },
+  "casesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741",
+  "seeds": [
+    2039,
+    2040,
+    2041
+  ],
+  "restarts": 24,
+  "maxCandidateTrials": 20,
+  "timeoutMs": 15000,
+  "partitions": {
+    "development": 8,
+    "holdout": 10
+  },
+  "furnitureCountRange": [
+    4,
+    8
+  ],
+  "oracleGridStepM": 0.1,
+  "walkwayM": 0.5,
+  "doorReferencePolicy": "Frozen cell sets per door/adjacent room/original component; full walking square strictly inside that room. Sides resolved by adjacent room, not every physical normal side. Original unavailable/disconnected pairs excluded and disclosed.",
+  "servicePolicy": "ANY-SIDE perimeter access; full walking square strictly inside assigned room. Centre-to-footprint distance <= sqrt(2)*walkway/2+0.10m. Fixed room-access sets are fallback usability proxies only when the original component has no available Door port.",
+  "completionPolicy": "Primary common physical completion counts geometry-valid items with certified service access only when all original Door tasks and displayed corridors remain valid. All input requests remain denominator. Raw nominal count regressions reported separately. Full feasible alternatives require every placed item served.",
+  "representativePolicy": "Among geometry-valid outputs: maximum independently feasible placed, then nominal placed, then fixed-task reachability, then minimum mean door detour. First-returned metrics are also retained; best-of-returned is not a claim about default UI choice.",
+  "diversityPolicy": "Match identical furniture types/dimensions/constraints by minimum assignment; exclude locked poses; square rotations and ID swaps do not add a scene. Threshold0.30m mean translation/rectangle90degree penalty.",
+  "promotion": {
+    "allReturnedGeometryAndDisplayedRoutesValid": true,
+    "noCaseSeedFeasiblePlacedRegression": true,
+    "aggregateCompletionNonLower": true,
+    "aggregateDistinctFeasibleAlternativeCoverageNonLower": true,
+    "aggregateDoorAndServiceTaskReachabilityNonLower": true,
+    "meanMinimumDoorApproachCoverageNonLower": true,
+    "matchedDoorPairMeanDetourRelativeImprovementAtLeast": 0.02,
+    "perOptimizerCallRuntimeLimitMs": 15000
+  },
+  "workDefinitions": {
+    "candidateProbes": "Every static room/x/y/rotation test",
+    "viableCandidates": "Candidates passing static geometry",
+    "candidateTrials": "Actual dynamic placement attempts within the20candidate cap",
+    "validateCalls": "Internal full validator entries",
+    "navigationCalls": "Internal navigation entries including cache hits",
+    "navigationCacheHits": "Returned internal cached navigations",
+    "bfsExpansions": "Queue/heap nodes popped across component and shortest-path traversals",
+    "gridBuilds": "Internal navigation grid construction calls"
+  },
+  "timingPolicy": "Unmodified optimize call in an isolated worker, after module load. Old/new order alternates. Independent oracle and instrumentation excluded from reported search latency.",
+  "instrumentationPolicy": "Exact baseline file remains unchanged; counter-only VM derivation recorded separately and poses checked against unmodified output once per development case. Candidate exposes result.work; equal restarts do not imply equal work.",
+  "limitations": [
+    "Synthetic fixtures are clearly labeled; actual model plans are already known and use assumed10m image widths, not surveyed measurements.",
+    "Held-out means newly fixed request/geometry tasks not used for development output tuning, not unseen real-world floorplans.",
+    "The independent0.10m graph can miss continuous routes; certified returned corridors use exact GEOS geometry.",
+    "No learned furniture-layout accuracy, ergonomic ground truth or accessibility certification is claimed."
+  ],
+  "sourceSha256": {
+    "scripts/prepare_arrangement_cases.py": "dcb255b1696dd1cf0e41e7c58212cb5caddbcbcddcc05936d17cb39506e81948",
+    "scripts/arrangement_oracle.py": "92f411ffa2cb4d755643e194dcc4d7df6f322ff76344e91127b203293b2c5920",
+    "dist/vendor/polygon-clipping.umd.min.js": "7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688"
+  },
+  "sourceHashFormat": "Source files canonical LF; artifact bindings exact bytes",
+  "preOutputRevision": {
+    "atUtc": "2026-12-06T10:20:16.380941+00:00",
+    "previousProtocolSha256": "10bc951786b8a3029ec42e3d19f3dfd7d362b810541ca0b225c57b91c6a34a16",
+    "optimizerBenchmarkOutputsSeen": false,
+    "reason": "Clarify physical completion/adjacent-room side scope; reject nonexistent assigned rooms; adapt runner CLI/hashes before any benchmark outputs. Case geometries and reference cells unchanged.",
+    "unchangedCasesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741"
+  }
+}
