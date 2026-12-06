@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "protocolSha256": "7b956eab4b7759ee95fe3fd5874fac198eb65a98d29d287c67fbb41046cffc87",
+  "casesSha256": "8a972591eb7a520f8bcf9bf21c7aa63bf59afcecdfa3f347e8dff55cdf26cb09",
+  "baselineSourceSha256": "ceb568c616c16ae95f027a970b829ff531ae62544d3414e6126e8ec08884f104",
+  "candidateSourceSha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+  "sourceSha256": {
+    "scripts/compare_operation_space.cjs": "a8ce955ee1593a72c9c30899f0ce2a200309f4f6288789ce3e2c50f423922e9d",
+    "scripts/compare_arrangements.cjs": "5174d6c920b8eb23a250a037b6572385f9584c19a6e23b47e573201a332caa6c",
+    "scripts/operation_oracle.py": "844bbe8be384e34a97f83c2f3f4b6d72b1796fcb3ae7cae1e8b5eca9370753c0",
+    "scripts/prepare_operation_cases.py": "c053c19e0d0e364f9f10403cdcf91bfd9ade77a72c4b731f4b08b609a873b557",
+    "scripts/evaluate_operation_space.py": "559da46ab0cf5928dd6735b99e22a2f9f6cd5f2a9da110ed92e216852697aaa2",
+    "dist/usage-geometry.js": "e228a4697b6684070aff7fd2869b0f3e8944228cf6f07c3d94ba5ef8831a6319",
+    "dist/floorplan-method.js": "066955b5c0571a622131d6704a34b9fd00a6eb2b6ad81769a922dfdc6e06eea1"
+  },
+  "selectionSha256": "cdd3d3e136b36fad91934fda573fc3a5ef4aeed5a38d4f76588c3b8b5af843e7",
+  "startedAtUtc": "2026-12-06T13:13:43.897Z",
+  "finishedAtUtc": "2026-12-06T13:18:03.104Z",
+  "caseCount": 15,
+  "seeds": [
+    2039,
+    2040,
+    2041
+  ],
+  "timing": "Fresh sequential workers in rotating arm order; optimize only after module load; startup/transfer and external oracle excluded; 15s wall cap",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "scope": "Controlled three-arm comparison on synthetic fixtures and known model geometry; no unseen-model or equal-compute claim",
+  "methods": {
+    "before": {
+      "path": "docs/operation_space_improvement/comparison_v1/before.json",
+      "sha256": "ef9f1598152f921580b80cfbd30e4c868eb8b4652b5b1c19ab04f7c9bf887f4e",
+      "runs": 45
+    },
+    "usage_grid": {
+      "path": "docs/operation_space_improvement/comparison_v1/usage_grid.json",
+      "sha256": "938acf8cddc1d9e72c1961e0826f08edb01b8f1a999098d3927b8945b535baf9",
+      "runs": 45
+    },
+    "architectural": {
+      "path": "docs/operation_space_improvement/comparison_v1/architectural.json",
+      "sha256": "28da7be6ef0d547e0e23a5f99d495189c0b0096d4500f6c0e6e9375290de62cd",
+      "runs": 45
+    }
+  }
+}

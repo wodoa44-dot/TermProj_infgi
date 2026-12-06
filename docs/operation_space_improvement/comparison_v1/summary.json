@@ -1,0 +1,1320 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-06T13:19:14.946437+00:00",
+  "scope": "Controlled three-arm comparison on synthetic fixtures and known model geometry; no unseen-model or equal-compute claim",
+  "comparisonSha256": "802f3a2dfdb81c906f9f1493bc3627d75714465db49eefd01679f42368512aee",
+  "oracleSha256": "8e87af257775d817293183c56c1d5498beefd46ae099a7df8e9046fed62a4676",
+  "aggregate": {
+    "before": {
+      "caseSeedRuns": 45,
+      "returnedAlternatives": 129,
+      "operationallyFeasibleAlternatives": 2,
+      "meanBestOperationalCompletion": 0.044444444444444446,
+      "bestReturnedItems": 153,
+      "bestUsableItems": 6,
+      "originalRequestsPerRun": 153,
+      "legacyGeometryErrors": 0,
+      "swingErrors": 8,
+      "frontErrors": 374,
+      "openLeafGeometryErrors": 4,
+      "displayedRouteErrors": 101,
+      "unreachedPlacedFronts": 201,
+      "unreachedDoorTasks": 0,
+      "correctBlockedCases": 0,
+      "runtimeMedianMs": 804.9475999999995,
+      "runtimeMaxMs": 4461.438699999999,
+      "timeouts": 0,
+      "executionErrors": 0,
+      "meanCandidateTrials": 334.9111111111111,
+      "architecturalPlacedItems": 0,
+      "wallAlignmentErrorDeg": 1.717467705013671,
+      "windowGapM": 0.033888888888888885,
+      "boundaryGapM": 0.09577132030884734,
+      "semanticPreferenceMatches": 1,
+      "semanticPreferenceTargets": 18
+    },
+    "usage_grid": {
+      "caseSeedRuns": 45,
+      "returnedAlternatives": 117,
+      "operationallyFeasibleAlternatives": 117,
+      "meanBestOperationalCompletion": 0.8666666666666667,
+      "bestReturnedItems": 147,
+      "bestUsableItems": 147,
+      "originalRequestsPerRun": 153,
+      "legacyGeometryErrors": 0,
+      "swingErrors": 0,
+      "frontErrors": 0,
+      "openLeafGeometryErrors": 0,
+      "displayedRouteErrors": 0,
+      "unreachedPlacedFronts": 0,
+      "unreachedDoorTasks": 0,
+      "correctBlockedCases": 6,
+      "runtimeMedianMs": 1275.925900000002,
+      "runtimeMaxMs": 9246.504799999995,
+      "timeouts": 0,
+      "executionErrors": 0,
+      "meanCandidateTrials": 329.26666666666665,
+      "architecturalPlacedItems": 0,
+      "wallAlignmentErrorDeg": 1.876279925104089,
+      "windowGapM": 0.051501175765055744,
+      "boundaryGapM": 0.09510801814854163,
+      "semanticPreferenceMatches": 4,
+      "semanticPreferenceTargets": 18
+    },
+    "architectural": {
+      "caseSeedRuns": 45,
+      "returnedAlternatives": 117,
+      "operationallyFeasibleAlternatives": 117,
+      "meanBestOperationalCompletion": 0.8666666666666667,
+      "bestReturnedItems": 147,
+      "bestUsableItems": 147,
+      "originalRequestsPerRun": 153,
+      "legacyGeometryErrors": 0,
+      "swingErrors": 0,
+      "frontErrors": 0,
+      "openLeafGeometryErrors": 0,
+      "displayedRouteErrors": 0,
+      "unreachedPlacedFronts": 0,
+      "unreachedDoorTasks": 0,
+      "correctBlockedCases": 6,
+      "runtimeMedianMs": 1607.1834000000017,
+      "runtimeMaxMs": 9316.420400000003,
+      "timeouts": 0,
+      "executionErrors": 0,
+      "meanCandidateTrials": 333.9111111111111,
+      "architecturalPlacedItems": 250,
+      "wallAlignmentErrorDeg": 0.2837853168288978,
+      "windowGapM": 0.008888888888888887,
+      "boundaryGapM": 0.06965376080368482,
+      "semanticPreferenceMatches": 12,
+      "semanticPreferenceTargets": 18
+    }
+  },
+  "conditions": {
+    "allReturnedLegacyGeometryValid": true,
+    "allReturnedSwingAndFrontZonesValid": true,
+    "allReturnedFrontsAndDoorTasksReached": true,
+    "allDisplayedOpenLeafCorridorsValid": true,
+    "noExecutionErrorsOrTimeouts": true,
+    "expectedInvalidOperationCasesRefused": true,
+    "nonblockedSyntheticTasksProduceUsableLayouts": true
+  },
+  "passed": true,
+  "perRun": [
+    {
+      "caseId": "hinged-living",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "hinged-living",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "mirrored-entry",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "opposing-doors",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "fixed-island",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "room-hole",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 3,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 3,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 3,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "window-study",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 3,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 1,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 1,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "narrow-room",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 3,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 3,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 3,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "angled-bedroom",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 3,
+      "bestPlaced": 3,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "semantic-two-rooms",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "reviewed-lock",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 1,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 1,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 1,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "impossible-front",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 1,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 1,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 1,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "invalid-locked-front",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 0,
+      "operationalAlternatives": 0,
+      "expectedBlocked": true
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-01",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-02",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2039,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2039,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2039,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2040,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2040,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2040,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2041,
+      "method": "before",
+      "bestOperationalPlaced": 0,
+      "bestPlaced": 4,
+      "operationalAlternatives": 0,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2041,
+      "method": "usage_grid",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    },
+    {
+      "caseId": "known-actual-03",
+      "seed": 2041,
+      "method": "architectural",
+      "bestOperationalPlaced": 4,
+      "bestPlaced": 4,
+      "operationalAlternatives": 3,
+      "expectedBlocked": false
+    }
+  ]
+}

@@ -19,7 +19,7 @@ def test_frozen_source_inputs_and_original_baseline_outputs_are_exact():
     protocol,selection,comparison=(read(path) for path in (DIRECTORY/"protocol.json",DIRECTORY/"selection.json",RESULTS/"comparison.json"))
     assert sha(ROOT/protocol["casesPath"])==protocol["casesSha256"]==comparison["casesSha256"]
     assert sha(ROOT/protocol["baselineSource"])==protocol["baselineSourceSha256"]==comparison["baselineSourceSha256"]
-    assert sha(ROOT/"dist/optimizer.js")==selection["candidateSourceSha256"]==comparison["candidateSourceSha256"]
+    assert sha(ROOT/"dist/optimizer-before-operation.js")==selection["candidateSourceSha256"]==comparison["candidateSourceSha256"]
     assert sha(ROOT/protocol["baselineHtml"])==protocol["baselineHtmlSha256"]
     assert sha(DIRECTORY/"selection.json")==comparison["selectionSha256"]
     for name,expected in comparison["sourceSha256"].items():

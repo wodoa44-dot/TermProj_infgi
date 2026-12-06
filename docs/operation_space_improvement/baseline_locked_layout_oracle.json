@@ -1,0 +1,113 @@
+{
+  "scope": "Independent GEOS footprints and continuous corridors for synthetic locked layouts.",
+  "results": [
+    {
+      "case": "rotated-fixed-desk",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 0,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "locked-with-any-room-assignment",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 0,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 3,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 3,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "two-fixed-items-and-room-hole",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 0,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 4,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 4,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "circulation",
+          "placed": 4,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 4,
+          "continuous_clearance_route_violations": []
+        },
+        {
+          "objective": "balance",
+          "placed": 4,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 4,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    },
+    {
+      "case": "all-items-locked",
+      "oracle": "Shapely2 exact polygons; independent rotation and GEOS predicates",
+      "invalid_predicted_regions_repaired_for_diagnostics": 0,
+      "alternatives": [
+        {
+          "objective": "space",
+          "placed": 2,
+          "hard_constraint_errors": [],
+          "hard_constraints_valid": true,
+          "routes_examined": 2,
+          "continuous_clearance_route_violations": []
+        }
+      ]
+    }
+  ]
+}

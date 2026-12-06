@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "frozenAtUtc": "2026-12-06T13:13:37.560364+00:00",
+  "protocolSha256": "7b956eab4b7759ee95fe3fd5874fac198eb65a98d29d287c67fbb41046cffc87",
+  "casesSha256": "8a972591eb7a520f8bcf9bf21c7aa63bf59afcecdfa3f347e8dff55cdf26cb09",
+  "baselineSourceSha256": "ceb568c616c16ae95f027a970b829ff531ae62544d3414e6126e8ec08884f104",
+  "candidateSourceSha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+  "methodologyRevisionSha256": "bce65509d2d357663e3e0fc15c75a5a795341d3b4299e826a1daf2c80b59dc8f",
+  "sourceSha256": {
+    "scripts/compare_operation_space.cjs": "a8ce955ee1593a72c9c30899f0ce2a200309f4f6288789ce3e2c50f423922e9d",
+    "scripts/compare_arrangements.cjs": "5174d6c920b8eb23a250a037b6572385f9584c19a6e23b47e573201a332caa6c",
+    "scripts/operation_oracle.py": "844bbe8be384e34a97f83c2f3f4b6d72b1796fcb3ae7cae1e8b5eca9370753c0",
+    "scripts/prepare_operation_cases.py": "c053c19e0d0e364f9f10403cdcf91bfd9ade77a72c4b731f4b08b609a873b557",
+    "scripts/evaluate_operation_space.py": "559da46ab0cf5928dd6735b99e22a2f9f6cd5f2a9da110ed92e216852697aaa2",
+    "dist/usage-geometry.js": "e228a4697b6684070aff7fd2869b0f3e8944228cf6f07c3d94ba5ef8831a6319",
+    "dist/floorplan-method.js": "066955b5c0571a622131d6704a34b9fd00a6eb2b6ad81769a922dfdc6e06eea1"
+  },
+  "options": {
+    "seeds": [
+      2039,
+      2040,
+      2041
+    ],
+    "restarts": 24,
+    "maxCandidateTrials": 20,
+    "qualityCandidates": 4,
+    "walkwayM": 0.5
+  },
+  "scope": "Controlled three-arm comparison following declared development inspection; not unseen evaluation."
+}

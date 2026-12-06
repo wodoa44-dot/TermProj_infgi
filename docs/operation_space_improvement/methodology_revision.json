@@ -1,0 +1,12 @@
+{
+  "recordedAtUtc": "2026-12-06T13:13:37.559759+00:00",
+  "reason": "User requested floorplan-specific methodology, not only generic packing and additional constraints.",
+  "method": "Semantic room\u2013Door approach graph + architectural boundary/window anchors + operation-aware full-width circulation",
+  "ablation": [
+    "before: archived any-side optimizer",
+    "usage_grid: new operation constraints with uniform grid proposals",
+    "architectural: same constraints and budgets with architectural anchors, room-type priors and grid fallback"
+  ],
+  "scope": "Common physical inputs. Equal upper search budgets do not imply equal candidate spaces or compute. New functional constraints can reduce packing.",
+  "pilot": "Four controlled cases checked during development; pilot outputs are not the final comparison. No unseen holdout claim."
+}
