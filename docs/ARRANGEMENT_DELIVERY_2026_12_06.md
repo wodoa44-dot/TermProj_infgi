@@ -116,3 +116,21 @@ See [ARRANGEMENT_IMPROVEMENT.md](ARRANGEMENT_IMPROVEMENT.md) for exact fresh-out
 benchmark reproduction commands and [ARRANGEMENT_PROTOCOL_REVIEW.md](ARRANGEMENT_PROTOCOL_REVIEW.md)
 for the independent audit. Repeating the published test is reproduction of an
 already inspected task set, not another unseen evaluation.
+
+## Public release verification
+
+Release commit `b92e1097615de15ea0a246e064bb862273243db0` was pushed to the
+authorized public repository. GitHub Pages [build 47640910053](https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47640910053)
+completed successfully. Direct public HTTP checks returned 200 and byte-for-byte
+local matches for the current app, standalone comparison, before snapshot,
+selected optimizer and final summary. Their exact observed hashes are retained
+in [public_delivery.json](arrangement_improvement/public_delivery.json).
+
+The published comparison rendered the real paired geometry and preserved the
+development failure, final passes and direct independent-access exceptions.
+The published app also completed a fresh 5 by 4 m measured-room smoke check:
+bed plus desk, supported `keep 0.6 m walkway`, three candidate layouts,
+two of two requests placed, and 0.60 m applied walking width. Its observed
+0.13 s browser call is only this simple smoke check, not the paired benchmark.
+Missing wall and Door regions were explicitly unevaluated. No saved user layout
+was overwritten. Public tabs for the app and comparison were retained.

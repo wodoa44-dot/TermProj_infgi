@@ -1,0 +1,53 @@
+{
+  "checkedAtUtc": "2026-12-06T10:56:47.317191+00:00",
+  "releaseCommit": "b92e1097615de15ea0a246e064bb862273243db0",
+  "baseUrl": "https://wodoa44-dot.github.io/TermProj_infgi/",
+  "pagesBuild": {
+    "id": 47640910053,
+    "conclusion": "success",
+    "url": "https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47640910053"
+  },
+  "httpChecks": [
+    {
+      "path": "RoomPlanner.html",
+      "status": 200,
+      "bytes": 2327256,
+      "sha256": "7a726fa64bdefe49deca090592fd4148472b1f311014cec7d75564a9d67ebc12",
+      "matchesLocal": true
+    },
+    {
+      "path": "ArrangementComparison.html",
+      "status": 200,
+      "bytes": 9602229,
+      "sha256": "b2651b10f60612f22ba3fe3af484252d84bb33a1a1bba277d4a235ba9d2ff7ce",
+      "matchesLocal": true
+    },
+    {
+      "path": "RoomPlannerBeforeArrangement.html",
+      "status": 200,
+      "bytes": 2306965,
+      "sha256": "586574f4ad358a6ab64abed6dea49c93b09577b6e44676d3e4c356e2a9118b4b",
+      "matchesLocal": true
+    },
+    {
+      "path": "dist/optimizer.js",
+      "status": 200,
+      "bytes": 36300,
+      "sha256": "dba8d5c57f77fa1f9fe8e4732098a9e5e0b5afc91140f5dcdb1684d0dbd1c1fd",
+      "matchesLocal": true
+    },
+    {
+      "path": "docs/arrangement_improvement/holdout/summary.json",
+      "status": 200,
+      "bytes": 7360379,
+      "sha256": "84d3a5d5c4891f6fdb90f2a41cca8068b9777a82269e5d924b4f7020552b30dd",
+      "matchesLocal": true
+    }
+  ],
+  "browserChecks": {
+    "report": "Actual paired geometry, gate disclosures and independent access exceptions verified.",
+    "app": "Measured 5 by 4 m room; bed and desk; keep 0.6 m walkway; three candidates; two of two requests placed; explicit missing wall/Door evidence.",
+    "observedSimpleAppSmokeSeconds": 0.13,
+    "scope": "Simple browser smoke only, separate from paired benchmark timing."
+  }
+}
