@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "python": {
+    "command": "python -m pytest -q --ignore=tests/test_commit_roles.py",
+    "passed": 208,
+    "skipped": 1,
+    "warnings": 1,
+    "seconds": 123.33,
+    "note": "Existing Starlette/httpx deprecation warning. Both newly added real-model and real optional API tests executed successfully."
+  },
+  "javascript": {
+    "passedSuites": [
+      "geometry",
+      "optimizer",
+      "layout_restore",
+      "furniture_locks",
+      "navigation_quality",
+      "arrangement_diversity",
+      "planner_metrics",
+      "furniture_access",
+      "operation_space",
+      "door_identifiers"
+    ]
+  },
+  "browser": {
+    "scope": "Local desktop browser interaction",
+    "comparisonStages": [
+      "architecture",
+      "same-image outputs",
+      "ground-truth results"
+    ],
+    "imageSelectorVerified": [
+      "conservativetest_01",
+      "conservativetest_02"
+    ],
+    "evidenceModesVerified": [
+      "learned junctions and supported lines",
+      "raw HAWP right-pane reference"
+    ],
+    "officialSvgGroundTruthToggle": true,
+    "appNeuralEvidenceVisible": true,
+    "candidateApplyDisabled": true,
+    "leftSettingsScrollKeptRightDrawingAndPagePosition": true,
+    "manualMeasuredRoomM": [
+      5,
+      4
+    ],
+    "manualRequests": [
+      "bed",
+      "desk"
+    ],
+    "manualReturnedLayouts": 3,
+    "walkingWidthM": 0.6,
+    "configuredFrontTargets": 2,
+    "finalGridStepM": 0.1,
+    "manualScope": "Manual room has no Wall or Door regions; those checks are explicitly unevaluated. The established controlled geometry tests cover them.",
+    "capturedConsoleErrors": [],
+    "userSavedLayoutOverwritten": false
+  },
+  "releaseDecision": "No candidate Wall geometry promoted; established geometry retained.",
+  "htmlSyntax": {
+    "allExecutableScriptsParsed": true,
+    "externalScriptFiles": 0
+  },
+  "artifacts": [
+    {
+      "path": "RoomPlanner.html",
+      "bytes": 2537610,
+      "sha256": "08c8deacfe6f8a8f4595ae237ab2c9b840516b6135c3f65e3ee3505b910b2bf9"
+    },
+    {
+      "path": "StructureComparison.html",
+      "bytes": 6009529,
+      "sha256": "5de27c34fac92c814d16515b406a4956f46d545a438966756464a91c8f367aa9"
+    },
+    {
+      "path": "Framework.html",
+      "bytes": 16725,
+      "sha256": "0fe2b5fea9cb5399981e6223e2f01d60479e01947093658346710aebd5db9b19"
+    },
+    {
+      "path": "RoomPlannerBeforeStructure.html",
+      "bytes": 2360912,
+      "sha256": "a19a3f5a855917f497ae83692662a4c1ff55b52f94cc2cc9b24c65848dd796c9"
+    },
+    {
+      "path": "dist/data/structure_samples.json",
+      "bytes": 487303,
+      "sha256": "befc49cb28795d0f875525da592c367eda7281914699bc4ae6b4857bc7664639"
+    }
+  ]
+}
