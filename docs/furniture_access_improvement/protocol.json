@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeImplementationUtc": "2026-12-06T11:54:17.663841+00:00",
+  "baseCommit": "0e77188",
+  "baselineSource": "dist/optimizer-before-access.js",
+  "baselineSourceSha256": "dba8d5c57f77fa1f9fe8e4732098a9e5e0b5afc91140f5dcdb1684d0dbd1c1fd",
+  "baselineHtml": "RoomPlannerBeforeAccess.html",
+  "baselineHtmlSha256": "7a726fa64bdefe49deca090592fd4148472b1f311014cec7d75564a9d67ebc12",
+  "casesPath": "docs/arrangement_improvement/cases.json",
+  "casesSha256": "826be3a549b78a2ad8005f639af8d366e918cda5b4f9fa1926f1bcca75865741",
+  "oraclePath": "scripts/arrangement_oracle.py",
+  "oracleSha256": "92f411ffa2cb4d755643e194dcc4d7df6f322ff76344e91127b203293b2c5920",
+  "fixedInputs": {
+    "seeds": [
+      2039,
+      2040,
+      2041
+    ],
+    "restarts": 24,
+    "maxCandidateTrials": 20,
+    "qualityCandidates": 4,
+    "walkwayM": 0.5
+  },
+  "target": {
+    "caseId": "actual-03",
+    "previousExceptions": [
+      {
+        "seed": 2039,
+        "alternativeOneBased": 2,
+        "independentlyServed": 4,
+        "placed": 5
+      },
+      {
+        "seed": 2041,
+        "alternativeOneBased": 3,
+        "independentlyServed": 2,
+        "placed": 5
+      }
+    ],
+    "requirements": [
+      "Every returned revised alternative on actual-03 must preserve five original requests and certify independent access to all five.",
+      "Seek three independently feasible, distinct alternatives per seed; if fewer are found, show the actual count.",
+      "No geometry or displayed-route clearance errors, locked pose changes or lost fixed Door pairs."
+    ]
+  },
+  "regression": {
+    "scope": "All 18 previously inspected tasks and all three seeds. This is a targeted repair and repeated regression test, not a fresh holdout.",
+    "requirements": [
+      "No per-case/seed best usable or nominal placement-count regression.",
+      "Mean independently feasible distinct alternatives and first-returned usable completion must not decrease.",
+      "No geometry or displayed-route clearance errors or fixed Door-pair losses.",
+      "Report every output, absent request, timeout and actual optimizer runtime."
+    ],
+    "timeoutMs": 15000
+  },
+  "invariants": [
+    "Do not change CNN, existing model-plan geometry, calibration, input furniture or independent oracle criteria.",
+    "Final finer-grid certification must run in plain browser JavaScript with bundled dependencies.",
+    "Never relax wall/Door/fixture/furniture hard constraints or reduce requested walking width to repair a failure."
+  ]
+}
