@@ -190,6 +190,21 @@ function shapeOverlapsFeature(shape, feature) {
   const boundaries = [outer, ...featureHoles(feature)];
   return boundaries.some((boundary) => shape.some((point, index) => boundary.some((other, otherIndex) => segmentsIntersect(point, shape[(index + 1) % shape.length], other, boundary[(otherIndex + 1) % boundary.length]))));
 }
+function reviewedDoorIdentifiers(doors) {
+  // Some official contour exports omit IDs. Assign stable UI identifiers on
+  // copies; retain every polygon and source attribute without editing predictions.
+  const usable = id => typeof id === "string" && id.trim().length > 0;
+  const reserved = new Set(doors.map(door => door.id).filter(usable)), seen = new Set();
+  return doors.map((door, index) => {
+    let identifier = usable(door.id) && !seen.has(door.id) ? door.id : null;
+    if (!identifier) {
+      const base = `door-${index + 1}`; let suffix = 0; identifier = base;
+      while (reserved.has(identifier) || seen.has(identifier)) identifier = `${base}-${++suffix}`;
+    }
+    seen.add(identifier);
+    return { ...door, id: identifier };
+  });
+}
 async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) {
   const loadVersion = ++floorState.loadVersion;
   const imageSource = plan.image || plan.image_url;
@@ -197,7 +212,7 @@ async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) 
   let size = plan.imageSize || plan.image_size;
   if (!size?.width || !size?.height) size = await imageDimensions(imageSource);
   if (loadVersion !== floorState.loadVersion) return;
-  floorState.plan = { ...plan, image: imageSource, imageSize: size, rooms: plan.rooms || [], walls: plan.walls || [], doors: plan.doors || [], mode };
+  floorState.plan = { ...plan, image: imageSource, imageSize: size, rooms: plan.rooms || [], walls: plan.walls || [], doors: reviewedDoorIdentifiers(plan.doors || []), mode };
   floorState.pixelsPerMeter = Number(plan.pixelsPerMeter || plan.pixels_per_meter) || null;
   floorState.reference = plan.reference || null;
   floorState.markingReference = false;
@@ -311,7 +326,7 @@ function addFurniture(preset) {
   const firstRoom = floorState.plan.rooms.map(featurePolygon).find((polygon) => polygon.length >= 3);
   const roomCenter = firstRoom ? firstRoom.reduce((center, point) => [center[0] + point[0] / firstRoom.length, center[1] + point[1] / firstRoom.length], [0, 0]) : [size.width / 2, size.height / 2];
   const offset = Math.min(floorState.furniture.length * floorState.pixelsPerMeter * .12, size.width * .12);
-  const item = { ...preset, id: `furniture-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, x: Math.min(size.width, roomCenter[0] + offset), y: Math.min(size.height, roomCenter[1] + offset), rotation: 0, locked: false };
+  const item = { ...preset, usage: {enabled:true,frontSide:"bottom",widthM:Math.max(.7,preset.widthM),depthM:.7}, id: `furniture-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, x: Math.min(size.width, roomCenter[0] + offset), y: Math.min(size.height, roomCenter[1] + offset), rotation: 0, locked: false };
   floorState.furniture.push(item);
   floorState.selectedId = item.id;
   refreshFloor();

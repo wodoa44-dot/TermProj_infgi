@@ -1,10 +1,12 @@
 /* Deterministic, bounded furniture search. Polygon clipping is bundled locally. */
 (function (root, factory) {
   const clipping = typeof module === "object" && module.exports ? require("./vendor/polygon-clipping.umd.min.js") : root.polygonClipping;
-  const api = factory(clipping);
+  const usage = typeof module === "object" && module.exports ? require("./usage-geometry.js") : root.UsageGeometry;
+  const architecture = typeof module === "object" && module.exports ? require("./floorplan-method.js") : root.FloorplanMethod;
+  const api = factory(clipping,usage,architecture);
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.LayoutOptimizer = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (clipping) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (clipping,usage,architecture) {
   "use strict";
   const EPS = 1e-7;
   const poly = f => Array.isArray(f) ? f : f.polygon || [];
@@ -54,10 +56,13 @@
       if(shape.some(([x,y])=>x<0||y<0||x>plan.imageSize.width||y>plan.imageSize.height))errors.push(`${item.id}: outside image`);
       for(let j=0;j<k;j++)if(overlap(shape,shapes[j]))errors.push(`${item.id}: overlaps ${items[j].id}`);
     });
-    if(!errors.length&&options.navigation!==false) {
+    if(errors.length)return {valid:false,errors,footprintsValid:false};
+    const operation=usage.check(plan,items,ppm,options.grid?.operation,options.grid?.usageCache);
+    if(operation.errors.length)return {valid:false,errors:operation.errors,footprintsValid:true,operation};
+    if(options.navigation!==false) {
       const nav=navigate(plan,items,ppm,options.walkwayM||.5,options.grid);
       errors.push(...nav.errors);
-      return {valid:!errors.length,errors,navigation:nav};
+      return {valid:!errors.length,errors,navigation:nav,footprintsValid:true,operation};
     }
     return {valid:!errors.length,errors};
   }
@@ -66,11 +71,11 @@
   }
   const rectangle=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
   const boxesOverlap=(a,b)=>a.x0<=b.x1&&a.x1>=b.x0&&a.y0<=b.y1&&a.y1>=b.y0;
-  function walkingRegions(plan) {
+  function walkingRegions(plan,operation) {
     if(!clipping)throw Error("The bundled polygon-clipping runtime did not load. Reload the complete application.");
     const rings=f=>[poly(f),...(f.holes||[])].map(r=>r.map(p=>[p[0],p[1]]));
     const regions=[...(plan.rooms||[]),...(plan.doors||[])].filter(f=>poly(f).length>=3).map(rings);
-    const blocked=[...(plan.walls||[]),...(plan.fixtures||[])].filter(f=>poly(f).length>=3).map(rings);
+    const blocked=[...(plan.walls||[]),...(plan.fixtures||[]),...(operation?.doors||[]).map(door=>door.leaf)].filter(f=>poly(f).length>=3).map(rings);
     if(!regions.length)return [];
     // Boolean union removes room/door seams before complete-footprint tests.
     // The local MIT library resolves self-touching contours using non-zero fill.
@@ -86,7 +91,7 @@
     const accessCertification=spacingM<.16,maxAxis=accessCertification?160:90;
     const {width,height}=plan.imageSize,step=Math.max(ppm*spacingM,width/maxAxis,height/maxAxis),nx=Math.ceil(width/step),ny=Math.ceil(height/step);
     const radius=walkwayM*ppm/2,roomAt=new Int16Array(nx*ny).fill(-1),free=new Uint8Array(nx*ny),links=new Uint8Array(nx*ny),points=[],squares=[],edges=[];
-    const regions=walkingRegions(plan);
+    const operation=usage.prepare(plan,ppm),regions=walkingRegions(plan,operation);
     // Test complete squares against the exact union, including irregular edges
     // and holes. Corner/center samples alone can bridge a narrow exterior notch.
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++) {
@@ -104,7 +109,7 @@
         if(coveredByWalkingRegion(shape,regions)){links[id]|=forward;links[to]|=reverse;edges.push({from:id,to,forward,reverse,shape,bounds:bounds(shape)});}
       }
     }
-    return {nx,ny,step,radius,points,free,roomAt,links,squares,edges,ppm,walkwayM,accessCertification,stats:{gridBuilds:1,candidateProbes:0,viableCandidates:0,candidateTrials:0,validateCalls:0,navigationCalls:0,navigationCacheHits:0,bfsExpansions:0}};
+    return {nx,ny,step,radius,points,free,roomAt,links,squares,edges,ppm,walkwayM,operation,usageCache:new WeakMap(),accessCertification,stats:{gridBuilds:1,candidateProbes:0,viableCandidates:0,candidateTrials:0,validateCalls:0,navigationCalls:0,navigationCacheHits:0,bfsExpansions:0}};
   }
   function neighbors(grid,id,links) {
     const result=[],flags=links[id];
@@ -168,10 +173,10 @@
           if(!sides.has(key))sides.set(key,[]);sides.get(key).push(id);
         }
         for(const [side,near] of sides) {
-          seenDoors.add(index);ports.push({kind:"door",targetId:`${door.id||"door-"+index}/approach-${side}`,label:`Door ${index+1}, approach ${side}`,cells:near,sort:[axis.center[0],axis.center[1],side]});
+          seenDoors.add(index);ports.push({kind:"door",doorId:door.id||"door-"+index,targetId:`${door.id||"door-"+index}/approach-${side}`,label:`Door ${index+1}, approach ${side}`,cells:near,sort:[axis.center[0],axis.center[1],side]});
         }
       });
-      ports.sort((a,b)=>a.sort[0]-b.sort[0]||a.sort[1]-b.sort[1]||(String(a.sort[2])<String(b.sort[2])?-1:String(a.sort[2])>String(b.sort[2])?1:0));
+      ports.sort((a,b)=>(b.doorId===plan.entryDoorId)-(a.doorId===plan.entryDoorId)||a.sort[0]-b.sort[0]||a.sort[1]-b.sort[1]||(String(a.sort[2])<String(b.sort[2])?-1:String(a.sort[2])>String(b.sort[2])?1:0));
       if(!rooms.length&&!ports.length)return;
       const mean=cells.reduce((sum,id)=>[sum[0]+grid.points[id][0]/cells.length,sum[1]+grid.points[id][1]/cells.length],[0,0]);
       const anchor=cells.reduce((best,id)=>Math.hypot(grid.points[id][0]-mean[0],grid.points[id][1]-mean[1])<Math.hypot(grid.points[best][0]-mean[0],grid.points[best][1]-mean[1])?id:best,cells[0]);
@@ -194,9 +199,10 @@
     // Public validation and manual editing use the final, finer graph. Search
     // proposals may explicitly reuse the coarser graph for bounded latency.
     const grid=givenGrid||makeGrid(plan,ppm,walkwayM,.10);grid.stats.navigationCalls++;
-    const cacheKey=items.map(i=>[i.id,i.roomId,i.x,i.y,i.widthM,i.depthM,i.rotation??0].join(":")).sort().join("|");
+    const cacheKey=items.map(i=>[i.id,i.roomId,i.x,i.y,i.widthM,i.depthM,i.rotation??0,JSON.stringify(i.usage||null)].join(":")).sort().join("|");
     if(grid.navigationCache?.has(cacheKey)){grid.stats.navigationCacheHits++;return grid.navigationCache.get(cacheKey);}
-    const free=grid.free.slice(),links=grid.links.slice(),errors=[],terminals=prepareNavigation(plan,grid);
+    const operation=usage.check(plan,items,ppm,grid.operation,grid.usageCache);
+    const free=grid.free.slice(),links=grid.links.slice(),errors=[...operation.errors],terminals=prepareNavigation(plan,grid);
     const furniture=items.map(item=>{const shape=corners(item,ppm);return {shape,bounds:bounds(shape)};});
     for(const item of furniture)grid.squares.forEach((square,id)=>{if(free[id]&&boxesOverlap(square.bounds,item.bounds)&&overlap(square.shape,item.shape))free[id]=0;});
     for(const edge of grid.edges)if(free[edge.from]&&free[edge.to]&&furniture.some(item=>boxesOverlap(edge.bounds,item.bounds)&&overlap(edge.shape,item.shape))) {
@@ -205,13 +211,20 @@
     const current=components(grid,free,links),assigned=new Map(terminals.groups.map(group=>[group.groupId,[]]));
     // Final service access is any reachable side within the walking-square
     // half-diagonal plus one grid step, with the whole square inside its room.
-    // This is an explicit finite-grid proxy, not front-facing ergonomic access.
+    // Configured front-use requests instead require complete walking squares
+    // inside their reviewed service rectangles, never a substitute side.
     const serviceReach=grid.accessCertification?grid.radius*Math.SQRT2+grid.step:grid.radius+grid.step*1.5;
     items.forEach((item,index)=>{
       const roomIndex=(plan.rooms||[]).findIndex(room=>room.id===item.roomId),shape=furniture[index].shape;
-      const choices=terminals.groups.map(group=>({group,cells:group.cells.filter(id=>(roomIndex<0||grid.roomAt[id]===roomIndex&&grid.roomInterior[id])&&distanceToShape(grid.points[id],shape)<=serviceReach)})).filter(choice=>choice.cells.length).sort((a,b)=>b.cells.length-a.cells.length||a.group.groupId-b.group.groupId);
+      const front=usage.frontZone(item,ppm);grid.frontCells??=new WeakMap();
+      let eligible=null;
+      if(front){
+        eligible=grid.frontCells.get(item);
+        if(!eligible){eligible=new Set(grid.points.map((_,id)=>id).filter(id=>grid.free[id]&&contained(grid.squares[id].shape,front)));grid.frontCells.set(item,eligible);}
+      }
+      const choices=terminals.groups.map(group=>({group,cells:group.cells.filter(id=>(roomIndex<0||grid.roomAt[id]===roomIndex&&grid.roomInterior[id])&&(eligible?eligible.has(id):distanceToShape(grid.points[id],shape)<=serviceReach))})).filter(choice=>choice.cells.length).sort((a,b)=>b.cells.length-a.cells.length||a.group.groupId-b.group.groupId);
       if(!choices.length){errors.push(`${item.id}: no baseline walking region can reach this furniture footprint.`);return;}
-      const choice=choices[0];assigned.get(choice.group.groupId).push({kind:"furniture",targetId:item.id,label:item.label||item.id,cells:choice.cells});
+      const choice=choices[0];assigned.get(choice.group.groupId).push({kind:"furniture",targetId:item.id,label:(item.label||item.id)+(front?" / front-use space":""),cells:choice.cells});
     });
     const routes=[],routeDetails=[],coverage=[],accessDistances=[];let emptyDoorDistance=0,furnishedDoorDistance=0,retained=0,original=0,doorRouteTasks=0;
     for(const group of terminals.groups) {
@@ -254,7 +267,8 @@
     const terms=[[walkableRetention,.20],[doorRouteEfficiency,.45],[doorApproachCoverage,.25],[accessScore,.10]].filter(([value])=>value!==null),weight=terms.reduce((sum,[,w])=>sum+w,0);
     const quality=errors.length?0:terms.reduce((sum,[value,w])=>sum+value*w,0)/(weight||1);
     const result={errors:[...new Set(errors)],routes,routeDetails,walkwayM,gridStepM:grid.step/ppm,freeAreaM2:total*grid.step**2/ppm**2,connectivity:total?largest/total:0,baselineComponents:terminals.groups.length,quality,doorRouteEfficiency,doorApproachCoverage,walkableRetention,meanAccessDistanceM,doorRouteTasks,unavailableDoorCount:terminals.unavailableDoorCount,unavailableRoomCount:terminals.unavailableRoomCount,
-      accessCertification:grid.accessCertification?{method:"Full-width final access graph",targetGridStepM:.10,actualGridStepM:grid.step/ppm,maxAnySideDistanceM:serviceReach/ppm,placedRequests:items.length,passed:!errors.length}:null,
+      operation,
+      accessCertification:grid.accessCertification?{method:"Full-width final access graph",targetGridStepM:.10,actualGridStepM:grid.step/ppm,maxAnySideDistanceM:serviceReach/ppm,placedRequests:items.length,frontRequests:operation.frontsChecked,passed:!errors.length}:null,
       qualityMethod:"Fixed baseline door-side approach regions; multi-source shortest reference-door routes, minimum approach coverage, fixed-denominator retained walking cells and any-side furniture access. No-door route metrics are unavailable.",
       clearanceMethod:"Complete walking-square and swept-edge polygon containment; furniture intersections checked on cells and edges. Finite grid may miss feasible continuous paths."};
     grid.navigationCache??=new Map();if(grid.navigationCache.size>=128)grid.navigationCache.delete(grid.navigationCache.keys().next().value);grid.navigationCache.set(cacheKey,result);
@@ -341,7 +355,7 @@
     return -v[0];
   }
   function different(a,b,ppm) {
-    const key=item=>[item.type,item.widthM,item.depthM,item.roomId].join(":"),group=items=>{
+    const key=item=>[item.type,item.widthM,item.depthM,item.roomId,JSON.stringify(item.usage||null)].join(":"),group=items=>{
       const result=new Map();for(const item of items.filter(item=>item.locked!==true)){const label=key(item);if(!result.has(label))result.set(label,[]);result.get(label).push(item);}return result;
     };
     const first=group(a.items),second=group(b.items);let count=0,total=0;
@@ -349,7 +363,7 @@
     for(const [label,items] of first) {
       count+=items.length;
       total+=matchingCost(items.map(item=>second.get(label).map(other=>{
-        const period=Math.abs(item.widthM-item.depthM)<EPS?90:180,delta=Math.abs(((item.rotation??0)-(other.rotation??0))%period);
+        const period=item.usage?.enabled?360:Math.abs(item.widthM-item.depthM)<EPS?90:180,delta=Math.abs(((item.rotation??0)-(other.rotation??0))%period);
         return Math.hypot(item.x-other.x,item.y-other.y)/ppm+(Math.min(delta,period-delta)>EPS?.3:0);
       })));
     }
@@ -370,6 +384,7 @@
     if(!plan.rooms?.length||!Number.isFinite(ppm)||ppm<=0)throw Error("Define rooms and a measured scale first.");
     if(input.length>24)throw Error("The bounded browser search supports up to 24 furniture items.");
     const parsed=parseRequirements(options.requirements||""),walkwayM=parsed.rules.find(r=>r.walkwayM)?.walkwayM||options.walkwayM||.5,grid=makeGrid(plan,ppm,walkwayM),base=[];
+    if(grid.operation.errors.length)throw Error(grid.operation.errors.join(" "));
     // A coarse graph proposes positions. Every complete candidate must also
     // pass the finer graph before it can enter the recommendation/diversity
     // pool. Reuse this exact static graph; only furniture occupancy changes.
@@ -410,13 +425,19 @@
     if(!Number.isInteger(maxTrials)||maxTrials<1||maxTrials>20||!Number.isInteger(qualityCandidates)||qualityCandidates<1||qualityCandidates>maxTrials)throw Error("Use 1–20 candidate trials and a feasible-candidate limit within that budget.");
     const attempts=locked.length&&!movable.length?1:requestedRestarts;
     prepareNavigation(plan,grid);
+    const candidateMode=options.candidateMode||"architectural",planGraph=architecture.analyze(plan,grid,ppm);
+    if(!["architectural","grid"].includes(candidateMode))throw Error("Use architectural or grid candidate mode.");
     const candidateLists=new Map();
     for(const item of movable) {
       const candidates=[];
       for(const room of plan.rooms.filter(r=>!item.roomId||r.id===item.roomId)) {
-        const b=bounds(poly(room)),step=Math.max(ppm*.28,(b.x1-b.x0)/24,(b.y1-b.y0)/24),rotations=item.allowRotation===false?[item.rotation||0]:[0,90];
+        if(candidateMode==="architectural")for(const candidate of architecture.proposals(item,room,plan,ppm)){
+          grid.stats.candidateProbes++;
+          if(validate(plan,[candidate],ppm,{navigation:false,grid}).valid){candidates.push(candidate);grid.stats.viableCandidates++;}
+        }
+        const b=bounds(poly(room)),step=Math.max(ppm*.28,(b.x1-b.x0)/24,(b.y1-b.y0)/24),rotations=item.allowRotation===false?[item.rotation||0]:item.usage?.enabled?[0,90,180,270]:[0,90];
         for(const rotation of rotations)for(let y=b.y0+step/2;y<b.y1;y+=step)for(let x=b.x0+step/2;x<b.x1;x+=step) {
-          const c={...item,x,y,rotation,roomId:room.id};grid.stats.candidateProbes++;
+          const c={...item,x,y,rotation,roomId:room.id,placementBasis:"Uniform grid fallback"};grid.stats.candidateProbes++;
           if(validate(plan,[c],ppm,{navigation:false,grid}).valid){candidates.push(c);grid.stats.viableCandidates++;}
         }
       }
@@ -427,7 +448,7 @@
       const order=[...movable].sort((a,b)=>b.widthM*b.depthM-a.widthM*a.depthM);
       if(run>2)shuffle(order,rng);
       for(const item of order) {
-        const candidates=candidateLists.get(item.id).filter(c=>!placed.some(o=>overlap(corners(c,ppm),corners(o,ppm)))).map(c=>({c,value:scorePlacement(c,plan.rooms.find(r=>r.id===c.roomId),plan,ppm,objective,placed,grid)+rng()*(run<3?.015:.25)})).sort((a,b)=>b.value-a.value);
+        const candidates=candidateLists.get(item.id).filter(c=>!placed.some(o=>overlap(corners(c,ppm),corners(o,ppm))||!usage.compatible(c,o,ppm))).map(c=>({c,value:scorePlacement(c,plan.rooms.find(r=>r.id===c.roomId),plan,ppm,objective,placed,grid)+(candidateMode==="architectural"?.6*architecture.suitability(item,plan.rooms.find(r=>r.id===c.roomId)):0)+rng()*(run<3?.015:.25)})).sort((a,b)=>b.value-a.value);
         let chosen=null,bestValue=-Infinity,feasible=0;
         for(const {c} of candidates.slice(0,maxTrials)) {
           grid.stats.candidateTrials++;
@@ -456,7 +477,7 @@
       if(found)alternatives.push(found);
     }
     for(const a of pool)if(alternatives.length<3&&a.items.length&&alternatives.every(b=>different(a,b,ppm)))alternatives.push(a);
-    return {algorithm:"Seeded multi-start search with hard polygon constraints, door-aware selection and finer final furniture-access certification",alternatives,parsed,walkwayM,attempts,work:{...grid.stats},certification,searchBudget:{restarts:attempts,maxCandidateTrials:maxTrials,feasibleCandidateLimit:qualityCandidates},lockedCount:locked.length,explanation:locked.length&&!movable.length?"All requested furniture is locked. One unchanged feasible layout is available; unlock an item to generate different placements.":alternatives.length<3?"The bounded search found fewer than three distinct layouts passing the final access check. Try fewer/smaller items or review model geometry. This is not a proof of mathematical infeasibility.":"Returned layouts pass both full-width access graphs and differ by at least 0.30 m minimum-matched displacement/rotation penalty among movable furniture; identical copy swaps do not count. Scores combine request completion, measured grid circulation, available preferences and room-relative balance; they are explicit heuristics, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No final-access-certified layout found within the search budget."}))};
+    return {algorithm:"Floorplan-aware room-Door graph and architectural-anchor search with reviewed operation spaces and final access checks",candidateMode,planGraph,alternatives,parsed,walkwayM,attempts,work:{...grid.stats},certification,searchBudget:{restarts:attempts,maxCandidateTrials:maxTrials,feasibleCandidateLimit:qualityCandidates},lockedCount:locked.length,explanation:locked.length&&!movable.length?"All requested furniture is locked. One unchanged feasible layout is available; unlock an item to generate different placements.":alternatives.length<3?"The bounded search found fewer than three distinct layouts passing the final access check. Try fewer/smaller items or review model geometry. This is not a proof of mathematical infeasibility.":"Returned layouts pass both full-width access graphs and differ by at least 0.30 m minimum-matched displacement/rotation penalty among movable furniture; identical copy swaps do not count. Scores combine request completion, measured grid circulation, available preferences and room-relative balance; they are explicit heuristics, not learned quality.",unplaced:alternatives[0]?.unplaced||items.map(i=>({id:i.id,label:i.label,reason:"No final-access-certified layout found within the search budget."}))};
   }
   return {inside,inFeature,intersects,overlap,hits,corners,contained,validate,makeGrid,navigate,parseRequirements,optimize,different};
 });
