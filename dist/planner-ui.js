@@ -1,8 +1,8 @@
 /* Room optimization, reviewed geometry and an interactive projected 3D scene. */
 "use strict";
-const plannerExtra={result:null,stale:false,resultState:null,drawMode:null,first:null,yaw:.65,pitch:.85,zoom:1,drag:null,revision:0};
+const plannerExtra={result:null,preview:null,stale:false,resultState:null,drawMode:null,first:null,yaw:.65,pitch:.85,zoom:1,drag:null,revision:0,busy:false};
 function extraPlannerUI(){
-  element("connect-inference").onclick=async()=>{try{const base=element("inference-address").value.trim().replace(/\/$/,"");if(base&&!/^https?:\/\/[^\s]+$/.test(base))throw Error("Use an http or https service address.");window.FIELDWORK_CONFIG={apiBase:base};const response=await fetch(`${base}/api/health`);if(!response.ok)throw Error("No Room Planner model service was found at this address.");const health=await response.json();setStatus("inference-status",health.floorplan?.final?.status==="ready"?"Final CubiCasa + HAWP service is ready for new-image analysis.":"Service connected; prepare both official checkpoints for final model analysis.");}catch(error){setStatus("inference-status",error.message);}};
+  element("connect-inference").onclick=async()=>{try{const base=element("inference-address").value.trim().replace(/\/$/,"");if(base&&!/^https?:\/\/[^\s]+$/.test(base))throw Error("Use an http or https service address.");window.FIELDWORK_CONFIG={apiBase:base};const response=await fetch(`${base}/api/health`);if(!response.ok)throw Error("No Room Planner model service was found at this address.");const health=await response.json();const learned=window.ROOM_PLANNER_RELEASE?.modelProfile==="learned_joint",ready=learned?health.floorplan?.learned?.status:health.floorplan?.final?.status;setStatus("inference-status",ready==="ready"?(learned?"Trained model service is ready for your new image.":"Reference model service is ready for your new image."):"Service connected; prepare the model assets before analyzing new images.");}catch(error){setStatus("inference-status",error.message);}};
   const sidebar=document.querySelector(".planner-sidebar"),tools=createNode("section","sidebar-section");
   tools.innerHTML=`<h2>Plan from measurements</h2><p class="input-help">Use a measured rectangle, or correct model geometry. Manual areas are user supplied, not neural predictions.</p><div class="dimension-fields"><label>Room width (m)<input id="room-new-width" type="number" min="1" max="30" value="5" step=".1"></label><label>Room depth (m)<input id="room-new-depth" type="number" min="1" max="30" value="4" step=".1"></label></div><button id="new-measured-room" class="button button-outline button-full">Create measured room</button><label>Draw a correction<select id="geometry-kind"><option value="rooms">Room</option><option value="walls">Wall</option><option value="doors">Door clearance</option><option value="fixtures">Fixed fixture</option><option value="windows">Window</option></select></label><label>Room name<select id="geometry-room-name"><option>Bedroom</option><option>Living room</option><option>Kitchen</option><option>Bathroom</option><option>Hallway</option><option>Storage</option><option>Other room</option></select></label><button id="geometry-draw" class="button button-outline button-full">Mark rectangle with two clicks</button><button id="geometry-undo" class="text-button">Undo last correction</button><button id="geometry-clear" class="text-button">Clear all detected geometry</button>`;
   sidebar.append(tools);
@@ -29,10 +29,10 @@ function extraPlannerUI(){
     const [x,y]=plannerExtra.first,x0=Math.min(x,p.x),y0=Math.min(y,p.y),x1=Math.max(x,p.x),y1=Math.max(y,p.y),kind=plannerExtra.drawMode;
     if(x1-x0<3||y1-y0<3)return announce("Choose a larger rectangle.");
     const feature={id:`manual-${Date.now()}`,name:kind==="rooms"?element("geometry-room-name").value:kind,polygon:[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],manual:true};
-    (floorState.plan[kind]??=[]).push(feature);plannerExtra.history??=[];plannerExtra.history.push({kind,id:feature.id});plannerExtra.drawMode=null;plannerExtra.first=null;floorState.plan.geometrySource=floorState.plan.mode==="manual"?"User-supplied geometry and manual corrections":"Model geometry with user corrections";renderFloorGeometry();refreshFloor();announce("Correction added. Hard constraints use the updated geometry.");
+    (floorState.plan[kind]??=[]).push(feature);plannerExtra.history??=[];plannerExtra.history.push({kind,id:feature.id});plannerExtra.drawMode=null;plannerExtra.first=null;floorState.plan.manualGeometryEdits=true;floorState.plan.geometrySource=floorState.plan.mode==="manual"?"User-supplied geometry and manual corrections":"Model geometry with user corrections";renderFloorGeometry();refreshFloor();announce("Correction added. Hard constraints use the updated geometry.");
   },true);
   element("geometry-undo").onclick=()=>{const h=plannerExtra.history?.pop();if(h&&floorState.plan){if(h.action==="swing"){const door=floorState.plan.doors.find(d=>d.id===h.id);if(door){if(h.previous)door.swing=h.previous;else delete door.swing;}}else floorState.plan[h.kind]=floorState.plan[h.kind].filter(f=>f.id!==h.id);renderFloorGeometry();refreshFloor();}};
-  element("geometry-clear").onclick=()=>{if(!floorState.plan)return;["rooms","walls","doors","fixtures","windows"].forEach(k=>floorState.plan[k]=[]);delete floorState.plan.entryDoorId;plannerExtra.history=[];renderFloorGeometry();refreshFloor();announce("Geometry cleared. Draw measured usable rooms and obstacles.");};
+  element("geometry-clear").onclick=()=>{if(!floorState.plan)return;["rooms","walls","doors","fixtures","windows"].forEach(k=>floorState.plan[k]=[]);delete floorState.plan.entryDoorId;floorState.plan.detectionCleared=true;floorState.plan.manualGeometryEdits=true;floorState.plan.geometrySource="User cleared model geometry";plannerExtra.history=[];renderFloorGeometry();refreshFloor();announce("Geometry cleared. Draw measured usable rooms and obstacles.");};
   element("item-room").onchange=e=>{const i=selectedFurniture();if(i){i.roomId=e.target.value;refreshFloor();}};
   element("item-preference").onchange=e=>{const i=selectedFurniture();if(i){i.preference=e.target.value;refreshFloor();}};
   element("item-rotation").onchange=e=>{const i=selectedFurniture();if(i){i.allowRotation=e.target.checked;refreshFloor();}};
@@ -44,7 +44,7 @@ function extraPlannerUI(){
   element("planner-show-routes").onchange=()=>updateExtraPlanner();
   element("planner-show-3d").onclick=()=>{element("planner-3d").hidden=!element("planner-3d").hidden;element("three-help").hidden=element("planner-3d").hidden;renderPlanner3D();};
   element("layout-import").onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>10*1024*1024)throw Error("Use a JSON layout below 10 MiB.");const r=JSON.parse(await f.text());validateImportedLayout(r);await loadFloorPlan(r.plan,r.plan.mode||"manual");floorState.furniture=r.furniture;restoreOptimizationRecord(r);refreshFloor();announce("Layout restored. Review placement checks.");}catch(err){announce(err.message);}};
-  element("export-overlay").onclick=async()=>{try{const clone=element("floor-canvas").cloneNode(true);clone.setAttribute("xmlns",SVG_NAMESPACE);const image=clone.querySelector("#floor-base-image"),source=image?.getAttribute("href");if(source&&!source.startsWith("data:")){const photo=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=source;}),canvas=document.createElement("canvas");canvas.width=photo.naturalWidth;canvas.height=photo.naturalHeight;canvas.getContext("2d").drawImage(photo,0,0);image.setAttribute("href",canvas.toDataURL("image/png"));}downloadArtifact(new XMLSerializer().serializeToString(clone),"room-layout.svg","image/svg+xml");}catch{announce("The original plan image could not be embedded. Export JSON or choose the original image again.");}};
+  element("export-overlay").onclick=async()=>{try{const clone=element("floor-canvas").cloneNode(true);clone.querySelector("#floor-suggestion-layer")?.remove();clone.setAttribute("xmlns",SVG_NAMESPACE);const image=clone.querySelector("#floor-base-image"),source=image?.getAttribute("href");if(source&&!source.startsWith("data:")){const photo=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=source;}),canvas=document.createElement("canvas");canvas.width=photo.naturalWidth;canvas.height=photo.naturalHeight;canvas.getContext("2d").drawImage(photo,0,0);image.setAttribute("href",canvas.toDataURL("image/png"));}downloadArtifact(new XMLSerializer().serializeToString(clone),"room-layout.svg","image/svg+xml");}catch{announce("The original plan image could not be embedded. Export JSON or choose the original image again.");}};
   const canvas=element("planner-3d");canvas.onpointerdown=e=>{plannerExtra.drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!plannerExtra.drag)return;plannerExtra.yaw+=(e.clientX-plannerExtra.drag.x)*.01;plannerExtra.pitch=Math.max(.2,Math.min(1.45,plannerExtra.pitch+(e.clientY-plannerExtra.drag.y)*.005));plannerExtra.drag={x:e.clientX,y:e.clientY};renderPlanner3D();};canvas.onpointerup=()=>plannerExtra.drag=null;canvas.onpointercancel=()=>plannerExtra.drag=null;canvas.onwheel=e=>{e.preventDefault();plannerExtra.zoom=Math.max(.5,Math.min(2,plannerExtra.zoom-e.deltaY*.001));renderPlanner3D();};
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){plannerExtra.drawMode=null;plannerExtra.first=null;}});
 }
@@ -67,6 +67,8 @@ function plannerInputFingerprint(){
   return JSON.stringify({plan:plan?{id:plan.id,imageSize:plan.imageSize,rooms:plan.rooms,walls:plan.walls,doors:plan.doors,fixtures:plan.fixtures,windows:plan.windows,entryDoorId:plan.entryDoorId}:null,scale:floorState.pixelsPerMeter,furniture:floorState.furniture,requirements:element("planner-requirements")?.value||"",walkwayM:Number(element("walkway-width")?.value)||.5});
 }
 function invalidatePlannerResults(message="The plan, scale or furniture changed. Generate arrangements again to update the results."){
+  plannerExtra.preview=null;
+  if(typeof renderSuggestionPreview==="function")renderSuggestionPreview();
   if(!plannerExtra.result||plannerExtra.stale)return;
   plannerExtra.stale=true;plannerExtra.active=null;showAlternatives(plannerExtra.result);setStatus("optimizer-status",message);
 }
@@ -79,16 +81,19 @@ function lockedAlternativeError(items){
   return null;
 }
 async function runAutomaticPlanner(){
+  if(!floorState.plan||!floorState.pixelsPerMeter)return announce("Choose a plan and set your measured scale first.");
   if(!floorState.furniture.length)return announce("Add at least one furniture item first.");
-  const button=element("run-optimizer");button.disabled=true;setStatus("optimizer-status","Searching positions and validating walking access…");await new Promise(r=>setTimeout(r,30));
+  const button=element("run-optimizer");plannerExtra.busy=true;button.disabled=true;setStatus("optimizer-status","Searching positions and validating walking access…");await new Promise(r=>setTimeout(r,30));
   try{
     plannerExtra.requests=floorState.furniture.map(i=>({...i}));
     const started=performance.now();plannerExtra.result=LayoutOptimizer.optimize(floorState.plan,floorState.furniture,floorState.pixelsPerMeter,{requirements:element("planner-requirements").value,walkwayM:plannerWalkwayM(),seed:2039+(plannerExtra.revision++),restarts:18});
     plannerExtra.stale=false;plannerExtra.resultState=plannerInputFingerprint();
     const result=plannerExtra.result,unsupported=result.parsed?.unsupported||[];showAlternatives(result);
     setStatus("optimizer-status",`${result.alternatives.length} candidate layouts in ${((performance.now()-started)/1000).toFixed(2)} s. ${result.explanation}${result.blockedByLockedItems?" Locked items were kept in place. Correct the conflicts or unlock those items before generating again.":""}${unsupported.length?` Unsupported: ${unsupported.join("; ")}.`:""}`);
-    if(result.alternatives.length)applyAlternative(result.alternatives[0]);else renderUnplaced(result.unplaced);
-  }catch(err){setStatus("optimizer-status",err.message);}finally{button.disabled=false;}
+    plannerExtra.preview=null;plannerExtra.active=null;
+    if(result.alternatives.length){setStatus("optimizer-status",element("optimizer-status").textContent+" Preview a suggestion, then apply it. Your current furniture has not moved.");}else renderUnplaced(result.unplaced);
+    if(typeof refreshExperienceUI==="function")refreshExperienceUI();
+  }catch(err){setStatus("optimizer-status",err.message);}finally{plannerExtra.busy=false;button.disabled=false;if(typeof refreshExperienceUI==="function")refreshExperienceUI();}
 }
 function plannerPercent(value){return Number.isFinite(value)?`${(value*100).toFixed(1)}%`:"n/a";}
 function plannerMeters(value){return Number.isFinite(value)?`${value.toFixed(2)} m`:"n/a";}
@@ -113,7 +118,7 @@ function showAlternatives(result){
   const container=element("layout-alternatives");container.replaceChildren();
   if(result&&plannerExtra.stale){container.append(createNode("p","stale-layout-note","Previous arrangements were invalidated by your changes. Generate again to compare current scores and layouts."));return;}
   (result?.alternatives||[]).forEach((a,index)=>{
-    const card=createNode("div","layout-option"),items=a.items||[],unplaced=a.unplaced||[],components=a.components||{},total=plannerExtra.requests?.length||items.length+unplaced.length;
+    const card=createNode("div","layout-option"+(plannerExtra.active===a?" is-applied":plannerExtra.preview===a?" is-previewing":"")),items=a.items||[],unplaced=a.unplaced||[],components=a.components||{},total=plannerExtra.requests?.length||items.length+unplaced.length;
     const name={space:"Request completion",circulation:"Circulation",balance:"Balance"}[a.objective]||"Arrangement";
     card.append(createNode("h3","",`${index+1}. ${name}`),createNode("p","",`${items.length} / ${total} requested items placed · ${unplaced.length} unplaced · heuristic score ${Number.isFinite(a.score)?a.score.toFixed(1):"n/a"}/100`));
     const modern=Number.isFinite(a.navigation?.quality);
@@ -121,11 +126,23 @@ function showAlternatives(result){
     card.append(createNode("p","input-help",plannerNavigationText(a.navigation)),createNode("p","input-help",`Walking width ${plannerMeters(a.navigation?.walkwayM??result.walkwayM)} · grid ${plannerMeters(a.navigation?.gridStepM)}. Scores are explicit search preferences, not learned quality.`));
     const missing=plannerMissingGeometry();if(missing)card.append(createNode("p","input-help",missing));
     if(unplaced.length){const details=createNode("details"),summary=createNode("summary","",`Unplaced requests (${unplaced.length})`);details.append(summary);unplaced.forEach(item=>details.append(createNode("p","",`${item.label||item.id}: ${item.reason||"No placement found within this search budget."}`)));card.append(details);}
-    const apply=createNode("button","button button-outline","Use this layout");apply.onclick=()=>applyAlternative(a);card.append(apply);container.append(card);
+    const actions=createNode("div","suggestion-actions"),preview=createNode("button","button button-outline","Preview layout");preview.onclick=()=>previewAlternative(a);
+    const apply=createNode("button","button button-primary",plannerExtra.active===a?"Applied":"Apply to my layout");apply.disabled=plannerExtra.active===a;apply.onclick=()=>applyAlternative(a);actions.append(preview,apply);card.append(actions);container.append(card);
   });
 }
-function resetExtraPlanner(){plannerExtra.result=null;plannerExtra.stale=false;plannerExtra.resultState=null;plannerExtra.active=null;plannerExtra.requests=[];plannerExtra.history=[];plannerExtra.drawMode=null;plannerExtra.first=null;showAlternatives(null);renderUnplaced([]);setStatus("optimizer-status","Add furniture and generate arrangements for this plan.");}
-function restoreOptimizationRecord(record){const saved=record.optimization;plannerExtra.active=null;plannerExtra.result=saved?.result||null;plannerExtra.stale=saved?.stale===true;plannerExtra.requests=Array.isArray(saved?.requests)?saved.requests:[];if(saved){element("planner-requirements").value=String(saved.requirements||"");element("walkway-width").value=Number(saved.walkwayM)||.5;setStatus("optimizer-status",plannerExtra.stale?"Restored furniture and lock states. Previous arrangements are stale; generate again to update them.":"Restored generated alternatives and scores; current furniture and lock states are checked again against the saved geometry.");}plannerExtra.resultState=plannerInputFingerprint();showAlternatives(plannerExtra.result);renderUnplaced(plannerExtra.result?.unplaced||[]);}
+function resetExtraPlanner(){plannerExtra.preview=null;plannerExtra.result=null;plannerExtra.stale=false;plannerExtra.resultState=null;plannerExtra.active=null;plannerExtra.requests=[];plannerExtra.history=[];plannerExtra.drawMode=null;plannerExtra.first=null;showAlternatives(null);renderUnplaced([]);setStatus("optimizer-status","Add furniture and generate arrangements for this plan.");}
+function restoreOptimizationRecord(record){plannerExtra.preview=null;const saved=record.optimization;plannerExtra.active=null;plannerExtra.result=saved?.result||null;plannerExtra.stale=saved?.stale===true;plannerExtra.requests=Array.isArray(saved?.requests)?saved.requests:[];if(saved){element("planner-requirements").value=String(saved.requirements||"");element("walkway-width").value=Number(saved.walkwayM)||.5;setStatus("optimizer-status",plannerExtra.stale?"Restored furniture and lock states. Previous arrangements are stale; generate again to update them.":"Restored generated alternatives and scores; current furniture and lock states are checked again against the saved geometry.");}plannerExtra.resultState=plannerInputFingerprint();showAlternatives(plannerExtra.result);renderUnplaced(plannerExtra.result?.unplaced||[]);}
+function previewAlternative(alternative){
+  if(plannerExtra.resultState&&plannerExtra.resultState!==plannerInputFingerprint())invalidatePlannerResults();
+  if(plannerExtra.stale)return announce("Your inputs changed. Generate new suggestions before previewing.");
+  const lockError=lockedAlternativeError(alternative?.items);if(lockError)return announce(lockError);
+  const check=LayoutOptimizer.validate(floorState.plan,alternative.items,floorState.pixelsPerMeter,{walkwayM:plannerWalkwayM()});
+  if(!check.valid)return announce("This suggestion no longer fits your current settings. Generate again.");
+  plannerExtra.preview=alternative;
+  showAlternatives(plannerExtra.result);
+  if(typeof refreshExperienceUI==="function")refreshExperienceUI();
+  element("floor-canvas-container").scrollIntoView?.({behavior:"smooth",block:"center"});
+}
 function applyAlternative(a){
   if(plannerExtra.resultState&&plannerExtra.resultState!==plannerInputFingerprint())invalidatePlannerResults();
   if(plannerExtra.stale)return announce("The inputs changed. Generate arrangements again before applying a result.");
@@ -133,7 +150,7 @@ function applyAlternative(a){
   const items=a.items.map(i=>{const current=floorState.furniture.find(f=>f.id===i.id);return {...i,locked:current?current.locked===true:i.locked===true};});
   const checked=LayoutOptimizer.validate(floorState.plan,items,floorState.pixelsPerMeter,{walkwayM:plannerWalkwayM()});
   if(!checked.valid){invalidatePlannerResults("This arrangement no longer fits the current plan or walking clearance. Generate again.");return announce("This arrangement no longer fits the current plan or walking clearance. Generate again.");}
-  floorState.furniture=items;floorState.selectedId=null;plannerExtra.active=a;plannerExtra.resultState=plannerInputFingerprint();renderUnplaced(a.unplaced);refreshFloor();
+  floorState.furniture=items;floorState.selectedId=null;plannerExtra.preview=null;plannerExtra.active=a;plannerExtra.resultState=plannerInputFingerprint();renderUnplaced(a.unplaced);refreshFloor();showAlternatives(plannerExtra.result);announce("Suggestion applied. You can edit or lock any furniture item.");
 }
 function renderUnplaced(items){const box=element("unplaced-items");box.replaceChildren();if(items.length){box.append(createNode("h3","","Unplaced requests"));items.forEach(i=>box.append(createNode("p","",`${i.label}: ${i.reason}`)));const retry=createNode("button","text-button","Restore unplaced furniture for editing");retry.onclick=()=>{const input=plannerExtra.requests||[];items.forEach(i=>{const original=input.find(x=>x.id===i.id);if(original&&!floorState.furniture.some(x=>x.id===i.id))floorState.furniture.push({...original});});refreshFloor();};box.append(retry);}}
 function updateExtraPlanner(){

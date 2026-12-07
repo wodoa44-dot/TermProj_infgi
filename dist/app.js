@@ -140,7 +140,7 @@ function addMetadata(container, label, value) {
 /* Floor plan geometry is expressed in source-image pixels; furniture sizes are meters. */
 async function loadFloorManifest() {
   try {
-    floorState.manifest = await readJson("data/final_samples.json");
+    floorState.manifest = await readJson(window.ROOM_PLANNER_RELEASE?.manifest || "data/final_samples.json");
     floorState.samples = floorState.manifest.samples || [];
     const select = element("floor-sample-select");
     select.replaceChildren(new Option("Choose a floor plan", ""));
@@ -215,6 +215,7 @@ async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) 
   if (!size?.width || !size?.height) size = await imageDimensions(imageSource);
   if (loadVersion !== floorState.loadVersion) return;
   floorState.plan = { ...plan, image: imageSource, imageSize: size, rooms: plan.rooms || [], walls: plan.walls || [], doors: reviewedDoorIdentifiers(plan.doors || []), mode };
+  const evidenceChoice=element("structure-method");if(evidenceChoice)evidenceChoice.value=plan.learnedModelSelection?"learned_joint":"graph_guarded";
   floorState.pixelsPerMeter = Number(plan.pixelsPerMeter || plan.pixels_per_meter) || null;
   floorState.reference = plan.reference || null;
   floorState.markingReference = false;
@@ -232,8 +233,9 @@ async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) 
   element("floor-plan-name").textContent = plan.name || (mode === "manual" ? "Uploaded floor plan" : "Floor plan");
   element("canvas-mode-hint").hidden = true;
   element("floor-canvas-container").classList.remove("calibrating");
+  const learnedSelected = plan.learnedModelSelection?.modelId === "room-planner-learned-joint-skv4-pilot-v1";
   const finalSelected = plan.finalModelSelection?.modelId === "room-planner-structural-final-v1";
-  const sourceDescription = mode === "manual" ? "Manual layout · no model detection has been run." : finalSelected ? `${mode === "live" ? "Live" : "Embedded"} final model · CubiCasa + HAWP · graph-guarded walls active. Review boundaries and measured scale.` : mode === "live" ? "Live model geometry · verify the detected boundaries." : "Precomputed model geometry · verify the detected boundaries.";
+  const sourceDescription = mode === "manual" ? "Manual layout · no model detection has been run." : learnedSelected ? `${mode === "live" ? "Live" : "Embedded"} trained model · CNN + HAWP + Gate wall predictions. Review boundaries and measured scale.` : finalSelected ? `${mode === "live" ? "Live" : "Embedded"} final model · CubiCasa + HAWP · graph-guarded walls active. Review boundaries and measured scale.` : mode === "live" ? "Live model geometry · verify the detected boundaries." : "Precomputed model geometry · verify the detected boundaries.";
   setStatus("floor-model-status", sourceDescription);
   renderFloorGeometry();
   updateScaleStatus();
@@ -264,7 +266,7 @@ async function analyzeFloorImage() {
   setStatus("floor-model-status", "Waiting for a live model result. Manual editing remains available.");
   try {
     const inferenceEndpoint = new URL(endpointFor(floorState.manifest, "/api/floorplan/analyze"), window.location.href);
-    inferenceEndpoint.searchParams.set("model_profile", "final");
+    inferenceEndpoint.searchParams.set("model_profile", window.ROOM_PLANNER_RELEASE?.modelProfile || "final");
     const response = await postImage(inferenceEndpoint.href, uploadedFile);
     if (floorState.plan !== originalPlan || floorState.uploadedFile !== uploadedFile) return;
     const plan = response.plan || response;
@@ -433,6 +435,7 @@ function refreshFloor(options = {}) {
   element("floor-reset").disabled = !floorState.furniture.length;
   if (typeof updateExtraPlanner === "function") updateExtraPlanner();
   if (typeof refreshStructureOverlay === "function") refreshStructureOverlay();
+  if (typeof refreshExperienceUI === "function") refreshExperienceUI();
 }
 function updateFurnitureProperties() {
   const item = selectedFurniture();
@@ -582,7 +585,7 @@ function applyReferenceScale() {
 function updateScaleStatus() {
   const target = element("floor-scale-status");
   target.classList.toggle("ready", Boolean(floorState.pixelsPerMeter));
-  target.textContent = floorState.pixelsPerMeter ? `${floorState.pixelsPerMeter.toFixed(1)} px/m · ${floorState.reference?.applied ? "your measured reference" : "provided sample scale; verify before use"}` : "A measured scale is required for furniture.";
+  target.textContent = floorState.pixelsPerMeter ? `${floorState.pixelsPerMeter.toFixed(1)} px/m · ${floorState.reference?.applied ? "your measured reference" : floorState.plan?.id === "measured-room" ? "your room dimensions" : "provided sample scale; verify before use"}` : "A measured scale is required for furniture.";
   element("floor-apply-scale").disabled = !floorState.reference;
   element("floor-reference-button").disabled = !floorState.plan;
 }
@@ -605,6 +608,7 @@ function updateFloorMethod() {
   addMetadata(metadata, "Model", typeof model === "string" ? model : model?.name || "Not connected");
   addMetadata(metadata, "Geometry", floorState.plan?.mode === "manual" ? "None — manual editing" : floorState.plan?.mode === "live" ? "Live model output" : floorState.plan ? "Precomputed model output" : "Not loaded");
   if (floorState.plan?.mode !== "manual" && model?.recognitionMethod) addMetadata(metadata, "Recognition", model.recognitionMethod);
+  if (floorState.plan?.learnedModelSelection) addMetadata(metadata, "Learned model", "Joint output-head fine-tuning and spatial Gate. Both backbones stay frozen; small SKv4 pilot. Review predictions before planning.");
   if (floorState.plan?.finalModelSelection) addMetadata(metadata, "Final selection", "CubiCasa + HAWP, graph-guarded walls; project accuracy trade-off accepted. Historical automatic-promotion gates remain unmet.");
   const dataset = floorState.manifest?.dataset;
   addMetadata(metadata, "Dataset", typeof dataset === "string" ? dataset : dataset?.name);

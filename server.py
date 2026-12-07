@@ -26,10 +26,17 @@ if allowed_origins:
     app.add_middleware(CORSMiddleware,allow_origins=allowed_origins,allow_methods=["GET","POST"],allow_headers=["Content-Type"],allow_credentials=False)
 inference_lock=asyncio.Lock()
 
+@app.get("/RoomPlanner.html", include_in_schema=False)
 @app.get("/standalone.html")
 def standalone_html():
     path=ROOT/"RoomPlanner.html"
     if not path.is_file():raise HTTPException(404,"Build the standalone HTML first.")
+    return FileResponse(path,media_type="text/html")
+
+@app.get("/RoomPlannerLearned.html", include_in_schema=False)
+def learned_standalone_html():
+    path=ROOT/"RoomPlannerLearned.html"
+    if not path.is_file():raise HTTPException(404,"Build the learned standalone HTML first.")
     return FileResponse(path,media_type="text/html")
 
 async def decode_upload(upload: UploadFile) -> Image.Image:
@@ -67,18 +74,23 @@ def health():
                          "structure":{"status":"ready" if structure_ready else "not_prepared",
                                       "mode":"optional","models":["CubiCasa5K","HAWPv3"]},
                          "final":{"status":"ready" if structure_ready else "not_prepared",
-                                  "modelId":"room-planner-structural-final-v1"}},
+                                  "modelId":"room-planner-structural-final-v1"},
+                         "learned":{"status":"ready" if structure_ready and (ROOT/"assets/gate_pilot/joint.npz").is_file() and (ROOT/"assets/gate_pilot/manifest.json").is_file() else "not_prepared", "modelId":"room-planner-learned-joint-skv4-pilot-v1"}},
             "uploads":"Processed temporarily and deleted after inference."}
 
 @app.post("/api/floorplan/analyze")
 async def analyze_floorplan_image(image: Annotated[UploadFile, File()], include_structure: bool = Query(False),
                                   structure_version: int = Query(1, ge=1, le=3),
-                                  model_profile: Literal["established", "final"] = Query("established")) -> dict:
+                                  model_profile: Literal["established", "final", "learned_joint"] = Query("established")) -> dict:
     """Return predicted geometry in original image pixels without assuming a scale."""
     normalized = await decode_upload(image)
     from floorplan_backend.recognition_service import analyze_current_floorplan as analyze_floorplan
     if model_profile == "final":
         from floorplan_backend.final_model import analyze_final as analyze_floorplan
+    elif model_profile == "learned_joint":
+        from floorplan_backend.gate_learning.service import analyze_learned
+        def analyze_floorplan(path, *, max_side):
+            return analyze_learned(path, max_side=max_side, device=os.environ.get("ROOM_PLANNER_DEVICE", "cpu"))
     elif include_structure:
         from floorplan_backend.structure_service import analyze_with_structure as analyze_floorplan
         if structure_version == 2:
@@ -95,14 +107,14 @@ async def analyze_floorplan_image(image: Annotated[UploadFile, File()], include_
                 prediction = await run_in_threadpool(analyze_floorplan, query_path, max_side=768)
         sample = dict(prediction["sample"])
         sample["model"] = {**prediction["model"], "status": "live"}
-        if model_profile == "final":
+        if model_profile in ("final", "learned_joint"):
             sample["referenceWallGeometry"] = prediction["reference"]
         sample["elapsed_seconds"] = round(time.perf_counter() - started, 3)
         # The browser retains the original upload for its image preview.
         sample.pop("image", None)
         return sample
     except FileNotFoundError as exc:
-        if include_structure or model_profile == "final":
+        if include_structure or model_profile in ("final", "learned_joint"):
             raise HTTPException(503, "Prepare both models: python scripts/prepare_inference.py and python scripts/prepare_structure_assets.py. Structural evaluation records must also be present.") from exc
         raise HTTPException(503, "Floor-plan model is missing. Run python scripts/prepare_inference.py.") from exc
     except (RuntimeError, ValueError) as exc:
