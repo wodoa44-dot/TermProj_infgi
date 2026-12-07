@@ -243,7 +243,20 @@
     "cssUnchanged": true,
     "canonicalCssSha256": "db82086c690b7bf56a951672f4c7f2322b5c7fe302a0701979a859999f6c49b6",
     "independentScrollRetained": true,
-    "browserCheck": "Pending public HTTPS verification"
+    "browserCheck": "Passed on public HTTPS using a native wheel inside the settings pane",
+    "observedScroll": {
+      "before": {
+        "windowY": 130,
+        "canvasTop": 207.4765625,
+        "sidebarScrollTop": 1115
+      },
+      "after": {
+        "windowY": 130,
+        "canvasTop": 207.4765625,
+        "sidebarScrollTop": 1835
+      },
+      "note": "An earlier element-targeted automation call aligned the container in the viewport. The reported native coordinate-wheel pair isolates actual sidebar scrolling."
+    }
   },
   "api": {
     "profile": "final",
@@ -256,7 +269,44 @@
   "dockerConfigurationUpdatedForBothWeights": true,
   "dockerBuildTestedThisTurn": false,
   "publicDelivery": {
-    "status": "Pending push and public HTTPS browser verification"
+    "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+    "status": "verified",
+    "bytes": 3803675,
+    "sha256": "05392d507401dfd342127349433f2fb690acdef109de675664d4d689ec07f785",
+    "matchesLocalRelease": true,
+    "appSourceCommit": "f3360ee5bc33f6052fe79ae59a2cb39d47558221",
+    "pagesRunId": 47751022969,
+    "pagesRunConclusion": "success",
+    "browser": {
+      "samplesObserved": [
+        {
+          "id": "cubicasa_01",
+          "rooms": 20,
+          "walls": 20,
+          "doors": 19
+        },
+        {
+          "id": "cubicasa_02",
+          "rooms": 25,
+          "walls": 9,
+          "doors": 10
+        },
+        {
+          "id": "cubicasa_03",
+          "rooms": 25,
+          "walls": 15,
+          "doors": 15
+        }
+      ],
+      "sample3LineMarks": 72,
+      "sample3JunctionMarks": 36,
+      "embeddedImageConfirmed": true,
+      "comparisonBranchPreservesFinalWallGeometry": true,
+      "consoleErrors": [],
+      "clientWidth": 1265,
+      "scrollWidth": 1265,
+      "finalTabState": "First sample, final branch, no furniture or private saved-layout changes"
+    }
   },
   "localFileBrowserCheck": "Not performed: browser automation accepts only HTTP(S); no workaround attempted. Offline loading is checked with all fetch forbidden in the standalone-payload test."
 }
