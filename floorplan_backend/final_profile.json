@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "modelId": "room-planner-structural-final-v1",
+  "geometryMethod": "graph_guarded",
+  "selectionPolicy": "accepted_centerline_junction_tradeoff",
+  "maxSide": 768,
+  "semanticProfile": {
+    "max_side": 768,
+    "wall_alpha": 1.0,
+    "door_bias": 0.5
+  },
+  "decoderProfile": {
+    "rule": "combined",
+    "distance": 9,
+    "budget": "separate",
+    "two_ended": false
+  },
+  "evidenceSha256": {
+    "selection.json": "0549dcd64c54fe6048e3f1e0887a891b606d3260a9bdf58815775e5c903dc9dd",
+    "decision.json": "e82be7a5b0be8ac279a366aaefd1b8d45f75f8aa68beeb0707cdef4c7b56d15d"
+  },
+  "checkpoints": [
+    {
+      "path": "floorplan_backend/weights/model_best_val_loss_var.pkl",
+      "bytes": 208651193,
+      "sha256": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2"
+    },
+    {
+      "path": "floorplan_backend/weights/hawpv3-imagenet-03a84.pth",
+      "bytes": 47315279,
+      "sha256": "b722673e5f8de6b8a5fc44b560a96f97cafa367f8958f436d2e93c74f0619dc1"
+    }
+  ]
+}
