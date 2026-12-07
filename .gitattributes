@@ -74,3 +74,7 @@ dist/data/fragment_samples.json text eol=lf
 FragmentComparison.html text eol=lf
 docs/centerline_improvement/*.json text eol=lf
 docs/centerline_improvement/*.ndjson text eol=lf
+
+floorplan_backend/final_profile.json text eol=lf
+dist/data/final_samples.json text eol=lf
+docs/final_web_release.json text eol=lf

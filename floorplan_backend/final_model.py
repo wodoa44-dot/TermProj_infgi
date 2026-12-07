@@ -1,8 +1,8 @@
 """Frozen final project ensemble, selected with an explicit accuracy trade-off.
 
-This entry point selects the evaluated graph-guarded output for a standalone
-final artifact. It does not rewrite experimental gates or change the deployed
-planner's default geometry. Official checkpoints are never downloaded here.
+This entry point selects the evaluated graph-guarded output for the final
+application and its embedded samples. Historical experimental gates remain
+unchanged. Official checkpoints are never downloaded here.
 """
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ def verify_assets():
             "selectionPolicy": profile["selectionPolicy"], "networkDownloads": 0}
 
 
-def analyze_final(image_path, *, device="cpu", sample_id="final-upload", image_url=None):
+def analyze_final(image_path, *, max_side=768, device="cpu", sample_id="final-upload", image_url=None):
     """Run the two unchanged networks and export the final selected wall mask.
 
     All non-Wall obstacles remain the established semantic predictions. The
@@ -78,6 +78,8 @@ def analyze_final(image_path, *, device="cpu", sample_id="final-upload", image_u
     from .fragment_service import export_fragment
     from .inference import model_metadata
 
+    if max_side != 768:
+        raise ValueError("The frozen final model requires max_side=768")
     profile, decision = load_final_profile()
     started = time.perf_counter()
     evidence = acquire_evidence(image_path, device=device)
@@ -99,6 +101,9 @@ def analyze_final(image_path, *, device="cpu", sample_id="final-upload", image_u
     sample.pop("geometryCleanup", None)
     sample["structure"].update({"selectedForFinalArtifact": True,
                                 "geometryPromoted": decision.get("promotedMethod") == "graph_guarded"})
+    sample["finalModelSelection"] = {"modelId": MODEL_ID, "geometryMethod": "graph_guarded",
+                                    "selectionPolicy": profile["selectionPolicy"],
+                                    "originalDeploymentGatesPassed": decision["eligible"]}
     model = model_metadata()
     model.update({"name": "CubiCasa5K + HAWPv3 + graph-guarded wall decoder",
                   "finalModelId": MODEL_ID, "finalProfile": deepcopy(profile),

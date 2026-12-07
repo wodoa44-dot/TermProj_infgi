@@ -140,7 +140,7 @@ function addMetadata(container, label, value) {
 /* Floor plan geometry is expressed in source-image pixels; furniture sizes are meters. */
 async function loadFloorManifest() {
   try {
-    floorState.manifest = await readJson("data/floorplans.json");
+    floorState.manifest = await readJson("data/final_samples.json");
     floorState.samples = floorState.manifest.samples || [];
     const select = element("floor-sample-select");
     select.replaceChildren(new Option("Choose a floor plan", ""));
@@ -206,6 +206,8 @@ function reviewedDoorIdentifiers(doors) {
   });
 }
 async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) {
+  // Editing a selected sample must not mutate its bundled model prediction.
+  plan = structuredClone(plan);
   const loadVersion = ++floorState.loadVersion;
   const imageSource = plan.image || plan.image_url;
   if (!imageSource) throw new Error("The floor plan has no image.");
@@ -230,7 +232,8 @@ async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) 
   element("floor-plan-name").textContent = plan.name || (mode === "manual" ? "Uploaded floor plan" : "Floor plan");
   element("canvas-mode-hint").hidden = true;
   element("floor-canvas-container").classList.remove("calibrating");
-  const sourceDescription = mode === "manual" ? "Manual layout · no model detection has been run." : mode === "live" ? "Live model geometry · verify the detected boundaries." : "Precomputed model geometry · verify the detected boundaries.";
+  const finalSelected = plan.finalModelSelection?.modelId === "room-planner-structural-final-v1";
+  const sourceDescription = mode === "manual" ? "Manual layout · no model detection has been run." : finalSelected ? `${mode === "live" ? "Live" : "Embedded"} final model · CubiCasa + HAWP · graph-guarded walls active. Review boundaries and measured scale.` : mode === "live" ? "Live model geometry · verify the detected boundaries." : "Precomputed model geometry · verify the detected boundaries.";
   setStatus("floor-model-status", sourceDescription);
   renderFloorGeometry();
   updateScaleStatus();
@@ -261,10 +264,7 @@ async function analyzeFloorImage() {
   setStatus("floor-model-status", "Waiting for a live model result. Manual editing remains available.");
   try {
     const inferenceEndpoint = new URL(endpointFor(floorState.manifest, "/api/floorplan/analyze"), window.location.href);
-    if (element("structure-live-analysis")?.checked) {
-      inferenceEndpoint.searchParams.set("include_structure", "true");
-      inferenceEndpoint.searchParams.set("structure_version", "3");
-    }
+    inferenceEndpoint.searchParams.set("model_profile", "final");
     const response = await postImage(inferenceEndpoint.href, uploadedFile);
     if (floorState.plan !== originalPlan || floorState.uploadedFile !== uploadedFile) return;
     const plan = response.plan || response;
@@ -605,6 +605,7 @@ function updateFloorMethod() {
   addMetadata(metadata, "Model", typeof model === "string" ? model : model?.name || "Not connected");
   addMetadata(metadata, "Geometry", floorState.plan?.mode === "manual" ? "None — manual editing" : floorState.plan?.mode === "live" ? "Live model output" : floorState.plan ? "Precomputed model output" : "Not loaded");
   if (floorState.plan?.mode !== "manual" && model?.recognitionMethod) addMetadata(metadata, "Recognition", model.recognitionMethod);
+  if (floorState.plan?.finalModelSelection) addMetadata(metadata, "Final selection", "CubiCasa + HAWP, graph-guarded walls; project accuracy trade-off accepted. Historical automatic-promotion gates remain unmet.");
   const dataset = floorState.manifest?.dataset;
   addMetadata(metadata, "Dataset", typeof dataset === "string" ? dataset : dataset?.name);
   if (floorState.plan) addMetadata(metadata, "Detected areas", `${floorState.plan.rooms.length} rooms · ${floorState.plan.walls.length} wall shapes · ${floorState.plan.doors.length} door shapes`);

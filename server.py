@@ -7,7 +7,7 @@ import os
 import tempfile
 import time
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from fastapi import FastAPI, File, HTTPException, UploadFile, Query
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -65,16 +65,21 @@ def health():
             "floorplan":{"status":"ready" if weights.is_file() else "not_prepared",
                          "model":"CubiCasa5K / hg_furukawa_original",
                          "structure":{"status":"ready" if structure_ready else "not_prepared",
-                                      "mode":"optional","models":["CubiCasa5K","HAWPv3"]}},
+                                      "mode":"optional","models":["CubiCasa5K","HAWPv3"]},
+                         "final":{"status":"ready" if structure_ready else "not_prepared",
+                                  "modelId":"room-planner-structural-final-v1"}},
             "uploads":"Processed temporarily and deleted after inference."}
 
 @app.post("/api/floorplan/analyze")
 async def analyze_floorplan_image(image: Annotated[UploadFile, File()], include_structure: bool = Query(False),
-                                  structure_version: int = Query(1, ge=1, le=3)) -> dict:
+                                  structure_version: int = Query(1, ge=1, le=3),
+                                  model_profile: Literal["established", "final"] = Query("established")) -> dict:
     """Return predicted geometry in original image pixels without assuming a scale."""
     normalized = await decode_upload(image)
     from floorplan_backend.recognition_service import analyze_current_floorplan as analyze_floorplan
-    if include_structure:
+    if model_profile == "final":
+        from floorplan_backend.final_model import analyze_final as analyze_floorplan
+    elif include_structure:
         from floorplan_backend.structure_service import analyze_with_structure as analyze_floorplan
         if structure_version == 2:
             from floorplan_backend.topology_service import analyze_with_topology as analyze_floorplan
@@ -90,12 +95,14 @@ async def analyze_floorplan_image(image: Annotated[UploadFile, File()], include_
                 prediction = await run_in_threadpool(analyze_floorplan, query_path, max_side=768)
         sample = dict(prediction["sample"])
         sample["model"] = {**prediction["model"], "status": "live"}
+        if model_profile == "final":
+            sample["referenceWallGeometry"] = prediction["reference"]
         sample["elapsed_seconds"] = round(time.perf_counter() - started, 3)
         # The browser retains the original upload for its image preview.
         sample.pop("image", None)
         return sample
     except FileNotFoundError as exc:
-        if include_structure:
+        if include_structure or model_profile == "final":
             raise HTTPException(503, "Prepare both models: python scripts/prepare_inference.py and python scripts/prepare_structure_assets.py. Structural evaluation records must also be present.") from exc
         raise HTTPException(503, "Floor-plan model is missing. Run python scripts/prepare_inference.py.") from exc
     except (RuntimeError, ValueError) as exc:
