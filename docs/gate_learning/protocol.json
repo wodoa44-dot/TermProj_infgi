@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "seed": 2039,
+  "frozenBeforeOptimization": true,
+  "counts": {
+    "train": 64,
+    "validation": 16,
+    "test": 20
+  },
+  "manifestSha256": "6fb8df151a3ca10bf7b51c48cd279108f683998d7eef57b8dfcce802c2b3b5a3",
+  "purpose": "Pilot experiment on public SKv4 corrected/resized CubiCasa-derived graphs; not the original SVG benchmark.",
+  "arms": [
+    "pretrained: unchanged official models and graph-guarded final decoder",
+    "gate: frozen native heads and backbones, learned spatial fusion",
+    "joint: best validation Gate, then Gate plus copied native Cubi output/upsampling and HAWP line/junction heads"
+  ],
+  "frozen": [
+    "Both original backbones",
+    "HAWP attraction, offset, verifier and sparse matching heads",
+    "Semantic non-Wall labels, icon labels and opening heatmaps",
+    "Graph-guarded decoder profile"
+  ],
+  "preprocessing": {
+    "semantic": "Exact original four rotations, max_side=768, no upscaling, RGB [-1,1]",
+    "shape": "Exact official grayscale [0,1], 512 square",
+    "cache": "FP32 native pre-head features, no target in feature cache",
+    "augmentation": "None; small controlled pilot",
+    "batchSize": 1,
+    "precision": "FP32 tensors; unchanged pretrained CUDA math settings recorded in runtime (cuDNN TF32 may be enabled); no mixed-precision autocast."
+  },
+  "training": {
+    "gate": {
+      "epochs": 12,
+      "learningRate": 0.0005,
+      "optimizer": "AdamW",
+      "weightDecay": 0.0001
+    },
+    "joint": {
+      "epochs": 8,
+      "fusionLearningRate": 0.0001,
+      "nativeLearningRate": 2e-05,
+      "optimizer": "AdamW",
+      "weightDecay": 0.0001
+    },
+    "gradientClipNorm": 5,
+    "loss": "wall BCE(pos=2)+0.5 Dice +0.05 typed-junction focal; joint adds native wall 0.1, native typed-junction 0.005, HAWP line BCE(pos=8) 0.05, HAWP junction focal 0.005",
+    "checkpointSelection": "Maximum validation macro score: 0.40 Wall IoU + 0.35 centerline F1 + 0.25 junction F1, same final decoder; earliest epoch wins ties. No test labels during selection."
+  },
+  "evaluation": {
+    "wall": "Pooled intersection/union and macro image IoU",
+    "structure": "Unchanged common-skeleton and one-to-one point metrics at 0.005/0.01/0.02 image diagonal; main tolerance 0.01",
+    "paired": "All three arms on same 20 held-out identities after both checkpoints selected. Report per-image wins/losses and descriptive bootstrap intervals.",
+    "privacy": "Public floorplan-derived data only",
+    "promotion": "Keep existing public app baseline active during this pilot. Report all three arms, including regressions; no automatic promotion."
+  },
+  "limitations": [
+    "Single seed and 64 training images; feasibility pilot, not full-data or population result",
+    "Source was converter-selected with ink/spur pruning",
+    "Reduced raster resolution and corrected graph ribbon targets differ from original SVG labels",
+    "HAWP dense heads adapt through Gate; sparse verifier remains official",
+    "No room-purpose recommendation or object usage labels learned",
+    "Same fixed cached evidence across arms; seeded training with recorded CUDA settings is not a cross-device bitwise reproducibility guarantee."
+  ]
+}

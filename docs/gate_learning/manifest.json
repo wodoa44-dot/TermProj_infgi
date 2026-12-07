@@ -1,0 +1,2747 @@
+{
+  "schemaVersion": 1,
+  "seed": 2039,
+  "counts": {
+    "train": 64,
+    "validation": 16,
+    "test": 20
+  },
+  "excludedPreviouslyUsedNumericIds": [
+    "1041",
+    "11261",
+    "11395",
+    "11398",
+    "11527",
+    "11565",
+    "11664",
+    "11859",
+    "1191",
+    "11962",
+    "12002",
+    "12094",
+    "12200",
+    "12202",
+    "12217",
+    "1228",
+    "1235",
+    "12627",
+    "12729",
+    "12769",
+    "12787",
+    "1279",
+    "12830",
+    "12871",
+    "12946",
+    "12981",
+    "13019",
+    "1319",
+    "13195",
+    "13213",
+    "13226",
+    "13352",
+    "13438",
+    "13500",
+    "13589",
+    "14027",
+    "1403",
+    "14041",
+    "14127",
+    "1444",
+    "14927",
+    "1510",
+    "1554",
+    "1569",
+    "1696",
+    "1801",
+    "1841",
+    "1910",
+    "1982",
+    "20107",
+    "20188",
+    "20197",
+    "2530",
+    "2536",
+    "3060",
+    "3141",
+    "3162",
+    "3247",
+    "3256",
+    "3529",
+    "3638",
+    "3802",
+    "3954",
+    "4617",
+    "4719",
+    "4767",
+    "477",
+    "4813",
+    "4815",
+    "4860",
+    "4884",
+    "5064",
+    "5632",
+    "5703",
+    "5773",
+    "5774",
+    "5807",
+    "5845",
+    "5968",
+    "6042",
+    "6058",
+    "6082",
+    "6123",
+    "6226",
+    "6259",
+    "6355",
+    "6408",
+    "642",
+    "6521",
+    "6624",
+    "6702",
+    "7037",
+    "7715",
+    "789",
+    "8002",
+    "8731",
+    "8816",
+    "90",
+    "9096",
+    "9245",
+    "9282",
+    "9453",
+    "9671",
+    "9785",
+    "9787",
+    "9864"
+  ],
+  "dataset": {
+    "repoId": "Tristan12138/cubicasa5k-skv4",
+    "revision": "d235c00ecc6994c97981330fd9d5a05f83e37d15",
+    "cardData": {
+      "license": "cc-by-nc-sa-4.0",
+      "pretty_name": "CubiCasa5K skv4 annotations",
+      "size_categories": [
+        "1K<n<10K"
+      ],
+      "tags": [
+        "floorplan",
+        "vectorization",
+        "computer-vision"
+      ]
+    },
+    "source": "Hugging Face public dataset; corrected CubiCasa5K-derived annotations and 256-long-edge scans"
+  },
+  "selection": [
+    {
+      "id": "train-8150",
+      "sourceId": "cc5k/8150",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "colorful/8150",
+      "image": "data/gate_cohort/train-8150/scan.png",
+      "annotation": "data/gate_cohort/train-8150/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10668",
+      "sourceId": "cc5k/10668",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10668",
+      "image": "data/gate_cohort/train-10668/scan.png",
+      "annotation": "data/gate_cohort/train-10668/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11832",
+      "sourceId": "cc5k/11832",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11832",
+      "image": "data/gate_cohort/train-11832/scan.png",
+      "annotation": "data/gate_cohort/train-11832/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-7075",
+      "sourceId": "cc5k/7075",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/7075",
+      "image": "data/gate_cohort/train-7075/scan.png",
+      "annotation": "data/gate_cohort/train-7075/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-14656",
+      "sourceId": "cc5k/14656",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14656",
+      "image": "data/gate_cohort/train-14656/scan.png",
+      "annotation": "data/gate_cohort/train-14656/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-12780",
+      "sourceId": "cc5k/12780",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12780",
+      "image": "data/gate_cohort/train-12780/scan.png",
+      "annotation": "data/gate_cohort/train-12780/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-1694",
+      "sourceId": "cc5k/1694",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1694",
+      "image": "data/gate_cohort/train-1694/scan.png",
+      "annotation": "data/gate_cohort/train-1694/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-14052",
+      "sourceId": "cc5k/14052",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14052",
+      "image": "data/gate_cohort/train-14052/scan.png",
+      "annotation": "data/gate_cohort/train-14052/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-951",
+      "sourceId": "cc5k/951",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/951",
+      "image": "data/gate_cohort/train-951/scan.png",
+      "annotation": "data/gate_cohort/train-951/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11944",
+      "sourceId": "cc5k/11944",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11944",
+      "image": "data/gate_cohort/train-11944/scan.png",
+      "annotation": "data/gate_cohort/train-11944/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-14351",
+      "sourceId": "cc5k/14351",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14351",
+      "image": "data/gate_cohort/train-14351/scan.png",
+      "annotation": "data/gate_cohort/train-14351/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-13294",
+      "sourceId": "cc5k/13294",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13294",
+      "image": "data/gate_cohort/train-13294/scan.png",
+      "annotation": "data/gate_cohort/train-13294/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-12817",
+      "sourceId": "cc5k/12817",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12817",
+      "image": "data/gate_cohort/train-12817/scan.png",
+      "annotation": "data/gate_cohort/train-12817/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-14008",
+      "sourceId": "cc5k/14008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14008",
+      "image": "data/gate_cohort/train-14008/scan.png",
+      "annotation": "data/gate_cohort/train-14008/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-12035",
+      "sourceId": "cc5k/12035",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12035",
+      "image": "data/gate_cohort/train-12035/scan.png",
+      "annotation": "data/gate_cohort/train-12035/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10218",
+      "sourceId": "cc5k/10218",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10218",
+      "image": "data/gate_cohort/train-10218/scan.png",
+      "annotation": "data/gate_cohort/train-10218/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-12235",
+      "sourceId": "cc5k/12235",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12235",
+      "image": "data/gate_cohort/train-12235/scan.png",
+      "annotation": "data/gate_cohort/train-12235/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-494",
+      "sourceId": "cc5k/494",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/494",
+      "image": "data/gate_cohort/train-494/scan.png",
+      "annotation": "data/gate_cohort/train-494/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11692",
+      "sourceId": "cc5k/11692",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11692",
+      "image": "data/gate_cohort/train-11692/scan.png",
+      "annotation": "data/gate_cohort/train-11692/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-13161",
+      "sourceId": "cc5k/13161",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13161",
+      "image": "data/gate_cohort/train-13161/scan.png",
+      "annotation": "data/gate_cohort/train-13161/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-3520",
+      "sourceId": "cc5k/3520",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3520",
+      "image": "data/gate_cohort/train-3520/scan.png",
+      "annotation": "data/gate_cohort/train-3520/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-3842",
+      "sourceId": "cc5k/3842",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3842",
+      "image": "data/gate_cohort/train-3842/scan.png",
+      "annotation": "data/gate_cohort/train-3842/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-1644",
+      "sourceId": "cc5k/1644",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1644",
+      "image": "data/gate_cohort/train-1644/scan.png",
+      "annotation": "data/gate_cohort/train-1644/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-4526",
+      "sourceId": "cc5k/4526",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/4526",
+      "image": "data/gate_cohort/train-4526/scan.png",
+      "annotation": "data/gate_cohort/train-4526/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-3591",
+      "sourceId": "cc5k/3591",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/3591",
+      "image": "data/gate_cohort/train-3591/scan.png",
+      "annotation": "data/gate_cohort/train-3591/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10735",
+      "sourceId": "cc5k/10735",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10735",
+      "image": "data/gate_cohort/train-10735/scan.png",
+      "annotation": "data/gate_cohort/train-10735/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-848",
+      "sourceId": "cc5k/848",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/848",
+      "image": "data/gate_cohort/train-848/scan.png",
+      "annotation": "data/gate_cohort/train-848/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11693",
+      "sourceId": "cc5k/11693",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11693",
+      "image": "data/gate_cohort/train-11693/scan.png",
+      "annotation": "data/gate_cohort/train-11693/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-13645",
+      "sourceId": "cc5k/13645",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13645",
+      "image": "data/gate_cohort/train-13645/scan.png",
+      "annotation": "data/gate_cohort/train-13645/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-6076",
+      "sourceId": "cc5k/6076",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6076",
+      "image": "data/gate_cohort/train-6076/scan.png",
+      "annotation": "data/gate_cohort/train-6076/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-13008",
+      "sourceId": "cc5k/13008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13008",
+      "image": "data/gate_cohort/train-13008/scan.png",
+      "annotation": "data/gate_cohort/train-13008/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-1483",
+      "sourceId": "cc5k/1483",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1483",
+      "image": "data/gate_cohort/train-1483/scan.png",
+      "annotation": "data/gate_cohort/train-1483/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-263",
+      "sourceId": "cc5k/263",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/263",
+      "image": "data/gate_cohort/train-263/scan.png",
+      "annotation": "data/gate_cohort/train-263/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-13129",
+      "sourceId": "cc5k/13129",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13129",
+      "image": "data/gate_cohort/train-13129/scan.png",
+      "annotation": "data/gate_cohort/train-13129/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-9279",
+      "sourceId": "cc5k/9279",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/9279",
+      "image": "data/gate_cohort/train-9279/scan.png",
+      "annotation": "data/gate_cohort/train-9279/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-9231",
+      "sourceId": "cc5k/9231",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9231",
+      "image": "data/gate_cohort/train-9231/scan.png",
+      "annotation": "data/gate_cohort/train-9231/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-1533",
+      "sourceId": "cc5k/1533",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1533",
+      "image": "data/gate_cohort/train-1533/scan.png",
+      "annotation": "data/gate_cohort/train-1533/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-20043",
+      "sourceId": "cc5k/20043",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/20043",
+      "image": "data/gate_cohort/train-20043/scan.png",
+      "annotation": "data/gate_cohort/train-20043/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-8465",
+      "sourceId": "cc5k/8465",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/8465",
+      "image": "data/gate_cohort/train-8465/scan.png",
+      "annotation": "data/gate_cohort/train-8465/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-3658",
+      "sourceId": "cc5k/3658",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3658",
+      "image": "data/gate_cohort/train-3658/scan.png",
+      "annotation": "data/gate_cohort/train-3658/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-14477",
+      "sourceId": "cc5k/14477",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14477",
+      "image": "data/gate_cohort/train-14477/scan.png",
+      "annotation": "data/gate_cohort/train-14477/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-3718",
+      "sourceId": "cc5k/3718",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3718",
+      "image": "data/gate_cohort/train-3718/scan.png",
+      "annotation": "data/gate_cohort/train-3718/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-7675",
+      "sourceId": "cc5k/7675",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7675",
+      "image": "data/gate_cohort/train-7675/scan.png",
+      "annotation": "data/gate_cohort/train-7675/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-7791",
+      "sourceId": "cc5k/7791",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7791",
+      "image": "data/gate_cohort/train-7791/scan.png",
+      "annotation": "data/gate_cohort/train-7791/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-12027",
+      "sourceId": "cc5k/12027",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12027",
+      "image": "data/gate_cohort/train-12027/scan.png",
+      "annotation": "data/gate_cohort/train-12027/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10678",
+      "sourceId": "cc5k/10678",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10678",
+      "image": "data/gate_cohort/train-10678/scan.png",
+      "annotation": "data/gate_cohort/train-10678/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10695",
+      "sourceId": "cc5k/10695",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10695",
+      "image": "data/gate_cohort/train-10695/scan.png",
+      "annotation": "data/gate_cohort/train-10695/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11772",
+      "sourceId": "cc5k/11772",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11772",
+      "image": "data/gate_cohort/train-11772/scan.png",
+      "annotation": "data/gate_cohort/train-11772/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10614",
+      "sourceId": "cc5k/10614",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10614",
+      "image": "data/gate_cohort/train-10614/scan.png",
+      "annotation": "data/gate_cohort/train-10614/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11487",
+      "sourceId": "cc5k/11487",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11487",
+      "image": "data/gate_cohort/train-11487/scan.png",
+      "annotation": "data/gate_cohort/train-11487/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-1138",
+      "sourceId": "cc5k/1138",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1138",
+      "image": "data/gate_cohort/train-1138/scan.png",
+      "annotation": "data/gate_cohort/train-1138/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-6280",
+      "sourceId": "cc5k/6280",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6280",
+      "image": "data/gate_cohort/train-6280/scan.png",
+      "annotation": "data/gate_cohort/train-6280/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-6556",
+      "sourceId": "cc5k/6556",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6556",
+      "image": "data/gate_cohort/train-6556/scan.png",
+      "annotation": "data/gate_cohort/train-6556/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-7065",
+      "sourceId": "cc5k/7065",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7065",
+      "image": "data/gate_cohort/train-7065/scan.png",
+      "annotation": "data/gate_cohort/train-7065/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-5111",
+      "sourceId": "cc5k/5111",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/5111",
+      "image": "data/gate_cohort/train-5111/scan.png",
+      "annotation": "data/gate_cohort/train-5111/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-3551",
+      "sourceId": "cc5k/3551",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3551",
+      "image": "data/gate_cohort/train-3551/scan.png",
+      "annotation": "data/gate_cohort/train-3551/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-9070",
+      "sourceId": "cc5k/9070",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9070",
+      "image": "data/gate_cohort/train-9070/scan.png",
+      "annotation": "data/gate_cohort/train-9070/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-81",
+      "sourceId": "cc5k/81",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/81",
+      "image": "data/gate_cohort/train-81/scan.png",
+      "annotation": "data/gate_cohort/train-81/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11833",
+      "sourceId": "cc5k/11833",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11833",
+      "image": "data/gate_cohort/train-11833/scan.png",
+      "annotation": "data/gate_cohort/train-11833/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10440",
+      "sourceId": "cc5k/10440",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10440",
+      "image": "data/gate_cohort/train-10440/scan.png",
+      "annotation": "data/gate_cohort/train-10440/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-10458",
+      "sourceId": "cc5k/10458",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/10458",
+      "image": "data/gate_cohort/train-10458/scan.png",
+      "annotation": "data/gate_cohort/train-10458/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-1164",
+      "sourceId": "cc5k/1164",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1164",
+      "image": "data/gate_cohort/train-1164/scan.png",
+      "annotation": "data/gate_cohort/train-1164/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-11475",
+      "sourceId": "cc5k/11475",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11475",
+      "image": "data/gate_cohort/train-11475/scan.png",
+      "annotation": "data/gate_cohort/train-11475/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "train-1007",
+      "sourceId": "cc5k/1007",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1007",
+      "image": "data/gate_cohort/train-1007/scan.png",
+      "annotation": "data/gate_cohort/train-1007/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-4524",
+      "sourceId": "cc5k/4524",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4524",
+      "image": "data/gate_cohort/validation-4524/scan.png",
+      "annotation": "data/gate_cohort/validation-4524/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-6537",
+      "sourceId": "cc5k/6537",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/6537",
+      "image": "data/gate_cohort/validation-6537/scan.png",
+      "annotation": "data/gate_cohort/validation-6537/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-6732",
+      "sourceId": "cc5k/6732",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/6732",
+      "image": "data/gate_cohort/validation-6732/scan.png",
+      "annotation": "data/gate_cohort/validation-6732/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-3691",
+      "sourceId": "cc5k/3691",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/3691",
+      "image": "data/gate_cohort/validation-3691/scan.png",
+      "annotation": "data/gate_cohort/validation-3691/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-303",
+      "sourceId": "cc5k/303",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/303",
+      "image": "data/gate_cohort/validation-303/scan.png",
+      "annotation": "data/gate_cohort/validation-303/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-1331",
+      "sourceId": "cc5k/1331",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1331",
+      "image": "data/gate_cohort/validation-1331/scan.png",
+      "annotation": "data/gate_cohort/validation-1331/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-575",
+      "sourceId": "cc5k/575",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/575",
+      "image": "data/gate_cohort/validation-575/scan.png",
+      "annotation": "data/gate_cohort/validation-575/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-14267",
+      "sourceId": "cc5k/14267",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/14267",
+      "image": "data/gate_cohort/validation-14267/scan.png",
+      "annotation": "data/gate_cohort/validation-14267/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-1220",
+      "sourceId": "cc5k/1220",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1220",
+      "image": "data/gate_cohort/validation-1220/scan.png",
+      "annotation": "data/gate_cohort/validation-1220/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-14328",
+      "sourceId": "cc5k/14328",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14328",
+      "image": "data/gate_cohort/validation-14328/scan.png",
+      "annotation": "data/gate_cohort/validation-14328/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-1101",
+      "sourceId": "cc5k/1101",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1101",
+      "image": "data/gate_cohort/validation-1101/scan.png",
+      "annotation": "data/gate_cohort/validation-1101/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-9630",
+      "sourceId": "cc5k/9630",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/9630",
+      "image": "data/gate_cohort/validation-9630/scan.png",
+      "annotation": "data/gate_cohort/validation-9630/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-375",
+      "sourceId": "cc5k/375",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/375",
+      "image": "data/gate_cohort/validation-375/scan.png",
+      "annotation": "data/gate_cohort/validation-375/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-1066",
+      "sourceId": "cc5k/1066",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1066",
+      "image": "data/gate_cohort/validation-1066/scan.png",
+      "annotation": "data/gate_cohort/validation-1066/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-14931",
+      "sourceId": "cc5k/14931",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14931",
+      "image": "data/gate_cohort/validation-14931/scan.png",
+      "annotation": "data/gate_cohort/validation-14931/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "validation-4972",
+      "sourceId": "cc5k/4972",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4972",
+      "image": "data/gate_cohort/validation-4972/scan.png",
+      "annotation": "data/gate_cohort/validation-4972/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-6303",
+      "sourceId": "cc5k/6303",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6303",
+      "image": "data/gate_cohort/test-6303/scan.png",
+      "annotation": "data/gate_cohort/test-6303/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-20198",
+      "sourceId": "cc5k/20198",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/20198",
+      "image": "data/gate_cohort/test-20198/scan.png",
+      "annotation": "data/gate_cohort/test-20198/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-20021",
+      "sourceId": "cc5k/20021",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/20021",
+      "image": "data/gate_cohort/test-20021/scan.png",
+      "annotation": "data/gate_cohort/test-20021/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-6059",
+      "sourceId": "cc5k/6059",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6059",
+      "image": "data/gate_cohort/test-6059/scan.png",
+      "annotation": "data/gate_cohort/test-6059/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-2207",
+      "sourceId": "cc5k/2207",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/2207",
+      "image": "data/gate_cohort/test-2207/scan.png",
+      "annotation": "data/gate_cohort/test-2207/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-22",
+      "sourceId": "cc5k/22",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/22",
+      "image": "data/gate_cohort/test-22/scan.png",
+      "annotation": "data/gate_cohort/test-22/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-7516",
+      "sourceId": "cc5k/7516",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7516",
+      "image": "data/gate_cohort/test-7516/scan.png",
+      "annotation": "data/gate_cohort/test-7516/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-13023",
+      "sourceId": "cc5k/13023",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/13023",
+      "image": "data/gate_cohort/test-13023/scan.png",
+      "annotation": "data/gate_cohort/test-13023/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-3024",
+      "sourceId": "cc5k/3024",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/3024",
+      "image": "data/gate_cohort/test-3024/scan.png",
+      "annotation": "data/gate_cohort/test-3024/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-1140",
+      "sourceId": "cc5k/1140",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/1140",
+      "image": "data/gate_cohort/test-1140/scan.png",
+      "annotation": "data/gate_cohort/test-1140/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-1837",
+      "sourceId": "cc5k/1837",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1837",
+      "image": "data/gate_cohort/test-1837/scan.png",
+      "annotation": "data/gate_cohort/test-1837/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-1652",
+      "sourceId": "cc5k/1652",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1652",
+      "image": "data/gate_cohort/test-1652/scan.png",
+      "annotation": "data/gate_cohort/test-1652/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-774",
+      "sourceId": "cc5k/774",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/774",
+      "image": "data/gate_cohort/test-774/scan.png",
+      "annotation": "data/gate_cohort/test-774/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-7625",
+      "sourceId": "cc5k/7625",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/7625",
+      "image": "data/gate_cohort/test-7625/scan.png",
+      "annotation": "data/gate_cohort/test-7625/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-2539",
+      "sourceId": "cc5k/2539",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/2539",
+      "image": "data/gate_cohort/test-2539/scan.png",
+      "annotation": "data/gate_cohort/test-2539/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-2036",
+      "sourceId": "cc5k/2036",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/2036",
+      "image": "data/gate_cohort/test-2036/scan.png",
+      "annotation": "data/gate_cohort/test-2036/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-8573",
+      "sourceId": "cc5k/8573",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/8573",
+      "image": "data/gate_cohort/test-8573/scan.png",
+      "annotation": "data/gate_cohort/test-8573/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-1877",
+      "sourceId": "cc5k/1877",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/1877",
+      "image": "data/gate_cohort/test-1877/scan.png",
+      "annotation": "data/gate_cohort/test-1877/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-6023",
+      "sourceId": "cc5k/6023",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6023",
+      "image": "data/gate_cohort/test-6023/scan.png",
+      "annotation": "data/gate_cohort/test-6023/walls.json",
+      "frame": 1024.0
+    },
+    {
+      "id": "test-84",
+      "sourceId": "cc5k/84",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/84",
+      "image": "data/gate_cohort/test-84/scan.png",
+      "annotation": "data/gate_cohort/test-84/walls.json",
+      "frame": 1024.0
+    }
+  ],
+  "samples": [
+    {
+      "id": "train-8150",
+      "sourceId": "cc5k/8150",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "colorful/8150",
+      "image": "data/gate_cohort/train-8150/scan.png",
+      "annotation": "data/gate_cohort/train-8150/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        173
+      ],
+      "imageSha256": "0d2f9d1a11b62180d35d0d0dff6f76a93ddb6e3441a8e1b7c7c808e6e7de303e",
+      "annotationSha256": "7e159247c756e5f89505420c4c329c50167c9ff79bb7d718ad2d1eb24ce1e1da"
+    },
+    {
+      "id": "train-10668",
+      "sourceId": "cc5k/10668",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10668",
+      "image": "data/gate_cohort/train-10668/scan.png",
+      "annotation": "data/gate_cohort/train-10668/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        327
+      ],
+      "imageSha256": "09fd39c952de9b97e4df7185fc8839bc40c5ac86854d687de12408504178ac77",
+      "annotationSha256": "b07d4e785fb77beb883090b16ec25c6525bfb9a0dd5956c3a647c94fc4bd6afa"
+    },
+    {
+      "id": "train-11832",
+      "sourceId": "cc5k/11832",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11832",
+      "image": "data/gate_cohort/train-11832/scan.png",
+      "annotation": "data/gate_cohort/train-11832/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        656
+      ],
+      "imageSha256": "d410777035bfbd64aaad126952a6385fe276d2771ad663f353060ccb70900c25",
+      "annotationSha256": "66b1a69c64b6daa10c5222eb612171936f6accec21ccae25da1abac38f2b604d"
+    },
+    {
+      "id": "train-7075",
+      "sourceId": "cc5k/7075",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/7075",
+      "image": "data/gate_cohort/train-7075/scan.png",
+      "annotation": "data/gate_cohort/train-7075/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        169
+      ],
+      "imageSha256": "a673e3b5d83f0f9a429cc20056a10ca0290e34ae4c9d2909a6228072938742d6",
+      "annotationSha256": "c01b3302b858c0a0c23c6fbf677d2a2695039529cf2ce17bf789580f2087b0ea"
+    },
+    {
+      "id": "train-14656",
+      "sourceId": "cc5k/14656",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14656",
+      "image": "data/gate_cohort/train-14656/scan.png",
+      "annotation": "data/gate_cohort/train-14656/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        177
+      ],
+      "imageSha256": "042d1dc66d878494c2c1a60c0f8f7c555518c11ab454249f1a52faa2edcff679",
+      "annotationSha256": "1eb393432a432076d8015de52e232e2fca15fd90b97a591279bf6712f1f67521"
+    },
+    {
+      "id": "train-12780",
+      "sourceId": "cc5k/12780",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12780",
+      "image": "data/gate_cohort/train-12780/scan.png",
+      "annotation": "data/gate_cohort/train-12780/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        191
+      ],
+      "imageSha256": "f00393775804b1a136b63a6d955b743d316bcfa86eef4e3c4e642b192e88fb0e",
+      "annotationSha256": "021a59312bbdcfd5095f8a7d9e006ec2b9862608bacdd627e5096d0d6dad65d5"
+    },
+    {
+      "id": "train-1694",
+      "sourceId": "cc5k/1694",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1694",
+      "image": "data/gate_cohort/train-1694/scan.png",
+      "annotation": "data/gate_cohort/train-1694/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        351
+      ],
+      "imageSha256": "8e30e621899c4b91538a2f03eb4a119104f87ff4f612958f37e20b4d9c174ee4",
+      "annotationSha256": "66eaaed06968367f42c64af1f1127cfa12fcf0f6c02344ad382b2fefe0f33c03"
+    },
+    {
+      "id": "train-14052",
+      "sourceId": "cc5k/14052",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14052",
+      "image": "data/gate_cohort/train-14052/scan.png",
+      "annotation": "data/gate_cohort/train-14052/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        143
+      ],
+      "imageSha256": "916b4bdc893ee2bd66d2f8de40a4ada9c3557e41818d0c7fcf5dc989d6705375",
+      "annotationSha256": "a0869b0cba29930b79e4156840c0201e49e0864c6516000b6af7282b77a88548"
+    },
+    {
+      "id": "train-951",
+      "sourceId": "cc5k/951",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/951",
+      "image": "data/gate_cohort/train-951/scan.png",
+      "annotation": "data/gate_cohort/train-951/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        174
+      ],
+      "imageSha256": "d7e26173219d466dbb1ce4b3384e1196891aa144bf1ac8db2ee680ff07306e1c",
+      "annotationSha256": "573963b0277800094f51cefaf494e5bc59b9b7ae721caa83b2081f5ce8f5f429"
+    },
+    {
+      "id": "train-11944",
+      "sourceId": "cc5k/11944",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11944",
+      "image": "data/gate_cohort/train-11944/scan.png",
+      "annotation": "data/gate_cohort/train-11944/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        218
+      ],
+      "imageSha256": "2cca1d71038a27d5d784d157cc3608bad308620746c456d4d0e54be03aedd35b",
+      "annotationSha256": "a39df35b685b605f8841c6f03c5fefb7ff0af8ce3b2b8b0a56188489f5debacf"
+    },
+    {
+      "id": "train-14351",
+      "sourceId": "cc5k/14351",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14351",
+      "image": "data/gate_cohort/train-14351/scan.png",
+      "annotation": "data/gate_cohort/train-14351/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        141
+      ],
+      "imageSha256": "9132173831d5e59c6e1982509dc90b71a6da788444635727ac55e9db5a5a0447",
+      "annotationSha256": "90891baec337d5414f19611e31af935e9dfda39107f1d962d628406a367a3d35"
+    },
+    {
+      "id": "train-13294",
+      "sourceId": "cc5k/13294",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13294",
+      "image": "data/gate_cohort/train-13294/scan.png",
+      "annotation": "data/gate_cohort/train-13294/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        216
+      ],
+      "imageSha256": "fd9c27db9370b6c63dbdf990258cae9c9708fd25a461a2aa03173af0fb4e65e4",
+      "annotationSha256": "aa6e5cf7a4115889c1bfbf48da908ab711b9bbd6b1efef794203fe558a17e0d6"
+    },
+    {
+      "id": "train-12817",
+      "sourceId": "cc5k/12817",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12817",
+      "image": "data/gate_cohort/train-12817/scan.png",
+      "annotation": "data/gate_cohort/train-12817/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        195
+      ],
+      "imageSha256": "faad3e0c17bba018b4d34bd032bc1b81d270cdeeaff0519832ed97660b1e5527",
+      "annotationSha256": "b33aa557d7a40c1f53843e0f689a724938e3250305744fe7a2bc6702e4110147"
+    },
+    {
+      "id": "train-14008",
+      "sourceId": "cc5k/14008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14008",
+      "image": "data/gate_cohort/train-14008/scan.png",
+      "annotation": "data/gate_cohort/train-14008/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        171
+      ],
+      "imageSha256": "41db058e3bbf36ed08ee0cb740c8760881ae04fbc90a21552408a1ded541444f",
+      "annotationSha256": "1e01a0dfdda45cc27099619dcf4086fa2335d4bf1f3a438452d74758ef3f5c1d"
+    },
+    {
+      "id": "train-12035",
+      "sourceId": "cc5k/12035",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12035",
+      "image": "data/gate_cohort/train-12035/scan.png",
+      "annotation": "data/gate_cohort/train-12035/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        371
+      ],
+      "imageSha256": "6a019fcd7f4a59416bcc8ab7e82806bbff265d3473b67df48a6c55cb7dd8c2eb",
+      "annotationSha256": "06f1e1c7f836b082aa8ba93f0f23fcfa9ed1d9ade76de3e172d0091b4fb367be"
+    },
+    {
+      "id": "train-10218",
+      "sourceId": "cc5k/10218",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10218",
+      "image": "data/gate_cohort/train-10218/scan.png",
+      "annotation": "data/gate_cohort/train-10218/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        284
+      ],
+      "imageSha256": "f7dc0e9a4a95f306cb6e83f54a8b1dc4f14169f5ed8e6c6111cfd00c3227401e",
+      "annotationSha256": "27ae9e51e9828c0f269a842c1f3a691e967f20f684db342bf72bb82b25e8ccce"
+    },
+    {
+      "id": "train-12235",
+      "sourceId": "cc5k/12235",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12235",
+      "image": "data/gate_cohort/train-12235/scan.png",
+      "annotation": "data/gate_cohort/train-12235/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        133
+      ],
+      "imageSha256": "48811bca0161a29f44831fc6d1fa9345d3db9312e7ec98b51bd4ced965fbd8fe",
+      "annotationSha256": "a1796a8ccb90af332cdea30d485936c623dc880cb99e4b5c0b66874599f96dcd"
+    },
+    {
+      "id": "train-494",
+      "sourceId": "cc5k/494",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/494",
+      "image": "data/gate_cohort/train-494/scan.png",
+      "annotation": "data/gate_cohort/train-494/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        298
+      ],
+      "imageSha256": "c2f3cf27f57fee9e16aed29651b8b2f847094f4bd2729bf0e7b0ee31a8e9c53c",
+      "annotationSha256": "bbeaf898b1ea40130441584893e8814ec1aa82d1f6fb4ccb944b631d30bd05c4"
+    },
+    {
+      "id": "train-11692",
+      "sourceId": "cc5k/11692",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11692",
+      "image": "data/gate_cohort/train-11692/scan.png",
+      "annotation": "data/gate_cohort/train-11692/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        230
+      ],
+      "imageSha256": "5457d55b81d582f142790849b071bcbfe8d212580fa1a6e2a64ab7f408456427",
+      "annotationSha256": "04d9718bc0bdacd9681bf4b921ed894a8940adb6a0c6dfcea172242096ebcfa8"
+    },
+    {
+      "id": "train-13161",
+      "sourceId": "cc5k/13161",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13161",
+      "image": "data/gate_cohort/train-13161/scan.png",
+      "annotation": "data/gate_cohort/train-13161/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        328
+      ],
+      "imageSha256": "c5183a6f04064e557087557c95dcf9869a5f00f2f2b548b85918d58b1cbe58e6",
+      "annotationSha256": "0865335d4a7fccbe65d94ca4e2e688630df7990ad7595a05b4b464c081d13625"
+    },
+    {
+      "id": "train-3520",
+      "sourceId": "cc5k/3520",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3520",
+      "image": "data/gate_cohort/train-3520/scan.png",
+      "annotation": "data/gate_cohort/train-3520/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        280
+      ],
+      "imageSha256": "c48bc9ec59967eebd19d4d6dc5a24855d2abea7740313cb996968d27669c1c63",
+      "annotationSha256": "bec0c6b6ea02d8bb7ef4b26a8c18961057d07690b8c0b43db67964c64a1ca4d3"
+    },
+    {
+      "id": "train-3842",
+      "sourceId": "cc5k/3842",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3842",
+      "image": "data/gate_cohort/train-3842/scan.png",
+      "annotation": "data/gate_cohort/train-3842/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        185
+      ],
+      "imageSha256": "0526e56a493ccd1234e1739053be330921adcdeee3685180fb923fd47e6d5f22",
+      "annotationSha256": "41d54a3263cd5a32eb8bfe9ce3fd55d37d7bb9f575603fbda81157296cbb2458"
+    },
+    {
+      "id": "train-1644",
+      "sourceId": "cc5k/1644",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1644",
+      "image": "data/gate_cohort/train-1644/scan.png",
+      "annotation": "data/gate_cohort/train-1644/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        215
+      ],
+      "imageSha256": "07c48b2bcafbb6d40c2833748cdc5f588ad846b7be37617fa20bc34292dcd44c",
+      "annotationSha256": "5d31df8a6565da7c487eaa84f4351b672258c21908602bb759cf5eebbbdbf5ae"
+    },
+    {
+      "id": "train-4526",
+      "sourceId": "cc5k/4526",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/4526",
+      "image": "data/gate_cohort/train-4526/scan.png",
+      "annotation": "data/gate_cohort/train-4526/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        176
+      ],
+      "imageSha256": "3acce30a97f11a8c8292c6b4097a17078dc1d5a12f54b9e613221d5dba66cf9a",
+      "annotationSha256": "df7177604f594d7f455bde8e92af7fdf64130259110d08e726dbd422f9b6b453"
+    },
+    {
+      "id": "train-3591",
+      "sourceId": "cc5k/3591",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/3591",
+      "image": "data/gate_cohort/train-3591/scan.png",
+      "annotation": "data/gate_cohort/train-3591/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        125
+      ],
+      "imageSha256": "af84c45e12f7d997a0367a22889faa946c3c7e07fbc98b0bed8d5cdb542c931c",
+      "annotationSha256": "b9fc2f7b4b3df88e2b2c510df6ea77547767058ac3d4e12b0abb67389ff09897"
+    },
+    {
+      "id": "train-10735",
+      "sourceId": "cc5k/10735",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10735",
+      "image": "data/gate_cohort/train-10735/scan.png",
+      "annotation": "data/gate_cohort/train-10735/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        469
+      ],
+      "imageSha256": "2032d196dd97a6d8ee0af148943cec0de62fca706f87455501afe2fccfadd10d",
+      "annotationSha256": "05cd1d3d5ce218894b4ad26a430dd036dcb41bab7f7cffe85a9b81bead1d7891"
+    },
+    {
+      "id": "train-848",
+      "sourceId": "cc5k/848",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/848",
+      "image": "data/gate_cohort/train-848/scan.png",
+      "annotation": "data/gate_cohort/train-848/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        179
+      ],
+      "imageSha256": "fe0c37f37d3018237f4ec01f2bad5109e3fb634f1dc2d89c8af334057c4eb776",
+      "annotationSha256": "1d577464edf436c0c118d3ffabe7e8d1323e536aeee1b2d7405fa8f98a9bab2f"
+    },
+    {
+      "id": "train-11693",
+      "sourceId": "cc5k/11693",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11693",
+      "image": "data/gate_cohort/train-11693/scan.png",
+      "annotation": "data/gate_cohort/train-11693/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        134
+      ],
+      "imageSha256": "cfae492cfdc492a8ebd2faceb56e3e1dc669483c0e907f5cd94cc4ac53de0fc2",
+      "annotationSha256": "aedb05f25ff627db60c242b38289b4b22274b0479d245c0b230beb4ad791dc52"
+    },
+    {
+      "id": "train-13645",
+      "sourceId": "cc5k/13645",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13645",
+      "image": "data/gate_cohort/train-13645/scan.png",
+      "annotation": "data/gate_cohort/train-13645/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        384
+      ],
+      "imageSha256": "2885610d6ecfe16d4138059aab5423fd38fbf22312b05b0952d6961274ea7e8a",
+      "annotationSha256": "439462cdf16f9e1e182c29113f8f50947a28a568cb74dbbc64e76103764940e4"
+    },
+    {
+      "id": "train-6076",
+      "sourceId": "cc5k/6076",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6076",
+      "image": "data/gate_cohort/train-6076/scan.png",
+      "annotation": "data/gate_cohort/train-6076/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        322
+      ],
+      "imageSha256": "5e5e9883879a83d5363e145fc6235f4f5e8bf2fc4954f360add202cfcebf95df",
+      "annotationSha256": "1dd75632effb301f5c5dd7e4d81ad62c99b329de6ded87e8f050fed36de18880"
+    },
+    {
+      "id": "train-13008",
+      "sourceId": "cc5k/13008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13008",
+      "image": "data/gate_cohort/train-13008/scan.png",
+      "annotation": "data/gate_cohort/train-13008/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        200
+      ],
+      "imageSha256": "8f24fcf81e7ca285bb753e1bd8ea1f36cc0746df905f84f37d7d138c6e572100",
+      "annotationSha256": "59790f71b91a6a6e33901251dc8893eefae1e7cf749f6b6a59270b9aeebef984"
+    },
+    {
+      "id": "train-1483",
+      "sourceId": "cc5k/1483",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1483",
+      "image": "data/gate_cohort/train-1483/scan.png",
+      "annotation": "data/gate_cohort/train-1483/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        266
+      ],
+      "imageSha256": "c2f5b4d388faddb3e2251a95b4aed69eacb561246795e999096a56e33cd19a57",
+      "annotationSha256": "dd68b261c21232af0ce8f380e241b3c8116e5d51ad2d02cf5bed618fd8a546d2"
+    },
+    {
+      "id": "train-263",
+      "sourceId": "cc5k/263",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/263",
+      "image": "data/gate_cohort/train-263/scan.png",
+      "annotation": "data/gate_cohort/train-263/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        448
+      ],
+      "imageSha256": "150c096b2799c69b1238484d628512781f172c71a4dd4f902435c448cf876bf8",
+      "annotationSha256": "65c183d0f008113c58b189cbea70e64ebe204846b0ae82c03003b537499e8f0f"
+    },
+    {
+      "id": "train-13129",
+      "sourceId": "cc5k/13129",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13129",
+      "image": "data/gate_cohort/train-13129/scan.png",
+      "annotation": "data/gate_cohort/train-13129/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        249
+      ],
+      "imageSha256": "0dc436d10ee0c15cb2e3d8ef1482419be0ebff4250764bab87f105c6b1e0d823",
+      "annotationSha256": "addcaa1566caf1bc35e4393f5e9bb10a764e49b094a31bb114675e40fac19ca5"
+    },
+    {
+      "id": "train-9279",
+      "sourceId": "cc5k/9279",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/9279",
+      "image": "data/gate_cohort/train-9279/scan.png",
+      "annotation": "data/gate_cohort/train-9279/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        287
+      ],
+      "imageSha256": "96ec9e4add2b806d5f35096bb7148a6e2c34ed040c44f631d9a29b2384e47a33",
+      "annotationSha256": "a3cdb086822199dfec7506904081b1a7494e80efde24848eb3ae9f506f82a1de"
+    },
+    {
+      "id": "train-9231",
+      "sourceId": "cc5k/9231",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9231",
+      "image": "data/gate_cohort/train-9231/scan.png",
+      "annotation": "data/gate_cohort/train-9231/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        394
+      ],
+      "imageSha256": "6bf5e280460d2a12b6856f644ff68ee2570246adce608ef29930feb0bc657427",
+      "annotationSha256": "1d369b1d16e82d053a3cb6829d85004d91cf4851b2596988d2898ec95f8902ea"
+    },
+    {
+      "id": "train-1533",
+      "sourceId": "cc5k/1533",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1533",
+      "image": "data/gate_cohort/train-1533/scan.png",
+      "annotation": "data/gate_cohort/train-1533/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        177
+      ],
+      "imageSha256": "2cbf1bf28d9150df333852c4c6bb43675439fe635f5b884a9f7a55e6e2a75997",
+      "annotationSha256": "20c8187bfc93a679d79f5c350a523c73e75dc35cc1fdf04b25bf09ac8ce2f26a"
+    },
+    {
+      "id": "train-20043",
+      "sourceId": "cc5k/20043",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/20043",
+      "image": "data/gate_cohort/train-20043/scan.png",
+      "annotation": "data/gate_cohort/train-20043/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        404
+      ],
+      "imageSha256": "6a7181af32373790c9fa4973c0988e30284ebd8efec6d9d8cf7d36a9611fbb3e",
+      "annotationSha256": "7fdcd1aa482fe951662b76c3b00326a14d1e0490387de8cc171a1b43a4b9dbcd"
+    },
+    {
+      "id": "train-8465",
+      "sourceId": "cc5k/8465",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/8465",
+      "image": "data/gate_cohort/train-8465/scan.png",
+      "annotation": "data/gate_cohort/train-8465/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        179
+      ],
+      "imageSha256": "f9142283f0b9a2d811abbeba006ac426dbb7c96f0c3ef822c29ae17a1367d1a3",
+      "annotationSha256": "440321b44c5b37df4620008d6f57c98643ca5305143d4ac1217fe2264d672397"
+    },
+    {
+      "id": "train-3658",
+      "sourceId": "cc5k/3658",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3658",
+      "image": "data/gate_cohort/train-3658/scan.png",
+      "annotation": "data/gate_cohort/train-3658/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        422
+      ],
+      "imageSha256": "96c44e8caa7dc17b2c663fe05f622a085a0a42c73009292edcdd65e16e5faa17",
+      "annotationSha256": "fa36051bf8611914787951882121210c5cc8fd38f647b4e6d6838351bc47695b"
+    },
+    {
+      "id": "train-14477",
+      "sourceId": "cc5k/14477",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14477",
+      "image": "data/gate_cohort/train-14477/scan.png",
+      "annotation": "data/gate_cohort/train-14477/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        347
+      ],
+      "imageSha256": "e0ab64c602c162319a5377befc0087bed1c903a25b7adc3e8839e673754bbdf2",
+      "annotationSha256": "bac2471da88e2371ff670519bd575ea2640d3c4fb62b3859b5290df954af941f"
+    },
+    {
+      "id": "train-3718",
+      "sourceId": "cc5k/3718",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3718",
+      "image": "data/gate_cohort/train-3718/scan.png",
+      "annotation": "data/gate_cohort/train-3718/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        287
+      ],
+      "imageSha256": "18708c1df8094b175e45ae6c47c1b3d4f3a066c596bde4b9d53352d8c4746147",
+      "annotationSha256": "ea5d1524a403caaacf97305205dbb4b83c478d930a4d775ebefc0ca092768c5c"
+    },
+    {
+      "id": "train-7675",
+      "sourceId": "cc5k/7675",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7675",
+      "image": "data/gate_cohort/train-7675/scan.png",
+      "annotation": "data/gate_cohort/train-7675/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        273
+      ],
+      "imageSha256": "d27df565ddc06c2b718777cb56f41e1a13b6f33fe1eb998bad7222da26217bbd",
+      "annotationSha256": "fe2aacee42d8ceb7a861493226eb639d30bcee0f099167ee0a29c2f164fb068d"
+    },
+    {
+      "id": "train-7791",
+      "sourceId": "cc5k/7791",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7791",
+      "image": "data/gate_cohort/train-7791/scan.png",
+      "annotation": "data/gate_cohort/train-7791/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        424
+      ],
+      "imageSha256": "a4110be1a08787ad80cc7e4b405bd11d6472ad7b0c66d4a45da083ca172dfd4b",
+      "annotationSha256": "c9ab504791c5ec389ccdcb23a298f468780cac24c5ee5b3d9b7cb54ce5d231e5"
+    },
+    {
+      "id": "train-12027",
+      "sourceId": "cc5k/12027",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12027",
+      "image": "data/gate_cohort/train-12027/scan.png",
+      "annotation": "data/gate_cohort/train-12027/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        446
+      ],
+      "imageSha256": "4c2abde654fe2ac88839a787a00ce82718b6441445aae5fcd483198442a244df",
+      "annotationSha256": "ebda3af820cf813aa12ae8cd73723fb76eece05a04d8b1398de328e4880f6ef7"
+    },
+    {
+      "id": "train-10678",
+      "sourceId": "cc5k/10678",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10678",
+      "image": "data/gate_cohort/train-10678/scan.png",
+      "annotation": "data/gate_cohort/train-10678/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        162
+      ],
+      "imageSha256": "fa31959493aba09c5ab8ed0635a2c1bb5bd3b69cda77bf2dd68300300dde4f47",
+      "annotationSha256": "18eb1d7b500d439fbc50d432f3f5c8de5a10166f404ee350fcc4f42c1fd66fc6"
+    },
+    {
+      "id": "train-10695",
+      "sourceId": "cc5k/10695",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10695",
+      "image": "data/gate_cohort/train-10695/scan.png",
+      "annotation": "data/gate_cohort/train-10695/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        315
+      ],
+      "imageSha256": "d39906725198ebbc733e62a87c9bf0dc5c8fa7081d6d2bbe5ce62d2a53967e9a",
+      "annotationSha256": "fcdff98a3b6ac62dfe4cb0bf2cade1ebe73a7299ecc920b688535fcfd5cb7439"
+    },
+    {
+      "id": "train-11772",
+      "sourceId": "cc5k/11772",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11772",
+      "image": "data/gate_cohort/train-11772/scan.png",
+      "annotation": "data/gate_cohort/train-11772/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        250
+      ],
+      "imageSha256": "4ed65cfb45f95e25416a478031d060470728cd59bfda0bdf9a88d23994b75ff2",
+      "annotationSha256": "5e296a1bf4b4c4ccc6d967d41eb09596fc59255f7b0dd0efdf4ab39430fc69d5"
+    },
+    {
+      "id": "train-10614",
+      "sourceId": "cc5k/10614",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10614",
+      "image": "data/gate_cohort/train-10614/scan.png",
+      "annotation": "data/gate_cohort/train-10614/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        349
+      ],
+      "imageSha256": "31f8c82ca4ed436e5be38d00205a63d2dd8c5701321c6fc9feef8c756e2a63f1",
+      "annotationSha256": "d39bcab7286014843930414b20392f303a1997cd2ab5a1fac726a6ee5a5bd71e"
+    },
+    {
+      "id": "train-11487",
+      "sourceId": "cc5k/11487",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11487",
+      "image": "data/gate_cohort/train-11487/scan.png",
+      "annotation": "data/gate_cohort/train-11487/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        163
+      ],
+      "imageSha256": "0b3f3f04cb2c067959da2e34216adab459c1c26d4481a32def3dde74f69a6b1a",
+      "annotationSha256": "f498c02cc922582e72f9048c1f7847cb7d3201f11a5826c8944f05191014b935"
+    },
+    {
+      "id": "train-1138",
+      "sourceId": "cc5k/1138",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1138",
+      "image": "data/gate_cohort/train-1138/scan.png",
+      "annotation": "data/gate_cohort/train-1138/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        200
+      ],
+      "imageSha256": "f29bbbb50c92b93e619eab40408c2045e5c80e2afbd6fd8d14e6df0b14016597",
+      "annotationSha256": "d760d8394881506c8bc448c41a4e05d813cc35ba8e4be2dcf9c79163fa10dd99"
+    },
+    {
+      "id": "train-6280",
+      "sourceId": "cc5k/6280",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6280",
+      "image": "data/gate_cohort/train-6280/scan.png",
+      "annotation": "data/gate_cohort/train-6280/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        163
+      ],
+      "imageSha256": "a5fb1528b23beb84df92305fb3b51254399475600b38e553f994be6057c0725d",
+      "annotationSha256": "54b1de5b5bebd0a60e4d2b15bdc99e63fe5104f06c81642a43885afa41814715"
+    },
+    {
+      "id": "train-6556",
+      "sourceId": "cc5k/6556",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6556",
+      "image": "data/gate_cohort/train-6556/scan.png",
+      "annotation": "data/gate_cohort/train-6556/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        263
+      ],
+      "imageSha256": "25081420f69a253562fea164db73304f909099c6309be07d6bb919312bf60204",
+      "annotationSha256": "4295cdf08d04d842eaea49f4ea3e1314eeb677541e7050ade4584d9e5cea2085"
+    },
+    {
+      "id": "train-7065",
+      "sourceId": "cc5k/7065",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7065",
+      "image": "data/gate_cohort/train-7065/scan.png",
+      "annotation": "data/gate_cohort/train-7065/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        301
+      ],
+      "imageSha256": "d9b60a87675fe24c60dd5a69d51484494e2d542a9e6290254c63860fb660f866",
+      "annotationSha256": "6358197d8397bc9c2a73e6c55f6aed3b07b99ce53d958a4c9db58a36ae423c87"
+    },
+    {
+      "id": "train-5111",
+      "sourceId": "cc5k/5111",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/5111",
+      "image": "data/gate_cohort/train-5111/scan.png",
+      "annotation": "data/gate_cohort/train-5111/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        433
+      ],
+      "imageSha256": "80e58b26c4644013ef705973b05bad04306a74b010a5fed2c951e235b9141bc0",
+      "annotationSha256": "b960e6d4b26054bbe3c2acd02c1042d09ec1fd1dc87dc021147f8e05ff127584"
+    },
+    {
+      "id": "train-3551",
+      "sourceId": "cc5k/3551",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3551",
+      "image": "data/gate_cohort/train-3551/scan.png",
+      "annotation": "data/gate_cohort/train-3551/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        262
+      ],
+      "imageSha256": "91144198cbcd7e3577d0f9b1879b61d494a1120c99d11b07947c2640a7cae493",
+      "annotationSha256": "32d38a523d3094b5a9fbf6e39b7fa44fb6905926d291b19e8241784ededefb79"
+    },
+    {
+      "id": "train-9070",
+      "sourceId": "cc5k/9070",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9070",
+      "image": "data/gate_cohort/train-9070/scan.png",
+      "annotation": "data/gate_cohort/train-9070/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        205
+      ],
+      "imageSha256": "bae619850cb0ebb29381443354455f017f1e3aeee22fafaa6c9941b1a5aa9ae7",
+      "annotationSha256": "40bd132930496049be791553df78ac31fcf4b0b267bfdcf7066e9fd48ea59a2b"
+    },
+    {
+      "id": "train-81",
+      "sourceId": "cc5k/81",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/81",
+      "image": "data/gate_cohort/train-81/scan.png",
+      "annotation": "data/gate_cohort/train-81/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        152
+      ],
+      "imageSha256": "593f76c70aaccf30ef1011624675d1ed10df03c667b5e6b7352589da4c6a963b",
+      "annotationSha256": "7e0597204a61dcc322fef23237cf1574a5ee8f16dd0b0ab4e366b8fd5e2940d5"
+    },
+    {
+      "id": "train-11833",
+      "sourceId": "cc5k/11833",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11833",
+      "image": "data/gate_cohort/train-11833/scan.png",
+      "annotation": "data/gate_cohort/train-11833/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        137
+      ],
+      "imageSha256": "4cbde4eea18353cc3c6ae99fc2646dcfb31300bc295fea0a9c0d049dd09bacea",
+      "annotationSha256": "656c5a88c09a99cd1a17eb238c7877fc4693c0f270c0ecfb7f6d336e4abfbe84"
+    },
+    {
+      "id": "train-10440",
+      "sourceId": "cc5k/10440",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10440",
+      "image": "data/gate_cohort/train-10440/scan.png",
+      "annotation": "data/gate_cohort/train-10440/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        366
+      ],
+      "imageSha256": "c05978a86aa5f8aef1d4fecd10296dac193132cb0316f90844275f43fb0f70f0",
+      "annotationSha256": "1552f53b36d98f13d12c4091044cbd985ccc555589f28620e699533ffc64e2bf"
+    },
+    {
+      "id": "train-10458",
+      "sourceId": "cc5k/10458",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/10458",
+      "image": "data/gate_cohort/train-10458/scan.png",
+      "annotation": "data/gate_cohort/train-10458/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        140
+      ],
+      "imageSha256": "e00628662ff8a5ee4895ce6eb4f9c2e178278cfbfe21a41da5e6c29b95ea0817",
+      "annotationSha256": "80303219e6a724e25f48e1db5848051e16b80c28bbb598076de890731437999e"
+    },
+    {
+      "id": "train-1164",
+      "sourceId": "cc5k/1164",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1164",
+      "image": "data/gate_cohort/train-1164/scan.png",
+      "annotation": "data/gate_cohort/train-1164/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        276
+      ],
+      "imageSha256": "39f91d420dd19fb688913caeb2261974ff793f44bc3b4c6f94c9df202909120f",
+      "annotationSha256": "367b1bbbdccff03f23dc2a4a629f3a68dc5d85ff9ff016aeb514328bdfc8bc0c"
+    },
+    {
+      "id": "train-11475",
+      "sourceId": "cc5k/11475",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11475",
+      "image": "data/gate_cohort/train-11475/scan.png",
+      "annotation": "data/gate_cohort/train-11475/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        256
+      ],
+      "imageSha256": "2282f313d77fca060d3bcef0bf1eb0a60295a7c217fcb42757081278385ff3df",
+      "annotationSha256": "c60069f2d079ac2609828950e00303f84a3e1aee38fc49e54e657ceff83f45b0"
+    },
+    {
+      "id": "train-1007",
+      "sourceId": "cc5k/1007",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1007",
+      "image": "data/gate_cohort/train-1007/scan.png",
+      "annotation": "data/gate_cohort/train-1007/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        175
+      ],
+      "imageSha256": "9bfad304ab8f9e00072151bb42d02f9155450a47296e0f011a2afc2b939ec55b",
+      "annotationSha256": "1d47240bf325a1acd919a0d45ff2a56ebdbcc5c76565c26204aeda1fb8b42dd0"
+    },
+    {
+      "id": "validation-4524",
+      "sourceId": "cc5k/4524",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4524",
+      "image": "data/gate_cohort/validation-4524/scan.png",
+      "annotation": "data/gate_cohort/validation-4524/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        308
+      ],
+      "imageSha256": "74f1d6cd94f7942198f1f0566a5611ac57cdd54d47feaca6c0e01a9c2c8a0190",
+      "annotationSha256": "58fb16a7c2a34063ecf4146e416fe59d8ff874fd2a68555ffcc72eec7be2f1b3"
+    },
+    {
+      "id": "validation-6537",
+      "sourceId": "cc5k/6537",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/6537",
+      "image": "data/gate_cohort/validation-6537/scan.png",
+      "annotation": "data/gate_cohort/validation-6537/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        266
+      ],
+      "imageSha256": "6b1181dcf672599f23d7d43616caf46b6d7cb5bb31dc8155e5eb6be6072a4819",
+      "annotationSha256": "4958c2968ee38e55b1af5dec13467b585d74827b42382c53b980534b6ede468f"
+    },
+    {
+      "id": "validation-6732",
+      "sourceId": "cc5k/6732",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/6732",
+      "image": "data/gate_cohort/validation-6732/scan.png",
+      "annotation": "data/gate_cohort/validation-6732/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        428
+      ],
+      "imageSha256": "d45a6654a6a48eff61017ea806b95a8e9fd6ac2d1820c0ea000651b95f2cf9bf",
+      "annotationSha256": "534e502a1f468ba62c4ac7b3985bf6ad21a9ae9d7c406473429462e297d08fd9"
+    },
+    {
+      "id": "validation-3691",
+      "sourceId": "cc5k/3691",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/3691",
+      "image": "data/gate_cohort/validation-3691/scan.png",
+      "annotation": "data/gate_cohort/validation-3691/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        163
+      ],
+      "imageSha256": "5888eb0a717cee9d872cfbc87866029d74301b4a193ef71e4c7d12998c5ec233",
+      "annotationSha256": "402a29326fdf1ffe1538531e0fded0a2a9625c7d7ffc38bb59e073b7a77db771"
+    },
+    {
+      "id": "validation-303",
+      "sourceId": "cc5k/303",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/303",
+      "image": "data/gate_cohort/validation-303/scan.png",
+      "annotation": "data/gate_cohort/validation-303/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        489
+      ],
+      "imageSha256": "c49027c0ae592f3678630b35c9be8d711e6877d5f9255dfc11da559d693aae27",
+      "annotationSha256": "5692f851d6b1e7068f1a255088d83d23d2634794cbf7551d2e371a88062f9dfb"
+    },
+    {
+      "id": "validation-1331",
+      "sourceId": "cc5k/1331",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1331",
+      "image": "data/gate_cohort/validation-1331/scan.png",
+      "annotation": "data/gate_cohort/validation-1331/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        514
+      ],
+      "imageSha256": "4f55549c639aae55c67da052d1f80084774b367c684f3c3a7dc0bd611279483b",
+      "annotationSha256": "e787349af915a0d72569b9f7a5bd068bff7ddfdb18c92ebcdc184bdefbdeccda"
+    },
+    {
+      "id": "validation-575",
+      "sourceId": "cc5k/575",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/575",
+      "image": "data/gate_cohort/validation-575/scan.png",
+      "annotation": "data/gate_cohort/validation-575/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        228
+      ],
+      "imageSha256": "c583f771344935892b1d6aa5b94f588954e8670cb413575a2c9aa389a4b79103",
+      "annotationSha256": "8c470e1747ade0e10754e74f2d8212ee75b8b5132fbe28ea8f3bf007768e25ef"
+    },
+    {
+      "id": "validation-14267",
+      "sourceId": "cc5k/14267",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/14267",
+      "image": "data/gate_cohort/validation-14267/scan.png",
+      "annotation": "data/gate_cohort/validation-14267/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        280
+      ],
+      "imageSha256": "5eb3638fc4286bc00839a23fb0e5a2e37872e870c8fc50b4a5e4e1fb4546492c",
+      "annotationSha256": "2d6524db625d5f69e0070b845601950f081aba874a05a9a815ca6133dc1a768e"
+    },
+    {
+      "id": "validation-1220",
+      "sourceId": "cc5k/1220",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1220",
+      "image": "data/gate_cohort/validation-1220/scan.png",
+      "annotation": "data/gate_cohort/validation-1220/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        185
+      ],
+      "imageSha256": "7d44f0dc30b34363c6a5d6ca86b67302783199f1e4ca65e02877c7af77c9e2db",
+      "annotationSha256": "36ee125fceed24b750b7d13e5da2dfff618f0b93c8653375a1deb9bd86a560b0"
+    },
+    {
+      "id": "validation-14328",
+      "sourceId": "cc5k/14328",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14328",
+      "image": "data/gate_cohort/validation-14328/scan.png",
+      "annotation": "data/gate_cohort/validation-14328/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        287
+      ],
+      "imageSha256": "babbbdbf52075dda8376d8a63685dade1d35e42f6d43cc2cc9f8f19ddb31a043",
+      "annotationSha256": "c2f13fc533ba96fbc0574183bf5aa81c88e9f76955e6e847d1b2cd8598983df3"
+    },
+    {
+      "id": "validation-1101",
+      "sourceId": "cc5k/1101",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1101",
+      "image": "data/gate_cohort/validation-1101/scan.png",
+      "annotation": "data/gate_cohort/validation-1101/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        159
+      ],
+      "imageSha256": "b588eaa4a7f126373b928f9a098b164dc5cce0ca69f21c918c71f21e405c997a",
+      "annotationSha256": "fd79416a126a7502563762cf5020df1891794004a8c83e762ba95695ffea5d94"
+    },
+    {
+      "id": "validation-9630",
+      "sourceId": "cc5k/9630",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/9630",
+      "image": "data/gate_cohort/validation-9630/scan.png",
+      "annotation": "data/gate_cohort/validation-9630/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        310
+      ],
+      "imageSha256": "0df6342baa492772bd3b5c34213100cdbcaf8f8e2ee7664311d7a6081514807e",
+      "annotationSha256": "7e15c3ef09a95f8cfada8cc14efff32c27e1a14607d9e82c22c7a22a9a18e13c"
+    },
+    {
+      "id": "validation-375",
+      "sourceId": "cc5k/375",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/375",
+      "image": "data/gate_cohort/validation-375/scan.png",
+      "annotation": "data/gate_cohort/validation-375/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        286
+      ],
+      "imageSha256": "359c611b791176ff9fa54de51e1509c95baf9ec0cd8d2c444ce243a7fa87ac48",
+      "annotationSha256": "462b6ec67458496223963705b4503fb507b09616f26a96fd8312802069b16a6a"
+    },
+    {
+      "id": "validation-1066",
+      "sourceId": "cc5k/1066",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1066",
+      "image": "data/gate_cohort/validation-1066/scan.png",
+      "annotation": "data/gate_cohort/validation-1066/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        377
+      ],
+      "imageSha256": "f1ecf635a64bd0dc40705dd3101b5ec986c003de1224791a5ce83901116da070",
+      "annotationSha256": "ade382f15263b1403fe193a8f4e74e13fa0f03e15d887253e090f2062c408824"
+    },
+    {
+      "id": "validation-14931",
+      "sourceId": "cc5k/14931",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14931",
+      "image": "data/gate_cohort/validation-14931/scan.png",
+      "annotation": "data/gate_cohort/validation-14931/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        118
+      ],
+      "imageSha256": "d14441fd515b1d10645aaf579289181e1b3f21dbc03074de6a9ff1e8b262ca73",
+      "annotationSha256": "4618af81527405127e5c858c3b78541c3a1aa53d06b55ede1c50919a630b3f22"
+    },
+    {
+      "id": "validation-4972",
+      "sourceId": "cc5k/4972",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4972",
+      "image": "data/gate_cohort/validation-4972/scan.png",
+      "annotation": "data/gate_cohort/validation-4972/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        262
+      ],
+      "imageSha256": "d5d74eec40ed9696979afa9cdcff9990e344bcfb5974a1f523e6390645516eee",
+      "annotationSha256": "626b40956769ba3fc7aee08ff0b76f20fa5bb8d078f8bd36cc63ceaeb5dba393"
+    },
+    {
+      "id": "test-6303",
+      "sourceId": "cc5k/6303",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6303",
+      "image": "data/gate_cohort/test-6303/scan.png",
+      "annotation": "data/gate_cohort/test-6303/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        305
+      ],
+      "imageSha256": "6b0851007442a68b712b305ab867000ec8b6b7039b9e7606ca158a57443dcc24",
+      "annotationSha256": "44040e922115efbe5438d9e335d572f5b3709aa7231ba8800d8a3b19ea257c3f"
+    },
+    {
+      "id": "test-20198",
+      "sourceId": "cc5k/20198",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/20198",
+      "image": "data/gate_cohort/test-20198/scan.png",
+      "annotation": "data/gate_cohort/test-20198/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        177
+      ],
+      "imageSha256": "2491972b006139e987ecd58c1ec8e223efbc138a21e1c436ac6d5a0d8e92cd13",
+      "annotationSha256": "4cb0144f4de9fe309799c2644a5093f737b0a3fa8b5250ac4179794ec26fd2f9"
+    },
+    {
+      "id": "test-20021",
+      "sourceId": "cc5k/20021",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/20021",
+      "image": "data/gate_cohort/test-20021/scan.png",
+      "annotation": "data/gate_cohort/test-20021/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        237
+      ],
+      "imageSha256": "377db0665935b4561c68f27f33628a47b489348db522aa6b5456ffd426da17c3",
+      "annotationSha256": "cb796f25d2e78622fc0065b012b6db9134e883c352cbeba21d66a92aa4ed5f19"
+    },
+    {
+      "id": "test-6059",
+      "sourceId": "cc5k/6059",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6059",
+      "image": "data/gate_cohort/test-6059/scan.png",
+      "annotation": "data/gate_cohort/test-6059/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        254
+      ],
+      "imageSha256": "2ae485a4760a67fadc4ccf14a2def8cc7eccd1022cb1fe7aeba3f9f95fc6a650",
+      "annotationSha256": "6853be78c60d07f98496923c7b2ec7d4a8f8e39cf61875a3d1834018535efde4"
+    },
+    {
+      "id": "test-2207",
+      "sourceId": "cc5k/2207",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/2207",
+      "image": "data/gate_cohort/test-2207/scan.png",
+      "annotation": "data/gate_cohort/test-2207/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        141
+      ],
+      "imageSha256": "1a582a4ea46c40f214598f7d008f47e894aab69ce54531744d31d684290b6b7e",
+      "annotationSha256": "926d6389239900071c02148053f240df6c40b4b50769452178e85256eaea6e61"
+    },
+    {
+      "id": "test-22",
+      "sourceId": "cc5k/22",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/22",
+      "image": "data/gate_cohort/test-22/scan.png",
+      "annotation": "data/gate_cohort/test-22/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        266
+      ],
+      "imageSha256": "4995fb3c54c3e01cc3f800295dafdbe4039e158ae9f6626765b4b9e5b8feaca9",
+      "annotationSha256": "e3b1f4c1f99ee7c4bf6cd28a7e98d50d5636ec2afcf9981cf7b3d35e6ec1fd60"
+    },
+    {
+      "id": "test-7516",
+      "sourceId": "cc5k/7516",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7516",
+      "image": "data/gate_cohort/test-7516/scan.png",
+      "annotation": "data/gate_cohort/test-7516/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        272
+      ],
+      "imageSha256": "63681fe2bd98857dbe8afbfd51989ef4a682b68bfeefa1beed0f5d909bd73053",
+      "annotationSha256": "6e6518533486d51433fe51539662fa921f25182603360014e4aaa9d4b1100761"
+    },
+    {
+      "id": "test-13023",
+      "sourceId": "cc5k/13023",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/13023",
+      "image": "data/gate_cohort/test-13023/scan.png",
+      "annotation": "data/gate_cohort/test-13023/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        391
+      ],
+      "imageSha256": "c7e2258ba395774f7ec3f916c6b301699e0d9bbccedf9e9ca25dac1072f06614",
+      "annotationSha256": "3335cf70491153149ee4588a2b00eb04f0b15c4ffec1fefc3a8574162b2fa04e"
+    },
+    {
+      "id": "test-3024",
+      "sourceId": "cc5k/3024",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/3024",
+      "image": "data/gate_cohort/test-3024/scan.png",
+      "annotation": "data/gate_cohort/test-3024/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        160
+      ],
+      "imageSha256": "df22b08898d51f94c1fcbf8646b92c15bc7955fd55a070c2313f9fa8bf1571a0",
+      "annotationSha256": "127955a79a49913583c3fecf4890e177bc13c29c952320182b61b253202ae93e"
+    },
+    {
+      "id": "test-1140",
+      "sourceId": "cc5k/1140",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/1140",
+      "image": "data/gate_cohort/test-1140/scan.png",
+      "annotation": "data/gate_cohort/test-1140/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        157
+      ],
+      "imageSha256": "1375ef436e0696b3aa85528a0fcbe287f6b430b8b1509969a0da62ae632a8340",
+      "annotationSha256": "552f7300d582b5f3f22f21d8f28ce408e1b770462e0f4213ff506f7ee09352ad"
+    },
+    {
+      "id": "test-1837",
+      "sourceId": "cc5k/1837",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1837",
+      "image": "data/gate_cohort/test-1837/scan.png",
+      "annotation": "data/gate_cohort/test-1837/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        335
+      ],
+      "imageSha256": "5c57f691120ae7cf8c8abce66c044732e5bce48484f69e9c1bf08060293d8e9c",
+      "annotationSha256": "a2ae39f0c1ecbbea78b662bf58104b774cac21196fe5b30087ada79ac201f40a"
+    },
+    {
+      "id": "test-1652",
+      "sourceId": "cc5k/1652",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1652",
+      "image": "data/gate_cohort/test-1652/scan.png",
+      "annotation": "data/gate_cohort/test-1652/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        300
+      ],
+      "imageSha256": "d7fd8b3c317a2df879c92526c26aa4a4419ddcdb7d2864f453497bcaa5ffed37",
+      "annotationSha256": "1e4d976d21f34c173ac20c2e378cd4b42d45aa52b7c47286861d1e04f0598db9"
+    },
+    {
+      "id": "test-774",
+      "sourceId": "cc5k/774",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/774",
+      "image": "data/gate_cohort/test-774/scan.png",
+      "annotation": "data/gate_cohort/test-774/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        137
+      ],
+      "imageSha256": "9f3259f63dd513ce0c36badee880be8374fa202bce90aa33c4d7f8f8f4948053",
+      "annotationSha256": "1ee46b8def9245a777562a6a9334315502399559bf0498d0a6ebcdfafa6068dc"
+    },
+    {
+      "id": "test-7625",
+      "sourceId": "cc5k/7625",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/7625",
+      "image": "data/gate_cohort/test-7625/scan.png",
+      "annotation": "data/gate_cohort/test-7625/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        293
+      ],
+      "imageSha256": "b769188795ceb889c1b568b40450971129dab52149cad41ad09af05fa85477c8",
+      "annotationSha256": "60d282f877b9787e1f9b17cf1501b053237f07bf87b1bea9dec8a1817dc1f81b"
+    },
+    {
+      "id": "test-2539",
+      "sourceId": "cc5k/2539",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/2539",
+      "image": "data/gate_cohort/test-2539/scan.png",
+      "annotation": "data/gate_cohort/test-2539/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        255
+      ],
+      "imageSha256": "9dabdb290f8e927b0d11d8f16c666b4525c34a2373722fd499565461de720909",
+      "annotationSha256": "f2aa7b24c8d6fe1582e2da60173fec796ff35a9d6f0db8e362f48940fe8aaae7"
+    },
+    {
+      "id": "test-2036",
+      "sourceId": "cc5k/2036",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/2036",
+      "image": "data/gate_cohort/test-2036/scan.png",
+      "annotation": "data/gate_cohort/test-2036/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        571
+      ],
+      "imageSha256": "e8709c1ee97eff80fc4067b66be70b246d1a94fb729b46ee9ebf073e0b000a1c",
+      "annotationSha256": "080bc913c092e013b535909a7adca8f81f75d1c661f58b78be401d74eb4bc808"
+    },
+    {
+      "id": "test-8573",
+      "sourceId": "cc5k/8573",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/8573",
+      "image": "data/gate_cohort/test-8573/scan.png",
+      "annotation": "data/gate_cohort/test-8573/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        162
+      ],
+      "imageSha256": "53e8b4972baf2753a578380e4452c37d5ace516966f736bec32967fe86502c5f",
+      "annotationSha256": "4048960325c9b0b1d75d0160dbf055e996f30a88dec8e4f6d17d2281f2154f43"
+    },
+    {
+      "id": "test-1877",
+      "sourceId": "cc5k/1877",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/1877",
+      "image": "data/gate_cohort/test-1877/scan.png",
+      "annotation": "data/gate_cohort/test-1877/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        151
+      ],
+      "imageSha256": "b4f1a3856ae5f5ff3b828de8a84cdfb693aeea4cb658c47e3bbaedbdb1578ac8",
+      "annotationSha256": "90dca43df24f5aae4e392c233d88192a7df796f95af7f23accd04fc3d888b506"
+    },
+    {
+      "id": "test-6023",
+      "sourceId": "cc5k/6023",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6023",
+      "image": "data/gate_cohort/test-6023/scan.png",
+      "annotation": "data/gate_cohort/test-6023/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        159
+      ],
+      "imageSha256": "6bd38ee24e79dc2e57146b21332d6e6ddb4298579c7c9b7a5b3a2cf538436b91",
+      "annotationSha256": "145cb10b33e18f0cfc945adabec77db926dfdc2d2aac7377d2a68beb2a16bd3e"
+    },
+    {
+      "id": "test-84",
+      "sourceId": "cc5k/84",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/84",
+      "image": "data/gate_cohort/test-84/scan.png",
+      "annotation": "data/gate_cohort/test-84/walls.json",
+      "frame": 1024.0,
+      "imageSize": [
+        256,
+        186
+      ],
+      "imageSha256": "c76388a857e945ac89331adc0fa4bdb2172a233cdbd34aeed351c33563f54775",
+      "annotationSha256": "8eca66d3bb2f6fc3083b0b945bea367de0d1e1d66edbca7e19d065224ff63e03"
+    }
+  ],
+  "sourceFileSha256": {
+    "README.md": "921c16243b3a56be93f5e1577250b3eb77fe7c78d03b193fedc68f50f0da823d",
+    "train.jsonl": "9ae7a2e7a0741b4692e9674591bf28f50702f1bd9f341701b6f7e20c7f67b593",
+    "val.jsonl": "444f514766ebba74450d1974704755bbafa8478be2bfecb637fbad0e30a9a306",
+    "test.jsonl": "7e8398a2dbfe0b910a1884708f41f7ee06b1ff711bdb9867b7f15d5b1063381d",
+    "images.tar": "048030f8179b80e26bb746a976715def3db3cf55dba88419eecdbaf42b0d3109"
+  },
+  "groundTruth": "SKv4 corrected wall ribbons rasterized with projected opening gaps; typed junctions derived from wall-graph ports. Not original SVG labels.",
+  "limitations": "64/16/20 pilot; selected from converter-accepted plans. Source annotations include ink/spur pruning. Images have fixed width with varying height in inspected files despite the card's longer-edge wording. Old 40-image metrics are not directly comparable."
+}
