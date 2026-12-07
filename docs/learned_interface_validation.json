@@ -32,12 +32,66 @@
       "runtimeDownloads": 0
     }
   },
-  "browserCheckPending": true,
+  "browserCheckPending": false,
   "limits": [
     "Learned Wall IoU regressed on all three original-resolution demo scans",
     "Three demos are reused regression images, not unseen test images",
     "The existing 20-image SKv4 comparison has a different target representation",
     "No new training or checkpoint selection performed for this HTML release",
     "Original 40-plan PNG/SVG reevaluation remains unperformed"
-  ]
+  ],
+  "browser": {
+    "checkedSourceCommit": "7015140836c6e8bda5de4c14fe778d98babbc7f4",
+    "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerLearned.html",
+    "learnedScenes": [
+      {
+        "id": "cubicasa_01",
+        "wallShapes": 20
+      },
+      {
+        "id": "cubicasa_02",
+        "wallShapes": 9
+      },
+      {
+        "id": "cubicasa_03",
+        "wallShapes": 16
+      }
+    ],
+    "learnedSourceLabel": "Trained CNN + HAWP + Gate",
+    "referenceSourceLabel": "Pretrained floorplan reference",
+    "referenceQualityNoteVisible": false,
+    "sidebarWheel": {
+      "beforeScrollTop": 0,
+      "afterScrollTop": 720,
+      "windowBefore": 0,
+      "windowAfter": 0,
+      "canvasTopBefore": 461.265625,
+      "canvasTopAfter": 461.265625
+    },
+    "workflowFixture": {
+      "source": "User supplied measured rectangle; not a model prediction",
+      "widthM": 5,
+      "depthM": 4,
+      "furniture": [
+        "Desk",
+        "Chair"
+      ],
+      "alternatives": 3,
+      "generationChangedFurniture": false,
+      "previewChangedFurniture": false,
+      "applyChangedFurniture": true,
+      "previewHiddenAfterApply": true,
+      "threeDVisible": true,
+      "storedUserLayoutsOverwritten": false
+    },
+    "consoleErrors": {
+      "learned": [],
+      "reference": []
+    }
+  },
+  "deployment": {
+    "headSha": "7015140836c6e8bda5de4c14fe778d98babbc7f4",
+    "runId": 47850055518,
+    "conclusion": "success"
+  }
 }
