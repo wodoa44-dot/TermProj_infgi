@@ -72,3 +72,5 @@ docs/fragment_improvement/*.json text eol=lf
 docs/fragment_improvement/*.ndjson text eol=lf
 dist/data/fragment_samples.json text eol=lf
 FragmentComparison.html text eol=lf
+docs/centerline_improvement/*.json text eol=lf
+docs/centerline_improvement/*.ndjson text eol=lf

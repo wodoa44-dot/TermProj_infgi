@@ -1,0 +1,579 @@
+{
+  "generatedAtUtc": "2026-12-07T02:38:54.276855+00:00",
+  "partition": "development",
+  "sourceSha256": {
+    "floorplan_backend/structure_evidence.py": "167b948b806eef384a0a30e9478013aeb35d48391658100896fda17da57c488c",
+    "floorplan_backend/hawp_model.py": "e25bb3fedc98a72a6c7b7380643cb2961c9dfa73a39ff5fff15028315a5bd5c8",
+    "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+    "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+    "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+    "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+    "floorplan_backend/vendor/hawp_inference/__init__.py": "1dbf2a32f63a573d7aa7c6d4a151f5c8e7ca293d3d7530ba59ad1f9af16e6376",
+    "floorplan_backend/vendor/hawp_inference/backbone.py": "9c3c5e226b0f6a0974ff46576bb25da6f8064d0a6c968f1100107377adf17b9b",
+    "floorplan_backend/vendor/hawp_inference/base.py": "feea6dd871fd94f385eb95974df52b5283fd5995c327080a28d6559b2f64a63f",
+    "floorplan_backend/vendor/hawp_inference/detector.py": "6124c1332aae81e4f6aa19e44cd7be085f24516a305add6866213e0be21aa0af",
+    "floorplan_backend/vendor/hawp_inference/heatmap_decoder.py": "15c45853b309351ac31ced45c068e2f686c3c229a8751d108572e9011d99144d",
+    "floorplan_backend/vendor/hawp_inference/multi_task_head.py": "4609ec361cb7b8718b732a119801232b0a8ff690ca6901d8c11f2bae0ec25564",
+    "floorplan_backend/vendor/hawp_inference/stacked_hg.py": "697d645041b5bacdfd8bd149d4cb34dbae000e1824d119e24f69fe5868c981d4",
+    "floorplan_backend/structure_decoder.py": "7d5ac3773c922bfa31d0ce3edcd0aa30428377d64b6020eea06972e754969642",
+    "floorplan_backend/structure_metrics.py": "e84ee1faa458a8d996c2a55631127526091ba0d726c6e8e5a58dc0bf81bf07f0",
+    "floorplan_backend/evaluate_structure.py": "677c1a38b3f804f3186a087bcc32488563ce989d4702387712dd921cfd7a3551",
+    "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+    "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/post_prosessing.py": "d2a6e185563745c384b4e465cf74d6ceef9771e2cc6c9e5d247f510854959a46",
+    "floorplan_backend/topology_decoder.py": "77e9d76889a669d4071f9e1963e49143ac378dd7a062008ff9eba8a644956087",
+    "floorplan_backend/evaluate_topology.py": "dc6c4da299a98479b6dd0b15b95ee637e0b0cf7bdb4834e11cbae84adefb5edc",
+    "scripts/diagnose_structure.py": "d1f9f8facc49922149bbb31f35de7b9dc49d32fb69326898ee82de88b9e24f90",
+    "floorplan_backend/fragment_features.py": "005954e7d7c4aad76c01f3dc2a553c75f5175c38f76fc0312a7cd6fa53e4b08a",
+    "floorplan_backend/fragment_decoder.py": "3a37005ace0c196b1d221d67122dd348d8d9f901fa11918782d15723a9ebbc1b",
+    "floorplan_backend/evaluate_fragments.py": "0f7d08a53f403315d1f1ea406880d5c05557613877c0206c31640771af07e257",
+    "scripts/diagnose_fragments.py": "067fc27586b81b6f819c0862e20e2bffd7ae1cf0cab79fb548a7aa0754f6f390",
+    "floorplan_backend/fragment_noise.py": "40a4f09626e8c718179a8ef459b352d0e482737400f1edcc816e4f96aad1280a",
+    "scripts/diagnose_fragment_noise.py": "ad13ac33f69dc3cf62e04f238d53c1f1e246ed2393a4cd90eba6806d7ace7e33"
+  },
+  "rows": [
+    {
+      "id": "dev_01",
+      "label": 11,
+      "workPixels": 39,
+      "workPixelCenter": [
+        761.7948717948718,
+        396.4871794871795
+      ],
+      "workPixelBounds": [
+        756,
+        395,
+        768,
+        399
+      ],
+      "axisSpan": 12.032972752674556,
+      "elongation": 3.269285815484122,
+      "inkSupport": 0.7435897435897436,
+      "typedPeak": 0.10698003321886063,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 2.0,
+      "trueWallPixels": 0,
+      "falseWallPixels": 79,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_03",
+      "label": 4,
+      "workPixels": 17,
+      "workPixelCenter": [
+        44.411764705882355,
+        61.294117647058826
+      ],
+      "workPixelBounds": [
+        42,
+        57,
+        47,
+        64
+      ],
+      "axisSpan": 7.672742310248166,
+      "elongation": 1.6088832276142917,
+      "inkSupport": 1.0,
+      "typedPeak": 0.0014356779865920544,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 2.0,
+      "trueWallPixels": 42,
+      "falseWallPixels": 0,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_03",
+      "label": 6,
+      "workPixels": 20,
+      "workPixelCenter": [
+        42.85,
+        77.05
+      ],
+      "workPixelBounds": [
+        41,
+        74,
+        46,
+        80
+      ],
+      "axisSpan": 6.109680577208257,
+      "elongation": 1.3955592124421576,
+      "inkSupport": 1.0,
+      "typedPeak": 0.0005018259398639202,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 6.324555320336759,
+      "trueWallPixels": 56,
+      "falseWallPixels": 0,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_03",
+      "label": 13,
+      "workPixels": 46,
+      "workPixelCenter": [
+        135.19565217391303,
+        511.6521739130435
+      ],
+      "workPixelBounds": [
+        126,
+        510,
+        144,
+        514
+      ],
+      "axisSpan": 18.014504405034007,
+      "elongation": 5.888350085410446,
+      "inkSupport": 0.6304347826086957,
+      "typedPeak": 0.025397945195436478,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 7.0,
+      "trueWallPixels": 0,
+      "falseWallPixels": 128,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_04",
+      "label": 21,
+      "workPixels": 27,
+      "workPixelCenter": [
+        434.0,
+        430.0
+      ],
+      "workPixelBounds": [
+        433,
+        426,
+        436,
+        435
+      ],
+      "axisSpan": 9.0,
+      "elongation": 3.0,
+      "inkSupport": 1.0,
+      "typedPeak": 0.0035661153960973024,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 2.0,
+      "trueWallPixels": 32,
+      "falseWallPixels": 0,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_04",
+      "label": 24,
+      "workPixels": 116,
+      "workPixelCenter": [
+        435.37068965517244,
+        473.1034482758621
+      ],
+      "workPixelBounds": [
+        434,
+        445,
+        438,
+        497
+      ],
+      "axisSpan": 52.024082434854904,
+      "elongation": 17.038435929677142,
+      "inkSupport": 1.0,
+      "typedPeak": 0.0014271908439695835,
+      "hawpScore": 0.9756430387496948,
+      "nearestWallDistance": 8.0,
+      "trueWallPixels": 206,
+      "falseWallPixels": 0,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_09",
+      "label": 13,
+      "workPixels": 46,
+      "workPixelCenter": [
+        348.9130434782609,
+        331.19565217391306
+      ],
+      "workPixelBounds": [
+        341,
+        329,
+        360,
+        333
+      ],
+      "axisSpan": 19.07467417157314,
+      "elongation": 6.878052256868368,
+      "inkSupport": 1.0,
+      "typedPeak": 0.011542295105755329,
+      "hawpScore": 0.979915976524353,
+      "nearestWallDistance": 2.0,
+      "trueWallPixels": 323,
+      "falseWallPixels": 25,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_10",
+      "label": 2,
+      "workPixels": 128,
+      "workPixelCenter": [
+        266.4140625,
+        65.8203125
+      ],
+      "workPixelBounds": [
+        260,
+        60,
+        277,
+        72
+      ],
+      "axisSpan": 17.762328307945033,
+      "elongation": 1.4620343708883177,
+      "inkSupport": 1.0,
+      "typedPeak": 0.04916372895240784,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 7.0,
+      "trueWallPixels": 0,
+      "falseWallPixels": 556,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_10",
+      "label": 9,
+      "workPixels": 53,
+      "workPixelCenter": [
+        174.9056603773585,
+        233.73584905660377
+      ],
+      "workPixelBounds": [
+        168,
+        232,
+        184,
+        236
+      ],
+      "axisSpan": 16.066823771896182,
+      "elongation": 4.381296135496945,
+      "inkSupport": 1.0,
+      "typedPeak": 0.00019184649863746017,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 3.0,
+      "trueWallPixels": 8,
+      "falseWallPixels": 200,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_10",
+      "label": 33,
+      "workPixels": 21,
+      "workPixelCenter": [
+        244.38095238095238,
+        571.6666666666666
+      ],
+      "workPixelBounds": [
+        241,
+        570,
+        248,
+        575
+      ],
+      "axisSpan": 7.027409342132809,
+      "elongation": 1.8827538491982059,
+      "inkSupport": 0.7142857142857143,
+      "typedPeak": 0.020344335585832596,
+      "hawpScore": 0.5162491202354431,
+      "nearestWallDistance": 2.8284271247461903,
+      "trueWallPixels": 9,
+      "falseWallPixels": 84,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_10",
+      "label": 36,
+      "workPixels": 26,
+      "workPixelCenter": [
+        204.1153846153846,
+        610.0769230769231
+      ],
+      "workPixelBounds": [
+        201,
+        608,
+        208,
+        613
+      ],
+      "axisSpan": 7.697625297751729,
+      "elongation": 1.748527026317604,
+      "inkSupport": 0.9615384615384616,
+      "typedPeak": 0.009627020917832851,
+      "hawpScore": 0.6343482136726379,
+      "nearestWallDistance": 18.601075237738275,
+      "trueWallPixels": 39,
+      "falseWallPixels": 68,
+      "blankReasons": [],
+      "compactReasons": [
+        "Isolated compact island without supported Wall lines or typed nodes"
+      ]
+    },
+    {
+      "id": "dev_10",
+      "label": 43,
+      "workPixels": 17,
+      "workPixelCenter": [
+        137.23529411764707,
+        673.7647058823529
+      ],
+      "workPixelBounds": [
+        134,
+        672,
+        140,
+        676
+      ],
+      "axisSpan": 6.82080331751288,
+      "elongation": 1.5566833697763716,
+      "inkSupport": 1.0,
+      "typedPeak": 0.0005959895788691938,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 8.48528137423857,
+      "trueWallPixels": 0,
+      "falseWallPixels": 73,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 5,
+      "workPixels": 88,
+      "workPixelCenter": [
+        186.36363636363637,
+        117.4090909090909
+      ],
+      "workPixelBounds": [
+        181,
+        104,
+        190,
+        127
+      ],
+      "axisSpan": 22.97197792881073,
+      "elongation": 3.2347675020090634,
+      "inkSupport": 1.0,
+      "typedPeak": 0.2554522454738617,
+      "hawpScore": 0.9663066864013672,
+      "nearestWallDistance": 2.0,
+      "trueWallPixels": 1081,
+      "falseWallPixels": 198,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 9,
+      "workPixels": 24,
+      "workPixelCenter": [
+        369.0416666666667,
+        121.20833333333333
+      ],
+      "workPixelBounds": [
+        364,
+        120,
+        375,
+        124
+      ],
+      "axisSpan": 11.151536986700105,
+      "elongation": 3.662184774451789,
+      "inkSupport": 1.0,
+      "typedPeak": 0.03626182675361633,
+      "hawpScore": 0.0,
+      "nearestWallDistance": 3.0,
+      "trueWallPixels": 290,
+      "falseWallPixels": 46,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 31,
+      "workPixels": 65,
+      "workPixelCenter": [
+        181.58461538461538,
+        208.96923076923076
+      ],
+      "workPixelBounds": [
+        180,
+        200,
+        184,
+        218
+      ],
+      "axisSpan": 18.10553649759758,
+      "elongation": 4.437646938535612,
+      "inkSupport": 1.0,
+      "typedPeak": 0.20936518907546997,
+      "hawpScore": 0.7136344909667969,
+      "nearestWallDistance": 2.0,
+      "trueWallPixels": 877,
+      "falseWallPixels": 18,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 37,
+      "workPixels": 22,
+      "workPixelCenter": [
+        150.3181818181818,
+        263.27272727272725
+      ],
+      "workPixelBounds": [
+        144,
+        262,
+        156,
+        265
+      ],
+      "axisSpan": 12.034423662505935,
+      "elongation": 4.60158652816174,
+      "inkSupport": 1.0,
+      "typedPeak": 0.0010235665831714869,
+      "hawpScore": 0.4778721034526825,
+      "nearestWallDistance": 6.0,
+      "trueWallPixels": 256,
+      "falseWallPixels": 14,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 38,
+      "workPixels": 21,
+      "workPixelCenter": [
+        363.14285714285717,
+        265.23809523809524
+      ],
+      "workPixelBounds": [
+        361,
+        262,
+        366,
+        269
+      ],
+      "axisSpan": 7.156907914107151,
+      "elongation": 1.783435696762748,
+      "inkSupport": 0.6190476190476191,
+      "typedPeak": 0.1336556077003479,
+      "hawpScore": 0.12329716980457306,
+      "nearestWallDistance": 42.0,
+      "trueWallPixels": 67,
+      "falseWallPixels": 231,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 40,
+      "workPixels": 34,
+      "workPixelCenter": [
+        381.29411764705884,
+        265.0
+      ],
+      "workPixelBounds": [
+        378,
+        263,
+        387,
+        268
+      ],
+      "axisSpan": 9.431542213682011,
+      "elongation": 1.7502460525348433,
+      "inkSupport": 1.0,
+      "typedPeak": 0.02674320712685585,
+      "hawpScore": 0.5976168513298035,
+      "nearestWallDistance": 21.213203435596427,
+      "trueWallPixels": 316,
+      "falseWallPixels": 174,
+      "blankReasons": [],
+      "compactReasons": [
+        "Isolated compact island without supported Wall lines or typed nodes"
+      ]
+    },
+    {
+      "id": "dev_12",
+      "label": 43,
+      "workPixels": 24,
+      "workPixelCenter": [
+        362.875,
+        274.4166666666667
+      ],
+      "workPixelBounds": [
+        361,
+        270,
+        365,
+        280
+      ],
+      "axisSpan": 10.036864043642295,
+      "elongation": 2.685514330895824,
+      "inkSupport": 0.4583333333333333,
+      "typedPeak": 0.0902872160077095,
+      "hawpScore": 0.12329716980457306,
+      "nearestWallDistance": 43.41658669218482,
+      "trueWallPixels": 0,
+      "falseWallPixels": 343,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 56,
+      "workPixels": 98,
+      "workPixelCenter": [
+        755.9387755102041,
+        467.1938775510204
+      ],
+      "workPixelBounds": [
+        740,
+        464,
+        768,
+        470
+      ],
+      "axisSpan": 28.132694236012576,
+      "elongation": 5.018192195461638,
+      "inkSupport": 0.6836734693877551,
+      "typedPeak": 0.0007466544630005956,
+      "hawpScore": 0.5232140421867371,
+      "nearestWallDistance": 31.0,
+      "trueWallPixels": 0,
+      "falseWallPixels": 1356,
+      "blankReasons": [],
+      "compactReasons": []
+    },
+    {
+      "id": "dev_12",
+      "label": 72,
+      "workPixels": 18,
+      "workPixelCenter": [
+        720.5,
+        469.0
+      ],
+      "workPixelBounds": [
+        712,
+        469,
+        730,
+        470
+      ],
+      "axisSpan": 18.0,
+      "elongation": 18.0,
+      "inkSupport": 1.0,
+      "typedPeak": 0.0009340461692772806,
+      "hawpScore": 0.5232140421867371,
+      "nearestWallDistance": 3.0,
+      "trueWallPixels": 0,
+      "falseWallPixels": 207,
+      "blankReasons": [],
+      "compactReasons": []
+    }
+  ],
+  "summary": {
+    "blank": {
+      "components": 0,
+      "trueWallPixels": 0,
+      "falseWallPixels": 0
+    },
+    "compact": {
+      "components": 2,
+      "trueWallPixels": 355,
+      "falseWallPixels": 242
+    }
+  },
+  "failedFirstDevelopmentSha256": "42b99003466d5acb5de89cdec19e325bb27df30f22037f28612e372942f76003",
+  "scope": "Development-only attribution. No regression inspected, no neural retraining or metric change. Truth labels diagnostic removals only, never production decisions."
+}

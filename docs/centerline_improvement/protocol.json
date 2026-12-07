@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 4,
+  "referenceCommit": "28d1f7a236600b842d952b4b717d9f5f065153f5",
+  "objective": "Restore credible short wall strokes without introducing unsupported endpoint or branch clutter, preserving v2 junction F1 while raising centerline F1.",
+  "developmentHistory": "The 12-profile evidence-only retention trial in docs/fragment_improvement failed its joint development target and was screened out before regression. A development-only larger-island diagnostic also found harmful true-wall deletion and is not used by this decoder. Preserve both negative records.",
+  "sameConditions": "Unchanged 20 development and 20 reused-test PNG/SVG hashes; unchanged pretrained CubiCasa/HAWP evidence caches, resolutions and scorer at 0.5%,1%,2% diagonal. No new model, training, annotation-dependent inference or unseen-test claim.",
+  "methods": ["baseline", "previous_v2", "keep_all", "evidence_only", "graph_guarded", "without_graph_guard"],
+  "developmentGrid": {
+    "retentionRule": ["neural", "combined"],
+    "maximumNearbyWallDistanceWorkPixels": [3, 9],
+    "localGraphBudget": ["separate", "total"],
+    "allowTwoEndedAttachment": [false, true]
+  },
+  "fixedRules": {
+    "tinyComponentMaximumWorkPixels": 16,
+    "inputStrokeAndModelRules": "Same frozen fragment_features and fragment_decoder.retention_reasons; no medium-component removal is applied.",
+    "localGraphWindowMarginWorkPixels": 24,
+    "windowBoundaryExclusionWorkPixels": 3,
+    "graphBudget": "Independent thinning of the local predicted mask; count endpoint and branch clusters. Separate budget permits neither to increase; total budget permits no increase in their sum. No truth or evaluation F1 enters this decision.",
+    "attachment": "At least one physically connected attachment is required. Candidate strokes are retained in full. Proposals include collinear joins, narrow parallel-surface assimilation and optional two-ended bracketed joins. No third unsupported component or predicted opening may be crossed.",
+    "newEnclosure": "If a two-ended attachment creates an enclosure, require an independently observed HAWP line spanning both terminals with score >=0.05 and <=2 work-pixel geometric separation. This remains fallible at unknown openings.",
+    "boundedNotchFill": "A 3x3 closing may only add pixels inside the fragment bounding box expanded by two pixels; all original wall pixels survive. Accept only when new pixels have >=0.75 input-ink-neighborhood support and avoid protected openings."
+  },
+  "taskTarget": {
+    "centerlineF1MinimumDelta": 0.0005,
+    "junctionF1MinimumDelta": 0.0,
+    "wallIoUMinimumDelta": -0.0002
+  },
+  "selection": "First rank candidates meeting the original meaningful joint task target. If none, rank strict positive centerline delta with nondecreasing junction F1 ahead of trade-off candidates, then centerline F1, junction F1 and Wall IoU. A smaller joint gain remains explicitly below the predeclared 0.0005 target. Freeze all sources and development choice before reused-test regression. Never select from test outcomes.",
+  "promotion": {
+    "wallIoUMinDelta": -0.003,
+    "centerlineF1MinDelta": 0.005,
+    "junctionF1MinDelta": -0.01,
+    "scope": "Original deployment gates versus the established semantic baseline remain unchanged; also require the meaningful task target on development and regression, unchanged openings and valid geometry."
+  },
+  "disclosure": "The local graph guard is a truth-free structural regularizer, not a guarantee of ground-truth junction F1. Report all false restorations, true deletions, connectivity changes, empty outcomes and per-image losses. Cached evidence is actual, not a fresh neural forward; actual new-image inference is tested separately."
+}
