@@ -69,3 +69,23 @@ The added `CubiCasa5k/floortrans/post_prosessing.py` uses the official
 algorithms at the already pinned CubiCasa commit, with canonical source packaging,
 and retains the existing CubiCasa source-license terms. No algorithm is changed. Structural use does not infer physical scale or
 Door hinges. Floorplan image adaptations retain their existing attribution.
+
+## SKv4 adaptation pilot
+
+The 64/16/20 pilot uses the public
+[Tristan12138/cubicasa5k-skv4 release](https://huggingface.co/datasets/Tristan12138/cubicasa5k-skv4/tree/d235c00ecc6994c97981330fd9d5a05f83e37d15),
+a CubiCasa5K-derived corrected graph dataset by He Zhang (fpvec-lab).
+Images and graph-derived target adaptations retain **CC BY-NC-SA 4.0**;
+credit CubiCasa5K (Kalervo et al., 2019) and the SKv4 publisher.
+RoomPlannerTraining.html embeds those resized scans and our predictions.
+The source conversion includes ink/spur pruning, and these targets are not
+the original semantic SVG masks. Hashes and identities are in
+docs/gate_learning/manifest.json.
+
+assets/gate_pilot contains our learned fusion tensors and parameter offsets
+for selected native output layers. It contains no original backbone weights.
+Applying offsets requires separately obtained official base checkpoints.
+CubiCasa's source/model noncommercial conditions and dataset attribution
+remain applicable. No additional license for the original HAWP checkpoint is
+inferred from its MIT source license. These artifacts are for the course's
+noncommercial research comparison; they do not grant new rights to base weights.

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "modelSourceSha256": "d8e862cb671d4891bedb2803307031b93be00ecc1b7e3fe78d61435b3ffe2546",
+  "selectionSha256": "c6ad84aa0015c2f93ecde5618e8e13cd35506228e8dc18b64b989fcab7bded8a",
+  "arms": {
+    "gate": {
+      "path": "assets/gate_pilot/gate.npz",
+      "bytes": 64674,
+      "sha256": "93934be7e623b76c399c50920691fdd9ae1850fb145018094d45050170347211",
+      "selectedEpoch": 12,
+      "sourceCheckpointSha256": "09b3b6c2ffa60fc8ceb9bef114aba9a24492b2ba28fc30eb2c96475a629fe69e",
+      "tensorCount": 12
+    },
+    "joint": {
+      "path": "assets/gate_pilot/joint.npz",
+      "bytes": 2167631,
+      "sha256": "f4ff0134281429ef126d013dda07cff8a8058bb9e5ff57966100cc1661f20585",
+      "selectedEpoch": 8,
+      "sourceCheckpointSha256": "01b79528accb007b744df0f1722f408c7c1eedc6245f35c59e111b1a6471b075",
+      "tensorCount": 30
+    }
+  },
+  "format": "FP32 learned fusion parameters; FP32 offsets only for changed native-head floating tensors. No original backbone weights.",
+  "scope": "Noncommercial research pilot; original base checkpoints must be obtained from their official sources. Offset reconstruction can introduce one-ULP float rounding."
+}

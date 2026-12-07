@@ -5,6 +5,13 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
+- [Compare the actual learned Gate and joint-head pilot](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerTraining.html).
+  All 20 test scans and 60 outputs are embedded; no extra runtime download.
+  See [recorded results and GPU reproduction](docs/gate_learning/RUNNING.md).
+  The main planner retains the pretrained selection while this small
+  corrected-graph pilot is evaluated separately.
+
+
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
 - [Open the frozen pretrained reference](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerPretrained.html).
   The `pretrained-baseline-v1` Git tag preserves the source, official weight
