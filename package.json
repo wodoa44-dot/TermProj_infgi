@@ -5,6 +5,10 @@
   "description": "Measured CubiCasa floorplan and constrained furniture planning",
   "scripts": {
     "dev": ".venv/bin/python dev_server.py --host 0.0.0.0",
-    "check": "node --check dist/app.js && node --check dist/planner-ui.js && node --check dist/optimizer.js"
+    "check": "node --check dist/app.js && node --check dist/planner-ui.js && node --check dist/optimizer.js",
+    "test": "node --test tests/*.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
   }
 }

@@ -1,12 +1,12 @@
 {
   "file": "RoomPlanner.html",
-  "bytes": 3803675,
-  "sha256": "05392d507401dfd342127349433f2fb690acdef109de675664d4d689ec07f785",
+  "bytes": 4054649,
+  "sha256": "03e168a34605129a72be8d9c2791cc17ccce08aae9d4f79676ef0a7b5a3dfe24",
   "embedded_photos_and_masks": 9,
-  "inline_scripts": 9,
+  "inline_scripts": 11,
   "external_scripts": false,
   "manual_runtime_downloads": false,
   "activeModelId": "room-planner-structural-final-v1",
   "activeSampleCount": 3,
-  "notes": "Final CubiCasa/HAWP graph-guarded sample walls are active for editing, collisions and layout search. All sample predictions and browser assets are embedded. New-image neural analysis uses the optional Python service with model_profile=final; furniture optimization runs in the browser."
+  "notes": "Active profile: final. Actual model predictions and browser assets embedded; new-image neural inference requires an optional prepared service. Layout search runs locally and requires explicit user application."
 }

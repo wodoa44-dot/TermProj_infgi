@@ -5,11 +5,20 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
+- [Use the trained-model planner preview](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerLearned.html).
+  Actual joint-head/Gate predictions drive its walls, editing and arrangement
+  checks. All assets are embedded. The preview shares the clarified controls
+  with the reference app: **You control** → **AI detection** → **Layout suggestions**.
+  Suggestions only change your furniture after **Apply to my layout**.
+  The trained pilot has lower Wall IoU on the three original-resolution demos;
+  both versions and all measured regressions remain available.
+
+
 - [Compare the actual learned Gate and joint-head pilot](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerTraining.html).
   All 20 test scans and 60 outputs are embedded; no extra runtime download.
   See [recorded results and GPU reproduction](docs/gate_learning/RUNNING.md).
-  The main planner retains the pretrained selection while this small
-  corrected-graph pilot is evaluated separately.
+  The main planner retains the pretrained selection. The separate trained
+  preview is available for hands-on comparison; it is not an accuracy promotion.
 
 
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
@@ -57,7 +66,10 @@ Git history; historical files are not copied into the current application.
    and swept edge rectangles in the room/door polygon union. Reviewed swings
    reserve furniture-free floor; the fully open leaf blocks walking. A complete
    reachable walking square must fit inside each configured front-use rectangle.
-6. Review scores, walking routes and unplaced requests. A bounded search may
+6. Preview a suggestion as a teal overlay. Your current furniture stays in
+   place until you choose **Apply to my layout**; previews are excluded from
+   saved layouts and exported SVG. Review scores, walking routes and unplaced
+   requests. A bounded search may
    find fewer alternatives; this is not a proof of infeasibility.
 7. Edit/rearrange, orbit/zoom the projected 3D view, save/load locally, restore
    exported JSON, or export self-contained 2D SVG. Generated scores and
@@ -483,3 +495,46 @@ Polygon clipping and bundled dependency notices are included in Git and the
 single-file HTML. Keep meaningful Git commits and record actual team work.
 Code, comments and UI are English. The team must prepare its own course slides;
 no presentation deck is generated here.
+
+## Build the trained interactive HTML
+
+The selected learned fusion/native-head offsets are in assets/gate_pilot.
+The generated RoomPlannerLearned.html is an interactive planner, separate from
+RoomPlannerTraining.html's fixed experiment comparison. Both standalone planner
+files contain all sample images, geometry and browser code; they do not run
+the neural model in JavaScript.
+
+```bash
+bash scripts/run_gate_workspace.sh scripts/build_learned_samples.py
+bash scripts/run_gate_workspace.sh scripts/build_standalone.py --profile final
+bash scripts/run_gate_workspace.sh scripts/build_standalone.py --profile learned
+```
+
+The first command explicitly runs the prepared official base models and selected
+learned offsets on the three source images. It requires the optional Python/GPU
+environment; opening the generated HTML requires no package/model download.
+New-image inference can use /api/floorplan/analyze?model_profile=learned_joint;
+set ROOM_PLANNER_DEVICE=cuda on the prepared service when appropriate. The
+reference profile remains final. The UI names the currently active model.
+
+The original-resolution demo regression is recorded in
+docs/learned_web_release.json. On those three reused scans, Wall IoU changed
+from 0.8088/0.7087/0.8025 to 0.7456/0.6402/0.7201. This differs from the SKv4
+20-image evaluation in resolution and target representation. No checkpoint
+was reselected using these demo results; no general accuracy gain is claimed.
+
+Developer UI checks use jsdom; it is not a browser runtime dependency:
+
+```bash
+npm ci --ignore-scripts
+npm test
+bash scripts/run_gate_workspace.sh -m pytest tests/test_learned_web.py -q
+bash scripts/run_gate_workspace.sh scripts/check_final_web_layouts.py \
+  --manifest dist/data/learned_samples.json \
+  --output docs/learned_layout_validation.json --prefix learned
+```
+
+The independent arrangement check uses an explicitly assumed 10 m image width
+solely as a test fixture. The app never assigns that scale or infers hinges.
+All nine returned alternatives passed that check; this validates layout
+integration against supplied geometry, not architectural detection accuracy.
