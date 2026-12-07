@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "baselineId": "pretrained-baseline-v1",
+  "sourceCommit": "196eef1d19c30df2a40340f46886ca9f3636e550",
+  "snapshot": {
+    "path": "RoomPlannerPretrained.html",
+    "bytes": 3803675,
+    "sha256": "05392d507401dfd342127349433f2fb690acdef109de675664d4d689ec07f785",
+    "byteIdenticalToSource": true
+  },
+  "additionalTrainingPerformed": false,
+  "learnedGatePresent": false,
+  "usesOfficialPretrainedWeights": true,
+  "checkpoints": [
+    {
+      "path": "floorplan_backend/weights/model_best_val_loss_var.pkl",
+      "bytes": 208651193,
+      "sha256": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2"
+    },
+    {
+      "path": "floorplan_backend/weights/hawpv3-imagenet-03a84.pth",
+      "bytes": 47315279,
+      "sha256": "b722673e5f8de6b8a5fc44b560a96f97cafa367f8958f436d2e93c74f0619dc1"
+    }
+  ],
+  "semanticProfile": {
+    "max_side": 768,
+    "wall_alpha": 1.0,
+    "door_bias": 0.5
+  },
+  "decoderProfile": {
+    "rule": "combined",
+    "distance": 9,
+    "budget": "separate",
+    "two_ended": false
+  },
+  "fusionMethod": "Existing graph-guarded rule-based ensemble; no learned fusion gate",
+  "sourceFiles": {
+    "RoomPlanner.html": {
+      "bytes": 3803675,
+      "sha256": "05392d507401dfd342127349433f2fb690acdef109de675664d4d689ec07f785"
+    },
+    "dist/data/final_samples.json": {
+      "bytes": 914482,
+      "sha256": "70cd84fa9b9ad1037d23ff90de53b3dd10afeab6504977ecc59b7ff847d5ddcd"
+    },
+    "floorplan_backend/final_profile.json": {
+      "bytes": 1014,
+      "sha256": "f2f9492d808c7a4a4ecefa120607dacef5cb3f08dc3abdb7fd1bb5aca1549256"
+    },
+    "floorplan_backend/final_model.py": {
+      "bytes": 8488,
+      "sha256": "a69119ae1589d6eeb6aa91d3142096c3ff724921e423a50e109f5ecf48179ea7"
+    },
+    "docs/centerline_improvement/manifest.json": {
+      "bytes": 44203,
+      "sha256": "dc04a5c5315e40b87142f836100c7858bfff4c8cdfd6bfa4aab1458d46923ad8"
+    },
+    "docs/centerline_improvement/regression.json": {
+      "bytes": 515629,
+      "sha256": "b5729d00682bbaf3c79fbf20cefae880580550d8ac1f046e5d8bc2f8c8bda684"
+    },
+    "docs/centerline_improvement/decision.json": {
+      "bytes": 5858,
+      "sha256": "e82be7a5b0be8ac279a366aaefd1b8d45f75f8aa68beeb0707cdef4c7b56d15d"
+    },
+    "dist/optimizer.js": {
+      "bytes": 40577,
+      "sha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c"
+    },
+    "dist/styles.css": {
+      "bytes": 22483,
+      "sha256": "db82086c690b7bf56a951672f4c7f2322b5c7fe302a0701979a859999f6c49b6"
+    },
+    "dist/operation-ui.js": {
+      "bytes": 11086,
+      "sha256": "a55e23c62eaea66836a77a7c5d8e6525f1df1ee53fd7b085ebb3402e0919c9a2"
+    },
+    "requirements.txt": {
+      "bytes": 347,
+      "sha256": "7d0c62f287d291c8cdf8c61953739c7fbf69ded752f9889ee07c8ac2007061d6"
+    },
+    "requirements-windows.txt": {
+      "bytes": 381,
+      "sha256": "6256cc553967d2895eeeec81f99210f4c747d92cef405bfdb189e31435371fa3"
+    }
+  },
+  "sampleRuntimeDownloads": 0,
+  "browserNeuralInference": false,
+  "liveInferenceScope": "Embedded samples and browser code are frozen. An independently connected service runs its own version. For new-image baseline inference, run the source at this pinned commit or the pretrained-baseline-v1 Git tag in a separate service.",
+  "samples": [
+    {
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "wallShapes": 20
+    },
+    {
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "wallShapes": 9
+    },
+    {
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "wallShapes": 15
+    }
+  ],
+  "regression": {
+    "imageCount": 20,
+    "wallIoU": 0.7450387055342862,
+    "centerlineF1": 0.9607544444105335,
+    "junctionF1": 0.5290113165808867,
+    "scope": "Historical 20-image reused-test regression, not an unseen benchmark. Preserve as regression only; reserve untouched data for a future training comparison."
+  }
+}

@@ -6,6 +6,13 @@ recognition, measured furniture editing and constrained automatic arrangement.
 ## Open without installation
 
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
+- [Open the frozen pretrained reference](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerPretrained.html).
+  The `pretrained-baseline-v1` Git tag preserves the source, official weight
+  identities and rule-based ensemble before any additional training or learned
+  Gate. Its embedded samples work without downloads. The fixed manifest is
+  `docs/pretrained_baseline_v1.json`. For new-image comparisons, run this tagged
+  source as a separate model service: an independently connected service is
+  not frozen by an HTML snapshot.
 - [Inspect short-wall recovery with unchanged junction scores](https://wodoa44-dot.github.io/TermProj_infgi/FragmentComparison.html).
 - [Inspect ensemble loss diagnosis, topology repair and HAWP alone](https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html).
 - [Inspect line/junction architectures and the actual pretrained ensemble](https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html).
