@@ -5,7 +5,7 @@
 "use strict";
 
 function suggestionName(alternative) {
-  return {space:"Space use",circulation:"Walking routes",balance:"Balance"}[alternative?.objective] || "Layout";
+  return {space:"Furniture fit",circulation:"Walking routes",balance:"Balance"}[alternative?.objective] || "Layout";
 }
 
 function renderSuggestionPreview() {
@@ -64,8 +64,16 @@ function refreshExperienceUI() {
 function initializeExperienceUI() {
   const sidebar=document.querySelector(".planner-sidebar"),column=document.querySelector(".canvas-column");
   const header=createNode("div","user-control-header");
-  header.innerHTML='<span class="ownership-badge owner-user">YOU CONTROL</span><h2>Your room, your rules</h2><p id="setup-counts"></p><p id="setup-next" role="status"></p>';
+  header.innerHTML='<span class="ownership-badge owner-user">YOU CONTROL</span><h2>Your room, your rules</h2><p id="setup-counts"></p><button id="setup-next" class="setup-next-action" type="button"></button>';
   sidebar.prepend(header);
+  const trained=window.ROOM_PLANNER_RELEASE?.modelProfile==="learned_joint";
+  document.title=trained?"Room Planner · Trained Preview":"Room Planner · Reference";
+  document.querySelector(".header-note").textContent=trained?"EF2039 · Trained preview":"EF2039 · Reference model";
+  element("setup-next").onclick=()=>{
+    const target=!floorState.plan?element("floor-sample-select"):!floorState.pixelsPerMeter?element("floor-reference-button"):!floorState.plan.rooms.length?element("room-new-width"):!floorState.furniture.length?element("furniture-palette"):element("run-optimizer");
+    const folded=target.closest("details");if(folded)folded.open=true;
+    sidebar.scrollTop+=target.getBoundingClientRect().top-sidebar.getBoundingClientRect().top-header.offsetHeight-16;
+  };
   const workflow=createNode("nav","ownership-workflow");
   workflow.setAttribute("aria-label","Planning workflow");
   workflow.innerHTML='<span><b>1</b> Review the AI outline</span><span><b>2</b> Set your dimensions & furniture</span><span><b>3</b> Preview, then apply</span>';
@@ -107,14 +115,15 @@ function initializeExperienceUI() {
   element("floor-canvas").append(createSvgNode("g",{id:"floor-suggestion-layer","pointer-events":"none"}));
   element("apply-preview").onclick=()=>{if(plannerExtra.preview)applyAlternative(plannerExtra.preview);};
   element("close-preview").onclick=()=>{plannerExtra.preview=null;showAlternatives(plannerExtra.result);refreshExperienceUI();};
-  const doorStatus=createNode("p","input-help");doorStatus.id="ownership-door-status";
+  const doorStatus=createNode("span","input-help");doorStatus.id="ownership-door-status";
   element("operation-door").closest("section").prepend(doorStatus);
   function fold(section,title) {
     const details=createNode("details","control-details"),summary=createNode("summary","",title);
     details.append(summary);section.before(details);details.append(section);return details;
   }
   fold(manualSection,"Draw or correct room geometry");
-  fold(element("operation-door").closest("section"),"Review door swings & clearance");
+  const doorDetails=fold(element("operation-door").closest("section"),"Review door swings & clearance");
+  doorDetails.querySelector("summary").append(doorStatus);
   fold(element("structure-method").closest("section"),"Inspect AI line evidence");
   document.addEventListener("input",refreshExperienceUI);
   document.addEventListener("change",refreshExperienceUI);

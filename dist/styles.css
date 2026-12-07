@@ -353,3 +353,27 @@ input[type=url]{font-size:14px}
 @media(max-width:700px){.planner-sidebar{display:block;max-height:65dvh;overflow-y:auto;overscroll-behavior-y:contain}.user-control-header{position:sticky}.planner-sidebar .sidebar-section{border-right:0}.ownership-workflow{gap:8px}.detection-banner{margin-top:16px}.view-controls{flex-wrap:wrap}.canvas-title strong{max-width:none}.suggestion-preview-bar>div{min-width:100%}}
 
 .detection-banner.is-user{background:#f0f6ff;border-color:#c8dcf2}
+
+#ownership-door-status{display:block;font-size:10px;font-weight:400;margin:6px 0 0;color:#8b6424}
+.suggestion-key-score{color:#087465;font-weight:700;margin:9px 0!important}
+.suggestion-score-details{margin-top:10px;font-size:11px}
+.suggestion-score-details>summary{color:#526b65;cursor:pointer;font-weight:600}
+.suggestion-score-details .input-help{margin-top:8px}
+
+.setup-next-action{display:block;width:100%;text-align:left;border:1px solid #b7d0ed;background:#fff;border-radius:6px;padding:7px 9px;cursor:pointer}
+.setup-next-action:hover{background:#e7f1ff}
+
+/* Keep ownership guidance compact so the plan remains the main workspace. */
+@media(min-width:701px){
+ .site-header{height:64px}
+ .brand{font-size:19px}.brand-mark{width:34px;height:34px;font-size:25px}
+ .floor-page{padding-top:24px}
+ .floor-heading h1{font-size:clamp(27px,2.6vw,34px);letter-spacing:-1px}
+ .floor-heading .eyebrow{font-size:10px;margin-bottom:6px}
+ .floor-heading .page-description{font-size:13px;line-height:1.5;margin-top:8px}
+ .floor-heading .heading-actions .button{font-size:12px;min-height:38px;padding:8px 12px}
+ .ownership-workflow{margin-bottom:16px;font-size:11px}
+ .detection-banner{padding:10px 13px;margin-bottom:10px;gap:6px 15px}
+ .detection-banner .model-pilot-note{padding:6px 9px;margin-top:2px}
+ .view-controls{padding:7px 13px}
+}

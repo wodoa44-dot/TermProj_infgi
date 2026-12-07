@@ -119,11 +119,14 @@ function showAlternatives(result){
   if(result&&plannerExtra.stale){container.append(createNode("p","stale-layout-note","Previous arrangements were invalidated by your changes. Generate again to compare current scores and layouts."));return;}
   (result?.alternatives||[]).forEach((a,index)=>{
     const card=createNode("div","layout-option"+(plannerExtra.active===a?" is-applied":plannerExtra.preview===a?" is-previewing":"")),items=a.items||[],unplaced=a.unplaced||[],components=a.components||{},total=plannerExtra.requests?.length||items.length+unplaced.length;
-    const name={space:"Request completion",circulation:"Circulation",balance:"Balance"}[a.objective]||"Arrangement";
-    card.append(createNode("h3","",`${index+1}. ${name}`),createNode("p","",`${items.length} / ${total} requested items placed · ${unplaced.length} unplaced · heuristic score ${Number.isFinite(a.score)?a.score.toFixed(1):"n/a"}/100`));
+    const name=typeof suggestionName==="function"?suggestionName(a):({space:"Request completion",circulation:"Circulation",balance:"Balance"}[a.objective]||"Arrangement");
+    card.append(createNode("h3","",`${index+1}. ${name}`),createNode("p","",`${items.length} / ${total} requested items placed · ${unplaced.length} unplaced · search score ${Number.isFinite(a.score)?a.score.toFixed(1):"n/a"}/100`));
     const modern=Number.isFinite(a.navigation?.quality);
-    card.append(createNode("p","input-help",`Request completion ${plannerPercent(components.placement)} · ${modern?"Circulation quality":"Legacy connectivity"} ${plannerPercent(modern?a.navigation.quality:components.circulation)} · balance ${plannerPercent(components.balance)} · preference ${plannerPercent(components.preference)}`));
-    card.append(createNode("p","input-help",plannerNavigationText(a.navigation)),createNode("p","input-help",`Walking width ${plannerMeters(a.navigation?.walkwayM??result.walkwayM)} · grid ${plannerMeters(a.navigation?.gridStepM)}. Scores are explicit search preferences, not learned quality.`));
+    card.append(createNode("p","suggestion-key-score",`Walking score ${plannerPercent(modern?a.navigation.quality:components.circulation)}`));
+    const explanation=createNode("details","suggestion-score-details");explanation.append(createNode("summary","","Why this suggestion?"));
+    explanation.append(createNode("p","input-help",`Request completion ${plannerPercent(components.placement)} · ${modern?"Circulation quality":"Legacy connectivity"} ${plannerPercent(modern?a.navigation.quality:components.circulation)} · balance ${plannerPercent(components.balance)} · preference ${plannerPercent(components.preference)}`));
+    explanation.append(createNode("p","input-help",plannerNavigationText(a.navigation)),createNode("p","input-help",`Walking width ${plannerMeters(a.navigation?.walkwayM??result.walkwayM)} · grid ${plannerMeters(a.navigation?.gridStepM)}. Scores are explicit search preferences, not learned quality.`));
+    card.append(explanation);
     const missing=plannerMissingGeometry();if(missing)card.append(createNode("p","input-help",missing));
     if(unplaced.length){const details=createNode("details"),summary=createNode("summary","",`Unplaced requests (${unplaced.length})`);details.append(summary);unplaced.forEach(item=>details.append(createNode("p","",`${item.label||item.id}: ${item.reason||"No placement found within this search budget."}`)));card.append(details);}
     const actions=createNode("div","suggestion-actions"),preview=createNode("button","button button-outline","Preview layout");preview.onclick=()=>previewAlternative(a);
