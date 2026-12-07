@@ -6,6 +6,7 @@ measured furniture editing and constrained automatic arrangement.
 ## Open without installation
 
 - [Run Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html).
+- [Inspect short-wall recovery with unchanged junction scores](https://wodoa44-dot.github.io/TermProj_infgi/FragmentComparison.html).
 - [Inspect ensemble loss diagnosis, topology repair and HAWP alone](https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html).
 - [Inspect line/junction architectures and the actual pretrained ensemble](https://wodoa44-dot.github.io/TermProj_infgi/StructureComparison.html).
 - [Inspect the floorplan-aware operation-space comparison](https://wodoa44-dot.github.io/TermProj_infgi/OperationSpaceComparison.html).
@@ -65,7 +66,13 @@ arrangement scores and application buttons until arrangements are generated agai
 
 ## Actual model and evidence
 
-The latest [controlled structural study](docs/TOPOLOGY_IMPROVEMENT.md) isolates
+The latest [short-wall study](docs/CENTERLINE_IMPROVEMENT.md) preserves junction
+F1 on all twenty reused-test plans while slightly raising mean centerline F1
+(0.960685 -> 0.960754). The effect is small and the confidence interval includes
+zero. Original deployment gates remain unmet, so baseline walls stay active;
+the app exposes candidate fragment decisions and exact before/after outputs.
+
+The previous [controlled structural study](docs/TOPOLOGY_IMPROVEMENT.md) isolates
 the old constant-width reconstruction loss, adds an independent HAWP-only
 runner, and compares local contour/topology repair on the same fixed images.
 Junction F1 improves, but centerline F1 still misses the original release gate;

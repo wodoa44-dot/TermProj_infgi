@@ -1,0 +1,124 @@
+{
+  "verifiedAtUtc": "2026-12-07T03:16:57.029824+00:00",
+  "python": {
+    "command": "python -m pytest -q --ignore=tests/test_commit_roles.py",
+    "passed": 239,
+    "skipped": 1,
+    "seconds": 87.09,
+    "warnings": [
+      "Existing Starlette/httpx deprecation warning"
+    ],
+    "actualVersion3TwoModelApiExecuted": true,
+    "baselineWallAndDoorGeometryEqualityChecked": true
+  },
+  "javascript": {
+    "passedSuites": [
+      "geometry",
+      "optimizer",
+      "layout_restore",
+      "furniture_locks",
+      "navigation_quality",
+      "arrangement_diversity",
+      "planner_metrics",
+      "furniture_access",
+      "operation_space",
+      "door_identifiers"
+    ]
+  },
+  "htmlSyntax": {
+    "RoomPlanner.html": {
+      "inlineScripts": 9,
+      "externalRuntimeFiles": 0
+    },
+    "FragmentComparison.html": {
+      "inlineScripts": 1,
+      "externalRuntimeFiles": 0
+    },
+    "Framework.html": {
+      "inlineScripts": 1,
+      "externalRuntimeFiles": 0
+    }
+  },
+  "experiments": {
+    "failedEvidenceOnlyDevelopmentImages": 20,
+    "failedEvidenceOnlyDevelopmentRows": 300,
+    "graphDevelopmentImages": 20,
+    "graphDevelopmentRows": 400,
+    "regressionImages": 20,
+    "regressionRows": 120,
+    "junctionPerImageChanges": {
+      "better": 0,
+      "equal": 20,
+      "worse": 0
+    },
+    "centerlinePerImageChanges": {
+      "better": 4,
+      "equal": 15,
+      "worse": 1
+    },
+    "scope": "Same source/image-bound actual pretrained caches; reused-test convenience data. No post-regression model/source/profile retuning."
+  },
+  "browser": {
+    "report": "http://127.0.0.1:8080/FragmentComparison.html",
+    "app": "http://127.0.0.1:8080/RoomPlanner.html",
+    "observations": [
+      "All six measured arms, paired image changes and unmet effect-size/deployment gates are visible.",
+      "Case 18 illustrates 68 true and 18 false restored pixels, centerline F1 0.78629 to 0.78804, and unchanged junction F1 0.16931.",
+      "SVG truth and line/fragment review layers render actual predictions; initial case selection is disclosed as largest recovery, with all twenty cases selectable.",
+      "Case 03 failure remains visible: centerline F1 0.85992 to 0.85846, junction F1 stays 0.23529, and 14 false original pixels are restored.",
+      "App sample 01 shows six reviewed fragments, one retained/attached, and 89 added / 226 removed candidate Wall pixels; Apply and Restore remain disabled.",
+      "Candidate fragment boxes and neural evidence both render; left settings scroll while the heading and right plan remain stationary.",
+      "Manual 5x4 m room creation clears stale model/fragment evidence.",
+      "Bed and desk with keep 0.6 m walkway generate three layouts in 0.19 s; two configured front-use targets and a final 0.10 m grid are shown. Missing Wall/Door geometry remains explicitly unavailable.",
+      "Report html/main clientWidth and scrollWidth both equal 1265, with no horizontal page overflow."
+    ],
+    "consoleErrors": {
+      "report": [],
+      "appAfterPlanning": []
+    },
+    "finalPolish": "Subsequent UI text-only changes clarify version 3 and fragment colors; final inline syntax passed. Public final bytes and browser behavior are checked separately."
+  },
+  "artifacts": {
+    "RoomPlanner.html": {
+      "bytes": 3565502,
+      "sha256": "65b5cd5a7711aba2176ddf6fc23cb53f7f96e982da8080220d97dc66128418d4"
+    },
+    "FragmentComparison.html": {
+      "bytes": 5965872,
+      "sha256": "4e6b9b3040251f290779850a28dac42680a0be7bf29f87c2e5d82369a31ccfa6"
+    },
+    "Framework.html": {
+      "bytes": 17284,
+      "sha256": "0164028ee225c963d7ec4ad918b0d1137940d4d622352082fa8637ea92937abd"
+    },
+    "dist/data/fragment_samples.json": {
+      "bytes": 479083,
+      "sha256": "67ebe802889576dd81e7c8c3508656be6e17efc02aaf2292485731e685e6468d"
+    },
+    "dist/data/floorplans.json": {
+      "bytes": 697008,
+      "sha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0"
+    },
+    "dist/optimizer.js": {
+      "bytes": 40577,
+      "sha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c"
+    },
+    "floorplan_backend/centerline_decoder.py": {
+      "bytes": 10381,
+      "sha256": "69eab30603c3630b94953be029a4d1dab4d6243ab0ea76f83a3b6db78b862fe4"
+    },
+    "floorplan_backend/evaluate_centerline.py": {
+      "bytes": 14053,
+      "sha256": "bb2f4adce798a7e403f166c69f7072e4b59b39049acbd1701a7f1002842b716d"
+    },
+    "floorplan_backend/fragment_service.py": {
+      "bytes": 5315,
+      "sha256": "ee472403438170aee656d9c3380c88fae8793325eebd7dfca27ada4615bf3e2c"
+    },
+    "docs/centerline_improvement/decision.json": {
+      "bytes": 5858,
+      "sha256": "e82be7a5b0be8ac279a366aaefd1b8d45f75f8aa68beeb0707cdef4c7b56d15d"
+    }
+  },
+  "scope": "Measured joint gain is small and bootstrap interval includes zero. No unseen generalization, perfect wall recovery, changed metric, relaxed deployment gate or public Python inference host is claimed."
+}

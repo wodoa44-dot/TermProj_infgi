@@ -4,6 +4,14 @@ Open [Framework.html](https://wodoa44-dot.github.io/TermProj_infgi/Framework.htm
 for the self-contained expandable diagram. The source map below distinguishes
 the pretrained neural model, user-reviewed assumptions and explicit search.
 
+The latest [short-wall graph refinement](CENTERLINE_IMPROVEMENT.md) reuses the
+same neural outputs and adds a truth-free local endpoint/branch acceptance
+budget. It preserves the previous junction scores on all twenty fixed test
+images and slightly improves mean centerline F1, with one image declining and
+a confidence interval spanning zero. The independent HTML is
+[FragmentComparison.html](https://wodoa44-dot.github.io/TermProj_infgi/FragmentComparison.html).
+Candidate geometry remains inspection-only under the original release gates.
+
 The optional [line-structure framework, failure diagnosis and HAWP-only comparison](https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html)
 adds a second actual pretrained HAWPv3 branch and activates the existing
 CubiCasa Wall-junction/opening-endpoint outputs. Its candidate Wall masks did
@@ -20,7 +28,8 @@ flowchart TD
   HAWP --> FUS
   HAWP --> CONTROL[Independent generic-line control without CubiCasa]
   FUS --> VEC[Retained contour widths, protected junctions and bounded local repairs]
-  VEC --> GATE[Independent SVG release gates]
+  VEC --> FRAG[Short-fragment review and predicted endpoint/branch budget]
+  FRAG --> GATE[Independent SVG release gates]
   C --> D[Semantic masks and cleaned polygons]
   P[Embedded real sample predictions] --> D
   D --> E[Review scale, geometry, room labels and Door operation]

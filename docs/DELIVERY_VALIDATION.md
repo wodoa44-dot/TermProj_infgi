@@ -121,3 +121,23 @@ Missing Wall/Door geometry in that manual room stays explicitly unavailable.
 Artifact hashes and exact observations are in
 [the new validation record](structure_v2/validation.json). Historical validation
 counts above describe their own earlier increments.
+
+## Short-wall graph refinement
+
+The next increment preserves per-image junction F1 on all twenty reused-test
+plans and slightly improves mean centerline F1 (0.960685 -> 0.960754). It restores
+167 previously deleted true Wall pixels and 74 false pixels; true deletion falls
+983 -> 816. The gain is small, the paired interval spans zero, and the original
+deployment gates remain unmet. Both failed development approaches and every
+candidate/control remain recorded.
+
+The full Python suite passes **239 checks with 1 skip**, including actual
+version-3 two-model API inference and exact baseline Wall/Door retention.
+All ten JavaScript geometry/navigation/restore/operation suites pass. The
+planner and new comparison are self-contained with zero external runtime files.
+Browser inspection covers real recovery/failure cases, candidate fragment
+boxes, disabled application, independent sidebar scrolling and three manual-room
+layouts; that room explicitly lacks evaluated Wall/Door geometry.
+See [method and reproduction](CENTERLINE_IMPROVEMENT.md),
+[the independent viewer](../FragmentComparison.html) and
+[the validation record](centerline_improvement/validation.json).
