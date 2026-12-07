@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 3,
+  "frozenAtUtc": "2026-12-07T02:34:03.030829+00:00",
+  "sourceSha256": {
+    "floorplan_backend/structure_evidence.py": "167b948b806eef384a0a30e9478013aeb35d48391658100896fda17da57c488c",
+    "floorplan_backend/hawp_model.py": "e25bb3fedc98a72a6c7b7380643cb2961c9dfa73a39ff5fff15028315a5bd5c8",
+    "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+    "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+    "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+    "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+    "floorplan_backend/vendor/hawp_inference/__init__.py": "1dbf2a32f63a573d7aa7c6d4a151f5c8e7ca293d3d7530ba59ad1f9af16e6376",
+    "floorplan_backend/vendor/hawp_inference/backbone.py": "9c3c5e226b0f6a0974ff46576bb25da6f8064d0a6c968f1100107377adf17b9b",
+    "floorplan_backend/vendor/hawp_inference/base.py": "feea6dd871fd94f385eb95974df52b5283fd5995c327080a28d6559b2f64a63f",
+    "floorplan_backend/vendor/hawp_inference/detector.py": "6124c1332aae81e4f6aa19e44cd7be085f24516a305add6866213e0be21aa0af",
+    "floorplan_backend/vendor/hawp_inference/heatmap_decoder.py": "15c45853b309351ac31ced45c068e2f686c3c229a8751d108572e9011d99144d",
+    "floorplan_backend/vendor/hawp_inference/multi_task_head.py": "4609ec361cb7b8718b732a119801232b0a8ff690ca6901d8c11f2bae0ec25564",
+    "floorplan_backend/vendor/hawp_inference/stacked_hg.py": "697d645041b5bacdfd8bd149d4cb34dbae000e1824d119e24f69fe5868c981d4",
+    "floorplan_backend/structure_decoder.py": "7d5ac3773c922bfa31d0ce3edcd0aa30428377d64b6020eea06972e754969642",
+    "floorplan_backend/structure_metrics.py": "e84ee1faa458a8d996c2a55631127526091ba0d726c6e8e5a58dc0bf81bf07f0",
+    "floorplan_backend/evaluate_structure.py": "677c1a38b3f804f3186a087bcc32488563ce989d4702387712dd921cfd7a3551",
+    "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+    "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/post_prosessing.py": "d2a6e185563745c384b4e465cf74d6ceef9771e2cc6c9e5d247f510854959a46",
+    "floorplan_backend/topology_decoder.py": "77e9d76889a669d4071f9e1963e49143ac378dd7a062008ff9eba8a644956087",
+    "floorplan_backend/evaluate_topology.py": "dc6c4da299a98479b6dd0b15b95ee637e0b0cf7bdb4834e11cbae84adefb5edc",
+    "scripts/diagnose_structure.py": "d1f9f8facc49922149bbb31f35de7b9dc49d32fb69326898ee82de88b9e24f90",
+    "floorplan_backend/fragment_features.py": "005954e7d7c4aad76c01f3dc2a553c75f5175c38f76fc0312a7cd6fa53e4b08a",
+    "floorplan_backend/fragment_decoder.py": "3a37005ace0c196b1d221d67122dd348d8d9f901fa11918782d15723a9ebbc1b",
+    "floorplan_backend/evaluate_fragments.py": "0f7d08a53f403315d1f1ea406880d5c05557613877c0206c31640771af07e257",
+    "scripts/diagnose_fragments.py": "067fc27586b81b6f819c0862e20e2bffd7ae1cf0cab79fb548a7aa0754f6f390"
+  },
+  "developmentReportSha256": "42b99003466d5acb5de89cdec19e325bb27df30f22037f28612e372942f76003",
+  "manifestSha256": "dc04a5c5315e40b87142f836100c7858bfff4c8cdfd6bfa4aab1458d46923ad8",
+  "protocolSha256": "e7d367ed79f3802a0301880e9ded89bf324c347624e99e0bfbc795a2e3939ece",
+  "diagnosisSha256": "779c19c700e30db2b734983985af6a24cc250c03bc17f49a3928524b906768ae",
+  "selected": {
+    "profile": {
+      "rule": "combined",
+      "distance": 9,
+      "attach": false
+    },
+    "developmentMetrics": {
+      "method": "guarded_v3",
+      "profile": {
+        "rule": "combined",
+        "distance": 9,
+        "attach": false
+      },
+      "imageCount": 20,
+      "wallIoU": 0.7600148968746121,
+      "meanWallIoU": 0.787464574556999,
+      "centerlineF1": 0.9594275766318352,
+      "junctionF1": 0.4209699558904697,
+      "spuriousConnectionPairs": 0,
+      "missedConnectionPairs": 144,
+      "allOpeningMasksUnchanged": true,
+      "newWallPixelsInsidePredictedOpenings": 0,
+      "wallPixelsInsideTrueOpenings": 608631,
+      "medianDecodeSeconds": 0.06430135015398264,
+      "addedWallPixels": 626,
+      "removedWallPixels": 2733,
+      "acceptedHawpLines": 213,
+      "centerlinePrecision": 0.9647057164632102,
+      "centerlineRecall": 0.9551941391397337,
+      "junctionsPrecision": 0.3056841765098458,
+      "junctionsRecall": 0.8067956707150256,
+      "editAttribution": {
+        "addedTrueWall": 413,
+        "addedFalseWall": 213,
+        "removedTrueWall": 928,
+        "removedFalseWall": 1805
+      },
+      "fragmentCounts": {
+        "reviewed": 165,
+        "retained": 31,
+        "removed": 134,
+        "attached": 0
+      },
+      "recoveryVsPrevious": {
+        "restoredTrueWallPixels": 1247,
+        "restoredFalseWallPixels": 390
+      }
+    },
+    "taskGates": {
+      "centerlineImproved": false,
+      "junctionMaintained": false,
+      "wallIoUWithinBudget": true,
+      "openingMasksUnchanged": true,
+      "noNewWallInsidePredictedOpenings": true
+    },
+    "originalDeploymentGates": {
+      "wallIoUWithinBudget": true,
+      "centerlineGain": false,
+      "junctionWithinBudget": true,
+      "openingMasksUnchanged": true,
+      "noNewWallInsidePredictedOpenings": true
+    }
+  },
+  "scope": "Development-only joint selection; original deployment thresholds remain unchanged. Regression is reused, not unseen."
+}
