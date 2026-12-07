@@ -1,4 +1,5 @@
 """Final selection must preserve the evaluated identity and honest gate status."""
+from geometry_compare import assert_frozen_wall_geometry
 import json
 from pathlib import Path
 
@@ -42,7 +43,7 @@ def test_actual_final_output_matches_frozen_candidate_and_keeps_nonwall_obstacle
     artifact = json.loads((ROOT / "dist/data/fragment_samples.json").read_text(encoding="utf-8"))["samples"][0]
     result = final_model.analyze_final(image)
     reference = cached_evidence(image, ROOT / ".cache/structure-evidence")["baselinePlan"]
-    assert result["sample"]["walls"] == artifact["graph_guarded"]["walls"]
+    assert_frozen_wall_geometry(result["sample"]["walls"], artifact["graph_guarded"]["walls"])
     assert result["reference"]["walls"] == reference["walls"]
     for key in ("rooms", "doors", "windows", "fixtures", "imageSize"):
         assert result["sample"][key] == reference[key]

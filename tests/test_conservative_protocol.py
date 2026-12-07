@@ -62,7 +62,12 @@ def test_third_plan_excludes_all_eighty_three_prior_images():
     assert len(planned) == 20 and not planned & seen
     official_path = PROJECT / "docs/model_evaluation/official_splits.json"
     official = read_json(official_path)["splits"]["test"]
-    assert plan["selection"]["officialSplitsSha256"] == digest(official_path)
+    # The historical Windows record hashed CRLF bytes; Git checks out LF on Linux.
+    # Verify only the two exact line-ending encodings, never arbitrary JSON changes.
+    raw_split = official_path.read_bytes()
+    windows_split = raw_split.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    assert plan["selection"]["officialSplitsSha256"] in {
+        hashlib.sha256(raw_split).hexdigest(), hashlib.sha256(windows_split).hexdigest()}
     assert planned <= set(official["folders"])
     counts = Counter(s["category"] for s in plan["samples"])
     assert dict(counts) == plan["selection"]["testCategoryCounts"]

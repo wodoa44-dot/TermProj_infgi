@@ -1,0 +1,6 @@
+{
+  "publisherSource": "https://github.com/Cyprinus12138/fpvec-lab/blob/b4b4a169a19b098ed3d1c39f67dfc7f89ed6b566/skv4/convert.py",
+  "audit": "Read source, not executed. Converter scales both coordinates and thickness to frame 1024. Raster output_width=256 explains fixed-width scans and variable height. Our inverse max-dimension/frame scale aligns graph coordinates with inspected raster.",
+  "visualAlignmentExample": "train-8150",
+  "ribbonRasterization": "OpenCV LINE_8, rounded thickness with minimum 1 pixel. Targets are graph ribbons, not original SVG semantic masks."
+}

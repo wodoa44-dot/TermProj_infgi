@@ -1,0 +1,78 @@
+{
+  "frozenAtUtc": "2026-12-07T09:40:22.076775+00:00",
+  "runId": "pilot_v1",
+  "manifestSha256": "6fb8df151a3ca10bf7b51c48cd279108f683998d7eef57b8dfcce802c2b3b5a3",
+  "protocolSha256": "a88c67f10d498c502c1a35b9ab45bc64bb90de4e37a07432e9de30073ae7ac64",
+  "sourceSha256": {
+    "floorplan_backend/structure_evidence.py": "167b948b806eef384a0a30e9478013aeb35d48391658100896fda17da57c488c",
+    "floorplan_backend/hawp_model.py": "e25bb3fedc98a72a6c7b7380643cb2961c9dfa73a39ff5fff15028315a5bd5c8",
+    "floorplan_backend/inference.py": "c51d6a11377cf391978f8429e765071aa75f04a3c8192c6df5d7cdb6c4143e0f",
+    "floorplan_backend/rotation_wall.py": "658ecaf08d90ea49074441b6250af5b199d76fc809143de59e36731b9a2e451b",
+    "floorplan_backend/refine_inference.py": "c55b3cffca2572c1346199ff5ca5e18207ef4b9b423dcb2a97d2ef8e8bfdf3ad",
+    "floorplan_backend/recognition_service.py": "2c4133b3aab3321e03f44ec8f05f2e89ad25ed435d0a6e0f5d625ac5c190ea2e",
+    "floorplan_backend/vendor/hawp_inference/__init__.py": "1dbf2a32f63a573d7aa7c6d4a151f5c8e7ca293d3d7530ba59ad1f9af16e6376",
+    "floorplan_backend/vendor/hawp_inference/backbone.py": "9c3c5e226b0f6a0974ff46576bb25da6f8064d0a6c968f1100107377adf17b9b",
+    "floorplan_backend/vendor/hawp_inference/base.py": "feea6dd871fd94f385eb95974df52b5283fd5995c327080a28d6559b2f64a63f",
+    "floorplan_backend/vendor/hawp_inference/detector.py": "6124c1332aae81e4f6aa19e44cd7be085f24516a305add6866213e0be21aa0af",
+    "floorplan_backend/vendor/hawp_inference/heatmap_decoder.py": "15c45853b309351ac31ced45c068e2f686c3c229a8751d108572e9011d99144d",
+    "floorplan_backend/vendor/hawp_inference/multi_task_head.py": "4609ec361cb7b8718b732a119801232b0a8ff690ca6901d8c11f2bae0ec25564",
+    "floorplan_backend/vendor/hawp_inference/stacked_hg.py": "697d645041b5bacdfd8bd149d4cb34dbae000e1824d119e24f69fe5868c981d4",
+    "floorplan_backend/gate_learning/cache.py": "c4ca6b802784b8106a10ea3ae28aaad3e99d9352b027f785c5484793337f7f8f",
+    "floorplan_backend/gate_learning/model.py": "d8e862cb671d4891bedb2803307031b93be00ecc1b7e3fe78d61435b3ffe2546",
+    "floorplan_backend/structure_decoder.py": "7d5ac3773c922bfa31d0ce3edcd0aa30428377d64b6020eea06972e754969642",
+    "floorplan_backend/structure_metrics.py": "e84ee1faa458a8d996c2a55631127526091ba0d726c6e8e5a58dc0bf81bf07f0",
+    "floorplan_backend/evaluate_structure.py": "677c1a38b3f804f3186a087bcc32488563ce989d4702387712dd921cfd7a3551",
+    "floorplan_backend/evaluate.py": "40280a2d708c7e44122c6fce64ba0f6245328edfcb90be11d2d72809d625fa87",
+    "floorplan_backend/geometry_cleanup.py": "8b61e3787785748fca67eaa8715ff9506033321c986b903bf4a6b02df17bd8e5",
+    "floorplan_backend/vendor/CubiCasa5k/floortrans/post_prosessing.py": "d2a6e185563745c384b4e465cf74d6ceef9771e2cc6c9e5d247f510854959a46",
+    "floorplan_backend/topology_decoder.py": "77e9d76889a669d4071f9e1963e49143ac378dd7a062008ff9eba8a644956087",
+    "floorplan_backend/evaluate_topology.py": "dc6c4da299a98479b6dd0b15b95ee637e0b0cf7bdb4834e11cbae84adefb5edc",
+    "scripts/diagnose_structure.py": "d1f9f8facc49922149bbb31f35de7b9dc49d32fb69326898ee82de88b9e24f90",
+    "floorplan_backend/fragment_features.py": "005954e7d7c4aad76c01f3dc2a553c75f5175c38f76fc0312a7cd6fa53e4b08a",
+    "floorplan_backend/fragment_decoder.py": "3a37005ace0c196b1d221d67122dd348d8d9f901fa11918782d15723a9ebbc1b",
+    "floorplan_backend/evaluate_fragments.py": "0f7d08a53f403315d1f1ea406880d5c05557613877c0206c31640771af07e257",
+    "scripts/diagnose_fragments.py": "067fc27586b81b6f819c0862e20e2bffd7ae1cf0cab79fb548a7aa0754f6f390",
+    "floorplan_backend/centerline_decoder.py": "69eab30603c3630b94953be029a4d1dab4d6243ab0ea76f83a3b6db78b862fe4",
+    "floorplan_backend/evaluate_centerline.py": "bb2f4adce798a7e403f166c69f7072e4b59b39049acbd1701a7f1002842b716d",
+    "floorplan_backend/fragment_noise.py": "40a4f09626e8c718179a8ef459b352d0e482737400f1edcc816e4f96aad1280a",
+    "scripts/diagnose_fragment_noise.py": "ad13ac33f69dc3cf62e04f238d53c1f1e246ed2393a4cd90eba6806d7ace7e33",
+    "floorplan_backend/final_profile.json": "f2f9492d808c7a4a4ecefa120607dacef5cb3f08dc3abdb7fd1bb5aca1549256",
+    "floorplan_backend/gate_learning/data.py": "cefdb19e67202bd1441ad171f71bec0168dbd27dc3cbd587c5540536f2cbbc2b",
+    "floorplan_backend/gate_learning/train.py": "5fa68c4501327948410ed1be9d7c159246cc977311686235227f16f4abdd3b27",
+    "floorplan_backend/gate_learning/evaluate.py": "86b946c6a3d5f1bfc23fa37eb0d03fa9688e2606e05ec38f13fcee33633130b2"
+  },
+  "arms": {
+    "gate": {
+      "checkpoint": "runs/pilot_v1/gate/best.pt",
+      "sha256": "09b3b6c2ffa60fc8ceb9bef114aba9a24492b2ba28fc30eb2c96475a629fe69e",
+      "epoch": 12,
+      "validation": {
+        "wall": 0.43393909349532905,
+        "centerline": 0.8449860047181798,
+        "junction": 0.25114568794107894,
+        "pooledWallIoU": 0.46430638155463677,
+        "validationScore": 0.5321071610347643,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "trainingRecordSha256": "3f4d4a1a041116f94da7c77bcf8f4ed797acf3b0fbe78ee05edd94f377ddb4b3"
+    },
+    "joint": {
+      "checkpoint": "runs/pilot_v1/joint/best.pt",
+      "sha256": "01b79528accb007b744df0f1722f408c7c1eedc6245f35c59e111b1a6471b075",
+      "epoch": 8,
+      "validation": {
+        "wall": 0.44245941166496505,
+        "centerline": 0.8389493524395124,
+        "junction": 0.25541409137603643,
+        "pooledWallIoU": 0.4721580325756621,
+        "validationScore": 0.5344695608638245,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "trainingRecordSha256": "ae70898faa4e04cc0a801853f0b76a21be64e665420f038f467330b6d32fa25e"
+    }
+  },
+  "testLabelsUsed": false,
+  "scope": "Both epochs and all code locked before test scoring. No test-driven hyperparameter changes."
+}

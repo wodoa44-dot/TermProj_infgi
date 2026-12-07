@@ -1,0 +1,40 @@
+{
+  "sample": "train-8150",
+  "initialWallLogitsExact": true,
+  "initialJunctionLogitsExact": true,
+  "initialFinalWallMaskExact": true,
+  "openingMasksExact": true,
+  "stages": {
+    "gate": {
+      "gradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.055386917837424124
+      },
+      "parameterAbsoluteDelta": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.04936803426971892
+      },
+      "lastLoss": 0.6077784299850464
+    },
+    "joint": {
+      "gradientL2": {
+        "cubi": 0.37663357304973194,
+        "hawp": 0.28608635729267634,
+        "gate": 0.05538927877755544
+      },
+      "parameterAbsoluteDelta": {
+        "cubi": 0.5500437724404037,
+        "hawp": 9.682961665908806,
+        "gate": 0.168330492964742
+      },
+      "lastLoss": 0.6981288194656372
+    }
+  },
+  "trainableParameters": {
+    "cubi": 42328,
+    "hawp": 775332,
+    "gate": 16598
+  }
+}

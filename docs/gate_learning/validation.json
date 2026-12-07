@@ -1,0 +1,49 @@
+{
+  "pythonTests": {
+    "passed": 254,
+    "skipped": 6,
+    "failed": 0,
+    "newGateTestsPassed": 8,
+    "scope": "Real final-model/API inference included; original 40-plan PNG/SVG inputs absent and not claimed as reevaluated."
+  },
+  "javascript": {
+    "filesPassed": 11,
+    "failed": 0,
+    "scope": "Existing geometry/navigation/search/restore/operation tests"
+  },
+  "portableLearnedWeights": {
+    "firstTrainingScans": 3,
+    "arms": 2,
+    "finalMaskDifferences": 0,
+    "newImageInferenceSucceeded": true
+  },
+  "sourceDatasetFilesAndCohortVerified": true,
+  "frozenPretrainedHtmlUnchanged": true,
+  "currentPlannerHtmlUnchanged": true,
+  "originalLayoutSourcesUnchanged": true,
+  "reportHtml": {
+    "bytes": 559509,
+    "sha256": "4af96c0e845ebbbcf53db65e7d0c8df930a64a8affd2153e21779a534683619a",
+    "externalRuntimeFiles": 0,
+    "browserCheckPending": true
+  },
+  "environment": {
+    "torch": "2.5.1+cu121",
+    "Pillow": "12.2.0",
+    "OpenCV": "4.9.0",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "skimage": "0.25.2",
+    "shapely": "2.1.2"
+  },
+  "validationCorrections": [
+    "Historical official split hash exactly matches CRLF encoding; Linux checkout is LF. Only these exact encodings accepted.",
+    "Separated always-checked report/source audit from explicitly skipped original PNG/SVG identity check when raw files are absent.",
+    "Wall objects still require exact equality. Non-Wall contours allow Hausdorff <=1 original pixel and IoU >=0.995; actual Railing IoU 0.999198, distance 1, symmetric area 8.5. Frozen artifacts unchanged."
+  ],
+  "remaining": [
+    "Original-resolution original-SVG benchmark not rerun",
+    "No multi-seed/full-backbone experiment",
+    "Public planner model not promoted by this pilot"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "First three training scans, not new test-based selection",
+  "rows": [
+    {
+      "stage": "gate",
+      "id": "train-8150",
+      "maxParameterError": 0.0,
+      "wallLogitMaxError": 0.0,
+      "finalRoomLabelDifferences": 0
+    },
+    {
+      "stage": "gate",
+      "id": "train-10668",
+      "maxParameterError": 0.0,
+      "wallLogitMaxError": 0.0,
+      "finalRoomLabelDifferences": 0
+    },
+    {
+      "stage": "gate",
+      "id": "train-11832",
+      "maxParameterError": 0.0,
+      "wallLogitMaxError": 0.0,
+      "finalRoomLabelDifferences": 0
+    },
+    {
+      "stage": "joint",
+      "id": "train-8150",
+      "maxParameterError": 4.656612873077393e-10,
+      "wallLogitMaxError": 4.76837158203125e-07,
+      "finalRoomLabelDifferences": 0
+    },
+    {
+      "stage": "joint",
+      "id": "train-10668",
+      "maxParameterError": 4.656612873077393e-10,
+      "wallLogitMaxError": 9.5367431640625e-07,
+      "finalRoomLabelDifferences": 0
+    },
+    {
+      "stage": "joint",
+      "id": "train-11832",
+      "maxParameterError": 4.656612873077393e-10,
+      "wallLogitMaxError": 1.9073486328125e-06,
+      "finalRoomLabelDifferences": 0
+    }
+  ],
+  "newImageCliSucceeded": true,
+  "liveWallCount": 8
+}

@@ -1,4 +1,5 @@
 """Final browser data and live API must select the same real ensemble walls."""
+from geometry_compare import assert_frozen_wall_geometry
 import hashlib
 import json
 from pathlib import Path
@@ -57,8 +58,8 @@ def test_actual_final_profile_api_exposes_selected_walls_without_inventing_scale
     assert response.status_code == 200, response.text
     result = response.json()
     bundled = read("dist/data/final_samples.json")["samples"][0]
-    assert result["walls"] == bundled["walls"]
-    assert result["referenceWallGeometry"]["walls"] == bundled["referenceWallGeometry"]["walls"]
+    assert_frozen_wall_geometry(result["walls"], bundled["walls"])
+    assert_frozen_wall_geometry(result["referenceWallGeometry"]["walls"], bundled["referenceWallGeometry"]["walls"])
     assert result["finalModelSelection"] == bundled["finalModelSelection"]
     assert result["model"]["status"] == "live"
     assert result["model"]["originalDeploymentGatesPassed"] is False

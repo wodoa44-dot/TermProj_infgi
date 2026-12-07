@@ -1,0 +1,24 @@
+{
+  "actualCounts": {
+    "2": 5,
+    "8": 14
+  },
+  "savedCounts": {
+    "2": 5,
+    "8": 15
+  },
+  "classes": {
+    "2": {
+      "exactObjects": true,
+      "iou": 1.0,
+      "hausdorffPixels": 0.0,
+      "symmetricDifferenceArea": 0.0
+    },
+    "8": {
+      "exactObjects": false,
+      "iou": 0.9991980753809142,
+      "hausdorffPixels": 1.0,
+      "symmetricDifferenceArea": 8.5
+    }
+  }
+}
