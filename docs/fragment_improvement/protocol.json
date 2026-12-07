@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 3,
+  "baseCommit": "28d1f7a236600b842d952b4b717d9f5f065153f5",
+  "objective": "Preserve the previous ensemble junction F1 while improving centerline F1 by protecting credible short wall fragments instead of deleting every small unsupported component.",
+  "data": "Exactly the prior 20 development and 20 reused-test PNG/SVG identities. Development-only fragment diagnosis precedes the grid; source/profile selection is frozen before regression. These are adaptively revisited convenience images, not unseen data.",
+  "unchanged": "Identical verified model-output caches, weights, CubiCasa 768 four-view semantics and first-view typed junctions, HAWP grayscale 512-square, original SVG scorer and 0.5%/1%/2% diagonal tolerances. Preserve v2 decoder and all previous result files.",
+  "primaryReference": "Previous improved ensemble: max_gap=6, cleanup=false. All new candidates keep those gap/opening settings; only component handling and explicitly guarded attachments change.",
+  "methods": ["baseline", "previous_v2", "keep_all", "guarded_v3", "selected_without_attachment"],
+  "developmentGrid": {
+    "retentionRule": ["stroke", "neural", "combined"],
+    "maximumNearbyWallDistanceWorkPixels": [3, 9],
+    "attachSupportedFragments": [false, true]
+  },
+  "fixedRules": {
+    "candidateMaximumWorkPixels": 16,
+    "minimumAxisSpanWorkPixels": 3,
+    "minimumElongation": 1.5,
+    "minimumDrawingInkSupport": 0.75,
+    "minimumRawHawpScore": 0.5,
+    "minimumTypedPeak": 0.1,
+    "attachmentMaximumWorkPixels": 9,
+    "attachmentMaximumAxisDeviationDegrees": 25,
+    "attachmentMinimumInkSupport": 0.75,
+    "parallelSurfaceMaximumGapWorkPixels": 2.5,
+    "parallelSurfaceMaximumDirectionDeviationDegrees": 20,
+    "attachmentConstraints": "Protect predicted openings and existing nodes; retain the complete fragment; touch exactly one original large-wall component and the fragment, no third component; do not create a new enclosed background region. Attachments are truth-free and may still be wrong."
+  },
+  "taskTarget": {
+    "reference": "previous_v2",
+    "centerlineF1MinimumDelta": 0.0005,
+    "junctionF1MinimumDelta": 0.0,
+    "wallIoUMinimumDelta": -0.0002,
+    "doorAndWindowMasksUnchanged": true,
+    "noNewWallInsidePredictedOpenings": true
+  },
+  "selection": "Rank candidates meeting both development target metrics first, then centerline F1, junction F1 and pooled Wall IoU. Keep every rejected profile. Freeze neural/decoder/scorer source hashes, manifest, diagnosis and development report before regression. selected_without_attachment is the chosen profile with attachment disabled, without further search.",
+  "promotion": {
+    "reference": "established semantic baseline",
+    "wallIoUMinDelta": -0.003,
+    "centerlineF1MinDelta": 0.005,
+    "junctionF1MinDelta": -0.01,
+    "scope": "Original deployment gates remain unchanged and additionally require task target preservation, unchanged openings and valid exported polygons. Task-target improvement alone does not automatically replace the strongest baseline."
+  },
+  "interpretation": "Truth is used only for diagnosis/evaluation. Preserving a genuine drawing fragment does not guarantee that every nearby stroke is a semantic wall. Common junction F1 concerns rendered-mask degree changes, not calibrated typed-head probabilities. Report both useful recovery and erroneous retention/connection. No new training, model download, unseen generalization or equal-compute speed claim."
+}

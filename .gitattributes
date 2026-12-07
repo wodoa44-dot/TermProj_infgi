@@ -68,3 +68,7 @@ docs/structure_v2/*.json text eol=lf
 docs/structure_v2/*.ndjson text eol=lf
 dist/data/topology_samples.json text eol=lf
 TopologyComparison.html text eol=lf
+docs/fragment_improvement/*.json text eol=lf
+docs/fragment_improvement/*.ndjson text eol=lf
+dist/data/fragment_samples.json text eol=lf
+FragmentComparison.html text eol=lf
