@@ -110,3 +110,25 @@ precomputed comparison; arbitrary uploaded scans do not run these models in
 the browser. Original-resolution original-SVG evaluation, multiple seeds,
 larger training and full-backbone fine-tuning remain unperformed.
 The private Korean model explanation is outside the checkout and is not committed.
+
+## Replay and validation scope
+
+A second isolated checkout repeated data verification, fresh neural feature
+extraction, both training stages, locked test evaluation, weight export and
+HTML generation. It reused the prepared Python environment and official
+weights, so this is not a clean-install certification. Both selected epochs
+remained 12/8. The largest absolute macro metric difference was 0.0002164
+(about 0.022 percentage points); 4 Gate and 12 joint test room pixels differed
+in total. GPU settings are not bitwise deterministic. See reproduction.json.
+
+The final Python check passed 254 tests with 6 skipped; JavaScript passed
+11 test files. Original raw PNG/SVG inputs were not available for rerunning
+the old 40-plan benchmark. Cross-platform checks retain exact Wall objects;
+non-Wall contours explicitly allow one original pixel and IoU >=0.995. The
+measured pretrained Railing difference was one pixel / IoU 0.999198. Frozen
+HTML and scientific model/decoder sources were unchanged.
+
+The public HTML was checked in a browser: four scene selections, three output
+canvases, target overlay, no console errors, and independently scrolling
+settings. The current planner's sidebar also scrolled 0→720 while its canvas
+position and document scroll stayed fixed.

@@ -1,0 +1,107 @@
+{
+  "scope": "Fresh isolated checkout and fresh features; copied identical pinned data, reused prepared Python environment and official weights. This is a replay of one fixed seed, not another independent seed or a clean-install certification.",
+  "sourceCommit": "d0a4add0462b233cda35a237c3990971e649f549",
+  "protocolIdentical": true,
+  "arms": {
+    "pretrained": {
+      "testMacroDelta": {
+        "wall": 0.0,
+        "centerline": 0.0,
+        "junction": 0.0
+      },
+      "changedTestRoomPixels": 0,
+      "perImageChangedPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "gate": {
+      "testMacroDelta": {
+        "wall": 4.664196286530142e-06,
+        "centerline": -8.982853397454527e-06,
+        "junction": 0.0
+      },
+      "changedTestRoomPixels": 4,
+      "perImageChangedPixels": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selectedEpochs": [
+        12,
+        12
+      ],
+      "maxParameterDifference": 0.0021911785006523132
+    },
+    "joint": {
+      "testMacroDelta": {
+        "wall": 2.9344757352389728e-06,
+        "centerline": -1.3786046376251804e-05,
+        "junction": -0.0002163201538276649
+      },
+      "changedTestRoomPixels": 12,
+      "perImageChangedPixels": [
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selectedEpochs": [
+        8,
+        8
+      ],
+      "maxParameterDifference": 0.0030322608072310686
+    }
+  }
+}

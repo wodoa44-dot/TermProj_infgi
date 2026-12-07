@@ -25,7 +25,7 @@
     "bytes": 559509,
     "sha256": "4af96c0e845ebbbcf53db65e7d0c8df930a64a8affd2153e21779a534683619a",
     "externalRuntimeFiles": 0,
-    "browserCheckPending": true
+    "browserCheckPending": false
   },
   "environment": {
     "torch": "2.5.1+cu121",
@@ -45,5 +45,41 @@
     "Original-resolution original-SVG benchmark not rerun",
     "No multi-seed/full-backbone experiment",
     "Public planner model not promoted by this pilot"
-  ]
+  ],
+  "publicBrowser": {
+    "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerTraining.html",
+    "httpStatus": 200,
+    "publicSha256": "4af96c0e845ebbbcf53db65e7d0c8df930a64a8affd2153e21779a534683619a",
+    "checkedSceneIds": [
+      "test-6303",
+      "test-20198",
+      "test-20021",
+      "test-84"
+    ],
+    "canvasesPerScene": 3,
+    "correctedTargetOverlayChecked": true,
+    "consoleErrors": [],
+    "trainingSidebarWheel": {
+      "beforeScrollTop": 0,
+      "afterScrollTop": 720,
+      "windowBefore": 0,
+      "windowAfter": 0,
+      "mainTopBefore": 0,
+      "mainTopAfter": 0
+    },
+    "plannerSidebarWheel": {
+      "beforeScrollTop": 0,
+      "afterScrollTop": 720,
+      "windowBefore": 0,
+      "windowAfter": 0,
+      "canvasTopBefore": 337.4765625,
+      "canvasTopAfter": 337.4765625
+    },
+    "plannerConsoleErrors": []
+  },
+  "pagesDeployment": {
+    "runId": 47796291308,
+    "headSha": "d0a4add0462b233cda35a237c3990971e649f549",
+    "conclusion": "success"
+  }
 }
