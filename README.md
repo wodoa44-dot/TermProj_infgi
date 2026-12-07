@@ -1,7 +1,7 @@
 # Room Planner
 
-EF2039 AI Model to User Application: real CubiCasa5K floorplan segmentation,
-measured furniture editing and constrained automatic arrangement.
+EF2039 AI Model to User Application: final CubiCasa5K + HAWPv3 floorplan
+recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
@@ -15,6 +15,9 @@ measured furniture editing and constrained automatic arrangement.
 - Open **RoomPlanner.html** after cloning. Sample images, predicted geometry,
   layout search and required browser libraries are embedded. No ChatGPT login,
   API key, Python, npm or separate asset download is required for browser use.
+- All three bundled plans now use the final graph-guarded ensemble walls for
+  the overlay, collision checks, automatic arrangements and saved layouts.
+  These are actual precomputed predictions; GitHub Pages does not run the CNNs.
 - `Fieldwork.html` and the root index redirect to the same Room Planner.
 - `dist/index.html` is the multi-file application. All its assets are in Git.
 
@@ -23,7 +26,7 @@ Git history; historical files are not copied into the current application.
 
 ## Workflow
 
-1. Choose one of three real CubiCasa predictions, upload a floorplan, or create
+1. Choose one of three real final-model predictions, upload a floorplan, or create
    a rectangular room from measured dimensions.
 2. Calibrate two points against a known length. Physical scale is never guessed.
    Correct rooms, walls, door-clearance areas, windows and fixed fixtures.
@@ -66,18 +69,16 @@ arrangement scores and application buttons until arrangements are generated agai
 
 ## Actual model and evidence
 
-The latest [short-wall study](docs/CENTERLINE_IMPROVEMENT.md) preserves junction
-F1 on all twenty reused-test plans while slightly raising mean centerline F1
-(0.960685 -> 0.960754). The effect is small and the confidence interval includes
-zero. Original deployment gates remain unmet, so baseline walls stay active;
-the app exposes candidate fragment decisions and exact before/after outputs.
+The final project selection is active in the public HTML. It accepts the
+recorded centerline/junction trade-off; the historical experimental gates remain
+unmet and their records are preserved. Other evidence branches remain comparison
+views. The original semantic manifest is retained for reproducible comparisons;
+the running app reads `dist/data/final_samples.json`.
 
-The previous [controlled structural study](docs/TOPOLOGY_IMPROVEMENT.md) isolates
-the old constant-width reconstruction loss, adds an independent HAWP-only
-runner, and compares local contour/topology repair on the same fixed images.
-Junction F1 improves, but centerline F1 still misses the original release gate;
-established planner walls remain active. Select an evidence branch in the app
-to inspect actual outputs without applying rejected geometry.
+For new-image inference, the browser explicitly requests `model_profile=final`
+from an optional prepared Python service. Both official checkpoints are required.
+Uploaded images remain manual until that service returns actual predictions.
+The self-contained samples and layout search need no service or downloads.
 
 ### Previous structural-recognition experiment: preserved, not promoted
 
@@ -99,11 +100,11 @@ reused-test regression. Those first candidates reduced measured accuracy:
 | Mean common junction F1 | 0.508348 | 0.434626 | 0.436523 |
 
 Both candidates failed the predeclared development and regression gates.
-**Established Wall geometry remains active.** Enable **Show neural line
-evidence** to inspect actual predictions on the three original app samples;
-candidate geometry application is disabled. Optional uploaded-image structural
-analysis also retains established geometry when gates fail. Browser samples
-require no additional download. New-image two-model inference explicitly adds
+Those first experimental branches remain comparison-only. Enable **Show neural
+line evidence** to inspect their outputs. The app now starts with the separately
+selected final graph-guarded walls; this does not change the failed historical
+gates. Legacy API comparison profiles still retain their original behavior.
+Browser samples require no additional download. New-image inference adds
 `python scripts/prepare_structure_assets.py` to the optional Python setup.
 
 The HAWP source is vendored with its MIT license and strict full-checkpoint
@@ -389,6 +390,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/prepare_inference.py
+python scripts/prepare_structure_assets.py
 python dev_server.py
 ```
 
@@ -397,7 +399,7 @@ and install `requirements-windows.txt` (Python 3.14 validated). Open
 <http://127.0.0.1:3000>. Model downloads are explicit developer setup; inference
 never downloads missing weights silently. Checkpoint URL/hash and original
 data acquisition are documented in `floorplan_backend/README.md`.
-This setup verifies/downloads only the official checkpoint; it keeps the shipped
+This setup verifies/downloads both official checkpoints; it keeps the shipped
 demo images, geometry and historical evaluations intact. The legacy
 `scripts/prepare_all.py` regenerates the original baseline demonstrations and is
 not needed to run the application.
@@ -456,7 +458,7 @@ docker compose --profile inference up --build inference
 ```
 
 HTML is served on port 8080; inference on 3000. The inference build explicitly
-downloads the checkpoint and evaluation samples. Docker was unavailable on
+downloads both official checkpoints. Docker was unavailable on
 the validation machine, so its configuration is supplied but not build-tested.
 
 ## Attribution and course submission

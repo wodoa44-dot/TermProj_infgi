@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "modelId": "room-planner-structural-final-v1",
+  "activeGeometryMethod": "graph_guarded",
+  "selectionPolicy": "accepted_centerline_junction_tradeoff",
+  "historicalPromotionGatesPassed": false,
+  "sampleCount": 3,
+  "freshActualModelExecutions": [
+    {
+      "id": "cubicasa_01",
+      "walls": 20,
+      "frozenCandidateExactlyMatched": true,
+      "nonWallGeometryUnchanged": true,
+      "device": "cpu",
+      "seconds": 27.467336100060493,
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "neuralOutputCacheUsed": false,
+      "sharedCubiCasaForwardCount": 4,
+      "additionalJunctionForwardCount": 0
+    },
+    {
+      "id": "cubicasa_02",
+      "walls": 9,
+      "frozenCandidateExactlyMatched": true,
+      "nonWallGeometryUnchanged": true,
+      "device": "cpu",
+      "seconds": 33.664412800222635,
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "neuralOutputCacheUsed": false,
+      "sharedCubiCasaForwardCount": 4,
+      "additionalJunctionForwardCount": 0
+    },
+    {
+      "id": "cubicasa_03",
+      "walls": 15,
+      "frozenCandidateExactlyMatched": true,
+      "nonWallGeometryUnchanged": true,
+      "device": "cpu",
+      "seconds": 10.91340779978782,
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "neuralOutputCacheUsed": false,
+      "sharedCubiCasaForwardCount": 4,
+      "additionalJunctionForwardCount": 0
+    }
+  ],
+  "finalSamplesSha256": "70cd84fa9b9ad1037d23ff90de53b3dd10afeab6504977ecc59b7ff847d5ddcd",
+  "standalone": {
+    "file": "RoomPlanner.html",
+    "bytes": 3803675,
+    "sha256": "05392d507401dfd342127349433f2fb690acdef109de675664d4d689ec07f785",
+    "embedded_photos_and_masks": 9,
+    "inline_scripts": 9,
+    "external_scripts": false,
+    "manual_runtime_downloads": false,
+    "activeModelId": "room-planner-structural-final-v1",
+    "activeSampleCount": 3,
+    "notes": "Final CubiCasa/HAWP graph-guarded sample walls are active for editing, collisions and layout search. All sample predictions and browser assets are embedded. New-image neural analysis uses the optional Python service with model_profile=final; furniture optimization runs in the browser."
+  },
+  "python": {
+    "command": "python -m pytest -q --ignore=tests/test_commit_roles.py",
+    "passed": 248,
+    "skipped": 1,
+    "seconds": 87.9,
+    "warnings": [
+      "Existing Starlette/httpx deprecation warning"
+    ]
+  },
+  "javascript": {
+    "passedSuites": [
+      "test_arrangement_diversity.cjs",
+      "test_door_identifiers.cjs",
+      "test_final_browser.cjs",
+      "test_furniture_access.cjs",
+      "test_furniture_locks.cjs",
+      "test_geometry.cjs",
+      "test_layout_restore.cjs",
+      "test_navigation_quality.cjs",
+      "test_operation_space.cjs",
+      "test_optimizer.cjs",
+      "test_planner_metrics.cjs"
+    ],
+    "offlinePayloadFetchForbiddenTestPassed": true
+  },
+  "independentFinalGeometryPlacement": {
+    "schemaVersion": 1,
+    "scope": "Independently check placement on all three final browser plan geometries.\n\nReuse known requests at their explicitly ASSUMED 10 m image-width scale, with\nunknown CNN hinges. This is an integration smoke check, not an unseen accuracy\nbenchmark or a re-run of the historical 135-call placement comparison.",
+    "finalSamplesSha256": "70cd84fa9b9ad1037d23ff90de53b3dd10afeab6504977ecc59b7ff847d5ddcd",
+    "optimizerSha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+    "requests": 12,
+    "cases": [
+      {
+        "id": "final-cubicasa_01",
+        "seed": 2039,
+        "calibration": {
+          "pixelsPerMeter": 231.9,
+          "status": "ASSUMED image width10m solely for paired testing; not a real measurement"
+        },
+        "unreviewedDoorCount": 19,
+        "alternatives": [
+          {
+            "objective": "space",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          },
+          {
+            "objective": "circulation",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          },
+          {
+            "objective": "balance",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          }
+        ],
+        "optimizerMilliseconds": 1721.4656,
+        "unplaced": []
+      },
+      {
+        "id": "final-cubicasa_02",
+        "seed": 2039,
+        "calibration": {
+          "pixelsPerMeter": 130.1,
+          "status": "ASSUMED image width10m solely for paired testing; not a real measurement"
+        },
+        "unreviewedDoorCount": 10,
+        "alternatives": [
+          {
+            "objective": "space",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          },
+          {
+            "objective": "circulation",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          },
+          {
+            "objective": "balance",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          }
+        ],
+        "optimizerMilliseconds": 2133.5659000000005,
+        "unplaced": []
+      },
+      {
+        "id": "final-cubicasa_03",
+        "seed": 2039,
+        "calibration": {
+          "pixelsPerMeter": 222.0,
+          "status": "ASSUMED image width10m solely for paired testing; not a real measurement"
+        },
+        "unreviewedDoorCount": 15,
+        "alternatives": [
+          {
+            "objective": "space",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          },
+          {
+            "objective": "circulation",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          },
+          {
+            "objective": "balance",
+            "requested": 4,
+            "placed": 4,
+            "operationallyFeasible": true,
+            "servedFronts": 4,
+            "geometryErrors": [],
+            "swingErrors": [],
+            "frontErrors": [],
+            "routeErrors": [],
+            "doorTasksPreserved": true
+          }
+        ],
+        "optimizerMilliseconds": 1551.1770999999999,
+        "unplaced": []
+      }
+    ],
+    "returnedAlternatives": 9,
+    "independentlyOperationalAlternatives": 9
+  },
+  "sidebar": {
+    "cssUnchanged": true,
+    "canonicalCssSha256": "db82086c690b7bf56a951672f4c7f2322b5c7fe302a0701979a859999f6c49b6",
+    "independentScrollRetained": true,
+    "browserCheck": "Pending public HTTPS verification"
+  },
+  "api": {
+    "profile": "final",
+    "actualTwoModelInferenceTestPassed": true,
+    "legacyEstablishedDefaultPreserved": true,
+    "uploadTemporaryDeletionPreserved": true
+  },
+  "modelExplanationCommitted": false,
+  "newImageBrowserNeuralInference": false,
+  "dockerConfigurationUpdatedForBothWeights": true,
+  "dockerBuildTestedThisTurn": false,
+  "publicDelivery": {
+    "status": "Pending push and public HTTPS browser verification"
+  },
+  "localFileBrowserCheck": "Not performed: browser automation accepts only HTTP(S); no workaround attempted. Offline loading is checked with all fetch forbidden in the standalone-payload test."
+}

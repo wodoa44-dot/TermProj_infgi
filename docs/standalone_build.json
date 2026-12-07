@@ -1,10 +1,12 @@
 {
   "file": "RoomPlanner.html",
-  "bytes": 3565502,
-  "sha256": "65b5cd5a7711aba2176ddf6fc23cb53f7f96e982da8080220d97dc66128418d4",
+  "bytes": 3803675,
+  "sha256": "05392d507401dfd342127349433f2fb690acdef109de675664d4d689ec07f785",
   "embedded_photos_and_masks": 9,
   "inline_scripts": 9,
   "external_scripts": false,
   "manual_runtime_downloads": false,
-  "notes": "CubiCasa sample geometry and optional CubiCasa/HAWP structural evidence are precomputed. New-image neural analysis uses the optional Python service; furniture optimization runs in the browser."
+  "activeModelId": "room-planner-structural-final-v1",
+  "activeSampleCount": 3,
+  "notes": "Final CubiCasa/HAWP graph-guarded sample walls are active for editing, collisions and layout search. All sample predictions and browser assets are embedded. New-image neural analysis uses the optional Python service with model_profile=final; furniture optimization runs in the browser."
 }
