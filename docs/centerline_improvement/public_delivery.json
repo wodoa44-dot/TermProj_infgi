@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 4,
+  "verifiedAtUtc": "2026-12-07T03:19:47.756093+00:00",
+  "releaseCommit": "f1b359d745d496168066cded4a250586d210587b",
+  "deployment": {
+    "runId": 47741421694,
+    "conclusion": "success",
+    "url": "https://github.com/wodoa44-dot/TermProj_infgi/actions/runs/47741421694"
+  },
+  "checks": [
+    {
+      "path": "RoomPlanner.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+      "status": 200,
+      "bytes": 3565502,
+      "sha256": "65b5cd5a7711aba2176ddf6fc23cb53f7f96e982da8080220d97dc66128418d4",
+      "exactMatch": true
+    },
+    {
+      "path": "FragmentComparison.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/FragmentComparison.html",
+      "status": 200,
+      "bytes": 5965872,
+      "sha256": "4e6b9b3040251f290779850a28dac42680a0be7bf29f87c2e5d82369a31ccfa6",
+      "exactMatch": true
+    },
+    {
+      "path": "Framework.html",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/Framework.html",
+      "status": 200,
+      "bytes": 17284,
+      "sha256": "0164028ee225c963d7ec4ad918b0d1137940d4d622352082fa8637ea92937abd",
+      "exactMatch": true
+    },
+    {
+      "path": "dist/data/fragment_samples.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/dist/data/fragment_samples.json",
+      "status": 200,
+      "bytes": 479083,
+      "sha256": "67ebe802889576dd81e7c8c3508656be6e17efc02aaf2292485731e685e6468d",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/centerline_improvement/decision.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/centerline_improvement/decision.json",
+      "status": 200,
+      "bytes": 5858,
+      "sha256": "e82be7a5b0be8ac279a366aaefd1b8d45f75f8aa68beeb0707cdef4c7b56d15d",
+      "exactMatch": true
+    },
+    {
+      "path": "docs/centerline_improvement/regression.json",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/docs/centerline_improvement/regression.json",
+      "status": 200,
+      "bytes": 515629,
+      "sha256": "b5729d00682bbaf3c79fbf20cefae880580550d8ac1f046e5d8bc2f8c8bda684",
+      "exactMatch": true
+    },
+    {
+      "path": "floorplan_backend/centerline_decoder.py",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/floorplan_backend/centerline_decoder.py",
+      "status": 200,
+      "bytes": 10381,
+      "sha256": "69eab30603c3630b94953be029a4d1dab4d6243ab0ea76f83a3b6db78b862fe4",
+      "exactMatch": true
+    },
+    {
+      "path": "floorplan_backend/fragment_service.py",
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/floorplan_backend/fragment_service.py",
+      "status": 200,
+      "bytes": 5315,
+      "sha256": "ee472403438170aee656d9c3380c88fae8793325eebd7dfca27ada4615bf3e2c",
+      "exactMatch": true
+    }
+  ],
+  "scope": "Eight canonical public resources match local and committed bytes. Actual public app/report browser behavior is also recorded.",
+  "browserChecks": {
+    "verifiedAtUtc": "2026-12-07T03:21:18.612492+00:00",
+    "reportUrl": "https://wodoa44-dot.github.io/TermProj_infgi/FragmentComparison.html#results",
+    "appUrl": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html",
+    "observations": [
+      "Public results show centerline F1 0.96068 to 0.96075 and junction F1 unchanged at 0.52901.",
+      "Paired public table preserves four better / fifteen equal / one worse centerline cases and twenty equal junction cases.",
+      "Public report explicitly shows unmet +0.0005 effect-size target and original deployment gates.",
+      "Public app sample 01 shows six short-fragment reviews, one retained/attached, and 89 added / 226 removed candidate Wall pixels.",
+      "Checking Show candidate fragment decisions renders six SVG fragment boxes.",
+      "Final color legend and version-3 local-service instructions are visible. Apply and Restore remain disabled.",
+      "Public app and report have empty error logs."
+    ],
+    "renderedFragmentBoxes": 6,
+    "consoleErrors": {
+      "app": [],
+      "report": []
+    },
+    "scope": "Observed public static HTML with embedded actual predictions. No public-server neural inference is claimed."
+  }
+}

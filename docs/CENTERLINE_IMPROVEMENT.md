@@ -199,3 +199,9 @@ checks observe the largest recovery case, the declining case, real fragment
 boxes, disabled candidate application, independent left-pane scrolling and
 three measured-room layouts with two front-use targets and a 0.60 m walkway.
 Unavailable manual-room Wall/Door checks remain labeled rather than certified.
+
+Public delivery also passed: eight canonical resources returned HTTP 200 and
+matched local/committed bytes exactly. Public browser inspection confirms the
+paired metrics, six rendered fragment boxes, final version-3 instructions and
+disabled geometry application, with empty error logs. Exact release identities
+and observations are in [public_delivery.json](centerline_improvement/public_delivery.json).
