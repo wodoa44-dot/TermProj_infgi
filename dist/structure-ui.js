@@ -1,11 +1,13 @@
 /* Inspect actual model outputs, HAWP-only and measured release gates.
  * Bundled evidence is precomputed. This code downloads no neural model.
  */
-const structureState = {data:null, topology:null, previousWalls:new Map()};
+const structureState = {data:null, topology:null, fragments:null, previousWalls:new Map()};
+const fragmentMethods = new Set(["graph_guarded","keep_all"]);
 const topologyMethods = new Set(["junction_v2","ensemble_v2","hawp_raw","hawp_only"]);
-function structureMode(){return element("structure-method")?.value||"ensemble_v2";}
+function structureMode(){return element("structure-method")?.value||"graph_guarded";}
+function structureData(mode=structureMode()){return fragmentMethods.has(mode)?structureState.fragments:topologyMethods.has(mode)?structureState.topology:structureState.data;}
 function structureEntry(){
-  const mode=structureMode(),data=topologyMethods.has(mode)?structureState.topology:structureState.data;
+  const mode=structureMode(),data=structureData(mode);
   const bundled=data?.samples?.find(sample=>String(sample.id)===String(floorState.plan?.id));
   return bundled||floorState.plan?.structureComparisons||null;
 }
@@ -18,7 +20,7 @@ function selectedStructureGraph(){
 function selectedStructurePromoted(){
   const mode=structureMode(),entry=structureEntry();
   if(!entry?.[mode]||mode.startsWith("hawp"))return false;
-  const decision=(topologyMethods.has(mode)?structureState.topology:structureState.data)?.decision;
+  const decision=structureData(mode)?.decision;
   return decision?.promotedMethod===mode&&entry[mode].structure.geometryPromoted===true;
 }
 function refreshStructureOverlay(){
@@ -26,11 +28,15 @@ function refreshStructureOverlay(){
   layer.replaceChildren();
   element("structure-restore").disabled=!structureState.previousWalls.has(floorState.plan?.id);
   const graph=selectedStructureGraph(),summary=element("structure-status"),mode=structureMode();
-  if(!graph){summary.textContent="No evidence for this branch on this plan. Bundled samples and optional version-2 analysis include comparison branches. Manual geometry is user supplied.";element("structure-apply").disabled=true;return;}
+  if(!graph){summary.textContent="No evidence for this branch on this plan. Bundled samples and optional version-3 analysis include comparison branches. Manual geometry is user supplied.";element("structure-apply").disabled=true;return;}
   const promoted=selectedStructurePromoted(),hawpOnly=mode.startsWith("hawp");
   const points=hawpOnly?"nodes in the rendered line graph":"typed wall-junction proposals";
-  summary.textContent=`${graph.junctions.length} ${points}; ${graph.openingPoints.length} opening endpoints; ${graph.lines.length} lines. ${graph.acceptedHawpLines} HAWP lines retained from ${graph.rawHawpLines}. `+(hawpOnly?`Independent generic-line control; score threshold ${graph.scoreThreshold}. It predicts no semantic walls, doors or scale.`:`${graph.addedWallPixels} added / ${graph.removedWallPixels||0} removed Wall pixels. ${promoted?"This selected branch passed the recorded geometry gates.":"This branch did not pass all promotion gates; established walls remain active."}`);
+  summary.textContent=`${graph.junctions.length} ${points}; ${graph.openingPoints.length} opening endpoints; ${graph.lines.length} lines. ${graph.acceptedHawpLines} HAWP lines retained from ${graph.rawHawpLines}. `+(hawpOnly?`Independent generic-line control; score threshold ${graph.scoreThreshold}. It predicts no semantic walls, doors or scale.`:`${graph.addedWallPixels} added / ${graph.removedWallPixels||0} removed candidate Wall pixels. ${graph.fragmentCounts?`${graph.fragmentCounts.reviewed} short fragments reviewed; ${graph.fragmentCounts.retained} retained; ${graph.fragmentCounts.attached} attached. `:""}${promoted?"This selected branch passed the recorded geometry gates.":"This branch did not pass all promotion gates; established walls remain active."}`);
   element("structure-apply").disabled=!promoted||floorState.plan.walls.some(wall=>wall.manual);
+  if(element("structure-show-fragments")?.checked&&graph.fragmentReviews){
+    const sx=floorState.plan.imageSize.width/graph.workSize.width,sy=floorState.plan.imageSize.height/graph.workSize.height;
+    for(const review of graph.fragmentReviews){const [x,y,x1,y1]=review.workPixelBounds,kept=review.decision==="retained",mark=createSvgNode("rect",{x:x*sx,y:y*sy,width:Math.max(3,(x1-x)*sx),height:Math.max(3,(y1-y)*sy),fill:kept?"#229b7070":"#c64b4b35",stroke:kept?"#167b54":"#b84a4a","stroke-width":2,"vector-effect":"non-scaling-stroke","pointer-events":"none"}),title=createSvgNode("title");title.textContent=`Candidate ${review.decision}: ${(review.reasons||[]).join('; ')}${review.attachment?'; '+review.attachment:''}`;mark.append(title);layer.append(mark);}
+  }
   if(!element("structure-show").checked)return;
   for(const line of graph.lines){
     const [first,last]=line.points,path=createSvgNode("line",{x1:first[0],y1:first[1],x2:last[0],y2:last[1],stroke:line.source.startsWith("HAWP")?"#c26c26":"#155f96","stroke-width":2,"vector-effect":"non-scaling-stroke","pointer-events":"none"});
@@ -57,14 +63,15 @@ function restoreStructureWalls(){
 }
 async function initializeStructureUI(){
   const panel=createNode("section","sidebar-section");
-  panel.innerHTML=`<h2>Line structure analysis</h2><p class="input-help">Compare original fusion, contour-preserving topology repair and HAWP alone. Blue: CubiCasa; orange: HAWP; purple: nodes.</p><label><input id="structure-show" type="checkbox"> Show neural line evidence</label><label>Evidence branch<select id="structure-method"><option value="ensemble_v2" selected>Improved CubiCasa + HAWP</option><option value="junction_v2">Improved CubiCasa junctions</option><option value="hawp_raw">HAWP only - raw lines</option><option value="hawp_only">HAWP only - selected threshold</option><option value="ensemble">Previous CubiCasa + HAWP</option><option value="junction">Previous CubiCasa junction fusion</option></select></label><p id="structure-status" class="input-help" role="status">Loading embedded predictions.</p><button id="structure-apply" class="button button-outline button-full" disabled>Apply evaluated Wall geometry</button><button id="structure-restore" class="text-button" disabled>Restore established walls</button><label><input id="structure-live-analysis" type="checkbox"> Include line models in uploaded-image analysis</label><p class="input-help">Version-2 new-image analysis needs the optional local service and explicitly prepared weights. Bundled evidence requires no download. HAWP-only overlays never replace semantic obstacles.</p><a href="https://wodoa44-dot.github.io/TermProj_infgi/TopologyComparison.html">Inspect causes, HAWP-only and before/after</a>`;
+  panel.innerHTML=`<h2>Line structure analysis</h2><p class="input-help">Inspect short-wall graph protection, previous fusion and HAWP alone. Blue: CubiCasa; orange: HAWP; purple: nodes. Fragment boxes show candidate decisions, not applied geometry. Green: retained; red: not restored.</p><label><input id="structure-show" type="checkbox"> Show neural line evidence</label><label><input id="structure-show-fragments" type="checkbox"> Show candidate fragment decisions</label><label>Evidence branch<select id="structure-method"><option value="graph_guarded" selected>Short-wall graph protection</option><option value="keep_all">Keep all short walls (control)</option><option value="ensemble_v2">Previous improved CubiCasa + HAWP</option><option value="junction_v2">Improved CubiCasa junctions</option><option value="hawp_raw">HAWP only - raw lines</option><option value="hawp_only">HAWP only - selected threshold</option><option value="ensemble">Previous CubiCasa + HAWP</option><option value="junction">Previous CubiCasa junction fusion</option></select></label><p id="structure-status" class="input-help" role="status">Loading embedded predictions.</p><button id="structure-apply" class="button button-outline button-full" disabled>Apply evaluated Wall geometry</button><button id="structure-restore" class="text-button" disabled>Restore established walls</button><label><input id="structure-live-analysis" type="checkbox"> Include line models in uploaded-image analysis</label><p class="input-help">Version-3 new-image analysis needs the optional local service and explicitly prepared weights. Bundled evidence requires no download. HAWP-only overlays never replace semantic obstacles.</p><a href="https://wodoa44-dot.github.io/TermProj_infgi/FragmentComparison.html">Inspect short-wall recovery and joint metrics</a>`;
   element("floor-app").querySelector(".planner-sidebar").append(panel);
   element("floor-canvas").append(createSvgNode("g",{id:"floor-structure-layer","pointer-events":"none"}));
-  element("structure-show").onchange=refreshStructureOverlay;element("structure-method").onchange=refreshStructureOverlay;
+  element("structure-show").onchange=refreshStructureOverlay;element("structure-show-fragments").onchange=refreshStructureOverlay;element("structure-method").onchange=refreshStructureOverlay;
   element("structure-apply").onclick=applyStructureWalls;element("structure-restore").onclick=restoreStructureWalls;
-  const results=await Promise.allSettled([readJson("data/structure_samples.json"),readJson("data/topology_samples.json")]);
+  const results=await Promise.allSettled([readJson("data/structure_samples.json"),readJson("data/topology_samples.json"),readJson("data/fragment_samples.json")]);
   if(results[0].status==="fulfilled")structureState.data=results[0].value;
   if(results[1].status==="fulfilled")structureState.topology=results[1].value;
+  if(results[2].status==="fulfilled")structureState.fragments=results[2].value;
   refreshStructureOverlay();if(typeof fitPlannerSettings==="function")fitPlannerSettings();
 }
 initializeStructureUI();

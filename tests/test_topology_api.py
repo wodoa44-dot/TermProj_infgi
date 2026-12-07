@@ -63,6 +63,6 @@ def test_version_two_missing_assets_contract_is_explicitly_mocked(monkeypatch):
 def test_unknown_structure_version_is_rejected_before_any_inference():
     image = ROOT / "dist/data/floorplan/cubicasa_01.png"
     with TestClient(app) as client:
-        response = client.post("/api/floorplan/analyze?include_structure=true&structure_version=3",
+        response = client.post("/api/floorplan/analyze?include_structure=true&structure_version=4",
                                files={"image": ("plan.png", image.read_bytes(), "image/png")})
     assert response.status_code == 422

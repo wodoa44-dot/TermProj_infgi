@@ -25,6 +25,8 @@ def main():
     if structure_path.is_file():data["data/structure_samples.json"]=json.loads(structure_path.read_text(encoding="utf-8"))
     topology_path=DIST/"data/topology_samples.json"
     if topology_path.is_file():data["data/topology_samples.json"]=json.loads(topology_path.read_text(encoding="utf-8"))
+    fragment_path=DIST/"data/fragment_samples.json"
+    if fragment_path.is_file():data["data/fragment_samples.json"]=json.loads(fragment_path.read_text(encoding="utf-8"))
     (DIST/"data/bundle.js").write_text("window.FIELDWORK_DATA="+js(data)+";",encoding="utf-8",newline="\n")
     images={}
     def inline(value):
