@@ -16,15 +16,15 @@ sys.path.insert(0, str(ROOT))
 from scripts.operation_oracle import OperationOracle, prepare_reference
 
 
-def main():
-    manifest_path = ROOT / "dist/data/final_samples.json"
+def main(manifest_path=None, output=None, prefix="final"):
+    manifest_path = manifest_path or ROOT / "dist/data/final_samples.json"
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
     old = json.loads((ROOT / "docs/operation_space_improvement/cases.json").read_text(encoding="utf-8"))
     known = [case for case in old["cases"] if case["kind"].startswith("known_model")]
     cases = []
     for source, sample in zip(known, data["samples"]):
         case = deepcopy(source)
-        case["id"] = "final-" + sample["id"]
+        case["id"] = prefix + "-" + sample["id"]
         case["plan"] = {name: deepcopy(sample[name]) for name in ("imageSize", "rooms", "walls", "doors", "windows", "fixtures")}
         # Match the UI's stable identifiers; polygon coordinates stay untouched.
         reserved = {door["id"] for door in case["plan"]["doors"] if isinstance(door.get("id"), str) and door["id"].strip()}
@@ -75,12 +75,18 @@ const digest=crypto.createHash('sha256').update(fs.readFileSync(file)).digest('h
               "requests": sum(len(case["furniture"]) for case in cases), "cases": results,
               "returnedAlternatives": sum(len(row["alternatives"]) for row in results),
               "independentlyOperationalAlternatives": sum(check["operationallyFeasible"] for row in results for check in row["alternatives"])}
-    destination = ROOT / ".cache/final-web-layout-check.json"
-    destination.parent.mkdir(exist_ok=True)
+    destination = output or ROOT / ".cache/final-web-layout-check.json"
+    destination.parent.mkdir(parents=True,exist_ok=True)
     destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     if report["returnedAlternatives"] != report["independentlyOperationalAlternatives"]:
         raise ValueError("An independently invalid final-plan arrangement was returned; inspect the retained report")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest",type=Path)
+    parser.add_argument("--output",type=Path)
+    parser.add_argument("--prefix",default="final")
+    args=parser.parse_args()
+    main(args.manifest,args.output,args.prefix)

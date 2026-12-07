@@ -1,0 +1,574 @@
+{
+  "modelId": "room-planner-learned-joint-skv4-pilot-v1",
+  "activeGeometryMethod": "learned_joint",
+  "authorizedForInteractivePreview": true,
+  "automaticAccuracyPromotion": false,
+  "originalManifestSha256": "28cc272063e44de60852d31bef5cc9aecbcf38b72f0241034edddbedeb6890a0",
+  "referenceManifestSha256": "70cd84fa9b9ad1037d23ff90de53b3dd10afeab6504977ecc59b7ff847d5ddcd",
+  "learnedArtifactsSha256": "f46383b799ed6f2a85d51f4fefcccc488d935fe289afb035ae7c7d74df5a6cf3",
+  "generatedAtUtc": "2026-12-07T14:11:55.084815+00:00",
+  "executions": [
+    {
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "groundTruthRoomSha256": "6b4b98030647f1defdfac639f25280b3984ca39bb277e475491088aeca7ea701",
+      "groundTruthIconSha256": "ff07f4509c67d89145561aab879baee67e56ebe1450ba964fd87f9d97fef217e",
+      "device": "cuda",
+      "seconds": 3.61962222866714,
+      "newTrainingPerformed": true,
+      "neuralOutputCacheUsed": false,
+      "wallShapes": 20,
+      "nonWallGeometryPreserved": true,
+      "metrics": {
+        "pretrained": {
+          "wallIoU": 0.8088061668678028,
+          "wallIntersection": 247303,
+          "wallUnion": 305763,
+          "wallPixels": 289489,
+          "truthWallPixels": 263577,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9825876129601058,
+                "recall": 0.9644453906748989,
+                "f1": 0.9734319782812214,
+                "predictedPixels": 4537,
+                "actualPixels": 4697
+              },
+              "junctions": {
+                "precision": 0.345679012345679,
+                "recall": 0.8235294117647058,
+                "f1": 0.48695652173913045,
+                "truePositive": 28,
+                "predicted": 81,
+                "actual": 34
+              },
+              "components": 22,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 51,
+                "comparedMatchedPairs": 378
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9887590919109543,
+                "recall": 0.9708324462422823,
+                "f1": 0.9797137712166885,
+                "predictedPixels": 4537,
+                "actualPixels": 4697
+              },
+              "junctions": {
+                "precision": 0.37037037037037035,
+                "recall": 0.8823529411764706,
+                "f1": 0.5217391304347826,
+                "truePositive": 30,
+                "predicted": 81,
+                "actual": 34
+              },
+              "components": 22,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 81,
+                "comparedMatchedPairs": 435
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.997134670487106,
+                "recall": 0.9770065999574197,
+                "f1": 0.9869680237148409,
+                "predictedPixels": 4537,
+                "actualPixels": 4697
+              },
+              "junctions": {
+                "precision": 0.38271604938271603,
+                "recall": 0.9117647058823529,
+                "f1": 0.5391304347826087,
+                "truePositive": 31,
+                "predicted": 81,
+                "actual": 34
+              },
+              "components": 22,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 110,
+                "comparedMatchedPairs": 465
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 87164,
+          "workSize": {
+            "width": 768,
+            "height": 515
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0
+        },
+        "learned_joint": {
+          "wallIoU": 0.7455715458694282,
+          "wallIntersection": 234272,
+          "wallUnion": 314218,
+          "wallPixels": 284913,
+          "truthWallPixels": 263577,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9678318678962041,
+                "recall": 0.9652969980838834,
+                "f1": 0.9665627710302337,
+                "predictedPixels": 4663,
+                "actualPixels": 4697
+              },
+              "junctions": {
+                "precision": 0.23770491803278687,
+                "recall": 0.8529411764705882,
+                "f1": 0.3717948717948718,
+                "truePositive": 29,
+                "predicted": 122,
+                "actual": 34
+              },
+              "components": 28,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 53,
+                "comparedMatchedPairs": 406
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9830581170920009,
+                "recall": 0.9716840536512668,
+                "f1": 0.9773379942251159,
+                "predictedPixels": 4663,
+                "actualPixels": 4697
+              },
+              "junctions": {
+                "precision": 0.26229508196721313,
+                "recall": 0.9411764705882353,
+                "f1": 0.41025641025641024,
+                "truePositive": 32,
+                "predicted": 122,
+                "actual": 34
+              },
+              "components": 28,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 114,
+                "comparedMatchedPairs": 496
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9946386446493674,
+                "recall": 0.9770065999574197,
+                "f1": 0.9857437823090108,
+                "predictedPixels": 4663,
+                "actualPixels": 4697
+              },
+              "junctions": {
+                "precision": 0.26229508196721313,
+                "recall": 0.9411764705882353,
+                "f1": 0.41025641025641024,
+                "truePositive": 32,
+                "predicted": 122,
+                "actual": 34
+              },
+              "components": 28,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 114,
+                "comparedMatchedPairs": 496
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 81225,
+          "workSize": {
+            "width": 768,
+            "height": 515
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0
+        }
+      }
+    },
+    {
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "groundTruthRoomSha256": "b4d05497a1e05534a1e2069014b0e2464001f0bf9b2d9a0234ba2ad2985a9ae4",
+      "groundTruthIconSha256": "c9f3721ca0e912ac022b47f71b19c769db360b2321d18ab893259713237f3d0a",
+      "device": "cuda",
+      "seconds": 1.9563521267846227,
+      "newTrainingPerformed": true,
+      "neuralOutputCacheUsed": false,
+      "wallShapes": 9,
+      "nonWallGeometryPreserved": true,
+      "metrics": {
+        "pretrained": {
+          "wallIoU": 0.7087105428392032,
+          "wallIntersection": 124159,
+          "wallUnion": 175190,
+          "wallPixels": 157733,
+          "truthWallPixels": 141616,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.8882047335000962,
+                "recall": 0.920908708456037,
+                "f1": 0.9042611203946221,
+                "predictedPixels": 5197,
+                "actualPixels": 4754
+              },
+              "junctions": {
+                "precision": 0.13333333333333333,
+                "recall": 0.9333333333333333,
+                "f1": 0.23333333333333334,
+                "truePositive": 14,
+                "predicted": 105,
+                "actual": 15
+              },
+              "components": 12,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 91
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9813353857994997,
+                "recall": 1.0,
+                "f1": 0.9905797805185976,
+                "predictedPixels": 5197,
+                "actualPixels": 4754
+              },
+              "junctions": {
+                "precision": 0.14285714285714285,
+                "recall": 1.0,
+                "f1": 0.25,
+                "truePositive": 15,
+                "predicted": 105,
+                "actual": 15
+              },
+              "components": 12,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.993650182797768,
+                "recall": 1.0,
+                "f1": 0.9968149792491072,
+                "predictedPixels": 5197,
+                "actualPixels": 4754
+              },
+              "junctions": {
+                "precision": 0.14285714285714285,
+                "recall": 1.0,
+                "f1": 0.25,
+                "truePositive": 15,
+                "predicted": 105,
+                "actual": 15
+              },
+              "components": 12,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 36788,
+          "workSize": {
+            "width": 768,
+            "height": 635
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0
+        },
+        "learned_joint": {
+          "wallIoU": 0.6401653827941839,
+          "wallIntersection": 110860,
+          "wallUnion": 173174,
+          "wallPixels": 142418,
+          "truthWallPixels": 141616,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.8095816698489845,
+                "recall": 0.921960454354228,
+                "f1": 0.8621243153576633,
+                "predictedPixels": 5761,
+                "actualPixels": 4754
+              },
+              "junctions": {
+                "precision": 0.06521739130434782,
+                "recall": 0.8,
+                "f1": 0.12060301507537688,
+                "truePositive": 12,
+                "predicted": 184,
+                "actual": 15
+              },
+              "components": 20,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 66
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9406353063704218,
+                "recall": 0.9993689524610854,
+                "f1": 0.9691130485883792,
+                "predictedPixels": 5761,
+                "actualPixels": 4754
+              },
+              "junctions": {
+                "precision": 0.08152173913043478,
+                "recall": 1.0,
+                "f1": 0.1507537688442211,
+                "truePositive": 15,
+                "predicted": 184,
+                "actual": 15
+              },
+              "components": 20,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.974830758548863,
+                "recall": 1.0,
+                "f1": 0.9872549881339544,
+                "predictedPixels": 5761,
+                "actualPixels": 4754
+              },
+              "junctions": {
+                "precision": 0.08152173913043478,
+                "recall": 1.0,
+                "f1": 0.1507537688442211,
+                "truePositive": 15,
+                "predicted": 184,
+                "actual": 15
+              },
+              "components": 20,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 34837,
+          "workSize": {
+            "width": 768,
+            "height": 635
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0
+        }
+      }
+    },
+    {
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "groundTruthRoomSha256": "6b30323a5350233515664da542babc86823fdb32114c81e4ba611c6313a68721",
+      "groundTruthIconSha256": "c00e1a5cac58a5329629358896db7a8a5d3e35c82e27f999c08a40212144c2b7",
+      "device": "cuda",
+      "seconds": 2.1203210446983576,
+      "newTrainingPerformed": true,
+      "neuralOutputCacheUsed": false,
+      "wallShapes": 16,
+      "nonWallGeometryPreserved": true,
+      "metrics": {
+        "pretrained": {
+          "wallIoU": 0.802518217610196,
+          "wallIntersection": 250104,
+          "wallUnion": 311649,
+          "wallPixels": 272971,
+          "truthWallPixels": 288782,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9527777777777777,
+                "recall": 0.9987954709708504,
+                "f1": 0.9752440805348324,
+                "predictedPixels": 4320,
+                "actualPixels": 4151
+              },
+              "junctions": {
+                "precision": 0.3181818181818182,
+                "recall": 0.9333333333333333,
+                "f1": 0.4745762711864407,
+                "truePositive": 28,
+                "predicted": 88,
+                "actual": 30
+              },
+              "components": 27,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 27,
+                "comparedMatchedPairs": 378
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9527777777777777,
+                "recall": 1.0,
+                "f1": 0.9758179231863442,
+                "predictedPixels": 4320,
+                "actualPixels": 4151
+              },
+              "junctions": {
+                "precision": 0.32954545454545453,
+                "recall": 0.9666666666666667,
+                "f1": 0.4915254237288136,
+                "truePositive": 29,
+                "predicted": 88,
+                "actual": 30
+              },
+              "components": 27,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 55,
+                "comparedMatchedPairs": 406
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9527777777777777,
+                "recall": 1.0,
+                "f1": 0.9758179231863442,
+                "predictedPixels": 4320,
+                "actualPixels": 4151
+              },
+              "junctions": {
+                "precision": 0.3409090909090909,
+                "recall": 1.0,
+                "f1": 0.5084745762711864,
+                "truePositive": 30,
+                "predicted": 88,
+                "actual": 30
+              },
+              "components": 27,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 83,
+                "comparedMatchedPairs": 435
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 59061,
+          "workSize": {
+            "width": 768,
+            "height": 546
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": true,
+          "newWallPixelsInsidePredictedOpenings": 0
+        },
+        "learned_joint": {
+          "wallIoU": 0.7200843057304096,
+          "wallIntersection": 229933,
+          "wallUnion": 319314,
+          "wallPixels": 260465,
+          "truthWallPixels": 288782,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.935672514619883,
+                "recall": 0.9995181883883402,
+                "f1": 0.9665421555445063,
+                "predictedPixels": 4446,
+                "actualPixels": 4151
+              },
+              "junctions": {
+                "precision": 0.2222222222222222,
+                "recall": 0.8666666666666667,
+                "f1": 0.35374149659863946,
+                "truePositive": 26,
+                "predicted": 117,
+                "actual": 30
+              },
+              "components": 28,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 325
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9541160593792173,
+                "recall": 1.0,
+                "f1": 0.9765193370165746,
+                "predictedPixels": 4446,
+                "actualPixels": 4151
+              },
+              "junctions": {
+                "precision": 0.2564102564102564,
+                "recall": 1.0,
+                "f1": 0.40816326530612246,
+                "truePositive": 30,
+                "predicted": 117,
+                "actual": 30
+              },
+              "components": 28,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 29,
+                "comparedMatchedPairs": 435
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9541160593792173,
+                "recall": 1.0,
+                "f1": 0.9765193370165746,
+                "predictedPixels": 4446,
+                "actualPixels": 4151
+              },
+              "junctions": {
+                "precision": 0.2564102564102564,
+                "recall": 1.0,
+                "f1": 0.40816326530612246,
+                "truePositive": 30,
+                "predicted": 117,
+                "actual": 30
+              },
+              "components": 28,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 29,
+                "comparedMatchedPairs": 435
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 51863,
+          "workSize": {
+            "width": 768,
+            "height": 546
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0
+        }
+      }
+    }
+  ],
+  "sampleRuntimeDownloads": 0,
+  "browserNeuralInference": false,
+  "scope": "Three reused original-resolution browser demos. Pixel metrics before polygon export; not an unseen test or a new checkpoint selection.",
+  "samplesSha256": "514fad7f7babf5068428ddf9ae464de88ae4f7488ae8c0714c8f7c7f1428a7ea"
+}

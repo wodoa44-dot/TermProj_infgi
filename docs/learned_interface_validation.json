@@ -1,0 +1,43 @@
+{
+  "scope": "Interactive learned-model preview with explicit user control; no accuracy promotion.",
+  "pythonTests": {
+    "passed": 259,
+    "skipped": 6,
+    "failed": 0
+  },
+  "javascriptTests": {
+    "passed": 14,
+    "failed": 0,
+    "fullDomWorkflows": 3
+  },
+  "independentLayoutValidation": {
+    "returned": 9,
+    "passed": 9,
+    "calibration": "ASSUMED 10 m image width for test only; not set in the app",
+    "doorSwings": "Unknown; not inferred"
+  },
+  "liveLearnedApiActualInferencePassed": true,
+  "previewChangesFurniture": false,
+  "unacceptedPreviewExported": false,
+  "referenceHtmlUnchanged": true,
+  "artifacts": {
+    "RoomPlanner.html": {
+      "sha256": "03e168a34605129a72be8d9c2791cc17ccce08aae9d4f79676ef0a7b5a3dfe24",
+      "bytes": 4054649,
+      "runtimeDownloads": 0
+    },
+    "RoomPlannerLearned.html": {
+      "sha256": "357319d4fc5fa991b99e398fb714190668acfd3f10de8fb7aca1096b99e70ce5",
+      "bytes": 4054564,
+      "runtimeDownloads": 0
+    }
+  },
+  "browserCheckPending": true,
+  "limits": [
+    "Learned Wall IoU regressed on all three original-resolution demo scans",
+    "Three demos are reused regression images, not unseen test images",
+    "The existing 20-image SKv4 comparison has a different target representation",
+    "No new training or checkpoint selection performed for this HTML release",
+    "Original 40-plan PNG/SVG reevaluation remains unperformed"
+  ]
+}

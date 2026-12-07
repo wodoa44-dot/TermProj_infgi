@@ -48,6 +48,7 @@ async function main(){
       floorState.plan.walls.push({id:'user-correction',manual:true,polygon:[[0,0],[3,0],[3,3]]});
       assert.equal(sample.walls.length,expected.walls.length,'Editing must not mutate the bundled prediction');
       await loadFloorPlan(sample,'precomputed');
+      floorState.pixelsPerMeter=100; // Explicit fixture calibration; no physical claim about the source plan.
       floorState.furniture=[{id:'request',widthM:1,depthM:.6}];
       LayoutOptimizer.optimize=(plan)=>{plannerWalls=normalize(plan.walls);return {alternatives:[],unplaced:[],explanation:'Explicit planner input spy, not an accuracy test'};};
       await runAutomaticPlanner();
