@@ -1,0 +1,80 @@
+{
+  "checkedAtUtc": "2026-12-08T14:57:12.753610+00:00",
+  "noOptimizerStep": true,
+  "actualOfficialWeights": true,
+  "rows": [
+    {
+      "arm": "cnn_only",
+      "parameterCount": 42328,
+      "loss": 0.922195315361023,
+      "gradientAbsoluteSum": 457.61590361595154,
+      "outputs": {
+        "wallLogits": [
+          1,
+          1,
+          742,
+          768
+        ],
+        "junctionLogits": [
+          1,
+          13,
+          742,
+          768
+        ],
+        "railingMask": [
+          1,
+          1,
+          742,
+          768
+        ]
+      }
+    },
+    {
+      "arm": "hawp_only",
+      "parameterCount": 775332,
+      "loss": 1.2188063859939575,
+      "gradientAbsoluteSum": 2239.3996093720198,
+      "outputs": {
+        "lineLogits": [
+          1,
+          1,
+          512,
+          512
+        ],
+        "junctionLogits": [
+          1,
+          1,
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "arm": "fusion",
+      "parameterCount": 834258,
+      "loss": 1.0753734111785889,
+      "gradientAbsoluteSum": 622.1009596367367,
+      "outputs": {
+        "wallLogits": [
+          1,
+          1,
+          742,
+          768
+        ],
+        "junctionLogits": [
+          1,
+          13,
+          742,
+          768
+        ],
+        "gates": [
+          1,
+          2,
+          185,
+          192
+        ]
+      }
+    }
+  ],
+  "unitTests": "11 passed"
+}

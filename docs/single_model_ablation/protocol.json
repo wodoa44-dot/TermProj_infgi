@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "frozenAtUtc": "2026-12-08T14:56:44.783348+00:00",
+  "seed": 2039,
+  "referenceCommit": "482584089c47da1d2c5777363ae9507004eb04cf",
+  "manifestSha256": "94d800c3e0e135ffe92d70356d025b740dc435f696fbb85e47b17602dfffeecb",
+  "cohortCounts": {
+    "train": 64,
+    "validation": 16,
+    "test": 20
+  },
+  "sources": {
+    "floorplan_backend/single_model_ablation/model.py": "570dd674a4e10de8ace607a55a4e79761a7cf5cd98c59b06edd4f426ecacfdbb",
+    "floorplan_backend/single_model_ablation/metrics.py": "cd62039223e27decbcb5600a17acb5af6bb790f9df838610bee79a504c87ce77",
+    "floorplan_backend/single_model_ablation/study.py": "1490579fb73ce64baad39f327c6f67cfc25bc81363a69634cd515b858d153137"
+  },
+  "preservedSources": {
+    "floorplan_backend/gate_learning/train.py": "5fa68c4501327948410ed1be9d7c159246cc977311686235227f16f4abdd3b27",
+    "floorplan_backend/gate_learning/__init__.py": "dfba2d2c272053e4fa5706c970ae8037eb7edba51db879108a07d1ee4ff9b25e",
+    "floorplan_backend/gate_learning/learned.py": "84b43dba502024e3c2f730dd067910f59264292ad010da9f659469b161924fd7",
+    "floorplan_backend/gate_learning/data.py": "cefdb19e67202bd1441ad171f71bec0168dbd27dc3cbd587c5540536f2cbbc2b",
+    "floorplan_backend/gate_learning/model.py": "d8e862cb671d4891bedb2803307031b93be00ecc1b7e3fe78d61435b3ffe2546",
+    "floorplan_backend/gate_learning/evaluate.py": "86b946c6a3d5f1bfc23fa37eb0d03fa9688e2606e05ec38f13fcee33633130b2",
+    "floorplan_backend/gate_learning/cache.py": "c4ca6b802784b8106a10ea3ae28aaad3e99d9352b027f785c5484793337f7f8f",
+    "floorplan_backend/gate_learning/service.py": "1479395ca0e86cf72c7020e2e14a56080ffd9d613980192688fbc5fc3ae02155",
+    "floorplan_backend/gate_learning/verify.py": "4cfca14ac90d0ea29ef77e006e038e28be57aadb2cb07a60291912593fc14b22",
+    "floorplan_backend/adaptation_v2/train.py": "a8bdc086d06c0c5ab047e66f2f41f90375a50d9cc5a94d5780b19f32c3a6ba9d",
+    "floorplan_backend/adaptation_v2/artifacts.py": "af3208144a7df2e016384c07905f0eacf5fb1d67e70ef6288c6c00e100630e44",
+    "floorplan_backend/adaptation_v2/__init__.py": "fe3fbf3ab63673d7f0e049f704f91a82d05f27ed1339896adfa2475491f26d65",
+    "floorplan_backend/adaptation_v2/restore.py": "eabdf79efa322a95472e0ba0b41e1bd2df6e7e2df870eacd66fb11f785609bec",
+    "floorplan_backend/adaptation_v2/source_data.py": "e8265fb513a42e4e768dd93291cf381eea6c6a8e352eceab032894518df16bea",
+    "floorplan_backend/adaptation_v2/protocol.py": "0c490ec2d9e37466dde0a738eba647d67600abf2cef49daff7042d3e497d962b",
+    "floorplan_backend/adaptation_v2/features.py": "2ad3c9d51bd46467a10685f94d5af3dccfdc20546aa7855de7071c7cacfcc2af",
+    "floorplan_backend/adaptation_v2/diagnose.py": "7b39c0d8d28f2eba27fa7f4f9005d2ba54426aa8751075e425392ad385e132c0",
+    "floorplan_backend/adaptation_v2/evaluate.py": "1d0ade7af1be857f1568e92b436e2eb68b2c1b2616a352d68d0d887dcce1cf65",
+    "floorplan_backend/adaptation_v2/service.py": "358316ac71bd3c4d9bd1b9c5cf67f1251d103a1bf2391ad68be6caa590ce6dbb",
+    "docs/adaptation_v2/protocol.json": "b06529a784daa8cb6f52333753b7cecb25d93033bf7ddc63fc1a5920b5e05ffb",
+    "docs/adaptation_v2/manifest.json": "94d800c3e0e135ffe92d70356d025b740dc435f696fbb85e47b17602dfffeecb",
+    "docs/adaptation_v2/results.json": "97bfa3a9f0a84580e8377d66a5caa1d804d54d5319c8465a0e058af902803110",
+    "assets/adaptation_v2/manifest.json": "4703a4e1cb50d32c668bebaf82a674812e22c028d278ab7112a1250962d25ae5",
+    "assets/gate_pilot/manifest.json": "f46383b799ed6f2a85d51f4fefcccc488d935fe289afb035ae7c7d74df5a6cf3",
+    "RoomPlanner.html": "03e168a34605129a72be8d9c2791cc17ccce08aae9d4f79676ef0a7b5a3dfe24",
+    "RoomPlannerAdapted.html": "fa8d28d2902a6bf661887e70d061466e0b7780c48d5fff1ece0228c0f6d0bba6",
+    "floorplan_backend/weights/model_best_val_loss_var.pkl": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2",
+    "floorplan_backend/weights/hawpv3-imagenet-03a84.pth": "b722673e5f8de6b8a5fc44b560a96f97cafa367f8958f436d2e93c74f0619dc1"
+  },
+  "arms": {
+    "cnn_only": "CubiCasa only; native output and upsample heads",
+    "hawp_only": "HAWP only; native line heatmap and binary junction heads",
+    "fusion": "CNN + HAWP + Gate, retrained with common structural validation"
+  },
+  "batchSize": 1,
+  "precision": "FP32; runtime TF32 flags recorded",
+  "nativeEpochs": 8,
+  "fusionWarmupEpochs": 12,
+  "nativeLearningRate": 2e-05,
+  "gateLearningRate": 0.0005,
+  "jointGateLearningRate": 0.0001,
+  "weightDecay": 0.0001,
+  "gradientClipNorm": 5,
+  "headScope": "42,328 CNN or 775,332 HAWP parameters. Original backbones frozen. No whole-backbone fine-tuning.",
+  "nativeBudget": "All three arms update each present native head for 8x64=512 steps. Fusion additionally learns its Gate for 12 warmup epochs; disclose this extra budget.",
+  "losses": {
+    "cnn_only": "Native Wall BCE(pos=2)+0.5 Dice +0.05 typed-junction focal.",
+    "hawp_only": "Native line BCE(pos=8)+0.1 binary-junction focal. Same native line:junction ratio as v2. No CNN wall target, mask, anchor, features or gate.",
+    "fusion": "Unchanged v2 gate/joint supervised_loss plus v2 anchored regularization."
+  },
+  "order": "Seed2039; skip 12 shuffles before native-only updates to match fusion joint minibatch order.",
+  "selection": "Common validation score0.6 centerline F1+0.4 skeleton-junction F1 at0.01 work diagonal. Fixed thresholds0.5. Earliest epoch wins ties. Select native/joint epochs only; warmup best initializes fusion.",
+  "evaluation": "Common work-grid skeletonizer/matching at0.005/0.01/0.02 diagonal. Raw neural outputs; no graph decoder. CNN uses its own Railing8 class. HAWP line raster is never interpreted as wall occupancy.",
+  "wallIoU": "Common work-grid Wall2 IoU only for methods predicting wall occupancy; HAWP-only is null/N/A.",
+  "heatmapJunctionF1": "Optional separate head diagnostic; collapsed types,128-square,3pixel NMS,threshold0.5,one-to-one0.01 diagonal. Not used for selection.",
+  "testScope": "The same previously evaluated test20 is a reused fixed benchmark, not a newly unseen cohort. Test is never loaded during new optimization/selection. The original3 scans remain diagnostic only.",
+  "limits": [
+    "Native task losses and output types differ by architecture; this is a strict modality-removal/native-task baseline, not a capacity- or FLOP-matched proof.",
+    "Fusion has additional Gate warmup and parameters; native-head update budget is matched.",
+    "Historical v1/v2 checkpoints used their original selection criteria. The new fusion control shares the new common criterion.",
+    "CNN and HAWP have different official pretraining data; removing a modality does not isolate Gate alone.",
+    "Single seed and64 training images; no population-level superiority claim.",
+    "Common raw metrics and historical graph-decoded metrics are separate tables."
+  ],
+  "noDefaultModelPromotion": true
+}
