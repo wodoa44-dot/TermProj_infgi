@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independently check placement on all three final browser plan geometries.\n\nReuse known requests at their explicitly ASSUMED 10 m image-width scale, with\nunknown CNN hinges. This is an integration smoke check, not an unseen accuracy\nbenchmark or a re-run of the historical 135-call placement comparison.",
+  "finalSamplesSha256": "8f914510348f66842a1267293c3ad504805c93de9c41b2decddcdb95c53e6278",
+  "optimizerSha256": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+  "requests": 12,
+  "cases": [
+    {
+      "id": "adapted-cubicasa_01",
+      "seed": 2039,
+      "calibration": {
+        "pixelsPerMeter": 231.9,
+        "status": "ASSUMED image width10m solely for paired testing; not a real measurement"
+      },
+      "unreviewedDoorCount": 19,
+      "alternatives": [
+        {
+          "objective": "space",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        },
+        {
+          "objective": "circulation",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        },
+        {
+          "objective": "balance",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        }
+      ],
+      "optimizerMilliseconds": 2066.334843,
+      "unplaced": []
+    },
+    {
+      "id": "adapted-cubicasa_02",
+      "seed": 2039,
+      "calibration": {
+        "pixelsPerMeter": 130.1,
+        "status": "ASSUMED image width10m solely for paired testing; not a real measurement"
+      },
+      "unreviewedDoorCount": 10,
+      "alternatives": [
+        {
+          "objective": "space",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        },
+        {
+          "objective": "circulation",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        },
+        {
+          "objective": "balance",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        }
+      ],
+      "optimizerMilliseconds": 1970.1343189999998,
+      "unplaced": []
+    },
+    {
+      "id": "adapted-cubicasa_03",
+      "seed": 2039,
+      "calibration": {
+        "pixelsPerMeter": 222.0,
+        "status": "ASSUMED image width10m solely for paired testing; not a real measurement"
+      },
+      "unreviewedDoorCount": 15,
+      "alternatives": [
+        {
+          "objective": "space",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        },
+        {
+          "objective": "circulation",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        },
+        {
+          "objective": "balance",
+          "requested": 4,
+          "placed": 4,
+          "operationallyFeasible": true,
+          "servedFronts": 4,
+          "geometryErrors": [],
+          "swingErrors": [],
+          "frontErrors": [],
+          "routeErrors": [],
+          "doorTasksPreserved": true
+        }
+      ],
+      "optimizerMilliseconds": 1684.0823949999995,
+      "unplaced": []
+    }
+  ],
+  "returnedAlternatives": 9,
+  "independentlyOperationalAlternatives": 9
+}

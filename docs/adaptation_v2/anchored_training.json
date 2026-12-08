@@ -1,0 +1,2196 @@
+{
+  "arm": "anchored",
+  "startedAtUtc": "2026-12-08T02:41:36.142397+00:00",
+  "protocolSha256": "b06529a784daa8cb6f52333753b7cecb25d93033bf7ddc63fc1a5920b5e05ffb",
+  "manifestSha256": "94d800c3e0e135ffe92d70356d025b740dc435f696fbb85e47b17602dfffeecb",
+  "sources": {
+    "floorplan_backend/adaptation_v2/train.py": "a8bdc086d06c0c5ab047e66f2f41f90375a50d9cc5a94d5780b19f32c3a6ba9d",
+    "floorplan_backend/adaptation_v2/features.py": "2ad3c9d51bd46467a10685f94d5af3dccfdc20546aa7855de7071c7cacfcc2af",
+    "floorplan_backend/adaptation_v2/source_data.py": "e8265fb513a42e4e768dd93291cf381eea6c6a8e352eceab032894518df16bea",
+    "floorplan_backend/gate_learning/cache.py": "c4ca6b802784b8106a10ea3ae28aaad3e99d9352b027f785c5484793337f7f8f",
+    "floorplan_backend/gate_learning/model.py": "d8e862cb671d4891bedb2803307031b93be00ecc1b7e3fe78d61435b3ffe2546"
+  },
+  "runtime": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "CUDA GPU",
+    "matmulAllowTF32": true,
+    "cudnnAllowTF32": true,
+    "cudnnBenchmark": false,
+    "cudnnDeterministic": false,
+    "threads": 4
+  },
+  "testLabelsUsed": false,
+  "testImagesLoaded": false,
+  "trainingIds": [
+    "train-8150",
+    "train-10668",
+    "train-11832",
+    "train-7075",
+    "train-14656",
+    "train-12780",
+    "train-1694",
+    "train-14052",
+    "train-951",
+    "train-11944",
+    "train-14351",
+    "train-13294",
+    "train-12817",
+    "train-14008",
+    "train-12035",
+    "train-10218",
+    "train-12235",
+    "train-494",
+    "train-11692",
+    "train-13161",
+    "train-3520",
+    "train-3842",
+    "train-1644",
+    "train-4526",
+    "train-3591",
+    "train-10735",
+    "train-848",
+    "train-11693",
+    "train-13645",
+    "train-6076",
+    "train-13008",
+    "train-1483",
+    "train-263",
+    "train-13129",
+    "train-9279",
+    "train-9231",
+    "train-1533",
+    "train-20043",
+    "train-8465",
+    "train-3658",
+    "train-14477",
+    "train-3718",
+    "train-7675",
+    "train-7791",
+    "train-12027",
+    "train-10678",
+    "train-10695",
+    "train-11772",
+    "train-10614",
+    "train-11487",
+    "train-1138",
+    "train-6280",
+    "train-6556",
+    "train-7065",
+    "train-5111",
+    "train-3551",
+    "train-9070",
+    "train-81",
+    "train-11833",
+    "train-10440",
+    "train-10458",
+    "train-1164",
+    "train-11475",
+    "train-1007"
+  ],
+  "validationIds": [
+    "validation-4524",
+    "validation-6537",
+    "validation-6732",
+    "validation-3691",
+    "validation-303",
+    "validation-1331",
+    "validation-575",
+    "validation-14267",
+    "validation-1220",
+    "validation-14328",
+    "validation-1101",
+    "validation-9630",
+    "validation-375",
+    "validation-1066",
+    "validation-14931",
+    "validation-4972"
+  ],
+  "baselineValidation": {
+    "aggregate": {
+      "wall": 0.7636650273569641,
+      "centerline": 0.936811213595385,
+      "junction": 0.35351618077073627,
+      "pooledWallIoU": 0.755135600832531,
+      "validationScore": 0.7217289808938544,
+      "openingMasksUnchanged": true,
+      "newWallInPredictedOpenings": 0
+    },
+    "rows": [
+      {
+        "id": "validation-4524",
+        "metrics": {
+          "wallIoU": 0.7171156589774625,
+          "wallIntersection": 205582,
+          "wallUnion": 286679,
+          "wallPixels": 247134,
+          "truthWallPixels": 245127,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9580193756727664,
+                "recall": 0.87168,
+                "f1": 0.9128126078956355,
+                "predictedPixels": 2787,
+                "actualPixels": 3125
+              },
+              "junctions": {
+                "precision": 0.12631578947368421,
+                "recall": 0.6,
+                "f1": 0.20869565217391303,
+                "truePositive": 12,
+                "predicted": 95,
+                "actual": 20
+              },
+              "components": 31,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 11,
+                "comparedMatchedPairs": 66
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9989235737351991,
+                "recall": 0.90976,
+                "f1": 0.9522591622276038,
+                "predictedPixels": 2787,
+                "actualPixels": 3125
+              },
+              "junctions": {
+                "precision": 0.14736842105263157,
+                "recall": 0.7,
+                "f1": 0.24347826086956523,
+                "truePositive": 14,
+                "predicted": 95,
+                "actual": 20
+              },
+              "components": 31,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 13,
+                "comparedMatchedPairs": 91
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 1.0,
+                "recall": 0.95296,
+                "f1": 0.9759134851712273,
+                "predictedPixels": 2787,
+                "actualPixels": 3125
+              },
+              "junctions": {
+                "precision": 0.17894736842105263,
+                "recall": 0.85,
+                "f1": 0.2956521739130435,
+                "truePositive": 17,
+                "predicted": 95,
+                "actual": 20
+              },
+              "components": 31,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 58,
+                "comparedMatchedPairs": 136
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 65498,
+          "workSize": {
+            "width": 526,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8318644945657012,
+          "wallRecall": 0.8386754621073974,
+          "wallWidthAreaOverSkeleton": 26.748998809394955
+        }
+      },
+      {
+        "id": "validation-6537",
+        "metrics": {
+          "wallIoU": 0.8567903328386687,
+          "wallIntersection": 101037,
+          "wallUnion": 117925,
+          "wallPixels": 109037,
+          "truthWallPixels": 109925,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.8992787863715493,
+                "recall": 0.9571390302705599,
+                "f1": 0.9273072234217714,
+                "predictedPixels": 4021,
+                "actualPixels": 3733
+              },
+              "junctions": {
+                "precision": 0.21666666666666667,
+                "recall": 0.8125,
+                "f1": 0.34210526315789475,
+                "truePositive": 13,
+                "predicted": 60,
+                "actual": 16
+              },
+              "components": 6,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 78
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9127082815220094,
+                "recall": 0.9598178408786499,
+                "f1": 0.9356704631702601,
+                "predictedPixels": 4021,
+                "actualPixels": 3733
+              },
+              "junctions": {
+                "precision": 0.21666666666666667,
+                "recall": 0.8125,
+                "f1": 0.34210526315789475,
+                "truePositive": 13,
+                "predicted": 60,
+                "actual": 16
+              },
+              "components": 6,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 78
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9288734145734892,
+                "recall": 0.965711224216448,
+                "f1": 0.9469341870129396,
+                "predictedPixels": 4021,
+                "actualPixels": 3733
+              },
+              "junctions": {
+                "precision": 0.23333333333333334,
+                "recall": 0.875,
+                "f1": 0.3684210526315789,
+                "truePositive": 14,
+                "predicted": 60,
+                "actual": 16
+              },
+              "components": 6,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 91
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 23765,
+          "workSize": {
+            "width": 744,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.9266304098608729,
+          "wallRecall": 0.9191448715032977,
+          "wallWidthAreaOverSkeleton": 18.11847789963443
+        }
+      },
+      {
+        "id": "validation-6732",
+        "metrics": {
+          "wallIoU": 0.740161093345193,
+          "wallIntersection": 104849,
+          "wallUnion": 141657,
+          "wallPixels": 128446,
+          "truthWallPixels": 118060,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.7400605449041372,
+                "recall": 0.8826417873803094,
+                "f1": 0.8050871057838983,
+                "predictedPixels": 4955,
+                "actualPixels": 4073
+              },
+              "junctions": {
+                "precision": 0.12195121951219512,
+                "recall": 0.7692307692307693,
+                "f1": 0.21052631578947367,
+                "truePositive": 10,
+                "predicted": 82,
+                "actual": 13
+              },
+              "components": 7,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 45
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.8151362260343088,
+                "recall": 0.9182420820034373,
+                "f1": 0.8636226516039556,
+                "predictedPixels": 4955,
+                "actualPixels": 4073
+              },
+              "junctions": {
+                "precision": 0.13414634146341464,
+                "recall": 0.8461538461538461,
+                "f1": 0.23157894736842105,
+                "truePositive": 11,
+                "predicted": 82,
+                "actual": 13
+              },
+              "components": 7,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 55
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.8405650857719476,
+                "recall": 0.9273262951141664,
+                "f1": 0.8818167396692964,
+                "predictedPixels": 4955,
+                "actualPixels": 4073
+              },
+              "junctions": {
+                "precision": 0.13414634146341464,
+                "recall": 0.8461538461538461,
+                "f1": 0.23157894736842105,
+                "truePositive": 11,
+                "predicted": 82,
+                "actual": 13
+              },
+              "components": 7,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 55
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 22749,
+          "workSize": {
+            "width": 556,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8162885570589976,
+          "wallRecall": 0.8880992715568355,
+          "wallWidthAreaOverSkeleton": 16.427420386238648
+        }
+      },
+      {
+        "id": "validation-3691",
+        "metrics": {
+          "wallIoU": 0.8197439397463977,
+          "wallIntersection": 186768,
+          "wallUnion": 227837,
+          "wallPixels": 207260,
+          "truthWallPixels": 207345,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.999515503875969,
+                "recall": 0.9908741594620557,
+                "f1": 0.9951760733236855,
+                "predictedPixels": 4128,
+                "actualPixels": 4164
+              },
+              "junctions": {
+                "precision": 0.5789473684210527,
+                "recall": 0.7857142857142857,
+                "f1": 0.6666666666666666,
+                "truePositive": 22,
+                "predicted": 38,
+                "actual": 28
+              },
+              "components": 5,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 231
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.999515503875969,
+                "recall": 0.9920749279538905,
+                "f1": 0.9957813169301869,
+                "predictedPixels": 4128,
+                "actualPixels": 4164
+              },
+              "junctions": {
+                "precision": 0.6052631578947368,
+                "recall": 0.8214285714285714,
+                "f1": 0.696969696969697,
+                "truePositive": 23,
+                "predicted": 38,
+                "actual": 28
+              },
+              "components": 5,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 253
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.999515503875969,
+                "recall": 0.9942363112391931,
+                "f1": 0.9968689182536252,
+                "predictedPixels": 4128,
+                "actualPixels": 4164
+              },
+              "junctions": {
+                "precision": 0.631578947368421,
+                "recall": 0.8571428571428571,
+                "f1": 0.7272727272727273,
+                "truePositive": 24,
+                "predicted": 38,
+                "actual": 28
+              },
+              "components": 5,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 276
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 64528,
+          "workSize": {
+            "width": 768,
+            "height": 481
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": true,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.9011290166940076,
+          "wallRecall": 0.9007596035592853,
+          "wallWidthAreaOverSkeleton": 19.87724177615805
+        }
+      },
+      {
+        "id": "validation-303",
+        "metrics": {
+          "wallIoU": 0.6238976133439801,
+          "wallIntersection": 140639,
+          "wallUnion": 225420,
+          "wallPixels": 194600,
+          "truthWallPixels": 171459,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.8179953106682297,
+                "recall": 0.9698924731182795,
+                "f1": 0.8874913762013827,
+                "predictedPixels": 3412,
+                "actualPixels": 2790
+              },
+              "junctions": {
+                "precision": 0.13761467889908258,
+                "recall": 0.6818181818181818,
+                "f1": 0.22900763358778625,
+                "truePositive": 15,
+                "predicted": 109,
+                "actual": 22
+              },
+              "components": 29,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.8379249706916765,
+                "recall": 0.9806451612903225,
+                "f1": 0.9036847725389361,
+                "predictedPixels": 3412,
+                "actualPixels": 2790
+              },
+              "junctions": {
+                "precision": 0.14678899082568808,
+                "recall": 0.7272727272727273,
+                "f1": 0.24427480916030533,
+                "truePositive": 16,
+                "predicted": 109,
+                "actual": 22
+              },
+              "components": 29,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 13,
+                "comparedMatchedPairs": 120
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.8651817116060961,
+                "recall": 0.996415770609319,
+                "f1": 0.9261730423712746,
+                "predictedPixels": 3412,
+                "actualPixels": 2790
+              },
+              "junctions": {
+                "precision": 0.1559633027522936,
+                "recall": 0.7727272727272727,
+                "f1": 0.2595419847328244,
+                "truePositive": 17,
+                "predicted": 109,
+                "actual": 22
+              },
+              "components": 29,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 27,
+                "comparedMatchedPairs": 136
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 37932,
+          "workSize": {
+            "width": 397,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.7227081192189105,
+          "wallRecall": 0.8202485725450399,
+          "wallWidthAreaOverSkeleton": 17.216668141201453
+        }
+      },
+      {
+        "id": "validation-1331",
+        "metrics": {
+          "wallIoU": 0.7596893411890734,
+          "wallIntersection": 70917,
+          "wallUnion": 93350,
+          "wallPixels": 85631,
+          "truthWallPixels": 78636,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.7786619510757442,
+                "recall": 0.9901922322479404,
+                "f1": 0.8717790564889508,
+                "predictedPixels": 3393,
+                "actualPixels": 2549
+              },
+              "junctions": {
+                "precision": 0.06756756756756757,
+                "recall": 0.5,
+                "f1": 0.11904761904761904,
+                "truePositive": 5,
+                "predicted": 74,
+                "actual": 10
+              },
+              "components": 7,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 10
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.8281756557618627,
+                "recall": 1.0,
+                "f1": 0.9060132194099629,
+                "predictedPixels": 3393,
+                "actualPixels": 2549
+              },
+              "junctions": {
+                "precision": 0.0945945945945946,
+                "recall": 0.7,
+                "f1": 0.16666666666666666,
+                "truePositive": 7,
+                "predicted": 74,
+                "actual": 10
+              },
+              "components": 7,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 21
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.8868258178603006,
+                "recall": 1.0,
+                "f1": 0.9400187441424555,
+                "predictedPixels": 3393,
+                "actualPixels": 2549
+              },
+              "junctions": {
+                "precision": 0.12162162162162163,
+                "recall": 0.9,
+                "f1": 0.21428571428571427,
+                "truePositive": 9,
+                "predicted": 74,
+                "actual": 10
+              },
+              "components": 7,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 36
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 14130,
+          "workSize": {
+            "width": 415,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8281697048965911,
+          "wallRecall": 0.9018388524339997,
+          "wallWidthAreaOverSkeleton": 18.096153846153847
+        }
+      },
+      {
+        "id": "validation-575",
+        "metrics": {
+          "wallIoU": 0.777864014215396,
+          "wallIntersection": 190425,
+          "wallUnion": 244805,
+          "wallPixels": 223238,
+          "truthWallPixels": 211992,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.896457765667575,
+                "recall": 0.956490034030141,
+                "f1": 0.9255014295921828,
+                "predictedPixels": 4404,
+                "actualPixels": 4114
+              },
+              "junctions": {
+                "precision": 0.16091954022988506,
+                "recall": 0.7777777777777778,
+                "f1": 0.26666666666666666,
+                "truePositive": 14,
+                "predicted": 87,
+                "actual": 18
+              },
+              "components": 23,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 13,
+                "comparedMatchedPairs": 91
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9114441416893733,
+                "recall": 0.9666990763247447,
+                "f1": 0.9382588094898882,
+                "predictedPixels": 4404,
+                "actualPixels": 4114
+              },
+              "junctions": {
+                "precision": 0.1724137931034483,
+                "recall": 0.8333333333333334,
+                "f1": 0.2857142857142857,
+                "truePositive": 15,
+                "predicted": 87,
+                "actual": 18
+              },
+              "components": 23,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 14,
+                "comparedMatchedPairs": 105
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9361943687556766,
+                "recall": 0.9939231891103549,
+                "f1": 0.96419545931656,
+                "predictedPixels": 4404,
+                "actualPixels": 4114
+              },
+              "junctions": {
+                "precision": 0.19540229885057472,
+                "recall": 0.9444444444444444,
+                "f1": 0.3238095238095238,
+                "truePositive": 17,
+                "predicted": 87,
+                "actual": 18
+              },
+              "components": 23,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 31,
+                "comparedMatchedPairs": 136
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 61279,
+          "workSize": {
+            "width": 768,
+            "height": 577
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8530133758589488,
+          "wallRecall": 0.8982650288690139,
+          "wallWidthAreaOverSkeleton": 20.401937488576127
+        }
+      },
+      {
+        "id": "validation-14267",
+        "metrics": {
+          "wallIoU": 0.8854091940775934,
+          "wallIntersection": 75289,
+          "wallUnion": 85033,
+          "wallPixels": 80009,
+          "truthWallPixels": 80313,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.8709603483841394,
+                "recall": 1.0,
+                "f1": 0.9310302584834007,
+                "predictedPixels": 4363,
+                "actualPixels": 3802
+              },
+              "junctions": {
+                "precision": 0.4,
+                "recall": 1.0,
+                "f1": 0.5714285714285714,
+                "truePositive": 8,
+                "predicted": 20,
+                "actual": 8
+              },
+              "components": 5,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 28
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.8718771487508595,
+                "recall": 1.0,
+                "f1": 0.9315538141300355,
+                "predictedPixels": 4363,
+                "actualPixels": 3802
+              },
+              "junctions": {
+                "precision": 0.4,
+                "recall": 1.0,
+                "f1": 0.5714285714285714,
+                "truePositive": 8,
+                "predicted": 20,
+                "actual": 8
+              },
+              "components": 5,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 28
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.8727939491175797,
+                "recall": 1.0,
+                "f1": 0.932076857177824,
+                "predictedPixels": 4363,
+                "actualPixels": 3802
+              },
+              "junctions": {
+                "precision": 0.4,
+                "recall": 1.0,
+                "f1": 0.5714285714285714,
+                "truePositive": 8,
+                "predicted": 20,
+                "actual": 8
+              },
+              "components": 5,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 28
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 15420,
+          "workSize": {
+            "width": 665,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.9410066367533653,
+          "wallRecall": 0.937444747425697,
+          "wallWidthAreaOverSkeleton": 17.2507546356188
+        }
+      },
+      {
+        "id": "validation-1220",
+        "metrics": {
+          "wallIoU": 0.7749063132588163,
+          "wallIntersection": 167286,
+          "wallUnion": 215879,
+          "wallPixels": 196949,
+          "truthWallPixels": 186216,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9568717653824037,
+                "recall": 0.9871294851794071,
+                "f1": 0.9717651497103393,
+                "predictedPixels": 5217,
+                "actualPixels": 5128
+              },
+              "junctions": {
+                "precision": 0.27586206896551724,
+                "recall": 0.8275862068965517,
+                "f1": 0.41379310344827586,
+                "truePositive": 24,
+                "predicted": 87,
+                "actual": 29
+              },
+              "components": 26,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 276
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9679892658616063,
+                "recall": 0.9937597503900156,
+                "f1": 0.9807052413472048,
+                "predictedPixels": 5217,
+                "actualPixels": 5128
+              },
+              "junctions": {
+                "precision": 0.2988505747126437,
+                "recall": 0.896551724137931,
+                "f1": 0.4482758620689655,
+                "truePositive": 26,
+                "predicted": 87,
+                "actual": 29
+              },
+              "components": 26,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 325
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9762315506996359,
+                "recall": 0.9976599063962559,
+                "f1": 0.986829416572885,
+                "predictedPixels": 5217,
+                "actualPixels": 5128
+              },
+              "junctions": {
+                "precision": 0.2988505747126437,
+                "recall": 0.896551724137931,
+                "f1": 0.4482758620689655,
+                "truePositive": 26,
+                "predicted": 87,
+                "actual": 29
+              },
+              "components": 26,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 325
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 43798,
+          "workSize": {
+            "width": 768,
+            "height": 610
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8493874048611569,
+          "wallRecall": 0.8983438587446836,
+          "wallWidthAreaOverSkeleton": 18.8018138424821
+        }
+      },
+      {
+        "id": "validation-14328",
+        "metrics": {
+          "wallIoU": 0.8143168728487203,
+          "wallIntersection": 143367,
+          "wallUnion": 176058,
+          "wallPixels": 148721,
+          "truthWallPixels": 170704,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9865013774104683,
+                "recall": 1.0,
+                "f1": 0.9932048259603383,
+                "predictedPixels": 3630,
+                "actualPixels": 3546
+              },
+              "junctions": {
+                "precision": 0.3783783783783784,
+                "recall": 1.0,
+                "f1": 0.5490196078431373,
+                "truePositive": 14,
+                "predicted": 37,
+                "actual": 14
+              },
+              "components": 8,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 91
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9931129476584022,
+                "recall": 1.0,
+                "f1": 0.9965445749827229,
+                "predictedPixels": 3630,
+                "actualPixels": 3546
+              },
+              "junctions": {
+                "precision": 0.3783783783783784,
+                "recall": 1.0,
+                "f1": 0.5490196078431373,
+                "truePositive": 14,
+                "predicted": 37,
+                "actual": 14
+              },
+              "components": 8,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 91
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9972451790633609,
+                "recall": 1.0,
+                "f1": 0.9986206896551724,
+                "predictedPixels": 3630,
+                "actualPixels": 3546
+              },
+              "junctions": {
+                "precision": 0.3783783783783784,
+                "recall": 1.0,
+                "f1": 0.5490196078431373,
+                "truePositive": 14,
+                "predicted": 37,
+                "actual": 14
+              },
+              "components": 8,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 91
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 27341,
+          "workSize": {
+            "width": 744,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": true,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.9639997041440012,
+          "wallRecall": 0.8398572968413159,
+          "wallWidthAreaOverSkeleton": 26.000174825174824
+        }
+      },
+      {
+        "id": "validation-1101",
+        "metrics": {
+          "wallIoU": 0.7631218936693609,
+          "wallIntersection": 121605,
+          "wallUnion": 159352,
+          "wallPixels": 147446,
+          "truthWallPixels": 133511,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9231119199272065,
+                "recall": 0.9854858548585486,
+                "f1": 0.9532796816151552,
+                "predictedPixels": 4396,
+                "actualPixels": 4065
+              },
+              "junctions": {
+                "precision": 0.22580645161290322,
+                "recall": 0.875,
+                "f1": 0.358974358974359,
+                "truePositive": 14,
+                "predicted": 62,
+                "actual": 16
+              },
+              "components": 2,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 91
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9481346678798908,
+                "recall": 0.998769987699877,
+                "f1": 0.9727938631840481,
+                "predictedPixels": 4396,
+                "actualPixels": 4065
+              },
+              "junctions": {
+                "precision": 0.24193548387096775,
+                "recall": 0.9375,
+                "f1": 0.38461538461538464,
+                "truePositive": 15,
+                "predicted": 62,
+                "actual": 16
+              },
+              "components": 2,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9702001819836215,
+                "recall": 1.0,
+                "f1": 0.9848747257822422,
+                "predictedPixels": 4396,
+                "actualPixels": 4065
+              },
+              "junctions": {
+                "precision": 0.24193548387096775,
+                "recall": 0.9375,
+                "f1": 0.38461538461538464,
+                "truePositive": 15,
+                "predicted": 62,
+                "actual": 16
+              },
+              "components": 2,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 32356,
+          "workSize": {
+            "width": 768,
+            "height": 467
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8247426176362872,
+          "wallRecall": 0.9108238272501892,
+          "wallWidthAreaOverSkeleton": 18.076008336398186
+        }
+      },
+      {
+        "id": "validation-9630",
+        "metrics": {
+          "wallIoU": 0.6487286237024867,
+          "wallIntersection": 69497,
+          "wallUnion": 107128,
+          "wallPixels": 99582,
+          "truthWallPixels": 77043,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.6201102651614597,
+                "recall": 0.8668407310704961,
+                "f1": 0.7230054480060704,
+                "predictedPixels": 3809,
+                "actualPixels": 2681
+              },
+              "junctions": {
+                "precision": 0.02531645569620253,
+                "recall": 0.5,
+                "f1": 0.04819277108433735,
+                "truePositive": 2,
+                "predicted": 79,
+                "actual": 4
+              },
+              "components": 8,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 1
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.7198739826726175,
+                "recall": 0.9854531891085416,
+                "f1": 0.8319835908555311,
+                "predictedPixels": 3809,
+                "actualPixels": 2681
+              },
+              "junctions": {
+                "precision": 0.0379746835443038,
+                "recall": 0.75,
+                "f1": 0.07228915662650602,
+                "truePositive": 3,
+                "predicted": 79,
+                "actual": 4
+              },
+              "components": 8,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 3
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.7673930165397742,
+                "recall": 1.0,
+                "f1": 0.868389780154486,
+                "predictedPixels": 3809,
+                "actualPixels": 2681
+              },
+              "junctions": {
+                "precision": 0.05063291139240506,
+                "recall": 1.0,
+                "f1": 0.0963855421686747,
+                "truePositive": 4,
+                "predicted": 79,
+                "actual": 4
+              },
+              "components": 8,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 6
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 19863,
+          "workSize": {
+            "width": 684,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.6978871683637605,
+          "wallRecall": 0.9020546967278014,
+          "wallWidthAreaOverSkeleton": 21.982781456953642
+        }
+      },
+      {
+        "id": "validation-375",
+        "metrics": {
+          "wallIoU": 0.7675127127455119,
+          "wallIntersection": 243607,
+          "wallUnion": 317398,
+          "wallPixels": 280107,
+          "truthWallPixels": 280898,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.8774281274281275,
+                "recall": 0.9260251390892231,
+                "f1": 0.9010718700923003,
+                "predictedPixels": 5148,
+                "actualPixels": 4853
+              },
+              "junctions": {
+                "precision": 0.2898550724637681,
+                "recall": 0.9523809523809523,
+                "f1": 0.4444444444444444,
+                "truePositive": 20,
+                "predicted": 69,
+                "actual": 21
+              },
+              "components": 11,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 190
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.8879176379176379,
+                "recall": 0.9379765093756439,
+                "f1": 0.9122608644774609,
+                "predictedPixels": 5148,
+                "actualPixels": 4853
+              },
+              "junctions": {
+                "precision": 0.2898550724637681,
+                "recall": 0.9523809523809523,
+                "f1": 0.4444444444444444,
+                "truePositive": 20,
+                "predicted": 69,
+                "actual": 21
+              },
+              "components": 11,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 190
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.8921911421911422,
+                "recall": 0.9544611580465692,
+                "f1": 0.9222762624724005,
+                "predictedPixels": 5148,
+                "actualPixels": 4853
+              },
+              "junctions": {
+                "precision": 0.2898550724637681,
+                "recall": 0.9523809523809523,
+                "f1": 0.4444444444444444,
+                "truePositive": 20,
+                "predicted": 69,
+                "actual": 21
+              },
+              "components": 11,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 190
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 72256,
+          "workSize": {
+            "width": 712,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8696926531646835,
+          "wallRecall": 0.8672436258001125,
+          "wallWidthAreaOverSkeleton": 23.428153228504517
+        }
+      },
+      {
+        "id": "validation-1066",
+        "metrics": {
+          "wallIoU": 0.7488826030328937,
+          "wallIntersection": 130522,
+          "wallUnion": 174289,
+          "wallPixels": 150157,
+          "truthWallPixels": 154654,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.9375197223098769,
+                "recall": 0.9724160850780991,
+                "f1": 0.9546491086513115,
+                "predictedPixels": 3169,
+                "actualPixels": 3009
+              },
+              "junctions": {
+                "precision": 0.17525773195876287,
+                "recall": 0.85,
+                "f1": 0.2905982905982906,
+                "truePositive": 17,
+                "predicted": 97,
+                "actual": 20
+              },
+              "components": 21,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 1,
+                "comparedMatchedPairs": 136
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9649731776585674,
+                "recall": 0.9883682286473912,
+                "f1": 0.9765306026029671,
+                "predictedPixels": 3169,
+                "actualPixels": 3009
+              },
+              "junctions": {
+                "precision": 0.18556701030927836,
+                "recall": 0.9,
+                "f1": 0.3076923076923077,
+                "truePositive": 18,
+                "predicted": 97,
+                "actual": 20
+              },
+              "components": 21,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 16,
+                "comparedMatchedPairs": 153
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9785421268538971,
+                "recall": 1.0,
+                "f1": 0.9891547049441786,
+                "predictedPixels": 3169,
+                "actualPixels": 3009
+              },
+              "junctions": {
+                "precision": 0.20618556701030927,
+                "recall": 1.0,
+                "f1": 0.3418803418803419,
+                "truePositive": 20,
+                "predicted": 97,
+                "actual": 20
+              },
+              "components": 21,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 49,
+                "comparedMatchedPairs": 190
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 40549,
+          "workSize": {
+            "width": 509,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8692368654141998,
+          "wallRecall": 0.843961358904393,
+          "wallWidthAreaOverSkeleton": 18.222936893203883
+        }
+      },
+      {
+        "id": "validation-14931",
+        "metrics": {
+          "wallIoU": 0.8555861586552124,
+          "wallIntersection": 78281,
+          "wallUnion": 91494,
+          "wallPixels": 84521,
+          "truthWallPixels": 85254,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.973939929328622,
+                "recall": 1.0,
+                "f1": 0.9867979413739092,
+                "predictedPixels": 2264,
+                "actualPixels": 2186
+              },
+              "junctions": {
+                "precision": 0.32,
+                "recall": 1.0,
+                "f1": 0.48484848484848486,
+                "truePositive": 8,
+                "predicted": 25,
+                "actual": 8
+              },
+              "components": 3,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 28
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.9801236749116607,
+                "recall": 1.0,
+                "f1": 0.9899620789649789,
+                "predictedPixels": 2264,
+                "actualPixels": 2186
+              },
+              "junctions": {
+                "precision": 0.32,
+                "recall": 1.0,
+                "f1": 0.48484848484848486,
+                "truePositive": 8,
+                "predicted": 25,
+                "actual": 8
+              },
+              "components": 3,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 28
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9801236749116607,
+                "recall": 1.0,
+                "f1": 0.9899620789649789,
+                "predictedPixels": 2264,
+                "actualPixels": 2186
+              },
+              "junctions": {
+                "precision": 0.32,
+                "recall": 1.0,
+                "f1": 0.48484848484848486,
+                "truePositive": 8,
+                "predicted": 25,
+                "actual": 8
+              },
+              "components": 3,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 28
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 11903,
+          "workSize": {
+            "width": 768,
+            "height": 342
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": true,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.926172193892642,
+          "wallRecall": 0.9182091162877988,
+          "wallWidthAreaOverSkeleton": 22.73292092522862
+        }
+      },
+      {
+        "id": "validation-4972",
+        "metrics": {
+          "wallIoU": 0.664914072064658,
+          "wallIntersection": 130889,
+          "wallUnion": 196851,
+          "wallPixels": 162967,
+          "truthWallPixels": 164773,
+          "structure": {
+            "0.005": {
+              "centerline": {
+                "precision": 0.7904445674229846,
+                "recall": 0.8830077714765806,
+                "f1": 0.8341662080617273,
+                "predictedPixels": 5421,
+                "actualPixels": 4761
+              },
+              "junctions": {
+                "precision": 0.09554140127388536,
+                "recall": 0.8333333333333334,
+                "f1": 0.17142857142857143,
+                "truePositive": 15,
+                "predicted": 157,
+                "actual": 18
+              },
+              "components": 9,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 105
+              }
+            },
+            "0.01": {
+              "centerline": {
+                "precision": 0.8708725327430363,
+                "recall": 0.9340474690191136,
+                "f1": 0.9013543916104175,
+                "predictedPixels": 5421,
+                "actualPixels": 4761
+              },
+              "junctions": {
+                "precision": 0.10191082802547771,
+                "recall": 0.8888888888888888,
+                "f1": 0.18285714285714286,
+                "truePositive": 16,
+                "predicted": 157,
+                "actual": 18
+              },
+              "components": 9,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 120
+              }
+            },
+            "0.02": {
+              "centerline": {
+                "precision": 0.9334071204574802,
+                "recall": 0.9439193446754883,
+                "f1": 0.9386338005896645,
+                "predictedPixels": 5421,
+                "actualPixels": 4761
+              },
+              "junctions": {
+                "precision": 0.10828025477707007,
+                "recall": 0.9444444444444444,
+                "f1": 0.19428571428571428,
+                "truePositive": 17,
+                "predicted": 157,
+                "actual": 18
+              },
+              "components": 9,
+              "connectivity": {
+                "spuriousPairs": 0,
+                "missedPairs": 0,
+                "comparedMatchedPairs": 136
+              }
+            }
+          },
+          "wallPixelsInsideTrueOpenings": 30081,
+          "workSize": {
+            "width": 697,
+            "height": 768
+          },
+          "doorAndWindowMasksUnchanged": true,
+          "originalWallPixelsPreserved": false,
+          "newWallPixelsInsidePredictedOpenings": 0,
+          "wallPrecision": 0.8031626034718685,
+          "wallRecall": 0.7943595127842547,
+          "wallWidthAreaOverSkeleton": 17.416586512771186
+        }
+      }
+    ]
+  },
+  "epochs": [
+    {
+      "stage": "gate",
+      "epoch": 1,
+      "meanLoss": {
+        "total": 0.7031493354588747,
+        "wall": 0.2096265637082979,
+        "junction": 9.83509279973805,
+        "anchorWall": 0.021595712011958312,
+        "anchorJunction": 0.13766848909962448
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 1.5092895677080378
+      },
+      "validation": {
+        "wall": 0.7549023931311446,
+        "centerline": 0.9327740300585765,
+        "junction": 0.33555292558777905,
+        "pooledWallIoU": 0.7465499948236477,
+        "validationScore": 0.7123200991699045,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.6947948307182655,
+      "elapsedSeconds": 19.072406482882798
+    },
+    {
+      "stage": "gate",
+      "epoch": 2,
+      "meanLoss": {
+        "total": 0.4057736238464713,
+        "wall": 0.20868027477990836,
+        "junction": 3.822919280268252,
+        "anchorWall": 0.03292803030490177,
+        "anchorJunction": 0.8601959962397814
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.6740599439945072
+      },
+      "validation": {
+        "wall": 0.7617522775663543,
+        "centerline": 0.9377476396103792,
+        "junction": 0.3407973126781205,
+        "pooledWallIoU": 0.7531529569000271,
+        "validationScore": 0.7181119130597046,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7142864134784851,
+      "elapsedSeconds": 33.901253608986735
+    },
+    {
+      "stage": "gate",
+      "epoch": 3,
+      "meanLoss": {
+        "total": 0.3814087016507983,
+        "wall": 0.20830972876865417,
+        "junction": 3.3206708366051316,
+        "anchorWall": 0.02349595004488947,
+        "anchorJunction": 1.1781263714656234
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.3990097910282202
+      },
+      "validation": {
+        "wall": 0.7551541904993868,
+        "centerline": 0.9332475268219448,
+        "junction": 0.33762269458186167,
+        "pooledWallIoU": 0.7466667158883102,
+        "validationScore": 0.7131039842329008,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.6960823105177463,
+      "elapsedSeconds": 49.26384882256389
+    },
+    {
+      "stage": "gate",
+      "epoch": 4,
+      "meanLoss": {
+        "total": 0.3753694489132613,
+        "wall": 0.20743076771032065,
+        "junction": 3.2144822999835014,
+        "anchorWall": 0.031068990800122265,
+        "anchorJunction": 1.1322229530196637
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.3235622303909622
+      },
+      "validation": {
+        "wall": 0.754805552779493,
+        "centerline": 0.9335208502620091,
+        "junction": 0.34010900060363186,
+        "pooledWallIoU": 0.7462150171002766,
+        "validationScore": 0.7136817688544084,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.6959628196994663,
+      "elapsedSeconds": 65.12047878466547
+    },
+    {
+      "stage": "gate",
+      "epoch": 5,
+      "meanLoss": {
+        "total": 0.37193185929208994,
+        "wall": 0.2066124043194577,
+        "junction": 3.1663882452994585,
+        "anchorWall": 0.036096582683967426,
+        "anchorJunction": 1.0390419440809637
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.28886745747877285
+      },
+      "validation": {
+        "wall": 0.7574793811329081,
+        "centerline": 0.9349697507078918,
+        "junction": 0.3416577770533607,
+        "pooledWallIoU": 0.7487019195509722,
+        "validationScore": 0.7156456094642656,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7032743170161537,
+      "elapsedSeconds": 80.45864366181195
+    },
+    {
+      "stage": "gate",
+      "epoch": 6,
+      "meanLoss": {
+        "total": 0.36921636387705803,
+        "wall": 0.20571143028791994,
+        "junction": 3.141600713133812,
+        "anchorWall": 0.040527285425923765,
+        "anchorJunction": 0.8797061047516763
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.2562187224975787
+      },
+      "validation": {
+        "wall": 0.7567728477781208,
+        "centerline": 0.9361219088918992,
+        "junction": 0.3511725409098696,
+        "pooledWallIoU": 0.7475341528479286,
+        "validationScore": 0.7181449424508806,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7043605832931941,
+      "elapsedSeconds": 95.85605740733445
+    },
+    {
+      "stage": "gate",
+      "epoch": 7,
+      "meanLoss": {
+        "total": 0.3665149437729269,
+        "wall": 0.20405022439081222,
+        "junction": 3.134589825756848,
+        "anchorWall": 0.05003221207880415,
+        "anchorJunction": 0.6467222879873589
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.2380498890997842
+      },
+      "validation": {
+        "wall": 0.7607374289430991,
+        "centerline": 0.9377207434043242,
+        "junction": 0.35043868868281525,
+        "pooledWallIoU": 0.7515325473424322,
+        "validationScore": 0.720106903939457,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7142517071117271,
+      "elapsedSeconds": 111.36215144395828
+    },
+    {
+      "stage": "gate",
+      "epoch": 8,
+      "meanLoss": {
+        "total": 0.36500143562443554,
+        "wall": 0.2033593236701563,
+        "junction": 3.1107933335006237,
+        "anchorWall": 0.05220472870860249,
+        "anchorJunction": 0.6984419794753194
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.20566938328556716
+      },
+      "validation": {
+        "wall": 0.7592877122826438,
+        "centerline": 0.9377321410317302,
+        "junction": 0.3472684897777665,
+        "pooledWallIoU": 0.7498191632964647,
+        "validationScore": 0.7187384567186047,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7099838265699642,
+      "elapsedSeconds": 126.52101670019329
+    },
+    {
+      "stage": "gate",
+      "epoch": 9,
+      "meanLoss": {
+        "total": 0.36278377240523696,
+        "wall": 0.20279535453300923,
+        "junction": 3.0994987804442644,
+        "anchorWall": 0.047142682946287096,
+        "anchorJunction": 0.5312689786078408
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.1837589092028793
+      },
+      "validation": {
+        "wall": 0.761901634155072,
+        "centerline": 0.9389586071709412,
+        "junction": 0.35346758465357286,
+        "pooledWallIoU": 0.7522230305969848,
+        "validationScore": 0.7217630623352513,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7182362759314671,
+      "elapsedSeconds": 141.44818115793169
+    },
+    {
+      "stage": "gate",
+      "epoch": 10,
+      "meanLoss": {
+        "total": 0.3624912411905825,
+        "wall": 0.20202195725869387,
+        "junction": 3.095493554137647,
+        "anchorWall": 0.0643204337975476,
+        "anchorJunction": 0.495715677854605
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.21766338893212378
+      },
+      "validation": {
+        "wall": 0.7599684618063383,
+        "centerline": 0.9387230251129547,
+        "junction": 0.35637124900739536,
+        "pooledWallIoU": 0.7502020747907764,
+        "validationScore": 0.7216332557639182,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7142401246626666,
+      "elapsedSeconds": 156.7696988331154
+    },
+    {
+      "stage": "gate",
+      "epoch": 11,
+      "meanLoss": {
+        "total": 0.3597608017735183,
+        "wall": 0.2012243530480191,
+        "junction": 3.0739589370787144,
+        "anchorWall": 0.052445574139710516,
+        "anchorJunction": 0.4432444232515991
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.18512883002404124
+      },
+      "validation": {
+        "wall": 0.7647575239687013,
+        "centerline": 0.9407347900963825,
+        "junction": 0.36071412755071275,
+        "pooledWallIoU": 0.754643006712613,
+        "validationScore": 0.7253387180088926,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7253387180088926,
+      "elapsedSeconds": 172.64561990927905
+    },
+    {
+      "stage": "gate",
+      "epoch": 12,
+      "meanLoss": {
+        "total": 0.35987668787129223,
+        "wall": 0.20025172014720738,
+        "junction": 3.0793248508125544,
+        "anchorWall": 0.07335850055096671,
+        "anchorJunction": 0.39815890707541257
+      },
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.21734069875674322
+      },
+      "validation": {
+        "wall": 0.7577549762769382,
+        "centerline": 0.9369781539066372,
+        "junction": 0.34969416179588153,
+        "pooledWallIoU": 0.74764572207213,
+        "validationScore": 0.7184678848270687,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.706647782667017,
+      "elapsedSeconds": 187.93511252105236
+    },
+    {
+      "stage": "joint",
+      "epoch": 1,
+      "meanLoss": {
+        "total": 0.4989181188866496,
+        "wall": 0.1998814664548263,
+        "junction": 2.922945990227163,
+        "nativeWall": 0.2123960938770324,
+        "nativeJunction": 12.064685843884945,
+        "shapeLine": 0.8033215082250535,
+        "shapeJunction": 5.333399210125208,
+        "anchorWall": 0.055563735659234226,
+        "anchorJunction": 0.3430110851768404
+      },
+      "meanGradientL2": {
+        "cubi": 1.2706610246095806,
+        "hawp": 0.49270695308223367,
+        "gate": 0.24512436043005437
+      },
+      "validation": {
+        "wall": 0.763074691563622,
+        "centerline": 0.9400715637265646,
+        "junction": 0.341569881935036,
+        "pooledWallIoU": 0.7528190755990241,
+        "validationScore": 0.7196473944135053,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7184667228268211,
+      "elapsedSeconds": 204.0066696908325
+    },
+    {
+      "stage": "joint",
+      "epoch": 2,
+      "meanLoss": {
+        "total": 0.4506277325563133,
+        "wall": 0.19954797066748142,
+        "junction": 2.7681175507605076,
+        "nativeWall": 0.2120282065588981,
+        "nativeJunction": 8.726427353918552,
+        "shapeLine": 0.5082042724825442,
+        "shapeJunction": 3.5073246397078037,
+        "anchorWall": 0.05801557577797212,
+        "anchorJunction": 0.39826266799354926
+      },
+      "meanGradientL2": {
+        "cubi": 0.888083848869428,
+        "hawp": 0.22951950214337558,
+        "gate": 0.20970964507432655
+      },
+      "validation": {
+        "wall": 0.7648187274652305,
+        "centerline": 0.9418092128026677,
+        "junction": 0.3589894040214554,
+        "pooledWallIoU": 0.7545528024900794,
+        "validationScore": 0.7253080664723899,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7253080664723899,
+      "elapsedSeconds": 219.51670761127025
+    },
+    {
+      "stage": "joint",
+      "epoch": 3,
+      "meanLoss": {
+        "total": 0.4323327678721398,
+        "wall": 0.1991400121478364,
+        "junction": 2.743832353502512,
+        "nativeWall": 0.21158846630714834,
+        "nativeJunction": 6.9182592667639256,
+        "shapeLine": 0.47210137196816504,
+        "shapeJunction": 2.4001289941370487,
+        "anchorWall": 0.05393206817097962,
+        "anchorJunction": 0.3897344754077494
+      },
+      "meanGradientL2": {
+        "cubi": 0.7401739612687379,
+        "hawp": 0.29582240618765354,
+        "gate": 0.25125451711937785
+      },
+      "validation": {
+        "wall": 0.7669449722305192,
+        "centerline": 0.9425421256040035,
+        "junction": 0.35456645349774396,
+        "pooledWallIoU": 0.7566130172428226,
+        "validationScore": 0.7253093462280449,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7253093462280449,
+      "elapsedSeconds": 235.59378492925316
+    },
+    {
+      "stage": "joint",
+      "epoch": 4,
+      "meanLoss": {
+        "total": 0.4238523344974965,
+        "wall": 0.19856919453013688,
+        "junction": 2.7386979702860117,
+        "nativeWall": 0.21117371378932148,
+        "nativeJunction": 5.976480098441243,
+        "shapeLine": 0.44728008611127734,
+        "shapeJunction": 2.0390420388430357,
+        "anchorWall": 0.05903727648546919,
+        "anchorJunction": 0.36747769423527643
+      },
+      "meanGradientL2": {
+        "cubi": 0.6986482671927661,
+        "hawp": 0.3978670189389959,
+        "gate": 0.33202173677273095
+      },
+      "validation": {
+        "wall": 0.7672880494934964,
+        "centerline": 0.9421995013629763,
+        "junction": 0.35457641982469273,
+        "pooledWallIoU": 0.7568878444776758,
+        "validationScore": 0.7253291502306133,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7253291502306133,
+      "elapsedSeconds": 251.55338418949395
+    },
+    {
+      "stage": "joint",
+      "epoch": 5,
+      "meanLoss": {
+        "total": 0.4193299966864288,
+        "wall": 0.19814131094608456,
+        "junction": 2.7480357494205236,
+        "nativeWall": 0.21076210250612348,
+        "nativeJunction": 5.34192237816751,
+        "shapeLine": 0.4374309671111405,
+        "shapeJunction": 1.8920399136841297,
+        "anchorWall": 0.061945221736095846,
+        "anchorJunction": 0.31441229674965143
+      },
+      "meanGradientL2": {
+        "cubi": 0.7230938246939331,
+        "hawp": 0.4055435375776142,
+        "gate": 0.4694906435906887
+      },
+      "validation": {
+        "wall": 0.7641800258613978,
+        "centerline": 0.9416824464403091,
+        "junction": 0.34490817549099206,
+        "pooledWallIoU": 0.7537046683855838,
+        "validationScore": 0.7214879104714154,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7214879104714154,
+      "elapsedSeconds": 267.4352517593652
+    },
+    {
+      "stage": "joint",
+      "epoch": 6,
+      "meanLoss": {
+        "total": 0.4131160508841276,
+        "wall": 0.19747418584302068,
+        "junction": 2.709452010691166,
+        "nativeWall": 0.2107137992279604,
+        "nativeJunction": 4.778085612691939,
+        "shapeLine": 0.42212224239483476,
+        "shapeJunction": 1.7998053450137377,
+        "anchorWall": 0.06441865375381894,
+        "anchorJunction": 0.3762755661737174
+      },
+      "meanGradientL2": {
+        "cubi": 0.5937805436551571,
+        "hawp": 0.37378558586351573,
+        "gate": 0.32955194322858006
+      },
+      "validation": {
+        "wall": 0.7675911322520341,
+        "centerline": 0.9426187314176646,
+        "junction": 0.35540483435188847,
+        "pooledWallIoU": 0.7569674753577074,
+        "validationScore": 0.7258042174849684,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7258042174849684,
+      "elapsedSeconds": 283.2182707544416
+    },
+    {
+      "stage": "joint",
+      "epoch": 7,
+      "meanLoss": {
+        "total": 0.40749294008128345,
+        "wall": 0.19757985253818333,
+        "junction": 2.6618410255759954,
+        "nativeWall": 0.21035454922821373,
+        "nativeJunction": 4.443967350758612,
+        "shapeLine": 0.40982799674384296,
+        "shapeJunction": 1.7355615217238665,
+        "anchorWall": 0.058641738403821364,
+        "anchorJunction": 0.292888741241768
+      },
+      "meanGradientL2": {
+        "cubi": 0.6323102966416627,
+        "hawp": 0.4239289741963148,
+        "gate": 0.45136939105577767
+      },
+      "validation": {
+        "wall": 0.7671265736612064,
+        "centerline": 0.9422284800815044,
+        "junction": 0.3535623538649084,
+        "pooledWallIoU": 0.7564878583270473,
+        "validationScore": 0.7250211859592361,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7250211859592361,
+      "elapsedSeconds": 298.2985588647425
+    },
+    {
+      "stage": "joint",
+      "epoch": 8,
+      "meanLoss": {
+        "total": 0.4040929388720542,
+        "wall": 0.19687908585183322,
+        "junction": 2.6340119391679764,
+        "nativeWall": 0.20995485421735793,
+        "nativeJunction": 4.106953883543611,
+        "shapeLine": 0.41358922189101577,
+        "shapeJunction": 1.6884444365277886,
+        "anchorWall": 0.06763470734586008,
+        "anchorJunction": 0.2959170757676475
+      },
+      "meanGradientL2": {
+        "cubi": 0.5981422634795308,
+        "hawp": 0.5028012203983963,
+        "gate": 0.4231086353538558
+      },
+      "validation": {
+        "wall": 0.7675634613594661,
+        "centerline": 0.9423424884449974,
+        "junction": 0.3516121118414127,
+        "pooledWallIoU": 0.7568438399543863,
+        "validationScore": 0.7247482834598887,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "selectionScore": 0.7247482834598887,
+      "elapsedSeconds": 313.9494933458045
+    }
+  ],
+  "parameterCounts": {
+    "cubi": 42328,
+    "hawp": 775332,
+    "gate": 16598
+  },
+  "selected": {
+    "stage": "joint",
+    "epoch": 6,
+    "score": 0.7258042174849684,
+    "validation": {
+      "wall": 0.7675911322520341,
+      "centerline": 0.9426187314176646,
+      "junction": 0.35540483435188847,
+      "pooledWallIoU": 0.7569674753577074,
+      "validationScore": 0.7258042174849684,
+      "openingMasksUnchanged": true,
+      "newWallInPredictedOpenings": 0
+    }
+  },
+  "selectedParameterAbsoluteDelta": {
+    "cubi": 35.12371425703168,
+    "hawp": 510.7524948269129,
+    "gate": 546.9714892804623
+  },
+  "finishedAtUtc": "2026-12-08T02:46:50.106870+00:00",
+  "seconds": 313.9619810199365,
+  "selectedCheckpointSha256": "1718a79016d488ff5355705757af78278fa80ad5f214301030e16abf8c30beff",
+  "maxGpuAllocatedBytes": 1731100160
+}

@@ -1,0 +1,67 @@
+{
+  "python": {
+    "passed": 274,
+    "skipped": 6,
+    "warnings": 4,
+    "seconds": 81.04,
+    "logSha256": "f70555953e91a819114ccab73b64d25611360ac44a47f9bae8293636b834c58c",
+    "command": "python -m pytest -q"
+  },
+  "javascript": {
+    "passed": 16,
+    "failed": 0,
+    "logSha256": "867e56cb0fa524b6597af1e09ab8088b06530c33a6fd5dc089dcc600c77be75a",
+    "command": "npm test"
+  },
+  "actualInference": {
+    "tested": true,
+    "profile": "adapted",
+    "input": "cubicasa_01",
+    "assertion": "Live Wall2 geometry equals embedded portable-weight prediction; Railing and non-Wall geometry retained from the live reference."
+  },
+  "missingAssetContract": {
+    "mocked": true,
+    "assertion": "Explicit missing-asset mock returns503 and no fake geometry."
+  },
+  "layout": {
+    "independentlyOperational": 9,
+    "returned": 9,
+    "calibration": "ASSUMED10m image width; hinges unknown"
+  },
+  "dataRestoration": {
+    "samples": 2,
+    "actualNetworkRestoration": true,
+    "newEnvironmentInstallTested": false,
+    "scope": "Two representative source branches in an empty isolated folder; original PNG, SVG and regenerated labels match committed SHA256s. Not a full clean environment reproduction.",
+    "seconds": 16.799995188601315,
+    "rows": [
+      {
+        "id": "train-8150",
+        "imageSource": "HF pinned mirror",
+        "imageSha256": "2a04b2b3f68e475c7201daa832eb884c1587b4fd36c3cbcc8f6ef50baa5e87f8",
+        "svgSha256": "594dcaa6caf59b0a890e6fb84b709bdb5ffbb00703a0503d1ccfac7d063b7633",
+        "labelsSha256": "d8886abeccce594d87789763c503fb7c35ead754b455dcf4b407928e2a79fe7a"
+      },
+      {
+        "id": "train-7075",
+        "imageSource": "Official ZIP range",
+        "imageSha256": "35ba88fea8b74784c9e9c75e323673bdf1e81791e83b7a2e5ee05fe5d0a34b67",
+        "svgSha256": "9b81b8cc917539d9a32f3535d0ebcf8ace8bf11b9c1088b25fce80c530827f8b",
+        "labelsSha256": "a22048d33ed47f3444589049383511580d96594427329deff66779de8e5851f6"
+      }
+    ]
+  },
+  "historicalArtifactsUnchanged": {
+    "RoomPlanner.html": "03e168a34605129a72be8d9c2791cc17ccce08aae9d4f79676ef0a7b5a3dfe24",
+    "RoomPlannerLearned.html": "357319d4fc5fa991b99e398fb714190668acfd3f10de8fb7aca1096b99e70ce5",
+    "RoomPlannerPretrained.html": "05392d507401dfd342127349433f2fb690acdef109de675664d4d689ec07f785",
+    "RoomPlannerTraining.html": "4af96c0e845ebbbcf53db65e7d0c8df930a64a8affd2153e21779a534683619a",
+    "assets/gate_pilot/gate.npz": "93934be7e623b76c399c50920691fdd9ae1850fb145018094d45050170347211",
+    "assets/gate_pilot/joint.npz": "f4ff0134281429ef126d013dda07cff8a8058bb9e5ff57966100cc1661f20585",
+    "dist/data/final_samples.json": "70cd84fa9b9ad1037d23ff90de53b3dd10afeab6504977ecc59b7ff847d5ddcd",
+    "dist/optimizer.js": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+    "floorplan_backend/gate_learning/model.py": "d8e862cb671d4891bedb2803307031b93be00ecc1b7e3fe78d61435b3ffe2546"
+  },
+  "fullCleanEnvironmentInstalled": false,
+  "browserVerification": "Pending public-page verification, recorded separately."
+}

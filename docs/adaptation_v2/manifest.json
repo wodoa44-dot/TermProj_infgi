@@ -1,0 +1,3382 @@
+{
+  "schemaVersion": 1,
+  "seed": 2040,
+  "selectionRule": "Same 64 train and 16 validation identities as v1; new 20 official test identities, excluding all recorded prior plans. Mirror splits ignored.",
+  "v1ManifestSha256": "6fb8df151a3ca10bf7b51c48cd279108f683998d7eef57b8dfcce802c2b3b5a3",
+  "excludedTestNumericIds": [
+    "1007",
+    "10218",
+    "1041",
+    "10440",
+    "10458",
+    "10614",
+    "1066",
+    "10668",
+    "10678",
+    "10695",
+    "10735",
+    "1101",
+    "11261",
+    "1138",
+    "11395",
+    "11398",
+    "1140",
+    "11475",
+    "11487",
+    "11527",
+    "11565",
+    "1164",
+    "11664",
+    "11692",
+    "11693",
+    "11772",
+    "11832",
+    "11833",
+    "11859",
+    "1191",
+    "11944",
+    "11962",
+    "12002",
+    "12027",
+    "12035",
+    "12094",
+    "1220",
+    "12200",
+    "12202",
+    "12217",
+    "12235",
+    "1228",
+    "1235",
+    "12627",
+    "12729",
+    "12769",
+    "12780",
+    "12787",
+    "1279",
+    "12817",
+    "12830",
+    "12871",
+    "12946",
+    "12981",
+    "13008",
+    "13019",
+    "13023",
+    "13129",
+    "13161",
+    "1319",
+    "13195",
+    "13213",
+    "13226",
+    "13294",
+    "1331",
+    "13352",
+    "13438",
+    "13500",
+    "13589",
+    "13645",
+    "14008",
+    "14027",
+    "1403",
+    "14041",
+    "14052",
+    "14127",
+    "14267",
+    "14328",
+    "14351",
+    "1444",
+    "14477",
+    "14656",
+    "1483",
+    "14927",
+    "14931",
+    "1510",
+    "1533",
+    "1554",
+    "1569",
+    "1644",
+    "1652",
+    "1694",
+    "1696",
+    "1801",
+    "1837",
+    "1841",
+    "1877",
+    "1910",
+    "1982",
+    "20021",
+    "20043",
+    "20107",
+    "20188",
+    "20197",
+    "20198",
+    "2036",
+    "22",
+    "2207",
+    "2530",
+    "2536",
+    "2539",
+    "263",
+    "3024",
+    "303",
+    "3060",
+    "3141",
+    "3162",
+    "3247",
+    "3256",
+    "3520",
+    "3529",
+    "3551",
+    "3591",
+    "3638",
+    "3658",
+    "3691",
+    "3718",
+    "375",
+    "3802",
+    "3842",
+    "3954",
+    "4524",
+    "4526",
+    "4617",
+    "4719",
+    "4767",
+    "477",
+    "4813",
+    "4815",
+    "4860",
+    "4884",
+    "494",
+    "4972",
+    "5064",
+    "5111",
+    "5632",
+    "5703",
+    "575",
+    "5773",
+    "5774",
+    "5807",
+    "5845",
+    "5968",
+    "6023",
+    "6042",
+    "6058",
+    "6059",
+    "6076",
+    "6082",
+    "6123",
+    "6226",
+    "6259",
+    "6280",
+    "6303",
+    "6355",
+    "6408",
+    "642",
+    "6521",
+    "6537",
+    "6556",
+    "6624",
+    "6702",
+    "6732",
+    "7037",
+    "7065",
+    "7075",
+    "7516",
+    "7625",
+    "7675",
+    "7715",
+    "774",
+    "7791",
+    "789",
+    "8002",
+    "81",
+    "8150",
+    "84",
+    "8465",
+    "848",
+    "8573",
+    "8731",
+    "8816",
+    "90",
+    "9070",
+    "9096",
+    "9231",
+    "9245",
+    "9279",
+    "9282",
+    "9453",
+    "951",
+    "9630",
+    "9671",
+    "9785",
+    "9787",
+    "9864"
+  ],
+  "mirror": {
+    "repository": "v1nz/cubicasa5k-yolo",
+    "revision": "ecb65e025d2aa2691c81aa4cd31364b422bce74b"
+  },
+  "officialArchive": {
+    "url": "https://zenodo.org/api/records/2613548/files/cubicasa5k.zip/content",
+    "bytes": 5469495706,
+    "license": "CC BY-NC-SA 4.0",
+    "record": "https://zenodo.org/records/2613548"
+  },
+  "samples": [
+    {
+      "id": "train-8150",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "colorful/8150",
+      "mirrorPath": "images/train/8150.png",
+      "imageSize": [
+        1496,
+        1446
+      ],
+      "image": "data/adaptation_v2/train-8150/scan.png",
+      "imageSha256": "2a04b2b3f68e475c7201daa832eb884c1587b4fd36c3cbcc8f6ef50baa5e87f8",
+      "svg": "data/adaptation_v2/train-8150/model.svg",
+      "svgSha256": "594dcaa6caf59b0a890e6fb84b709bdb5ffbb00703a0503d1ccfac7d063b7633",
+      "labels": "data/adaptation_v2/train-8150/labels.npz",
+      "labelsSha256": "d8886abeccce594d87789763c503fb7c35ead754b455dcf4b407928e2a79fe7a",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/colorful/8150/F1_scaled.png",
+        "bytes": 462442,
+        "zipCRC32": "8fcba61e",
+        "sha256": "2a04b2b3f68e475c7201daa832eb884c1587b4fd36c3cbcc8f6ef50baa5e87f8"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/colorful/8150/model.svg",
+        "bytes": 27149,
+        "zipCRC32": "a7591a5c",
+        "sha256": "594dcaa6caf59b0a890e6fb84b709bdb5ffbb00703a0503d1ccfac7d063b7633"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10668",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10668",
+      "mirrorPath": "images/train/10668.png",
+      "imageSize": [
+        1149,
+        1411
+      ],
+      "image": "data/adaptation_v2/train-10668/scan.png",
+      "imageSha256": "ea3e9c10038bc2b61971931aa54dbc09759439e046997809c603b4e5bad8e0b3",
+      "svg": "data/adaptation_v2/train-10668/model.svg",
+      "svgSha256": "d8d99756466d9eca4c27a3029a134df13742c419f4b9dd56ac506178b9fedefd",
+      "labels": "data/adaptation_v2/train-10668/labels.npz",
+      "labelsSha256": "a8ea9604d87bb81688f8a25e5c705b43a73cced98e2acf1485dea2b9b9ac0788",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10668/F1_scaled.png",
+        "bytes": 378053,
+        "zipCRC32": "030f5938",
+        "sha256": "ea3e9c10038bc2b61971931aa54dbc09759439e046997809c603b4e5bad8e0b3"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10668/model.svg",
+        "bytes": 68008,
+        "zipCRC32": "a10f243d",
+        "sha256": "d8d99756466d9eca4c27a3029a134df13742c419f4b9dd56ac506178b9fedefd"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11832",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11832",
+      "mirrorPath": "images/val/11832.png",
+      "imageSize": [
+        950,
+        2366
+      ],
+      "image": "data/adaptation_v2/train-11832/scan.png",
+      "imageSha256": "bb9e0fd8cdf0d86ac1662198f5821546af73c7203c1a1d38ffc6e91b987c36d1",
+      "svg": "data/adaptation_v2/train-11832/model.svg",
+      "svgSha256": "b1eddec6000f7947ca60fab158528605d536188ed709185422f636cb0d1e39c5",
+      "labels": "data/adaptation_v2/train-11832/labels.npz",
+      "labelsSha256": "6db2f3983ecae6bb66844375d2a63b457c831cd093a84e9af29f77d94199370c",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11832/F1_scaled.png",
+        "bytes": 449801,
+        "zipCRC32": "ab27a820",
+        "sha256": "bb9e0fd8cdf0d86ac1662198f5821546af73c7203c1a1d38ffc6e91b987c36d1"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11832/model.svg",
+        "bytes": 91238,
+        "zipCRC32": "6ebd0cc9",
+        "sha256": "b1eddec6000f7947ca60fab158528605d536188ed709185422f636cb0d1e39c5"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-7075",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/7075",
+      "mirrorPath": "images/train/7075.png",
+      "imageSize": [
+        1597,
+        979
+      ],
+      "image": "data/adaptation_v2/train-7075/scan.png",
+      "imageSha256": "35ba88fea8b74784c9e9c75e323673bdf1e81791e83b7a2e5ee05fe5d0a34b67",
+      "svg": "data/adaptation_v2/train-7075/model.svg",
+      "svgSha256": "9b81b8cc917539d9a32f3535d0ebcf8ace8bf11b9c1088b25fce80c530827f8b",
+      "labels": "data/adaptation_v2/train-7075/labels.npz",
+      "labelsSha256": "a22048d33ed47f3444589049383511580d96594427329deff66779de8e5851f6",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/7075/F1_scaled.png",
+        "bytes": 112024,
+        "zipCRC32": "8e324bc6",
+        "sha256": "35ba88fea8b74784c9e9c75e323673bdf1e81791e83b7a2e5ee05fe5d0a34b67"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/7075/model.svg",
+        "bytes": 43576,
+        "zipCRC32": "fe792341",
+        "sha256": "9b81b8cc917539d9a32f3535d0ebcf8ace8bf11b9c1088b25fce80c530827f8b"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "d369984087c30f3b7247620ca79c715fae64a3e24812e97f9253e198416bef67",
+        "bytes": 102321
+      }
+    },
+    {
+      "id": "train-14656",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14656",
+      "mirrorPath": "images/train/14656.png",
+      "imageSize": [
+        2204,
+        1518
+      ],
+      "image": "data/adaptation_v2/train-14656/scan.png",
+      "imageSha256": "b83862c191ff57663c9548882b551cdbe9d7c41282f18fd76aeb8f3b003713db",
+      "svg": "data/adaptation_v2/train-14656/model.svg",
+      "svgSha256": "cb14706c52180c06257a86eaa0d0916cc5697a7d1a86baec50ac4b1ab7f83d91",
+      "labels": "data/adaptation_v2/train-14656/labels.npz",
+      "labelsSha256": "bce58990339acbcda2eac69e75b67eb04dc170a19900f71417e93f3ca9034727",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14656/F1_scaled.png",
+        "bytes": 207044,
+        "zipCRC32": "f34cdcf7",
+        "sha256": "b83862c191ff57663c9548882b551cdbe9d7c41282f18fd76aeb8f3b003713db"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14656/model.svg",
+        "bytes": 65518,
+        "zipCRC32": "e75a82c1",
+        "sha256": "cb14706c52180c06257a86eaa0d0916cc5697a7d1a86baec50ac4b1ab7f83d91"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-12780",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12780",
+      "mirrorPath": null,
+      "imageSize": [
+        3200,
+        2262
+      ],
+      "image": "data/adaptation_v2/train-12780/scan.png",
+      "imageSha256": "ca68c96a62bf10e888162e6cccc4dabc08efb63422daccb6cf9f393858ffffce",
+      "svg": "data/adaptation_v2/train-12780/model.svg",
+      "svgSha256": "3d03958894c177a330efe42f4b6a105d47cfbe5e32e2586142c01809b7bc3dd5",
+      "labels": "data/adaptation_v2/train-12780/labels.npz",
+      "labelsSha256": "4d8a65880ef5dafa70b6faba989b7a69b825c7b39adcf3494dc371b956a1b0c2",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/12780/F1_scaled.png",
+        "bytes": 1554871,
+        "zipCRC32": "2ea95e50",
+        "sha256": "ca68c96a62bf10e888162e6cccc4dabc08efb63422daccb6cf9f393858ffffce"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/12780/model.svg",
+        "bytes": 105694,
+        "zipCRC32": "fcd8d9f3",
+        "sha256": "3d03958894c177a330efe42f4b6a105d47cfbe5e32e2586142c01809b7bc3dd5"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-1694",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1694",
+      "mirrorPath": "images/train/1694.png",
+      "imageSize": [
+        1047,
+        1457
+      ],
+      "image": "data/adaptation_v2/train-1694/scan.png",
+      "imageSha256": "dff5af0b7df9b9490f914a8ab59f79de4e687d4201eba4b2fbb67e401e5cbdd6",
+      "svg": "data/adaptation_v2/train-1694/model.svg",
+      "svgSha256": "e3a92f7e099c43d5e7525028fd46d545ee17851900176e45d52ec3254856914d",
+      "labels": "data/adaptation_v2/train-1694/labels.npz",
+      "labelsSha256": "d625c4468da74adc7e4ddd7ec944eabbd2abce958ea43c52f7aed88dd58165d1",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1694/F1_scaled.png",
+        "bytes": 300434,
+        "zipCRC32": "90c7341d",
+        "sha256": "dff5af0b7df9b9490f914a8ab59f79de4e687d4201eba4b2fbb67e401e5cbdd6"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1694/model.svg",
+        "bytes": 76848,
+        "zipCRC32": "710de9b2",
+        "sha256": "e3a92f7e099c43d5e7525028fd46d545ee17851900176e45d52ec3254856914d"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-14052",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14052",
+      "mirrorPath": "images/train/14052.png",
+      "imageSize": [
+        2017,
+        1086
+      ],
+      "image": "data/adaptation_v2/train-14052/scan.png",
+      "imageSha256": "871975fc512d9616c7a37a971e1551d0b8fc0927bba972455421af02e27eac55",
+      "svg": "data/adaptation_v2/train-14052/model.svg",
+      "svgSha256": "59987e78b9681b0aa7560a7a5b8ebea4981efbb6f2965d0c6fc33fad7aa2daf2",
+      "labels": "data/adaptation_v2/train-14052/labels.npz",
+      "labelsSha256": "fa32e07b4dfc10bd64be6f764ac03b0e7cfd57ec82863d66b34383b46e2ca13d",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14052/F1_scaled.png",
+        "bytes": 319073,
+        "zipCRC32": "9487705b",
+        "sha256": "871975fc512d9616c7a37a971e1551d0b8fc0927bba972455421af02e27eac55"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14052/model.svg",
+        "bytes": 91449,
+        "zipCRC32": "270077f4",
+        "sha256": "59987e78b9681b0aa7560a7a5b8ebea4981efbb6f2965d0c6fc33fad7aa2daf2"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-951",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/951",
+      "mirrorPath": "images/train/951.png",
+      "imageSize": [
+        1616,
+        1012
+      ],
+      "image": "data/adaptation_v2/train-951/scan.png",
+      "imageSha256": "dadc9c2af67a5cd0393c9636b1a5873f376881fbd1469b4c35cfca92a4541ed0",
+      "svg": "data/adaptation_v2/train-951/model.svg",
+      "svgSha256": "142a402a8f091a22dfcff459eaf8869318c871e83e8c6c602fb6ffd397fe0eec",
+      "labels": "data/adaptation_v2/train-951/labels.npz",
+      "labelsSha256": "deeaf48f7797f3fcd124de2ddda02f96729d5f06b4239ce7375e038329f28d96",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/951/F1_scaled.png",
+        "bytes": 142966,
+        "zipCRC32": "f60b0ff8",
+        "sha256": "dadc9c2af67a5cd0393c9636b1a5873f376881fbd1469b4c35cfca92a4541ed0"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/951/model.svg",
+        "bytes": 46819,
+        "zipCRC32": "71a54455",
+        "sha256": "142a402a8f091a22dfcff459eaf8869318c871e83e8c6c602fb6ffd397fe0eec"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11944",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11944",
+      "mirrorPath": "images/train/11944.png",
+      "imageSize": [
+        1140,
+        985
+      ],
+      "image": "data/adaptation_v2/train-11944/scan.png",
+      "imageSha256": "7c83b45f2a907b5a08382460fb5553041850985744ea669e61e0131b2b3be3ab",
+      "svg": "data/adaptation_v2/train-11944/model.svg",
+      "svgSha256": "28c1c02e7bf535dda42987bd0b1e98e8e1318ab709fa2b76f6d21f416519d978",
+      "labels": "data/adaptation_v2/train-11944/labels.npz",
+      "labelsSha256": "2e7f549d7a5f0af6640cab6a47065f91c743ccc5fbc27304c9fafb6f10050b0e",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/11944/F1_scaled.png",
+        "bytes": 149487,
+        "zipCRC32": "526ebb9c",
+        "sha256": "7c83b45f2a907b5a08382460fb5553041850985744ea669e61e0131b2b3be3ab"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/11944/model.svg",
+        "bytes": 38126,
+        "zipCRC32": "27a1f333",
+        "sha256": "28c1c02e7bf535dda42987bd0b1e98e8e1318ab709fa2b76f6d21f416519d978"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-14351",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14351",
+      "mirrorPath": "images/train/14351.png",
+      "imageSize": [
+        1551,
+        818
+      ],
+      "image": "data/adaptation_v2/train-14351/scan.png",
+      "imageSha256": "7984f7ba6c5be369ef4b1b8c43b842685ef95fd53e6f489a873fb964ae6f7947",
+      "svg": "data/adaptation_v2/train-14351/model.svg",
+      "svgSha256": "ca3a7c6c37d6488b3c05a119a4cf48c0e3ae63a447702fee532fa9eff9997bcc",
+      "labels": "data/adaptation_v2/train-14351/labels.npz",
+      "labelsSha256": "e1ea2679c46cb2f0aff558f545db62e5a43e91462682ce73ea8d6f6eb5ebda2a",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14351/F1_scaled.png",
+        "bytes": 190314,
+        "zipCRC32": "eb4dcf41",
+        "sha256": "7984f7ba6c5be369ef4b1b8c43b842685ef95fd53e6f489a873fb964ae6f7947"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14351/model.svg",
+        "bytes": 52872,
+        "zipCRC32": "b1db2e68",
+        "sha256": "ca3a7c6c37d6488b3c05a119a4cf48c0e3ae63a447702fee532fa9eff9997bcc"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-13294",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13294",
+      "mirrorPath": "images/train/13294.png",
+      "imageSize": [
+        1456,
+        1316
+      ],
+      "image": "data/adaptation_v2/train-13294/scan.png",
+      "imageSha256": "46ef8faed5232f14195b06fb111606a5db5ac2cce7e377da2e80ef271ea7774c",
+      "svg": "data/adaptation_v2/train-13294/model.svg",
+      "svgSha256": "5cc92860c04b71a65aa30472a75649280053883f5d47634fefe6f57e4de2f913",
+      "labels": "data/adaptation_v2/train-13294/labels.npz",
+      "labelsSha256": "b2a6367f8f3cc97407cedb8e1536246065af9462d4d750f7a6af8ac1a5532b97",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/13294/F1_scaled.png",
+        "bytes": 166666,
+        "zipCRC32": "5f1f2606",
+        "sha256": "46ef8faed5232f14195b06fb111606a5db5ac2cce7e377da2e80ef271ea7774c"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/13294/model.svg",
+        "bytes": 81325,
+        "zipCRC32": "68b1e7fa",
+        "sha256": "5cc92860c04b71a65aa30472a75649280053883f5d47634fefe6f57e4de2f913"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-12817",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12817",
+      "mirrorPath": "images/train/12817.png",
+      "imageSize": [
+        1508,
+        1221
+      ],
+      "image": "data/adaptation_v2/train-12817/scan.png",
+      "imageSha256": "b7331998ea352d99b274a519163f8da873203e3e3fbaa3d7acbf08792e7beb64",
+      "svg": "data/adaptation_v2/train-12817/model.svg",
+      "svgSha256": "a1bed91955f84e74330a1fbaa97a333e1730d880feb8bbef27639ad09662c593",
+      "labels": "data/adaptation_v2/train-12817/labels.npz",
+      "labelsSha256": "77d33921ff756162c3b2f16d114747192ba7bfe95c9a7de08bda52f584df4a0c",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/12817/F1_scaled.png",
+        "bytes": 289570,
+        "zipCRC32": "44f10a1d",
+        "sha256": "b7331998ea352d99b274a519163f8da873203e3e3fbaa3d7acbf08792e7beb64"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/12817/model.svg",
+        "bytes": 41621,
+        "zipCRC32": "3ea3b86c",
+        "sha256": "a1bed91955f84e74330a1fbaa97a333e1730d880feb8bbef27639ad09662c593"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-14008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14008",
+      "mirrorPath": "images/train/14008.png",
+      "imageSize": [
+        1393,
+        956
+      ],
+      "image": "data/adaptation_v2/train-14008/scan.png",
+      "imageSha256": "d9a0a969262b5173fee6b4e68b5b4700d2d604469ecf50666dbc23fa836d3452",
+      "svg": "data/adaptation_v2/train-14008/model.svg",
+      "svgSha256": "f5992f6fdd705f02bf9185343eddf4bd792933eebcb23fea70e1fa422fee7363",
+      "labels": "data/adaptation_v2/train-14008/labels.npz",
+      "labelsSha256": "1e9e49ad9d629e5db92a3c0901271bab5e06e133342e74b4f048fb4582242e4d",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14008/F1_scaled.png",
+        "bytes": 250427,
+        "zipCRC32": "8f246c0f",
+        "sha256": "d9a0a969262b5173fee6b4e68b5b4700d2d604469ecf50666dbc23fa836d3452"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14008/model.svg",
+        "bytes": 65583,
+        "zipCRC32": "3fab8b65",
+        "sha256": "f5992f6fdd705f02bf9185343eddf4bd792933eebcb23fea70e1fa422fee7363"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-12035",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12035",
+      "mirrorPath": "images/train/12035.png",
+      "imageSize": [
+        579,
+        876
+      ],
+      "image": "data/adaptation_v2/train-12035/scan.png",
+      "imageSha256": "be0b866b8892d34ac03907bff88ec819bd35ec1f931f8dc358d482e349b4a290",
+      "svg": "data/adaptation_v2/train-12035/model.svg",
+      "svgSha256": "053b3e22bf78c32542a499d5f9322b8c7dabb6dd2fdc050c0703ddb2823d0089",
+      "labels": "data/adaptation_v2/train-12035/labels.npz",
+      "labelsSha256": "40d7f7fa5c99829708ce88e342af5de767d139b1a3de407009bf3d8604d3894b",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/12035/F1_scaled.png",
+        "bytes": 102454,
+        "zipCRC32": "e3f51af6",
+        "sha256": "be0b866b8892d34ac03907bff88ec819bd35ec1f931f8dc358d482e349b4a290"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/12035/model.svg",
+        "bytes": 37014,
+        "zipCRC32": "a44d003b",
+        "sha256": "053b3e22bf78c32542a499d5f9322b8c7dabb6dd2fdc050c0703ddb2823d0089"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10218",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10218",
+      "mirrorPath": "images/train/10218.png",
+      "imageSize": [
+        987,
+        1149
+      ],
+      "image": "data/adaptation_v2/train-10218/scan.png",
+      "imageSha256": "98fb3e01006dd79f1fa23d8fbf15221fdf8b7ed8a65b8ea0bec21ccb9b2c513b",
+      "svg": "data/adaptation_v2/train-10218/model.svg",
+      "svgSha256": "847f4546ee92e620b2d39136ad07b19bc791b7cdb5a124316e3fc02715a1f2ab",
+      "labels": "data/adaptation_v2/train-10218/labels.npz",
+      "labelsSha256": "52dd87d0744bcb72d8799a18a76722fa5f6977d1cb9fcf1207e9cb2d38aaacc6",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10218/F1_scaled.png",
+        "bytes": 187254,
+        "zipCRC32": "52a6dfe0",
+        "sha256": "98fb3e01006dd79f1fa23d8fbf15221fdf8b7ed8a65b8ea0bec21ccb9b2c513b"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10218/model.svg",
+        "bytes": 42306,
+        "zipCRC32": "4f6cc0b8",
+        "sha256": "847f4546ee92e620b2d39136ad07b19bc791b7cdb5a124316e3fc02715a1f2ab"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-12235",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12235",
+      "mirrorPath": "images/train/12235.png",
+      "imageSize": [
+        2102,
+        1213
+      ],
+      "image": "data/adaptation_v2/train-12235/scan.png",
+      "imageSha256": "1b702c8940d4c0646f30ee781058d214b1e05ca215b4c6a0142721ce0a75f75c",
+      "svg": "data/adaptation_v2/train-12235/model.svg",
+      "svgSha256": "5866d86210865e0f9debc407ed567f8a9804029d7e58c51a33095fb4d99dfc81",
+      "labels": "data/adaptation_v2/train-12235/labels.npz",
+      "labelsSha256": "55f691bddc4ee2179e0bf0c677eb5219c2a8d414dc9b29ee82e495999306e4b0",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/12235/F1_scaled.png",
+        "bytes": 123486,
+        "zipCRC32": "2878bef9",
+        "sha256": "1b702c8940d4c0646f30ee781058d214b1e05ca215b4c6a0142721ce0a75f75c"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/12235/model.svg",
+        "bytes": 51521,
+        "zipCRC32": "e53779c1",
+        "sha256": "5866d86210865e0f9debc407ed567f8a9804029d7e58c51a33095fb4d99dfc81"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-494",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/494",
+      "mirrorPath": "images/train/494.png",
+      "imageSize": [
+        1376,
+        1475
+      ],
+      "image": "data/adaptation_v2/train-494/scan.png",
+      "imageSha256": "2b69cc31502f193706ac1464584ce86a27c6d93a7909f41696f084babc1b7f26",
+      "svg": "data/adaptation_v2/train-494/model.svg",
+      "svgSha256": "aea0b93cc73a5b4210cd5b0fd43740d1d7b45cbe9bdaac4c6a928f95af93a0d4",
+      "labels": "data/adaptation_v2/train-494/labels.npz",
+      "labelsSha256": "ccef70f27f35315a36ee278f6653ca5329a1621d3dac2612cf414a8592b69fb7",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/494/F1_scaled.png",
+        "bytes": 95840,
+        "zipCRC32": "2fc211c3",
+        "sha256": "2b69cc31502f193706ac1464584ce86a27c6d93a7909f41696f084babc1b7f26"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/494/model.svg",
+        "bytes": 58669,
+        "zipCRC32": "0e359393",
+        "sha256": "aea0b93cc73a5b4210cd5b0fd43740d1d7b45cbe9bdaac4c6a928f95af93a0d4"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11692",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11692",
+      "mirrorPath": "images/train/11692.png",
+      "imageSize": [
+        1359,
+        1241
+      ],
+      "image": "data/adaptation_v2/train-11692/scan.png",
+      "imageSha256": "00bbf9d3b7e71bc685a6c52ee1b24cc67051e13fe45af984dc6ca2055588c5df",
+      "svg": "data/adaptation_v2/train-11692/model.svg",
+      "svgSha256": "c35dc6b323b6cbcb6452e590d8f34b839fbf3cd2ebf9811b086a7ab5d4a327ea",
+      "labels": "data/adaptation_v2/train-11692/labels.npz",
+      "labelsSha256": "6e9d5ea571d29228a65e22db12793e23e2abf605e2f604a63a1fa7f62618b4a8",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11692/F1_scaled.png",
+        "bytes": 337173,
+        "zipCRC32": "e50018da",
+        "sha256": "00bbf9d3b7e71bc685a6c52ee1b24cc67051e13fe45af984dc6ca2055588c5df"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11692/model.svg",
+        "bytes": 51109,
+        "zipCRC32": "5b73ac0e",
+        "sha256": "c35dc6b323b6cbcb6452e590d8f34b839fbf3cd2ebf9811b086a7ab5d4a327ea"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-13161",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13161",
+      "mirrorPath": "images/train/13161.png",
+      "imageSize": [
+        768,
+        878
+      ],
+      "image": "data/adaptation_v2/train-13161/scan.png",
+      "imageSha256": "a4402e87ef2bce660a223703b38815dd7f71b8c24ba653fe311eea52df77fd53",
+      "svg": "data/adaptation_v2/train-13161/model.svg",
+      "svgSha256": "eec109cb7b4e001e1050bc7bf8727dcdebfd00887b407e521c566fe734dc4982",
+      "labels": "data/adaptation_v2/train-13161/labels.npz",
+      "labelsSha256": "23a08aa4206ad1cd75169eea3898d0da848b990bedc30f1268e0b2410bb777ed",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/13161/F1_scaled.png",
+        "bytes": 207479,
+        "zipCRC32": "1df5d9fa",
+        "sha256": "a4402e87ef2bce660a223703b38815dd7f71b8c24ba653fe311eea52df77fd53"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/13161/model.svg",
+        "bytes": 49789,
+        "zipCRC32": "b7cc401d",
+        "sha256": "eec109cb7b4e001e1050bc7bf8727dcdebfd00887b407e521c566fe734dc4982"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-3520",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3520",
+      "mirrorPath": "images/train/3520.png",
+      "imageSize": [
+        1014,
+        1125
+      ],
+      "image": "data/adaptation_v2/train-3520/scan.png",
+      "imageSha256": "2f011497ae4d593b49ca296feeea95a13d5209d8a9ac2fc5135cd8dbfa49cf49",
+      "svg": "data/adaptation_v2/train-3520/model.svg",
+      "svgSha256": "1e10e0e0a3bacc0ba28ba3805417a23b3198fadbb5d54e72560ab17143bccacf",
+      "labels": "data/adaptation_v2/train-3520/labels.npz",
+      "labelsSha256": "8cd8eec3db769799aa2569be809047668b5e087a85a33e06339ee8e5bd1f421e",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3520/F1_scaled.png",
+        "bytes": 186028,
+        "zipCRC32": "a09639ad",
+        "sha256": "2f011497ae4d593b49ca296feeea95a13d5209d8a9ac2fc5135cd8dbfa49cf49"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3520/model.svg",
+        "bytes": 48296,
+        "zipCRC32": "a4b6c32b",
+        "sha256": "1e10e0e0a3bacc0ba28ba3805417a23b3198fadbb5d54e72560ab17143bccacf"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-3842",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3842",
+      "mirrorPath": "images/train/3842.png",
+      "imageSize": [
+        2189,
+        1629
+      ],
+      "image": "data/adaptation_v2/train-3842/scan.png",
+      "imageSha256": "21859fc0f9696f6f030aae1dc101d9607385f1773f1cc08ac1a17baf73c739d0",
+      "svg": "data/adaptation_v2/train-3842/model.svg",
+      "svgSha256": "0b588808091346cf053279f11ab85385d1931848df20b071894e457e192f1ebb",
+      "labels": "data/adaptation_v2/train-3842/labels.npz",
+      "labelsSha256": "ee61ce9b7c2b051e9df172cb5fa4e0cce3d601e253a4a50b54a9f58965f3c0ca",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3842/F1_scaled.png",
+        "bytes": 622590,
+        "zipCRC32": "72a6afe3",
+        "sha256": "21859fc0f9696f6f030aae1dc101d9607385f1773f1cc08ac1a17baf73c739d0"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3842/model.svg",
+        "bytes": 143397,
+        "zipCRC32": "1bf0ca11",
+        "sha256": "0b588808091346cf053279f11ab85385d1931848df20b071894e457e192f1ebb"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-1644",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1644",
+      "mirrorPath": "images/train/1644.png",
+      "imageSize": [
+        872,
+        663
+      ],
+      "image": "data/adaptation_v2/train-1644/scan.png",
+      "imageSha256": "dccd3bc26447d7f07140e21801e8e15bd3d6fedd498adb380af92bf08e8c0fc8",
+      "svg": "data/adaptation_v2/train-1644/model.svg",
+      "svgSha256": "c9c3e580bbc238b080290990c78cb433af931ff3a1d4a63748c6447611511e9b",
+      "labels": "data/adaptation_v2/train-1644/labels.npz",
+      "labelsSha256": "89b2928d4d9f8234300e4eefc337c39785631a8ccdc1c7f9ea8559d9ae399f36",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/1644/F1_scaled.png",
+        "bytes": 149922,
+        "zipCRC32": "4f9e331d",
+        "sha256": "dccd3bc26447d7f07140e21801e8e15bd3d6fedd498adb380af92bf08e8c0fc8"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/1644/model.svg",
+        "bytes": 29701,
+        "zipCRC32": "4882dd5a",
+        "sha256": "c9c3e580bbc238b080290990c78cb433af931ff3a1d4a63748c6447611511e9b"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-4526",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/4526",
+      "mirrorPath": "images/train/4526.png",
+      "imageSize": [
+        1624,
+        1145
+      ],
+      "image": "data/adaptation_v2/train-4526/scan.png",
+      "imageSha256": "8c36b55d345be9f28c07dd52f264ee1de5e73af691f7277a77a956af11b591b3",
+      "svg": "data/adaptation_v2/train-4526/model.svg",
+      "svgSha256": "1b6ed62f64534569ec89d59a6dc165a5d75e5364f0f959c2bb0e5013471acef4",
+      "labels": "data/adaptation_v2/train-4526/labels.npz",
+      "labelsSha256": "42a6d731ed12af5d7834ad061799bbe96eb7454d2c4a09d9313997c151e3910b",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/4526/F1_scaled.png",
+        "bytes": 334002,
+        "zipCRC32": "6fa2f2f9",
+        "sha256": "8c36b55d345be9f28c07dd52f264ee1de5e73af691f7277a77a956af11b591b3"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/4526/model.svg",
+        "bytes": 66674,
+        "zipCRC32": "856a309b",
+        "sha256": "1b6ed62f64534569ec89d59a6dc165a5d75e5364f0f959c2bb0e5013471acef4"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-3591",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/3591",
+      "mirrorPath": "images/train/3591.png",
+      "imageSize": [
+        1415,
+        706
+      ],
+      "image": "data/adaptation_v2/train-3591/scan.png",
+      "imageSha256": "ebc72d5084a672be4ecf1665a6b14c6fcd9ad50de70baf2198e8dd51eb051e5c",
+      "svg": "data/adaptation_v2/train-3591/model.svg",
+      "svgSha256": "b07b9b3455cc1203d78f0f279d53344584ce6cdd9661eefab4e36e26abc3feb4",
+      "labels": "data/adaptation_v2/train-3591/labels.npz",
+      "labelsSha256": "cf2b36504ad30da5ae8b6333818d2e11f014554b1d1c0578fe61513dcf2141bf",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/3591/F1_scaled.png",
+        "bytes": 57861,
+        "zipCRC32": "736a9e4b",
+        "sha256": "ebc72d5084a672be4ecf1665a6b14c6fcd9ad50de70baf2198e8dd51eb051e5c"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/3591/model.svg",
+        "bytes": 39302,
+        "zipCRC32": "0283862b",
+        "sha256": "b07b9b3455cc1203d78f0f279d53344584ce6cdd9661eefab4e36e26abc3feb4"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10735",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10735",
+      "mirrorPath": "images/train/10735.png",
+      "imageSize": [
+        594,
+        1225
+      ],
+      "image": "data/adaptation_v2/train-10735/scan.png",
+      "imageSha256": "b6d9e4eeaf8d8574e0a97f45c2cf2a56ff0efcbb514c26777025c525914262ce",
+      "svg": "data/adaptation_v2/train-10735/model.svg",
+      "svgSha256": "8b1d4a8658894ad50758b8d817681ef00d1f6e50c91342af4851024796b1fe2f",
+      "labels": "data/adaptation_v2/train-10735/labels.npz",
+      "labelsSha256": "43c9715fb8dc27a0f4886f26e2ed7698fdefeb3ce8e81afc8f563e536a33172c",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10735/F1_scaled.png",
+        "bytes": 211617,
+        "zipCRC32": "6d7e8db2",
+        "sha256": "b6d9e4eeaf8d8574e0a97f45c2cf2a56ff0efcbb514c26777025c525914262ce"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10735/model.svg",
+        "bytes": 53929,
+        "zipCRC32": "1720c677",
+        "sha256": "8b1d4a8658894ad50758b8d817681ef00d1f6e50c91342af4851024796b1fe2f"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-848",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/848",
+      "mirrorPath": "images/train/848.png",
+      "imageSize": [
+        1935,
+        1241
+      ],
+      "image": "data/adaptation_v2/train-848/scan.png",
+      "imageSha256": "aaddbe384a3b34ddbe1672ab7c53e9f8fb058cbc103dbd29460e7cf35643cfdd",
+      "svg": "data/adaptation_v2/train-848/model.svg",
+      "svgSha256": "a3581f42b6fa886285b2bde306b654f12f339291e3c617749f8a26a198b9e7b0",
+      "labels": "data/adaptation_v2/train-848/labels.npz",
+      "labelsSha256": "1136c8648b130386a1e9c7bc68a30a4ec6ad7cb31fd8a36aad1445ecdfea47b8",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/848/F1_scaled.png",
+        "bytes": 111371,
+        "zipCRC32": "ec39dffd",
+        "sha256": "aaddbe384a3b34ddbe1672ab7c53e9f8fb058cbc103dbd29460e7cf35643cfdd"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/848/model.svg",
+        "bytes": 74886,
+        "zipCRC32": "f65cd941",
+        "sha256": "a3581f42b6fa886285b2bde306b654f12f339291e3c617749f8a26a198b9e7b0"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11693",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11693",
+      "mirrorPath": "images/val/11693.png",
+      "imageSize": [
+        1504,
+        863
+      ],
+      "image": "data/adaptation_v2/train-11693/scan.png",
+      "imageSha256": "cffff1950956f775c59effab4a72b9f082ed71d4dc2983499005380b38cd0be2",
+      "svg": "data/adaptation_v2/train-11693/model.svg",
+      "svgSha256": "b02a3a7ad86239795d856dce182e641e0f7c4133b36e836f393f9a256512c966",
+      "labels": "data/adaptation_v2/train-11693/labels.npz",
+      "labelsSha256": "d2ad20ec960d756a2c20174040bc94ef0c6864c014265dede7d0621fb1a37476",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11693/F1_scaled.png",
+        "bytes": 549702,
+        "zipCRC32": "a864bcfc",
+        "sha256": "cffff1950956f775c59effab4a72b9f082ed71d4dc2983499005380b38cd0be2"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11693/model.svg",
+        "bytes": 48218,
+        "zipCRC32": "8f0e74d6",
+        "sha256": "b02a3a7ad86239795d856dce182e641e0f7c4133b36e836f393f9a256512c966"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-13645",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13645",
+      "mirrorPath": "images/train/13645.png",
+      "imageSize": [
+        789,
+        1201
+      ],
+      "image": "data/adaptation_v2/train-13645/scan.png",
+      "imageSha256": "01d4d3023ddf4f5ff9614211871f4fd9f9a0091e2742f526ee164e3d1cf7dcac",
+      "svg": "data/adaptation_v2/train-13645/model.svg",
+      "svgSha256": "6bcf463b3a38eb5eb0cc4da32578cf7fb04c5df3d059924676b555207e773a75",
+      "labels": "data/adaptation_v2/train-13645/labels.npz",
+      "labelsSha256": "622d39d6fb8ccd3c06afc0a53d081a73da237f394a3c96f0f05b58c848a494b6",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/13645/F1_scaled.png",
+        "bytes": 133594,
+        "zipCRC32": "fa0659c4",
+        "sha256": "01d4d3023ddf4f5ff9614211871f4fd9f9a0091e2742f526ee164e3d1cf7dcac"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/13645/model.svg",
+        "bytes": 46418,
+        "zipCRC32": "ac816999",
+        "sha256": "6bcf463b3a38eb5eb0cc4da32578cf7fb04c5df3d059924676b555207e773a75"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-6076",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6076",
+      "mirrorPath": "images/train/6076.png",
+      "imageSize": [
+        1628,
+        1972
+      ],
+      "image": "data/adaptation_v2/train-6076/scan.png",
+      "imageSha256": "fc068ea95ab25b83e3d94b584f5ba2b190518cc2070d5b0fcdd6fb6f7b648098",
+      "svg": "data/adaptation_v2/train-6076/model.svg",
+      "svgSha256": "af52ef3ae81b17072c4ad08eb901397d00d11f407b6da16b670f663e836cb0fd",
+      "labels": "data/adaptation_v2/train-6076/labels.npz",
+      "labelsSha256": "d1ab1b102dfa10c407ef1a2b52869d0d0be680c934eeced56321572dd36918b9",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6076/F1_scaled.png",
+        "bytes": 468916,
+        "zipCRC32": "45038c8e",
+        "sha256": "fc068ea95ab25b83e3d94b584f5ba2b190518cc2070d5b0fcdd6fb6f7b648098"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6076/model.svg",
+        "bytes": 85510,
+        "zipCRC32": "d60085d3",
+        "sha256": "af52ef3ae81b17072c4ad08eb901397d00d11f407b6da16b670f663e836cb0fd"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "88ae0f6f957eeb3b8aae4368e6e08162544de9aebde7ccb3bfd9f1d509417d96",
+        "bytes": 428869
+      }
+    },
+    {
+      "id": "train-13008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13008",
+      "mirrorPath": "images/train/13008.png",
+      "imageSize": [
+        2097,
+        1483
+      ],
+      "image": "data/adaptation_v2/train-13008/scan.png",
+      "imageSha256": "11c18490e7756115b5e34d6f65ad708250f55c82d92c3ed2d75d82a5c90a2a46",
+      "svg": "data/adaptation_v2/train-13008/model.svg",
+      "svgSha256": "85e2c20f74adb3d373d68be7badd72dfc58d527b04f59a2ab3ac926141c34a85",
+      "labels": "data/adaptation_v2/train-13008/labels.npz",
+      "labelsSha256": "2aa1f4a052c45b353cd410f594588ba5bc99c9f9d64ee4d5b6f2f19ed4cda1c9",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/13008/F1_scaled.png",
+        "bytes": 134895,
+        "zipCRC32": "3749f065",
+        "sha256": "11c18490e7756115b5e34d6f65ad708250f55c82d92c3ed2d75d82a5c90a2a46"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/13008/model.svg",
+        "bytes": 59217,
+        "zipCRC32": "7dc05606",
+        "sha256": "85e2c20f74adb3d373d68be7badd72dfc58d527b04f59a2ab3ac926141c34a85"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-1483",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1483",
+      "mirrorPath": null,
+      "imageSize": [
+        2217,
+        3651
+      ],
+      "image": "data/adaptation_v2/train-1483/scan.png",
+      "imageSha256": "33b9a35053186af8627ead12dfb442f1e020bca5dc59642dd6fa3949634aae9e",
+      "svg": "data/adaptation_v2/train-1483/model.svg",
+      "svgSha256": "d9a426a7176e6c7bcc27898d4d66662885f033e499b4f97196fe0556d51c4fa0",
+      "labels": "data/adaptation_v2/train-1483/labels.npz",
+      "labelsSha256": "634898f19a8e46c363b2e5a8a19bdd35aa72cd9304aa540e88b5e99002e80974",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1483/F1_scaled.png",
+        "bytes": 922767,
+        "zipCRC32": "d0c4d05e",
+        "sha256": "33b9a35053186af8627ead12dfb442f1e020bca5dc59642dd6fa3949634aae9e"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1483/model.svg",
+        "bytes": 76996,
+        "zipCRC32": "6684e5fb",
+        "sha256": "d9a426a7176e6c7bcc27898d4d66662885f033e499b4f97196fe0556d51c4fa0"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-263",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/263",
+      "mirrorPath": "images/train/263.png",
+      "imageSize": [
+        1103,
+        1878
+      ],
+      "image": "data/adaptation_v2/train-263/scan.png",
+      "imageSha256": "0d94a36dadb80fa18692e89024c3c3be49a02cb035da772aa084e827911aafbd",
+      "svg": "data/adaptation_v2/train-263/model.svg",
+      "svgSha256": "a51ee4701b3a7a2d901b68713565ce23eb44c8c6c046222299586e7949cc85da",
+      "labels": "data/adaptation_v2/train-263/labels.npz",
+      "labelsSha256": "84c3bcba7390c4f393c0c678e47d6414a4950e1b8a43c25db6f9dd78bd228df9",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/263/F1_scaled.png",
+        "bytes": 1453830,
+        "zipCRC32": "90078413",
+        "sha256": "0d94a36dadb80fa18692e89024c3c3be49a02cb035da772aa084e827911aafbd"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/263/model.svg",
+        "bytes": 65513,
+        "zipCRC32": "e50e9f45",
+        "sha256": "a51ee4701b3a7a2d901b68713565ce23eb44c8c6c046222299586e7949cc85da"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-13129",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13129",
+      "mirrorPath": "images/train/13129.png",
+      "imageSize": [
+        1919,
+        1357
+      ],
+      "image": "data/adaptation_v2/train-13129/scan.png",
+      "imageSha256": "055d010bd72d0faeca452a8c3390b8e07fb05f26775d61b6484e21bbcb99f176",
+      "svg": "data/adaptation_v2/train-13129/model.svg",
+      "svgSha256": "f2df0e7b759c6164473914531601bd3734023607e75be8040b08e507714fd284",
+      "labels": "data/adaptation_v2/train-13129/labels.npz",
+      "labelsSha256": "406137263ef137d3d07141fc0dca4e2aad7479eb20970784b59254a26d9a6505",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/13129/F1_scaled.png",
+        "bytes": 820487,
+        "zipCRC32": "0e7f11b5",
+        "sha256": "055d010bd72d0faeca452a8c3390b8e07fb05f26775d61b6484e21bbcb99f176"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/13129/model.svg",
+        "bytes": 58515,
+        "zipCRC32": "39a498ae",
+        "sha256": "f2df0e7b759c6164473914531601bd3734023607e75be8040b08e507714fd284"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-9279",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/9279",
+      "mirrorPath": "images/train/9279.png",
+      "imageSize": [
+        2125,
+        1899
+      ],
+      "image": "data/adaptation_v2/train-9279/scan.png",
+      "imageSha256": "8ec3e5bee39dc34d1eea706ada72411f05c7ace9a890f74c7fc11a7c9b488b52",
+      "svg": "data/adaptation_v2/train-9279/model.svg",
+      "svgSha256": "4ff18f860dbb9b0729836892abd7666cdccca22de8bb53539e0d64772e3d8499",
+      "labels": "data/adaptation_v2/train-9279/labels.npz",
+      "labelsSha256": "016ab823a095d30e4cbe807dc2069edaca563b7b1c7da4177314a81fcbb78a0f",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/9279/F1_scaled.png",
+        "bytes": 64311,
+        "zipCRC32": "f80b2ad4",
+        "sha256": "8ec3e5bee39dc34d1eea706ada72411f05c7ace9a890f74c7fc11a7c9b488b52"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/9279/model.svg",
+        "bytes": 65520,
+        "zipCRC32": "e60fd6e1",
+        "sha256": "4ff18f860dbb9b0729836892abd7666cdccca22de8bb53539e0d64772e3d8499"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "e70f91495d7e1bbc417c2a5149be3522901d86fa15491919d82ffd7e890966c1",
+        "bytes": 57757
+      }
+    },
+    {
+      "id": "train-9231",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9231",
+      "mirrorPath": "images/train/9231.png",
+      "imageSize": [
+        832,
+        1135
+      ],
+      "image": "data/adaptation_v2/train-9231/scan.png",
+      "imageSha256": "a2cb12940dbc1c288549b830e340332833b6bd4aaa51f0e3dd95293181f46cc1",
+      "svg": "data/adaptation_v2/train-9231/model.svg",
+      "svgSha256": "ab897c4ef74105b761b5019e3a830b7b677840860c3e02b539e36b65300076cf",
+      "labels": "data/adaptation_v2/train-9231/labels.npz",
+      "labelsSha256": "923d6471211cba1e7710c5e96f1b3978b0853d10a38449956e1891dcfd46780e",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9231/F1_scaled.png",
+        "bytes": 210139,
+        "zipCRC32": "5991c1d1",
+        "sha256": "a2cb12940dbc1c288549b830e340332833b6bd4aaa51f0e3dd95293181f46cc1"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9231/model.svg",
+        "bytes": 34769,
+        "zipCRC32": "b2ea1b65",
+        "sha256": "ab897c4ef74105b761b5019e3a830b7b677840860c3e02b539e36b65300076cf"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-1533",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1533",
+      "mirrorPath": "images/train/1533.png",
+      "imageSize": [
+        1334,
+        998
+      ],
+      "image": "data/adaptation_v2/train-1533/scan.png",
+      "imageSha256": "6ecb9a97a187ec9c6af08f289ae43623414d15cb31d1193244a51a1a010e2298",
+      "svg": "data/adaptation_v2/train-1533/model.svg",
+      "svgSha256": "5a81b3215433c1422a4722c07470a0ba62b83e54a91f3dc8a33978118bc95d59",
+      "labels": "data/adaptation_v2/train-1533/labels.npz",
+      "labelsSha256": "8cea4b64e0562375c558a28d3c8fb22abc00b568848502d6319b8e815fe5e7ed",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1533/F1_scaled.png",
+        "bytes": 215945,
+        "zipCRC32": "fc060929",
+        "sha256": "6ecb9a97a187ec9c6af08f289ae43623414d15cb31d1193244a51a1a010e2298"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1533/model.svg",
+        "bytes": 58913,
+        "zipCRC32": "b5f66462",
+        "sha256": "5a81b3215433c1422a4722c07470a0ba62b83e54a91f3dc8a33978118bc95d59"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-20043",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/20043",
+      "mirrorPath": null,
+      "imageSize": [
+        4165,
+        4011
+      ],
+      "image": "data/adaptation_v2/train-20043/scan.png",
+      "imageSha256": "c76d71274f5f3fb03787b29aa56a5c312b44792526283985b11f56a19888118c",
+      "svg": "data/adaptation_v2/train-20043/model.svg",
+      "svgSha256": "3e4fc8d12a650fa3dbd7b0b3a05eb0346c65272ee4c358e2db15ae9cc8c2b034",
+      "labels": "data/adaptation_v2/train-20043/labels.npz",
+      "labelsSha256": "2dcda1565469f06b3f388d06e9e9b11414ff65491fe0e3a15d5e6091d6e140d8",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/20043/F1_scaled.png",
+        "bytes": 587425,
+        "zipCRC32": "153c73e4",
+        "sha256": "c76d71274f5f3fb03787b29aa56a5c312b44792526283985b11f56a19888118c"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/20043/model.svg",
+        "bytes": 70526,
+        "zipCRC32": "95374765",
+        "sha256": "3e4fc8d12a650fa3dbd7b0b3a05eb0346c65272ee4c358e2db15ae9cc8c2b034"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-8465",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/8465",
+      "mirrorPath": "images/train/8465.png",
+      "imageSize": [
+        1419,
+        1135
+      ],
+      "image": "data/adaptation_v2/train-8465/scan.png",
+      "imageSha256": "39c515de4655e68ca063f4787ffd6fffbff5b0873b5c942610324afb9e4cd8ce",
+      "svg": "data/adaptation_v2/train-8465/model.svg",
+      "svgSha256": "8f28d49415f3ceccdfbb147fb1a02d464e482365ee370d99f99b19a2b9ec428f",
+      "labels": "data/adaptation_v2/train-8465/labels.npz",
+      "labelsSha256": "2dc4ebfd65e1e46674f6b513362d6a3be919e06ad120351f98123ffe4f892238",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/8465/F1_scaled.png",
+        "bytes": 80216,
+        "zipCRC32": "d4010eb9",
+        "sha256": "39c515de4655e68ca063f4787ffd6fffbff5b0873b5c942610324afb9e4cd8ce"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/8465/model.svg",
+        "bytes": 60140,
+        "zipCRC32": "42f9e332",
+        "sha256": "8f28d49415f3ceccdfbb147fb1a02d464e482365ee370d99f99b19a2b9ec428f"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-3658",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3658",
+      "mirrorPath": "images/val/3658.png",
+      "imageSize": [
+        1002,
+        1695
+      ],
+      "image": "data/adaptation_v2/train-3658/scan.png",
+      "imageSha256": "197268b418c64d53c978cb4257ffbb7c50868f873ad4680d95ce344512309732",
+      "svg": "data/adaptation_v2/train-3658/model.svg",
+      "svgSha256": "0b692cedb543aca501a8122ae364540224bcb41d3bdaafa1d9829cd83d4d9a72",
+      "labels": "data/adaptation_v2/train-3658/labels.npz",
+      "labelsSha256": "89c79f2ed3215e835272d343f55f43e63642f15a013754ca55a3b4adde7b9495",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3658/F1_scaled.png",
+        "bytes": 304829,
+        "zipCRC32": "d4b04b0f",
+        "sha256": "197268b418c64d53c978cb4257ffbb7c50868f873ad4680d95ce344512309732"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3658/model.svg",
+        "bytes": 81033,
+        "zipCRC32": "ece856a1",
+        "sha256": "0b692cedb543aca501a8122ae364540224bcb41d3bdaafa1d9829cd83d4d9a72"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-14477",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14477",
+      "mirrorPath": "images/val/14477.png",
+      "imageSize": [
+        1230,
+        1514
+      ],
+      "image": "data/adaptation_v2/train-14477/scan.png",
+      "imageSha256": "f1d1f9420c9c3a574535491289e8ea9b1f9e8f961050f6221c80e6b634252037",
+      "svg": "data/adaptation_v2/train-14477/model.svg",
+      "svgSha256": "5a95266db018b7ea398c9a8e4c55b50183c57d3cc41fed23ed830a80b8eef9a7",
+      "labels": "data/adaptation_v2/train-14477/labels.npz",
+      "labelsSha256": "530208dc0a3ca9e06fd5b56e2a07a0a418d01ffe19982b6476463647c8474e22",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14477/F1_scaled.png",
+        "bytes": 176603,
+        "zipCRC32": "5bc169ca",
+        "sha256": "f1d1f9420c9c3a574535491289e8ea9b1f9e8f961050f6221c80e6b634252037"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/14477/model.svg",
+        "bytes": 57500,
+        "zipCRC32": "7d498183",
+        "sha256": "5a95266db018b7ea398c9a8e4c55b50183c57d3cc41fed23ed830a80b8eef9a7"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-3718",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3718",
+      "mirrorPath": "images/val/3718.png",
+      "imageSize": [
+        1525,
+        1666
+      ],
+      "image": "data/adaptation_v2/train-3718/scan.png",
+      "imageSha256": "4a2c8c30058e2519fbc91938915244d2a1c0d6ff39a388b6aa35ba887d3f61b2",
+      "svg": "data/adaptation_v2/train-3718/model.svg",
+      "svgSha256": "cd011e29b282c19538728b4e8e08e083134cd90ed3cd2868f96a811c8841f032",
+      "labels": "data/adaptation_v2/train-3718/labels.npz",
+      "labelsSha256": "0ab629da34b071c2064738a55c27c4c7760dede0ab141b1ee7021e02a4ac26f4",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3718/F1_scaled.png",
+        "bytes": 248456,
+        "zipCRC32": "63ab5fb2",
+        "sha256": "4a2c8c30058e2519fbc91938915244d2a1c0d6ff39a388b6aa35ba887d3f61b2"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3718/model.svg",
+        "bytes": 105688,
+        "zipCRC32": "c777aa99",
+        "sha256": "cd011e29b282c19538728b4e8e08e083134cd90ed3cd2868f96a811c8841f032"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-7675",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7675",
+      "mirrorPath": "images/train/7675.png",
+      "imageSize": [
+        1076,
+        1138
+      ],
+      "image": "data/adaptation_v2/train-7675/scan.png",
+      "imageSha256": "2822fea0cd6b8443e7a9f3726734fef3da8c356e3287311665c54698b5b82518",
+      "svg": "data/adaptation_v2/train-7675/model.svg",
+      "svgSha256": "dde9478011db952cae4738b3a953d654b474e5751fa8de2bbab6f5a92e8fbc11",
+      "labels": "data/adaptation_v2/train-7675/labels.npz",
+      "labelsSha256": "79a9a02203eb4cdf564d1920f47f018bb698435aa01ef631abf2286bf31f01c9",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7675/F1_scaled.png",
+        "bytes": 387132,
+        "zipCRC32": "56965f5f",
+        "sha256": "2822fea0cd6b8443e7a9f3726734fef3da8c356e3287311665c54698b5b82518"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7675/model.svg",
+        "bytes": 51171,
+        "zipCRC32": "e7cd97bc",
+        "sha256": "dde9478011db952cae4738b3a953d654b474e5751fa8de2bbab6f5a92e8fbc11"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-7791",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7791",
+      "mirrorPath": "images/train/7791.png",
+      "imageSize": [
+        1064,
+        1505
+      ],
+      "image": "data/adaptation_v2/train-7791/scan.png",
+      "imageSha256": "0dc6be53e2ec4e2721fa4e58eb33a9410816159c99bd59a64b632d357743bee2",
+      "svg": "data/adaptation_v2/train-7791/model.svg",
+      "svgSha256": "2863efede0996fe589ce6dd0bdb972d52e85599f95b186c5d1aac8cb2471597d",
+      "labels": "data/adaptation_v2/train-7791/labels.npz",
+      "labelsSha256": "700b88b4cfce07de7d03a2d0633244786fcd2e4157e45c346d71e45d2abe7e64",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7791/F1_scaled.png",
+        "bytes": 1128573,
+        "zipCRC32": "d594c5a9",
+        "sha256": "0dc6be53e2ec4e2721fa4e58eb33a9410816159c99bd59a64b632d357743bee2"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7791/model.svg",
+        "bytes": 54141,
+        "zipCRC32": "4485ce6f",
+        "sha256": "2863efede0996fe589ce6dd0bdb972d52e85599f95b186c5d1aac8cb2471597d"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-12027",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12027",
+      "mirrorPath": "images/train/12027.png",
+      "imageSize": [
+        689,
+        1251
+      ],
+      "image": "data/adaptation_v2/train-12027/scan.png",
+      "imageSha256": "5e3f092882a70fe4904d88f243882851debc38900675d33a8f1ba0d25fdbfa04",
+      "svg": "data/adaptation_v2/train-12027/model.svg",
+      "svgSha256": "0a0e47e31479d2d5e1c04708ffbac11c74306a4ee2093362b6f64a79609a41be",
+      "labels": "data/adaptation_v2/train-12027/labels.npz",
+      "labelsSha256": "601784810d684670196ea154d0c2d8909570cdc2ba5705b334503cfd389dd3f6",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/12027/F1_scaled.png",
+        "bytes": 720573,
+        "zipCRC32": "28cdd220",
+        "sha256": "5e3f092882a70fe4904d88f243882851debc38900675d33a8f1ba0d25fdbfa04"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/12027/model.svg",
+        "bytes": 64218,
+        "zipCRC32": "7dacde7c",
+        "sha256": "0a0e47e31479d2d5e1c04708ffbac11c74306a4ee2093362b6f64a79609a41be"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10678",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10678",
+      "mirrorPath": "images/train/10678.png",
+      "imageSize": [
+        1470,
+        840
+      ],
+      "image": "data/adaptation_v2/train-10678/scan.png",
+      "imageSha256": "2f0678b56fb006de8567d5f6a8b97fbc7a39af864820224ae55b143291c1f7fc",
+      "svg": "data/adaptation_v2/train-10678/model.svg",
+      "svgSha256": "c4a533243e1650b6b0ec2f2c69426f053ac691c570cf49667b37d5e40fdb289a",
+      "labels": "data/adaptation_v2/train-10678/labels.npz",
+      "labelsSha256": "319833b27e74edc78b5834d537041af83932981aa259b13af5da107d3c8d4ae9",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10678/F1_scaled.png",
+        "bytes": 216919,
+        "zipCRC32": "c3cace00",
+        "sha256": "2f0678b56fb006de8567d5f6a8b97fbc7a39af864820224ae55b143291c1f7fc"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10678/model.svg",
+        "bytes": 47310,
+        "zipCRC32": "92961962",
+        "sha256": "c4a533243e1650b6b0ec2f2c69426f053ac691c570cf49667b37d5e40fdb289a"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10695",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10695",
+      "mirrorPath": "images/train/10695.png",
+      "imageSize": [
+        2056,
+        2513
+      ],
+      "image": "data/adaptation_v2/train-10695/scan.png",
+      "imageSha256": "76718893724ae192ecbad950d79425e70053352d6613b10d81577fd110a0ffb7",
+      "svg": "data/adaptation_v2/train-10695/model.svg",
+      "svgSha256": "33b362096ff191dc81aea72d5551af9c4b59594fbb77767093a46811d01c344a",
+      "labels": "data/adaptation_v2/train-10695/labels.npz",
+      "labelsSha256": "933defa3397db3facb35fa6fb5129cc807c9ce1d6adb438cd1ed847ae4eb7a2f",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10695/F1_scaled.png",
+        "bytes": 679507,
+        "zipCRC32": "5a855a60",
+        "sha256": "76718893724ae192ecbad950d79425e70053352d6613b10d81577fd110a0ffb7"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10695/model.svg",
+        "bytes": 111938,
+        "zipCRC32": "7916409d",
+        "sha256": "33b362096ff191dc81aea72d5551af9c4b59594fbb77767093a46811d01c344a"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11772",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11772",
+      "mirrorPath": "images/train/11772.png",
+      "imageSize": [
+        802,
+        756
+      ],
+      "image": "data/adaptation_v2/train-11772/scan.png",
+      "imageSha256": "0daa262c889bb5e156e99772d95b53a6de1eb4972db0b28e258442174513ad25",
+      "svg": "data/adaptation_v2/train-11772/model.svg",
+      "svgSha256": "d77d3881d4387ddf87aae426c6011484c154d89f42cefaf95a78cdc54c4d8ba7",
+      "labels": "data/adaptation_v2/train-11772/labels.npz",
+      "labelsSha256": "bc8a5aed73ea4b63b44c11a7329787e83296fb43a61aa2fb5c1eb274b0dbc0b0",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/11772/F1_scaled.png",
+        "bytes": 106980,
+        "zipCRC32": "42b66619",
+        "sha256": "0daa262c889bb5e156e99772d95b53a6de1eb4972db0b28e258442174513ad25"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/11772/model.svg",
+        "bytes": 34029,
+        "zipCRC32": "51f589a8",
+        "sha256": "d77d3881d4387ddf87aae426c6011484c154d89f42cefaf95a78cdc54c4d8ba7"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10614",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10614",
+      "mirrorPath": "images/test/10614.png",
+      "imageSize": [
+        806,
+        1082
+      ],
+      "image": "data/adaptation_v2/train-10614/scan.png",
+      "imageSha256": "307bffb2afbda109cb92438996249e09c79c8f5ee1237ec7ee32126057e1231a",
+      "svg": "data/adaptation_v2/train-10614/model.svg",
+      "svgSha256": "113332d082bbb2f838e9eb2d104feb5765e8d3154c4cfdc4c10bc8121494b2b4",
+      "labels": "data/adaptation_v2/train-10614/labels.npz",
+      "labelsSha256": "0ab198c4fc24cd1528e9d18b41eb13ab388e14d567f8d1c04b905cd794e57d74",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10614/F1_scaled.png",
+        "bytes": 201126,
+        "zipCRC32": "fba9a99b",
+        "sha256": "307bffb2afbda109cb92438996249e09c79c8f5ee1237ec7ee32126057e1231a"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10614/model.svg",
+        "bytes": 41195,
+        "zipCRC32": "f03b6355",
+        "sha256": "113332d082bbb2f838e9eb2d104feb5765e8d3154c4cfdc4c10bc8121494b2b4"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11487",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11487",
+      "mirrorPath": "images/train/11487.png",
+      "imageSize": [
+        2225,
+        1506
+      ],
+      "image": "data/adaptation_v2/train-11487/scan.png",
+      "imageSha256": "8a98678fbc11207e21329b9e530e2ebdd2f9aa96fea280f432821a3654f413e7",
+      "svg": "data/adaptation_v2/train-11487/model.svg",
+      "svgSha256": "56012ff0c7839c9c77bd802b7ff3037a7b7ad79fc91122e20a790a39a960865a",
+      "labels": "data/adaptation_v2/train-11487/labels.npz",
+      "labelsSha256": "e9633a04bfad0eb9334025e5f9c28b5f0c24cbfd0f739d71c35b2899ef6aaedd",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11487/F1_scaled.png",
+        "bytes": 397216,
+        "zipCRC32": "92c30b9e",
+        "sha256": "8a98678fbc11207e21329b9e530e2ebdd2f9aa96fea280f432821a3654f413e7"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11487/model.svg",
+        "bytes": 94056,
+        "zipCRC32": "755e81ec",
+        "sha256": "56012ff0c7839c9c77bd802b7ff3037a7b7ad79fc91122e20a790a39a960865a"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-1138",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1138",
+      "mirrorPath": "images/train/1138.png",
+      "imageSize": [
+        1190,
+        937
+      ],
+      "image": "data/adaptation_v2/train-1138/scan.png",
+      "imageSha256": "695800c234349476c20ac1a22998fb5a6ac411e739d137bd2ecb15c8d92a7e1e",
+      "svg": "data/adaptation_v2/train-1138/model.svg",
+      "svgSha256": "5fbed443e3c717e0774e239c89925fa7eed82ef4a86a74f7ddca6c735a4a7863",
+      "labels": "data/adaptation_v2/train-1138/labels.npz",
+      "labelsSha256": "17c35356209f69676f51bf4e6da7217d68df2dcbd175d64165a47dd4439e58b0",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/1138/F1_scaled.png",
+        "bytes": 62522,
+        "zipCRC32": "5be10f38",
+        "sha256": "695800c234349476c20ac1a22998fb5a6ac411e739d137bd2ecb15c8d92a7e1e"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/1138/model.svg",
+        "bytes": 56282,
+        "zipCRC32": "c9458ca0",
+        "sha256": "5fbed443e3c717e0774e239c89925fa7eed82ef4a86a74f7ddca6c735a4a7863"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-6280",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6280",
+      "mirrorPath": "images/train/6280.png",
+      "imageSize": [
+        2006,
+        1170
+      ],
+      "image": "data/adaptation_v2/train-6280/scan.png",
+      "imageSha256": "e75c57ac743ced291464b4f304a1bb198b24191808504f59c2dea7ada0200575",
+      "svg": "data/adaptation_v2/train-6280/model.svg",
+      "svgSha256": "f249615de286309305a88a8d3c5f2f6ac10dc131048864a3acd524d4b1dd457b",
+      "labels": "data/adaptation_v2/train-6280/labels.npz",
+      "labelsSha256": "bb6356bec5dc5f3ac073e3d58ac5be377dbc8048278857b1587acb60991951e9",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6280/F1_scaled.png",
+        "bytes": 338321,
+        "zipCRC32": "0157803f",
+        "sha256": "e75c57ac743ced291464b4f304a1bb198b24191808504f59c2dea7ada0200575"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6280/model.svg",
+        "bytes": 50658,
+        "zipCRC32": "3554cf1b",
+        "sha256": "f249615de286309305a88a8d3c5f2f6ac10dc131048864a3acd524d4b1dd457b"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-6556",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6556",
+      "mirrorPath": "images/train/6556.png",
+      "imageSize": [
+        1182,
+        1087
+      ],
+      "image": "data/adaptation_v2/train-6556/scan.png",
+      "imageSha256": "11ad6ccf67c28d266ae1ce161d378ddfc3c745e26c1c59cab03646d80cb4a355",
+      "svg": "data/adaptation_v2/train-6556/model.svg",
+      "svgSha256": "7b428f00f3e01cdff48191f25b6a074b8d1af2c03af3f76c12953afe1ca523b3",
+      "labels": "data/adaptation_v2/train-6556/labels.npz",
+      "labelsSha256": "2c76979cec2841df2e72f47c3ddec00a56e3d5cb936c607471ae2ff0a1bdbad5",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6556/F1_scaled.png",
+        "bytes": 140014,
+        "zipCRC32": "25e6c418",
+        "sha256": "11ad6ccf67c28d266ae1ce161d378ddfc3c745e26c1c59cab03646d80cb4a355"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6556/model.svg",
+        "bytes": 48400,
+        "zipCRC32": "8f19fcfb",
+        "sha256": "7b428f00f3e01cdff48191f25b6a074b8d1af2c03af3f76c12953afe1ca523b3"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "4faffbbfc732ea169d6e7b8074b69e69195ad9d4aa82421241829e753848b648",
+        "bytes": 123284
+      }
+    },
+    {
+      "id": "train-7065",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7065",
+      "mirrorPath": "images/train/7065.png",
+      "imageSize": [
+        1494,
+        1497
+      ],
+      "image": "data/adaptation_v2/train-7065/scan.png",
+      "imageSha256": "2d4a5afc85b90633c4e31a75ef1a265bcda19c906fe8d8c5b758e3db591bf601",
+      "svg": "data/adaptation_v2/train-7065/model.svg",
+      "svgSha256": "da4cdc3ecae8e1b377cf905caf2ee3cf777f9676fc33777fa279e7c2486ba1de",
+      "labels": "data/adaptation_v2/train-7065/labels.npz",
+      "labelsSha256": "b52e71548d3ecbdb37201ab160085e24f4b1db5cd0bc379611a54f51b037ef9e",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7065/F1_scaled.png",
+        "bytes": 425887,
+        "zipCRC32": "6a3f3eba",
+        "sha256": "2d4a5afc85b90633c4e31a75ef1a265bcda19c906fe8d8c5b758e3db591bf601"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7065/model.svg",
+        "bytes": 58825,
+        "zipCRC32": "e0efd5e0",
+        "sha256": "da4cdc3ecae8e1b377cf905caf2ee3cf777f9676fc33777fa279e7c2486ba1de"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "a02a5a8865c9d987ebe5242cbf09abf9d9683e383699213ec6398e457076d214",
+        "bytes": 396173
+      }
+    },
+    {
+      "id": "train-5111",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/5111",
+      "mirrorPath": "images/test/5111.png",
+      "imageSize": [
+        1005,
+        1929
+      ],
+      "image": "data/adaptation_v2/train-5111/scan.png",
+      "imageSha256": "98fafea66c72afd7cc8646ce7fe5ae86414f2f417a1c10eab9a48bdd383d070b",
+      "svg": "data/adaptation_v2/train-5111/model.svg",
+      "svgSha256": "124e0dc6dce08a17cfe574a064b386429155aa6864f0c8722963bd255035da3a",
+      "labels": "data/adaptation_v2/train-5111/labels.npz",
+      "labelsSha256": "c864e78595a876cce668a4ea511c55e98120ef0719bacfee3e89e01e7cd7dcc3",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/5111/F1_scaled.png",
+        "bytes": 485669,
+        "zipCRC32": "25bbb283",
+        "sha256": "98fafea66c72afd7cc8646ce7fe5ae86414f2f417a1c10eab9a48bdd383d070b"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/5111/model.svg",
+        "bytes": 83469,
+        "zipCRC32": "b744b8bd",
+        "sha256": "124e0dc6dce08a17cfe574a064b386429155aa6864f0c8722963bd255035da3a"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "9e7818973c6c0a90481e314d91fb7e87d5b3732cc9d143878d5365e5fbaa8032",
+        "bytes": 444478
+      }
+    },
+    {
+      "id": "train-3551",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3551",
+      "mirrorPath": "images/train/3551.png",
+      "imageSize": [
+        1335,
+        1506
+      ],
+      "image": "data/adaptation_v2/train-3551/scan.png",
+      "imageSha256": "9e743bf9a1db2b409743bd96bbfede227625f39516f6be527b6c2bf55074e1e1",
+      "svg": "data/adaptation_v2/train-3551/model.svg",
+      "svgSha256": "0231b0cd5cdebe9551682188868ea38708ab6a7eb27190279292a0f0c0e540f2",
+      "labels": "data/adaptation_v2/train-3551/labels.npz",
+      "labelsSha256": "3d620180dd6a55ddd5ceb459b73a68f9a5da5f6ae17e1885d040cc9ead407f7e",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3551/F1_scaled.png",
+        "bytes": 961252,
+        "zipCRC32": "d5251772",
+        "sha256": "9e743bf9a1db2b409743bd96bbfede227625f39516f6be527b6c2bf55074e1e1"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3551/model.svg",
+        "bytes": 51150,
+        "zipCRC32": "88892dcf",
+        "sha256": "0231b0cd5cdebe9551682188868ea38708ab6a7eb27190279292a0f0c0e540f2"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-9070",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9070",
+      "mirrorPath": "images/train/9070.png",
+      "imageSize": [
+        1201,
+        1109
+      ],
+      "image": "data/adaptation_v2/train-9070/scan.png",
+      "imageSha256": "9bdccba04d9dfc66443fc29e66e515167600835df6d96b1b68e98374996fc2d2",
+      "svg": "data/adaptation_v2/train-9070/model.svg",
+      "svgSha256": "955ad0c28d030bda6283f353f4537df669eda388a8117a49da647c618490456f",
+      "labels": "data/adaptation_v2/train-9070/labels.npz",
+      "labelsSha256": "16e3c49b8905ce949306e9408e2a9d023121100d8382a29dd3f8f1d145c70390",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9070/F1_scaled.png",
+        "bytes": 225095,
+        "zipCRC32": "6857ca6c",
+        "sha256": "9bdccba04d9dfc66443fc29e66e515167600835df6d96b1b68e98374996fc2d2"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9070/model.svg",
+        "bytes": 40740,
+        "zipCRC32": "cbf6cd10",
+        "sha256": "955ad0c28d030bda6283f353f4537df669eda388a8117a49da647c618490456f"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-81",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/81",
+      "mirrorPath": "images/train/81.png",
+      "imageSize": [
+        1547,
+        833
+      ],
+      "image": "data/adaptation_v2/train-81/scan.png",
+      "imageSha256": "2ea981f4c0c10ac727a0fc1e732c6e6c1b6d6b55f582a541d12844f9e231a3e9",
+      "svg": "data/adaptation_v2/train-81/model.svg",
+      "svgSha256": "76721487e4b9ea83487fd81eee489117833fe0cc876e4fabaa6642174b235582",
+      "labels": "data/adaptation_v2/train-81/labels.npz",
+      "labelsSha256": "d6f6f95bc461d4d3e139271fbf2dabaef99c809bafa951bbf60094ad48fbea49",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/81/F1_scaled.png",
+        "bytes": 441965,
+        "zipCRC32": "b77c2b9f",
+        "sha256": "2ea981f4c0c10ac727a0fc1e732c6e6c1b6d6b55f582a541d12844f9e231a3e9"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/81/model.svg",
+        "bytes": 61347,
+        "zipCRC32": "f5072991",
+        "sha256": "76721487e4b9ea83487fd81eee489117833fe0cc876e4fabaa6642174b235582"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11833",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11833",
+      "mirrorPath": "images/train/11833.png",
+      "imageSize": [
+        1435,
+        899
+      ],
+      "image": "data/adaptation_v2/train-11833/scan.png",
+      "imageSha256": "91ed2ec45ee282455cd555d001e6c8e37ea1f44dca604d878e6d47635c4567f5",
+      "svg": "data/adaptation_v2/train-11833/model.svg",
+      "svgSha256": "060e35245daca11bceeaba8e2185b3b93b211fda74b0d0e7fec11a327840615b",
+      "labels": "data/adaptation_v2/train-11833/labels.npz",
+      "labelsSha256": "46ac717a39a066435beb762da240be9903e028cf6f85ca14d0025bc4cc849796",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11833/F1_scaled.png",
+        "bytes": 169933,
+        "zipCRC32": "707d0074",
+        "sha256": "91ed2ec45ee282455cd555d001e6c8e37ea1f44dca604d878e6d47635c4567f5"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11833/model.svg",
+        "bytes": 46081,
+        "zipCRC32": "f4dcf6c6",
+        "sha256": "060e35245daca11bceeaba8e2185b3b93b211fda74b0d0e7fec11a327840615b"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10440",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10440",
+      "mirrorPath": "images/train/10440.png",
+      "imageSize": [
+        650,
+        962
+      ],
+      "image": "data/adaptation_v2/train-10440/scan.png",
+      "imageSha256": "d2038ea3609d21ea1fcc2185775ed0fc8fa1edbce4c32877081e62b343c964bd",
+      "svg": "data/adaptation_v2/train-10440/model.svg",
+      "svgSha256": "13713a29a7300b7d8ca02912eeb5e09d615dca011fef8962626ee08697f7c5bb",
+      "labels": "data/adaptation_v2/train-10440/labels.npz",
+      "labelsSha256": "8f6cf15ca199093038f906b02c8869b75601202774429a2f011a03ad836d4c94",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10440/F1_scaled.png",
+        "bytes": 488155,
+        "zipCRC32": "826308f3",
+        "sha256": "d2038ea3609d21ea1fcc2185775ed0fc8fa1edbce4c32877081e62b343c964bd"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/10440/model.svg",
+        "bytes": 51821,
+        "zipCRC32": "85aa4e13",
+        "sha256": "13713a29a7300b7d8ca02912eeb5e09d615dca011fef8962626ee08697f7c5bb"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-10458",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/10458",
+      "mirrorPath": "images/train/10458.png",
+      "imageSize": [
+        2044,
+        1182
+      ],
+      "image": "data/adaptation_v2/train-10458/scan.png",
+      "imageSha256": "a1b1bd8ee12dd06f166609f71c1fb8f3dc5982fbafa8750fcd082d1469edd84c",
+      "svg": "data/adaptation_v2/train-10458/model.svg",
+      "svgSha256": "73786411ea9ea37acbc3f9ab0b23e0534a47d9d2b503bc4e2196a37ff09d3693",
+      "labels": "data/adaptation_v2/train-10458/labels.npz",
+      "labelsSha256": "312eb97b8feec5fd7c472a8face5a31f1a6050d206a00f0823d19cb64dea0325",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/10458/F1_scaled.png",
+        "bytes": 153915,
+        "zipCRC32": "ee067f12",
+        "sha256": "a1b1bd8ee12dd06f166609f71c1fb8f3dc5982fbafa8750fcd082d1469edd84c"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/10458/model.svg",
+        "bytes": 53858,
+        "zipCRC32": "e5be4360",
+        "sha256": "73786411ea9ea37acbc3f9ab0b23e0534a47d9d2b503bc4e2196a37ff09d3693"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-1164",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1164",
+      "mirrorPath": "images/train/1164.png",
+      "imageSize": [
+        791,
+        857
+      ],
+      "image": "data/adaptation_v2/train-1164/scan.png",
+      "imageSha256": "f698d5b4b485ab4ad5f7881470c691f932e90c7e0389050b15a24244df67092a",
+      "svg": "data/adaptation_v2/train-1164/model.svg",
+      "svgSha256": "6318aa71a79101a64e3ed72000df418a187af4ffabc3cebcdee851080dc49213",
+      "labels": "data/adaptation_v2/train-1164/labels.npz",
+      "labelsSha256": "881bdd0713e0364d62eac86cb52e77945a41cd9f28eeb7949ac9ded17d36a730",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1164/F1_scaled.png",
+        "bytes": 138915,
+        "zipCRC32": "0cc86f28",
+        "sha256": "f698d5b4b485ab4ad5f7881470c691f932e90c7e0389050b15a24244df67092a"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1164/model.svg",
+        "bytes": 32918,
+        "zipCRC32": "7ac5564c",
+        "sha256": "6318aa71a79101a64e3ed72000df418a187af4ffabc3cebcdee851080dc49213"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-11475",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11475",
+      "mirrorPath": null,
+      "imageSize": [
+        3005,
+        3418
+      ],
+      "image": "data/adaptation_v2/train-11475/scan.png",
+      "imageSha256": "4a397819901d922077cb05fc1e33bc9636359d88031cfc3380486eca7425b0da",
+      "svg": "data/adaptation_v2/train-11475/model.svg",
+      "svgSha256": "b372ecfdc995506df3389e0e090b02aee6cc9cdeafe045dcd18cc84bd66e1e53",
+      "labels": "data/adaptation_v2/train-11475/labels.npz",
+      "labelsSha256": "c45a8935574827536e072947ad096cff02a36661deb911a8f697d76146b27e5a",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11475/F1_scaled.png",
+        "bytes": 638860,
+        "zipCRC32": "12060c8e",
+        "sha256": "4a397819901d922077cb05fc1e33bc9636359d88031cfc3380486eca7425b0da"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/11475/model.svg",
+        "bytes": 65575,
+        "zipCRC32": "86e47b12",
+        "sha256": "b372ecfdc995506df3389e0e090b02aee6cc9cdeafe045dcd18cc84bd66e1e53"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": null
+    },
+    {
+      "id": "train-1007",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1007",
+      "mirrorPath": "images/train/1007.png",
+      "imageSize": [
+        1359,
+        1019
+      ],
+      "image": "data/adaptation_v2/train-1007/scan.png",
+      "imageSha256": "3cdf22f1ab346592849b8c97b1709a2e2be2bba52e889b8e0860f7e7e2cfc2be",
+      "svg": "data/adaptation_v2/train-1007/model.svg",
+      "svgSha256": "bb834ac2480c91f691ec393e5e32fcf16f13fc49cc2517896532fb4eb8f3c49d",
+      "labels": "data/adaptation_v2/train-1007/labels.npz",
+      "labelsSha256": "0697886106c24d6ac212d09eabefbc39edb75be092c79b1920022152ea389039",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/1007/F1_scaled.png",
+        "bytes": 67284,
+        "zipCRC32": "d62b18ac",
+        "sha256": "3cdf22f1ab346592849b8c97b1709a2e2be2bba52e889b8e0860f7e7e2cfc2be"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/1007/model.svg",
+        "bytes": 40284,
+        "zipCRC32": "4081e83b",
+        "sha256": "bb834ac2480c91f691ec393e5e32fcf16f13fc49cc2517896532fb4eb8f3c49d"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-4524",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4524",
+      "mirrorPath": "images/train/4524.png",
+      "imageSize": [
+        1757,
+        2567
+      ],
+      "image": "data/adaptation_v2/validation-4524/scan.png",
+      "imageSha256": "c21cc22b188738fdcd2cb32c922007446decf1fa928217481fd0114e1e57abf3",
+      "svg": "data/adaptation_v2/validation-4524/model.svg",
+      "svgSha256": "d8793340469b67214b3c7003ab6c370e563cb7042874651a246667640bb705d6",
+      "labels": "data/adaptation_v2/validation-4524/labels.npz",
+      "labelsSha256": "07e062881e0500a918cf4ac7b5d616b036af36e1e61d1ebee6820adc682e48b4",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/4524/F1_scaled.png",
+        "bytes": 768912,
+        "zipCRC32": "6dbe343d",
+        "sha256": "c21cc22b188738fdcd2cb32c922007446decf1fa928217481fd0114e1e57abf3"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/4524/model.svg",
+        "bytes": 83594,
+        "zipCRC32": "1b0e26ea",
+        "sha256": "d8793340469b67214b3c7003ab6c370e563cb7042874651a246667640bb705d6"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-6537",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/6537",
+      "mirrorPath": "images/train/6537.png",
+      "imageSize": [
+        1197,
+        1236
+      ],
+      "image": "data/adaptation_v2/validation-6537/scan.png",
+      "imageSha256": "29d494c00f4d6e178f67d80447e60e25e599e3b3948b5113b6f921114ad0368a",
+      "svg": "data/adaptation_v2/validation-6537/model.svg",
+      "svgSha256": "fc85b7946fbf52f1d82b5b83b5884b4087535fcb8cd9fcc7f43a0b1cefba3c01",
+      "labels": "data/adaptation_v2/validation-6537/labels.npz",
+      "labelsSha256": "d5c6d3fdbb00c0de590f9669d9f528b6917a310331ee1700adfe0bd972ad2ef4",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6537/F1_scaled.png",
+        "bytes": 890714,
+        "zipCRC32": "2fb9dcf3",
+        "sha256": "29d494c00f4d6e178f67d80447e60e25e599e3b3948b5113b6f921114ad0368a"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6537/model.svg",
+        "bytes": 46715,
+        "zipCRC32": "30e25688",
+        "sha256": "fc85b7946fbf52f1d82b5b83b5884b4087535fcb8cd9fcc7f43a0b1cefba3c01"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-6732",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/6732",
+      "mirrorPath": "images/train/6732.png",
+      "imageSize": [
+        878,
+        1213
+      ],
+      "image": "data/adaptation_v2/validation-6732/scan.png",
+      "imageSha256": "3e28764b2df7509ade7b83a1eb044f79d0c51e3310461d506a0a62588629ee02",
+      "svg": "data/adaptation_v2/validation-6732/model.svg",
+      "svgSha256": "33d0e9e992841bb094a78aa3bc2db37d89221eaca07304fd3e82253632503819",
+      "labels": "data/adaptation_v2/validation-6732/labels.npz",
+      "labelsSha256": "0bed7488092de103b8f9622fad01913884af816ecbd457656806e42518fef703",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/6732/F1_scaled.png",
+        "bytes": 89922,
+        "zipCRC32": "4cfd703e",
+        "sha256": "3e28764b2df7509ade7b83a1eb044f79d0c51e3310461d506a0a62588629ee02"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/6732/model.svg",
+        "bytes": 52184,
+        "zipCRC32": "e9aafbbe",
+        "sha256": "33d0e9e992841bb094a78aa3bc2db37d89221eaca07304fd3e82253632503819"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "3c81765f539a8c05f50207630b86b36d39c764601bacd04e1345fdbd368dd3f2",
+        "bytes": 81878
+      }
+    },
+    {
+      "id": "validation-3691",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/3691",
+      "mirrorPath": "images/train/3691.png",
+      "imageSize": [
+        1904,
+        1193
+      ],
+      "image": "data/adaptation_v2/validation-3691/scan.png",
+      "imageSha256": "d2eb85cd94f9abd8055bba8b063775e265a610fd64891098d0df51934144c9f3",
+      "svg": "data/adaptation_v2/validation-3691/model.svg",
+      "svgSha256": "dabc6710de7a1471aa9769aafb3076fa776e28ee95fa0265f39a9fee57bad668",
+      "labels": "data/adaptation_v2/validation-3691/labels.npz",
+      "labelsSha256": "ba05f33289e1b0e586c0bdff9628d680787c68be099730597e9dfece015e53ec",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3691/F1_scaled.png",
+        "bytes": 299247,
+        "zipCRC32": "1c8e5ffc",
+        "sha256": "d2eb85cd94f9abd8055bba8b063775e265a610fd64891098d0df51934144c9f3"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/3691/model.svg",
+        "bytes": 114197,
+        "zipCRC32": "f7452c95",
+        "sha256": "dabc6710de7a1471aa9769aafb3076fa776e28ee95fa0265f39a9fee57bad668"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-303",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/303",
+      "mirrorPath": "images/train/303.png",
+      "imageSize": [
+        1178,
+        2279
+      ],
+      "image": "data/adaptation_v2/validation-303/scan.png",
+      "imageSha256": "feceeb93409a45a449528403632fb6c17a23fb7c3b85e00d7487a9b63f4c1f57",
+      "svg": "data/adaptation_v2/validation-303/model.svg",
+      "svgSha256": "47f25df57289169b9669aab988dde1bcfb235875b1db62f4aa359577da46e2af",
+      "labels": "data/adaptation_v2/validation-303/labels.npz",
+      "labelsSha256": "75374b62b7c794b8118cb53a9d33092b3fdd37e9cb617b5de48b234ccebfeb78",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/303/F1_scaled.png",
+        "bytes": 123995,
+        "zipCRC32": "c38fe054",
+        "sha256": "feceeb93409a45a449528403632fb6c17a23fb7c3b85e00d7487a9b63f4c1f57"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/303/model.svg",
+        "bytes": 72436,
+        "zipCRC32": "b18cba5e",
+        "sha256": "47f25df57289169b9669aab988dde1bcfb235875b1db62f4aa359577da46e2af"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-1331",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1331",
+      "mirrorPath": "images/test/1331.png",
+      "imageSize": [
+        593,
+        1097
+      ],
+      "image": "data/adaptation_v2/validation-1331/scan.png",
+      "imageSha256": "eece9b7d1b22e230fc6630f21826b329ab85563b700718d950500d747c6d6762",
+      "svg": "data/adaptation_v2/validation-1331/model.svg",
+      "svgSha256": "c6cda316c6c56374fffce33af82c68dc543a41db92fe0f40652d8338e75588a7",
+      "labels": "data/adaptation_v2/validation-1331/labels.npz",
+      "labelsSha256": "677350bc921b9c0e816a0e385ca53bf698bb77da3de72abfd857442c7a724148",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1331/F1_scaled.png",
+        "bytes": 171913,
+        "zipCRC32": "18df09f5",
+        "sha256": "eece9b7d1b22e230fc6630f21826b329ab85563b700718d950500d747c6d6762"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1331/model.svg",
+        "bytes": 35239,
+        "zipCRC32": "473962b3",
+        "sha256": "c6cda316c6c56374fffce33af82c68dc543a41db92fe0f40652d8338e75588a7"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-575",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/575",
+      "mirrorPath": "images/train/575.png",
+      "imageSize": [
+        1928,
+        1448
+      ],
+      "image": "data/adaptation_v2/validation-575/scan.png",
+      "imageSha256": "01a37bf646b769b9cf291259871f8f00f759c3c0b3db209768ed223330e5fc3f",
+      "svg": "data/adaptation_v2/validation-575/model.svg",
+      "svgSha256": "bf35f29779e3e962a66b53360974f4177ef7516e0440bb2e28302b73dbc0063f",
+      "labels": "data/adaptation_v2/validation-575/labels.npz",
+      "labelsSha256": "07a7f107415bbd0b62092f512a3017b149c59bbca25bad5ab6defde4c9b5cbc2",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/575/F1_scaled.png",
+        "bytes": 251331,
+        "zipCRC32": "892d5335",
+        "sha256": "01a37bf646b769b9cf291259871f8f00f759c3c0b3db209768ed223330e5fc3f"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/575/model.svg",
+        "bytes": 111506,
+        "zipCRC32": "2e218ae8",
+        "sha256": "bf35f29779e3e962a66b53360974f4177ef7516e0440bb2e28302b73dbc0063f"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-14267",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/14267",
+      "mirrorPath": "images/train/14267.png",
+      "imageSize": [
+        707,
+        816
+      ],
+      "image": "data/adaptation_v2/validation-14267/scan.png",
+      "imageSha256": "646ffa2a0c374ad6b13d5c80d85809264973b7640631f8e53d3e4ce0bf77e057",
+      "svg": "data/adaptation_v2/validation-14267/model.svg",
+      "svgSha256": "0efefd3c95a7c3d79b4e34399c584b64049bb127017449b0b580f2c0d3940c3d",
+      "labels": "data/adaptation_v2/validation-14267/labels.npz",
+      "labelsSha256": "1295ea3f4f5f789a334cd2a2fdbb2b98ff53d28647ea62f04512abdcbf6ea0c3",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/14267/F1_scaled.png",
+        "bytes": 303468,
+        "zipCRC32": "039d8f8d",
+        "sha256": "646ffa2a0c374ad6b13d5c80d85809264973b7640631f8e53d3e4ce0bf77e057"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/14267/model.svg",
+        "bytes": 33515,
+        "zipCRC32": "730c58d6",
+        "sha256": "0efefd3c95a7c3d79b4e34399c584b64049bb127017449b0b580f2c0d3940c3d"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-1220",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1220",
+      "mirrorPath": "images/train/1220.png",
+      "imageSize": [
+        1814,
+        1440
+      ],
+      "image": "data/adaptation_v2/validation-1220/scan.png",
+      "imageSha256": "7fefe25be56a43880722f70a4ad5f875dc2af69c2cdf3d222fee82eb10ed965a",
+      "svg": "data/adaptation_v2/validation-1220/model.svg",
+      "svgSha256": "7f9d25c6e2dbfb2caa9965b59c6cf50edf7cef45ec883cf6afdda0b2ac407a60",
+      "labels": "data/adaptation_v2/validation-1220/labels.npz",
+      "labelsSha256": "fd8890ad97443246003aa2f7b142c198f411b979270cc118ca34aded67054565",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1220/F1_scaled.png",
+        "bytes": 543642,
+        "zipCRC32": "1619118f",
+        "sha256": "7fefe25be56a43880722f70a4ad5f875dc2af69c2cdf3d222fee82eb10ed965a"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1220/model.svg",
+        "bytes": 97750,
+        "zipCRC32": "d25cdc5f",
+        "sha256": "7f9d25c6e2dbfb2caa9965b59c6cf50edf7cef45ec883cf6afdda0b2ac407a60"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-14328",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14328",
+      "mirrorPath": "images/train/14328.png",
+      "imageSize": [
+        1228,
+        1267
+      ],
+      "image": "data/adaptation_v2/validation-14328/scan.png",
+      "imageSha256": "ed23a2cc42cc12771506d4c00a42ab00b2c68f0c740a8751ff2d7b1303bcdbac",
+      "svg": "data/adaptation_v2/validation-14328/model.svg",
+      "svgSha256": "ddfc7e2d4de80ee2110a46ecdb72cf82851875ea65b71f820445e585756271ba",
+      "labels": "data/adaptation_v2/validation-14328/labels.npz",
+      "labelsSha256": "0ecfac69b7a2c4e1c605a23ab6f79bb1a5f3372193369e54b748b03c0ae14bad",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/colorful/14328/F1_scaled.png",
+        "bytes": 208840,
+        "zipCRC32": "26bce03b",
+        "sha256": "ed23a2cc42cc12771506d4c00a42ab00b2c68f0c740a8751ff2d7b1303bcdbac"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/colorful/14328/model.svg",
+        "bytes": 53807,
+        "zipCRC32": "35e30a68",
+        "sha256": "ddfc7e2d4de80ee2110a46ecdb72cf82851875ea65b71f820445e585756271ba"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-1101",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1101",
+      "mirrorPath": "images/train/1101.png",
+      "imageSize": [
+        1426,
+        867
+      ],
+      "image": "data/adaptation_v2/validation-1101/scan.png",
+      "imageSha256": "0e3a7a2ac244182d623c3ae4ea7e1047ed905631d20e497a8d41b7d2884b342d",
+      "svg": "data/adaptation_v2/validation-1101/model.svg",
+      "svgSha256": "bc49a2f82420adfacf7c1846b1d3501e1bae4d036e439531351aa56b936f009c",
+      "labels": "data/adaptation_v2/validation-1101/labels.npz",
+      "labelsSha256": "c65ab0b68518d2da315712d9aa2b325d6046ec7acaec9e2409fcf90d1cf5d7c0",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1101/F1_scaled.png",
+        "bytes": 358394,
+        "zipCRC32": "2f0e36a9",
+        "sha256": "0e3a7a2ac244182d623c3ae4ea7e1047ed905631d20e497a8d41b7d2884b342d"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1101/model.svg",
+        "bytes": 56963,
+        "zipCRC32": "001bc0b7",
+        "sha256": "bc49a2f82420adfacf7c1846b1d3501e1bae4d036e439531351aa56b936f009c"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-9630",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/9630",
+      "mirrorPath": "images/train/9630.png",
+      "imageSize": [
+        807,
+        906
+      ],
+      "image": "data/adaptation_v2/validation-9630/scan.png",
+      "imageSha256": "d64906ec36661f758d42a078a71621d5b6d2fd9c395e4a0e4eb07ad02b86f2d1",
+      "svg": "data/adaptation_v2/validation-9630/model.svg",
+      "svgSha256": "9e51aba16a83db6ed53fad2429e84459ebea4159117f80e0413c4a4fbffe1ef1",
+      "labels": "data/adaptation_v2/validation-9630/labels.npz",
+      "labelsSha256": "37fe8a7a17c15ee5997d659babc9dc90edd2e9796a0fcec1477b2228ac25438f",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9630/F1_scaled.png",
+        "bytes": 103792,
+        "zipCRC32": "8f6a8e92",
+        "sha256": "d64906ec36661f758d42a078a71621d5b6d2fd9c395e4a0e4eb07ad02b86f2d1"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9630/model.svg",
+        "bytes": 33049,
+        "zipCRC32": "1aa87f04",
+        "sha256": "9e51aba16a83db6ed53fad2429e84459ebea4159117f80e0413c4a4fbffe1ef1"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "e651eba28f6c219ccd73f578728d8269934089aa6743d5b44c54fe9074510b31",
+        "bytes": 93800
+      }
+    },
+    {
+      "id": "validation-375",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/375",
+      "mirrorPath": "images/train/375.png",
+      "imageSize": [
+        1616,
+        1743
+      ],
+      "image": "data/adaptation_v2/validation-375/scan.png",
+      "imageSha256": "4b14864c1e25060638c5ebc6fe9a6207e800b394364f042f27618f64491da7a4",
+      "svg": "data/adaptation_v2/validation-375/model.svg",
+      "svgSha256": "0c93fc92d29997a22de0481fb78e6aa247ffb3c2f0acbc991051560f24cfd2e3",
+      "labels": "data/adaptation_v2/validation-375/labels.npz",
+      "labelsSha256": "7c9c8310be9d9e60642a6cccb6e44396894a60939288f4a36f08bf9fa5d1b096",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/375/F1_scaled.png",
+        "bytes": 263049,
+        "zipCRC32": "4d8e7ce6",
+        "sha256": "4b14864c1e25060638c5ebc6fe9a6207e800b394364f042f27618f64491da7a4"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/375/model.svg",
+        "bytes": 92755,
+        "zipCRC32": "bae9b721",
+        "sha256": "0c93fc92d29997a22de0481fb78e6aa247ffb3c2f0acbc991051560f24cfd2e3"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-1066",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1066",
+      "mirrorPath": "images/val/1066.png",
+      "imageSize": [
+        1255,
+        1895
+      ],
+      "image": "data/adaptation_v2/validation-1066/scan.png",
+      "imageSha256": "44d069b727c06723ef5720030100e0fd3dfa0c6e03c91b9dfa91a153b966f9cb",
+      "svg": "data/adaptation_v2/validation-1066/model.svg",
+      "svgSha256": "48dcac91565bb2e30d0cce6718a624c02891b6c5633565aa49adac88c9d68cce",
+      "labels": "data/adaptation_v2/validation-1066/labels.npz",
+      "labelsSha256": "c0057908a905ae045629c0f667dd48537b862fb77aed6edac583496fd2cc5e12",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1066/F1_scaled.png",
+        "bytes": 405489,
+        "zipCRC32": "77822129",
+        "sha256": "44d069b727c06723ef5720030100e0fd3dfa0c6e03c91b9dfa91a153b966f9cb"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1066/model.svg",
+        "bytes": 73753,
+        "zipCRC32": "c73c2a36",
+        "sha256": "48dcac91565bb2e30d0cce6718a624c02891b6c5633565aa49adac88c9d68cce"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-14931",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14931",
+      "mirrorPath": "images/test/14931.png",
+      "imageSize": [
+        1310,
+        584
+      ],
+      "image": "data/adaptation_v2/validation-14931/scan.png",
+      "imageSha256": "8a6b3250fe27ba43b3885c07f861c91f594956544ae7554053edec8e3f3fa920",
+      "svg": "data/adaptation_v2/validation-14931/model.svg",
+      "svgSha256": "d9725e4edc1546b16cf0fc07d77198751ed4b6b8299ca613370d6c55e7ba77a2",
+      "labels": "data/adaptation_v2/validation-14931/labels.npz",
+      "labelsSha256": "354dd6287ffe38382595b6685cb0af887d1fdf3b34e45b3d409ed5b1b3b77eaa",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/colorful/14931/F1_scaled.png",
+        "bytes": 417808,
+        "zipCRC32": "f6c1a992",
+        "sha256": "8a6b3250fe27ba43b3885c07f861c91f594956544ae7554053edec8e3f3fa920"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/colorful/14931/model.svg",
+        "bytes": 39593,
+        "zipCRC32": "ece33514",
+        "sha256": "d9725e4edc1546b16cf0fc07d77198751ed4b6b8299ca613370d6c55e7ba77a2"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "validation-4972",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4972",
+      "mirrorPath": "images/train/4972.png",
+      "imageSize": [
+        1169,
+        1288
+      ],
+      "image": "data/adaptation_v2/validation-4972/scan.png",
+      "imageSha256": "8c3d5ca34dd83844019623a20d07663c8e0fa551928ef056c7a3b7c249d28ba3",
+      "svg": "data/adaptation_v2/validation-4972/model.svg",
+      "svgSha256": "db01944567a5c7a6d2b6bb24cdc33248735f33b0be3b44231b24a02fafe83839",
+      "labels": "data/adaptation_v2/validation-4972/labels.npz",
+      "labelsSha256": "ff5d9b6dc9e18eaa2818c7de0233f41dea8bb922ff3bbe521e6cce59c46d128b",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/4972/F1_scaled.png",
+        "bytes": 333321,
+        "zipCRC32": "167a46d9",
+        "sha256": "8c3d5ca34dd83844019623a20d07663c8e0fa551928ef056c7a3b7c249d28ba3"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/4972/model.svg",
+        "bytes": 69833,
+        "zipCRC32": "35983a24",
+        "sha256": "db01944567a5c7a6d2b6bb24cdc33248735f33b0be3b44231b24a02fafe83839"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-7691",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7691",
+      "mirrorPath": "images/train/7691.png",
+      "imageSize": [
+        1480,
+        2601
+      ],
+      "image": "data/adaptation_v2/test-7691/scan.png",
+      "imageSha256": "3a99b24cda2863d0ea663520f69ca5d54814700dda2d816fb4450039e5c12e1f",
+      "svg": "data/adaptation_v2/test-7691/model.svg",
+      "svgSha256": "9297753486ee85af2a9e42a0ba1b875c341a5db089ff6c279768006a6fb9b5c1",
+      "labels": "data/adaptation_v2/test-7691/labels.npz",
+      "labelsSha256": "99fdd59f89531dc507a0783c813da063047ae5147b4681e8076da6bec97ba877",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7691/F1_scaled.png",
+        "bytes": 168146,
+        "zipCRC32": "7dd759aa",
+        "sha256": "3a99b24cda2863d0ea663520f69ca5d54814700dda2d816fb4450039e5c12e1f"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7691/model.svg",
+        "bytes": 75810,
+        "zipCRC32": "e3cc10ea",
+        "sha256": "9297753486ee85af2a9e42a0ba1b875c341a5db089ff6c279768006a6fb9b5c1"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-1264",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1264",
+      "mirrorPath": "images/train/1264.png",
+      "imageSize": [
+        1700,
+        1510
+      ],
+      "image": "data/adaptation_v2/test-1264/scan.png",
+      "imageSha256": "c807c15ca83870606048ef8ddda830db6928b7d034e20cf6e1a220238275e49c",
+      "svg": "data/adaptation_v2/test-1264/model.svg",
+      "svgSha256": "9de2008bd4a140f84f786ddb519a74ec4dcfc775e53288df4f81cde9a92c71cb",
+      "labels": "data/adaptation_v2/test-1264/labels.npz",
+      "labelsSha256": "7f7776eee90fb359fd6f224b633ed16db209fe0055d713a862fe761203b9292a",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1264/F1_scaled.png",
+        "bytes": 633665,
+        "zipCRC32": "4e75a80a",
+        "sha256": "c807c15ca83870606048ef8ddda830db6928b7d034e20cf6e1a220238275e49c"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1264/model.svg",
+        "bytes": 97075,
+        "zipCRC32": "0767a53e",
+        "sha256": "9de2008bd4a140f84f786ddb519a74ec4dcfc775e53288df4f81cde9a92c71cb"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-5985",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/5985",
+      "mirrorPath": "images/train/5985.png",
+      "imageSize": [
+        770,
+        843
+      ],
+      "image": "data/adaptation_v2/test-5985/scan.png",
+      "imageSha256": "b860d0a78a83a380f1810a47ec5da0e036bd2f3ac9389e8152f15a70d55e0037",
+      "svg": "data/adaptation_v2/test-5985/model.svg",
+      "svgSha256": "5faa03cd3f3b9d5b8ac08ce11f14a30407e9ce509456f746e9dc24502eead137",
+      "labels": "data/adaptation_v2/test-5985/labels.npz",
+      "labelsSha256": "8b600e72774251797f52ae1966a2993fbefb8826c8f3f8cf13c7f21a5ab3bc82",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/5985/F1_scaled.png",
+        "bytes": 227170,
+        "zipCRC32": "467dfa31",
+        "sha256": "b860d0a78a83a380f1810a47ec5da0e036bd2f3ac9389e8152f15a70d55e0037"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/5985/model.svg",
+        "bytes": 40123,
+        "zipCRC32": "659e7957",
+        "sha256": "5faa03cd3f3b9d5b8ac08ce11f14a30407e9ce509456f746e9dc24502eead137"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "add4af9890ed2f182d40b7f6f113defd47a461c91b47ec07fbe2aa6384ea2405",
+        "bytes": 207403
+      }
+    },
+    {
+      "id": "test-9488",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/9488",
+      "mirrorPath": "images/train/9488.png",
+      "imageSize": [
+        2327,
+        1587
+      ],
+      "image": "data/adaptation_v2/test-9488/scan.png",
+      "imageSha256": "d632373e67b8d13022f2d266b67128fdd3d0631932dabc66ed1d43ca64d0791b",
+      "svg": "data/adaptation_v2/test-9488/model.svg",
+      "svgSha256": "fd75819407bbb7cf4dc4ed20e809c9e79dcbf6b73c946c7b76ff6045439f07f6",
+      "labels": "data/adaptation_v2/test-9488/labels.npz",
+      "labelsSha256": "e8239adbff13fb3f6d07f890cafb4ab364ebc77bda7ce9568efbb8e6dfe992ed",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9488/F1_scaled.png",
+        "bytes": 231417,
+        "zipCRC32": "a5c731c7",
+        "sha256": "d632373e67b8d13022f2d266b67128fdd3d0631932dabc66ed1d43ca64d0791b"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9488/model.svg",
+        "bytes": 131289,
+        "zipCRC32": "a6562c19",
+        "sha256": "fd75819407bbb7cf4dc4ed20e809c9e79dcbf6b73c946c7b76ff6045439f07f6"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-11960",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/11960",
+      "mirrorPath": "images/train/11960.png",
+      "imageSize": [
+        1477,
+        991
+      ],
+      "image": "data/adaptation_v2/test-11960/scan.png",
+      "imageSha256": "487c0497d1a6f1dd1be12d18b9be6c0ea4403a1869fd4f716538fc4cfd0624b1",
+      "svg": "data/adaptation_v2/test-11960/model.svg",
+      "svgSha256": "542cbc231fa5cb0de9d31989ab7f9e6ee184e292b65090406fbc4a9e3c58bc74",
+      "labels": "data/adaptation_v2/test-11960/labels.npz",
+      "labelsSha256": "a2054a698809152ac45091f1ece078b1fc147a580967d2da4cb287a3a2b94697",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/colorful/11960/F1_scaled.png",
+        "bytes": 28012,
+        "zipCRC32": "8c1da02c",
+        "sha256": "487c0497d1a6f1dd1be12d18b9be6c0ea4403a1869fd4f716538fc4cfd0624b1"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/colorful/11960/model.svg",
+        "bytes": 42597,
+        "zipCRC32": "6c5b8f0d",
+        "sha256": "542cbc231fa5cb0de9d31989ab7f9e6ee184e292b65090406fbc4a9e3c58bc74"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-11485",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/11485",
+      "mirrorPath": "images/train/11485.png",
+      "imageSize": [
+        767,
+        1192
+      ],
+      "image": "data/adaptation_v2/test-11485/scan.png",
+      "imageSha256": "fe57863b8fe608bd61fb3f76976920a9536c914c6abccb4b8e0de6a23d249f19",
+      "svg": "data/adaptation_v2/test-11485/model.svg",
+      "svgSha256": "6be5fea4910e0804d3ac7469195d407283aa3994b091c7201d1fcc3cc3301697",
+      "labels": "data/adaptation_v2/test-11485/labels.npz",
+      "labelsSha256": "b12fa02d8be323bc1c4a6de116fbcc2d6490457b307683479e257e36359051c1",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/colorful/11485/F1_scaled.png",
+        "bytes": 68012,
+        "zipCRC32": "b48bc3dd",
+        "sha256": "fe57863b8fe608bd61fb3f76976920a9536c914c6abccb4b8e0de6a23d249f19"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/colorful/11485/model.svg",
+        "bytes": 48539,
+        "zipCRC32": "3827d040",
+        "sha256": "6be5fea4910e0804d3ac7469195d407283aa3994b091c7201d1fcc3cc3301697"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-7696",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7696",
+      "mirrorPath": "images/train/7696.png",
+      "imageSize": [
+        639,
+        1081
+      ],
+      "image": "data/adaptation_v2/test-7696/scan.png",
+      "imageSha256": "97224f3ba5296cc35451c995d112eaccbc111639d82ed872ac866452d71a5781",
+      "svg": "data/adaptation_v2/test-7696/model.svg",
+      "svgSha256": "a8d9c78617a4f61537c460dc138f7f56bafc4a5744cfeffca77202efca93ba63",
+      "labels": "data/adaptation_v2/test-7696/labels.npz",
+      "labelsSha256": "bf23932665e80cc49d08954534c1b29e8c7cdc04dea59bfb56ef6c5acfba8130",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7696/F1_scaled.png",
+        "bytes": 84636,
+        "zipCRC32": "21d26f1f",
+        "sha256": "97224f3ba5296cc35451c995d112eaccbc111639d82ed872ac866452d71a5781"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7696/model.svg",
+        "bytes": 32795,
+        "zipCRC32": "1b7253fa",
+        "sha256": "a8d9c78617a4f61537c460dc138f7f56bafc4a5744cfeffca77202efca93ba63"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "ce6abbc13688f0400263651d810a0f9777c7552eeecc995407ead208a5045de9",
+        "bytes": 76858
+      }
+    },
+    {
+      "id": "test-6378",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6378",
+      "mirrorPath": "images/train/6378.png",
+      "imageSize": [
+        1569,
+        1019
+      ],
+      "image": "data/adaptation_v2/test-6378/scan.png",
+      "imageSha256": "84734adf020a21d1792c34e699be89fc2f03d1dd94175ecd263f7a5e59fb289b",
+      "svg": "data/adaptation_v2/test-6378/model.svg",
+      "svgSha256": "5b5801f05e759b8c5dcd3ed01539c3e08aa6144a7060ae102a475b6fde848862",
+      "labels": "data/adaptation_v2/test-6378/labels.npz",
+      "labelsSha256": "2a3ce52545726af83cbd08b58f4d8faa7e04303e767d21eca5c7f41095dc21a2",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6378/F1_scaled.png",
+        "bytes": 191957,
+        "zipCRC32": "a33588a8",
+        "sha256": "84734adf020a21d1792c34e699be89fc2f03d1dd94175ecd263f7a5e59fb289b"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6378/model.svg",
+        "bytes": 73233,
+        "zipCRC32": "e3738371",
+        "sha256": "5b5801f05e759b8c5dcd3ed01539c3e08aa6144a7060ae102a475b6fde848862"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-5974",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/5974",
+      "mirrorPath": "images/train/5974.png",
+      "imageSize": [
+        1133,
+        2236
+      ],
+      "image": "data/adaptation_v2/test-5974/scan.png",
+      "imageSha256": "5b0c6cfc4162d53bd20c0fdf8ac137e60c81edc309833a5c61e376abdfc9e0d3",
+      "svg": "data/adaptation_v2/test-5974/model.svg",
+      "svgSha256": "1504fc499da80083465e1f33fc3dde5390abaa4b74eb69d813ba7597ec1f2c4b",
+      "labels": "data/adaptation_v2/test-5974/labels.npz",
+      "labelsSha256": "da105c36e937f8c1ded9d8e036b57cd3e5c3ae816420b21666f14b637c2b4c98",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/5974/F1_scaled.png",
+        "bytes": 291924,
+        "zipCRC32": "d15a2a8a",
+        "sha256": "5b0c6cfc4162d53bd20c0fdf8ac137e60c81edc309833a5c61e376abdfc9e0d3"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/5974/model.svg",
+        "bytes": 110579,
+        "zipCRC32": "718acd39",
+        "sha256": "1504fc499da80083465e1f33fc3dde5390abaa4b74eb69d813ba7597ec1f2c4b"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-1141",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1141",
+      "mirrorPath": "images/train/1141.png",
+      "imageSize": [
+        1330,
+        654
+      ],
+      "image": "data/adaptation_v2/test-1141/scan.png",
+      "imageSha256": "f53fbfb455f6f14c5f71d45ee9cba31fea1fac9310381911f4db78dd41e034ba",
+      "svg": "data/adaptation_v2/test-1141/model.svg",
+      "svgSha256": "8520c50a6d9689d5e843ad6a499789e62807f56740bf934cfefa3c89a7a1b725",
+      "labels": "data/adaptation_v2/test-1141/labels.npz",
+      "labelsSha256": "d6c27ad6f67fe3bd327bc65a7878c7da0abd7762b20b237df568ce0297cf974a",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1141/F1_scaled.png",
+        "bytes": 567705,
+        "zipCRC32": "5fee1b37",
+        "sha256": "f53fbfb455f6f14c5f71d45ee9cba31fea1fac9310381911f4db78dd41e034ba"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1141/model.svg",
+        "bytes": 51097,
+        "zipCRC32": "b1f72095",
+        "sha256": "8520c50a6d9689d5e843ad6a499789e62807f56740bf934cfefa3c89a7a1b725"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-9692",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/9692",
+      "mirrorPath": "images/train/9692.png",
+      "imageSize": [
+        2313,
+        1699
+      ],
+      "image": "data/adaptation_v2/test-9692/scan.png",
+      "imageSha256": "b16ce6fa852cc5c5ec32a1bb838e0bf83f9d5fbea471df9b5320380230714848",
+      "svg": "data/adaptation_v2/test-9692/model.svg",
+      "svgSha256": "bb46a0f020827ac558ce72af0ba49420f5b786911330d53e9f64cdcfb96e6cda",
+      "labels": "data/adaptation_v2/test-9692/labels.npz",
+      "labelsSha256": "ad1c40d8e787e76722f315df30fea13198da384e8d6ce51e0968ea335e5a01b4",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9692/F1_scaled.png",
+        "bytes": 162507,
+        "zipCRC32": "c4a40af0",
+        "sha256": "b16ce6fa852cc5c5ec32a1bb838e0bf83f9d5fbea471df9b5320380230714848"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/9692/model.svg",
+        "bytes": 139381,
+        "zipCRC32": "f35c40d7",
+        "sha256": "bb46a0f020827ac558ce72af0ba49420f5b786911330d53e9f64cdcfb96e6cda"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "41d10fb3e9d493b954fe03ec3334b18176a6b48ae933b3f7b9a749afc13d1245",
+        "bytes": 149983
+      }
+    },
+    {
+      "id": "test-6631",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6631",
+      "mirrorPath": "images/train/6631.png",
+      "imageSize": [
+        1036,
+        1142
+      ],
+      "image": "data/adaptation_v2/test-6631/scan.png",
+      "imageSha256": "4e88bbd72328fd1431f72a9a2380d5e82092b2e88bef6c9e2afc4588d05a81cf",
+      "svg": "data/adaptation_v2/test-6631/model.svg",
+      "svgSha256": "7ee26de5c0b63269c6d82fd619472bc52ab98a27882862428d7bb841c68a997e",
+      "labels": "data/adaptation_v2/test-6631/labels.npz",
+      "labelsSha256": "f698547d44c2ae9116667e758010f057f9c2ee602b97de81f113cc652784feb2",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6631/F1_scaled.png",
+        "bytes": 223774,
+        "zipCRC32": "fc11a04b",
+        "sha256": "4e88bbd72328fd1431f72a9a2380d5e82092b2e88bef6c9e2afc4588d05a81cf"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6631/model.svg",
+        "bytes": 32059,
+        "zipCRC32": "8c018839",
+        "sha256": "7ee26de5c0b63269c6d82fd619472bc52ab98a27882862428d7bb841c68a997e"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "4d0c510fdff053e1766562a7829056f24f4b2233dae1f7dd34240277c895ca80",
+        "bytes": 207482
+      }
+    },
+    {
+      "id": "test-1285",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1285",
+      "mirrorPath": "images/train/1285.png",
+      "imageSize": [
+        1316,
+        1405
+      ],
+      "image": "data/adaptation_v2/test-1285/scan.png",
+      "imageSha256": "0d984b647c72e873ddc4307338e3d0511cb359112846f1ebc0fb746c5397c454",
+      "svg": "data/adaptation_v2/test-1285/model.svg",
+      "svgSha256": "8073eb2126072c8e35e3a6782563b69b184228d1c6fe5a851681295aa3416978",
+      "labels": "data/adaptation_v2/test-1285/labels.npz",
+      "labelsSha256": "73c66f166de5680d4cafb7c23080b9cd90d9f0499d761eaf0d8c9ab50d63919d",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1285/F1_scaled.png",
+        "bytes": 743147,
+        "zipCRC32": "ddedb60f",
+        "sha256": "0d984b647c72e873ddc4307338e3d0511cb359112846f1ebc0fb746c5397c454"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1285/model.svg",
+        "bytes": 101664,
+        "zipCRC32": "1854c11a",
+        "sha256": "8073eb2126072c8e35e3a6782563b69b184228d1c6fe5a851681295aa3416978"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-13502",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/13502",
+      "mirrorPath": "images/train/13502.png",
+      "imageSize": [
+        765,
+        1513
+      ],
+      "image": "data/adaptation_v2/test-13502/scan.png",
+      "imageSha256": "672de029a8bdfddcc45425ac179aa538567b9b5cc74d854226d694b3f784408f",
+      "svg": "data/adaptation_v2/test-13502/model.svg",
+      "svgSha256": "9b87dedd17d4f50407792e6fdd33fb9553a4afc06b7483ab1e73bba3ec43e7c7",
+      "labels": "data/adaptation_v2/test-13502/labels.npz",
+      "labelsSha256": "d70564ced1d57e5526349cfc215b0e4a10de143df894aca08b0b10086c729849",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/colorful/13502/F1_scaled.png",
+        "bytes": 782806,
+        "zipCRC32": "f02234ad",
+        "sha256": "672de029a8bdfddcc45425ac179aa538567b9b5cc74d854226d694b3f784408f"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/colorful/13502/model.svg",
+        "bytes": 54169,
+        "zipCRC32": "0c199d4a",
+        "sha256": "9b87dedd17d4f50407792e6fdd33fb9553a4afc06b7483ab1e73bba3ec43e7c7"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-20183",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/20183",
+      "mirrorPath": "images/train/20183.png",
+      "imageSize": [
+        1254,
+        832
+      ],
+      "image": "data/adaptation_v2/test-20183/scan.png",
+      "imageSha256": "93077b1e4ffee045a78b4a8b3b044bfc2334ffd5b392c3fab7f3b2ad2b41c9b8",
+      "svg": "data/adaptation_v2/test-20183/model.svg",
+      "svgSha256": "65f7f01abe76c29b5eaaad96cf3b3a49f9fb93191078f1dfd998668f8bed5bf5",
+      "labels": "data/adaptation_v2/test-20183/labels.npz",
+      "labelsSha256": "ab5f42fff64427afcac106bc73c6e46adbab1d9ddf5c2341f548d7f94a933c62",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/20183/F1_scaled.png",
+        "bytes": 38085,
+        "zipCRC32": "6128d11f",
+        "sha256": "93077b1e4ffee045a78b4a8b3b044bfc2334ffd5b392c3fab7f3b2ad2b41c9b8"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/20183/model.svg",
+        "bytes": 48056,
+        "zipCRC32": "fcf6696f",
+        "sha256": "65f7f01abe76c29b5eaaad96cf3b3a49f9fb93191078f1dfd998668f8bed5bf5"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-7858",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7858",
+      "mirrorPath": "images/train/7858.png",
+      "imageSize": [
+        1092,
+        1560
+      ],
+      "image": "data/adaptation_v2/test-7858/scan.png",
+      "imageSha256": "96ceb0e6a303fac7d0343a3889ec633fdc62a1bab4d95a50c597c66e64368f79",
+      "svg": "data/adaptation_v2/test-7858/model.svg",
+      "svgSha256": "d6708c21f25f72da480b9035d49dbfa2c1133318dff059ee47a941347049e479",
+      "labels": "data/adaptation_v2/test-7858/labels.npz",
+      "labelsSha256": "e88e27d6db7c2eb6b01ef8bb322dbe4f5df25828a33cfc302c2b11da8248ccf9",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7858/F1_scaled.png",
+        "bytes": 195304,
+        "zipCRC32": "507aadaf",
+        "sha256": "96ceb0e6a303fac7d0343a3889ec633fdc62a1bab4d95a50c597c66e64368f79"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/7858/model.svg",
+        "bytes": 83446,
+        "zipCRC32": "e6591de5",
+        "sha256": "d6708c21f25f72da480b9035d49dbfa2c1133318dff059ee47a941347049e479"
+      },
+      "imageSource": "Official ZIP range",
+      "rejectedMirror": {
+        "reason": "Official size/CRC mismatch",
+        "sha256": "9af9e9e045862bfec2b261dedfea70b6589e2b18176b1ef63e26811a6a5523cf",
+        "bytes": 177787
+      }
+    },
+    {
+      "id": "test-1778",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1778",
+      "mirrorPath": "images/train/1778.png",
+      "imageSize": [
+        1793,
+        1358
+      ],
+      "image": "data/adaptation_v2/test-1778/scan.png",
+      "imageSha256": "a564d4afd361aa67eaa558d9b6f2d502a9ba30a0ff8e34a0e90cc114022ed0c4",
+      "svg": "data/adaptation_v2/test-1778/model.svg",
+      "svgSha256": "2691f960c1f435a5da6e24f1999f32b2ab19fdcece01c814033fe792e6a66c42",
+      "labels": "data/adaptation_v2/test-1778/labels.npz",
+      "labelsSha256": "2d937033c07397ad0e10f7ccf55a14d0f025735f3218520de68687a72e8a9e51",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1778/F1_scaled.png",
+        "bytes": 377700,
+        "zipCRC32": "ea01aa25",
+        "sha256": "a564d4afd361aa67eaa558d9b6f2d502a9ba30a0ff8e34a0e90cc114022ed0c4"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/1778/model.svg",
+        "bytes": 81736,
+        "zipCRC32": "c0b673b1",
+        "sha256": "2691f960c1f435a5da6e24f1999f32b2ab19fdcece01c814033fe792e6a66c42"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-337",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/337",
+      "mirrorPath": "images/train/337.png",
+      "imageSize": [
+        2607,
+        1055
+      ],
+      "image": "data/adaptation_v2/test-337/scan.png",
+      "imageSha256": "c410d66ebb374f09bd801bd28218a5ee715f25451ded193d7ff1013385cc0b16",
+      "svg": "data/adaptation_v2/test-337/model.svg",
+      "svgSha256": "acf68e34220939c30cbc170b9f3c89d906c82e5ff8731175d5588e74a937d1ed",
+      "labels": "data/adaptation_v2/test-337/labels.npz",
+      "labelsSha256": "93a2d39523f8b6eca7517a09fa4983c3505d1ab3354fa012f9b1937ffedd7e97",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality/337/F1_scaled.png",
+        "bytes": 261396,
+        "zipCRC32": "01e84e62",
+        "sha256": "c410d66ebb374f09bd801bd28218a5ee715f25451ded193d7ff1013385cc0b16"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality/337/model.svg",
+        "bytes": 86072,
+        "zipCRC32": "e0e15f8c",
+        "sha256": "acf68e34220939c30cbc170b9f3c89d906c82e5ff8731175d5588e74a937d1ed"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-6402",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6402",
+      "mirrorPath": "images/train/6402.png",
+      "imageSize": [
+        2106,
+        1153
+      ],
+      "image": "data/adaptation_v2/test-6402/scan.png",
+      "imageSha256": "29197209cb5a22b531919dfee9e1cb09fe56e404e573c94ceb40be8925d8eeb8",
+      "svg": "data/adaptation_v2/test-6402/model.svg",
+      "svgSha256": "a0bfeb5cd86022d38dade94ee7504c60562953886e002b738a8f7c6c305d1dbc",
+      "labels": "data/adaptation_v2/test-6402/labels.npz",
+      "labelsSha256": "c12410d8766dc0588e78c086341a8981121130cdba87b13db40797fad9e74585",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6402/F1_scaled.png",
+        "bytes": 524724,
+        "zipCRC32": "4a2e56f7",
+        "sha256": "29197209cb5a22b531919dfee9e1cb09fe56e404e573c94ceb40be8925d8eeb8"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/high_quality_architectural/6402/model.svg",
+        "bytes": 103904,
+        "zipCRC32": "6e6bab4b",
+        "sha256": "a0bfeb5cd86022d38dade94ee7504c60562953886e002b738a8f7c6c305d1dbc"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    },
+    {
+      "id": "test-11402",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/11402",
+      "mirrorPath": "images/train/11402.png",
+      "imageSize": [
+        1708,
+        1300
+      ],
+      "image": "data/adaptation_v2/test-11402/scan.png",
+      "imageSha256": "598308d6969ff86e9c77265f584930a1e06047969240d2b5bd6d83e945c437e3",
+      "svg": "data/adaptation_v2/test-11402/model.svg",
+      "svgSha256": "b364ec234a5e6db401855a9788be62c49b2207708f3b5bd4827b7f74f652a3c8",
+      "labels": "data/adaptation_v2/test-11402/labels.npz",
+      "labelsSha256": "75d585c2a7ff25a9a335ac742c540726c913426b7eaf466d965983f521688a02",
+      "imageVerification": {
+        "officialMember": "cubicasa5k/colorful/11402/F1_scaled.png",
+        "bytes": 100136,
+        "zipCRC32": "67b1495a",
+        "sha256": "598308d6969ff86e9c77265f584930a1e06047969240d2b5bd6d83e945c437e3"
+      },
+      "svgVerification": {
+        "officialMember": "cubicasa5k/colorful/11402/model.svg",
+        "bytes": 94947,
+        "zipCRC32": "2f2a3b22",
+        "sha256": "b364ec234a5e6db401855a9788be62c49b2207708f3b5bd4827b7f74f652a3c8"
+      },
+      "imageSource": "HF pinned mirror",
+      "rejectedMirror": null
+    }
+  ],
+  "selectionPlanSha256": "d68e466bd42762d08c557b9e350c4cac7beaaaacb1c85e980f2384bd8d3aa2b1",
+  "groundTruth": "Original SVG Wall class 2, Railing class 8, native 13 typed junctions; official preserved House parser. No YOLO or SKv4 labels.",
+  "verification": "Official ZIP central directory sizes/CRC plus SHA256 of extracted members; complete 5.47GB archive checksum NOT independently computed.",
+  "rangeBytesTransferred": 9525935
+}
