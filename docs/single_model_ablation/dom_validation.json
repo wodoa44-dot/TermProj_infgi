@@ -1,0 +1,10 @@
+{
+  "checkedAtUtc": "2026-12-08T15:24:39.152Z",
+  "caseCount": 23,
+  "modelCount": 11,
+  "controlScenes": 176,
+  "cohorts": 2,
+  "externalRuntimeResources": 0,
+  "passed": true,
+  "scope": "JSDOM control contract; image events and canvas explicitly mocked. Actual browser rendering is recorded separately."
+}

@@ -1,0 +1,95 @@
+{
+  "frozenAtUtc": "2026-12-08T15:02:25.230063+00:00",
+  "protocolSha256": "24a0d628b570ec48df2f328127d1a337b5a3c0f61d0ac912d2edba3c5a870544",
+  "arms": {
+    "cnn_only": {
+      "checkpoint": "runs/single_model_ablation/cnn_only/selected.pt",
+      "checkpointSha256": "14eb55113394165c8890435680f621a331a88d1839dc87073cf4673623ec83b5",
+      "portablePath": "assets/single_model_ablation/cnn_only.npz",
+      "portableSha256": "aa23abff03965cc5795b24b1da0f2373d59c04f3b988cc06ebfde75cebd97f9d",
+      "portableBytes": 90311,
+      "stateMaxAbsoluteReconstructionError": 1.1641532182693481e-10,
+      "selected": {
+        "stage": "native",
+        "epoch": 1,
+        "validation": {
+          "centerline": 0.9358610056920449,
+          "junction": 0.2931739254959759,
+          "wallIoU": 0.7641697343628077,
+          "heatmapJunctionF1": 0.466411111500308,
+          "selectionScore": 0.6787861736136173
+        }
+      },
+      "parameterCounts": {
+        "cubi": 42328,
+        "hawp": 0,
+        "gate": 0
+      },
+      "parameterDelta": {
+        "cubi": 17.221925418823957,
+        "hawp": 0,
+        "gate": 0
+      }
+    },
+    "hawp_only": {
+      "checkpoint": "runs/single_model_ablation/hawp_only/selected.pt",
+      "checkpointSha256": "3a85098713625abab9345c22c23a8c2c7d877bbb1a04cd5c8ca20c28553cf8ea",
+      "portablePath": "assets/single_model_ablation/hawp_only.npz",
+      "portableSha256": "e924436ce6caa85e8a626b4d945e6a7319357c27b4dae3d4a9b705884939112e",
+      "portableBytes": 2009788,
+      "stateMaxAbsoluteReconstructionError": 4.656612873077393e-10,
+      "selected": {
+        "stage": "native",
+        "epoch": 8,
+        "validation": {
+          "centerline": 0.742899333894699,
+          "junction": 0.07445524304112165,
+          "wallIoU": null,
+          "heatmapJunctionF1": 0.01814102564102564,
+          "selectionScore": 0.475521697553268
+        }
+      },
+      "parameterCounts": {
+        "cubi": 0,
+        "hawp": 775332,
+        "gate": 0
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 548.2019927818328,
+        "gate": 0
+      }
+    },
+    "fusion": {
+      "checkpoint": "runs/single_model_ablation/fusion/selected.pt",
+      "checkpointSha256": "b6bc6aab699281c28f84e3c02170c35469cbde16b25cb21db8b4b8d0446eacaa",
+      "portablePath": "assets/single_model_ablation/fusion.npz",
+      "portableSha256": "30102e62fb6216d6031d3bd8ab823a4165484562f6a82adcb6a9de5032a0bf7f",
+      "portableBytes": 2140204,
+      "stateMaxAbsoluteReconstructionError": 2.3283064365386963e-10,
+      "selected": {
+        "stage": "joint",
+        "epoch": 2,
+        "validation": {
+          "centerline": 0.9418770367763217,
+          "junction": 0.35034781698211653,
+          "wallIoU": 0.7680336272597108,
+          "heatmapJunctionF1": 0.003289473684210526,
+          "selectionScore": 0.7052653488586396
+        }
+      },
+      "parameterCounts": {
+        "cubi": 42328,
+        "hawp": 775332,
+        "gate": 16598
+      },
+      "parameterDelta": {
+        "cubi": 16.914846122264862,
+        "hawp": 330.04208276607096,
+        "gate": 546.305966948159
+      }
+    }
+  },
+  "selectionUsedTest": false,
+  "benchmarkAlreadyObserved": true
+}

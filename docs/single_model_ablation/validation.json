@@ -1,0 +1,35 @@
+{
+  "checkedAtUtc": "2026-12-08T15:24:45.518779+00:00",
+  "fullPythonSuite": {
+    "passed": 289,
+    "skipped": 6,
+    "logSha256": "0938a03450eeccdbf79047389ed562b9ce97008070af5cd25f100ce975c5c48b"
+  },
+  "postLosslessRelatedTests": {
+    "passed": 18,
+    "logSha256": "3adfcf3ae0774e9c162e7fb7cc316b8e0c2131f3a32276b6c86f97c0fad1d2b1"
+  },
+  "existingJavaScriptTests": {
+    "passed": 16,
+    "logSha256": "730dd89096e9b7d8715613d05e34ae75d90a5a2d43b489a12ac4948706a00c92"
+  },
+  "embeddedImagesDecodedAndSizeChecked": 575,
+  "everyRenderedPredictionMatchesActualInferenceMask": true,
+  "dom": {
+    "checkedAtUtc": "2026-12-08T15:24:39.152Z",
+    "caseCount": 23,
+    "modelCount": 11,
+    "controlScenes": 176,
+    "cohorts": 2,
+    "externalRuntimeResources": 0,
+    "passed": true,
+    "scope": "JSDOM control contract; image events and canvas explicitly mocked. Actual browser rendering is recorded separately."
+  },
+  "freshSingleEncoderInferenceCases": 6,
+  "portableStatesBitwiseExact": true,
+  "originalSourcesAndPlannerPagesUnchanged": true,
+  "defaultPlannerPromoted": false,
+  "privateModelExplanationCommitted": false,
+  "noPresentationGenerated": true,
+  "reportSha256": "c3d5cc311e88023391402bfa35512393e7824a088d3b9cd00d920a9a158280fe"
+}

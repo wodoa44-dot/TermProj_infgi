@@ -1,0 +1,15 @@
+{
+  "frozenBeforeSparseBenchmarkInference": true,
+  "baseSelectionSha256": "923b7d542c3876e4b5d3ce9af8695d0ec45ace9a2c66b518f832dc39ca2f4ba9",
+  "baseResultsSha256": "c10842743dead14e6df4275d12b6776272d7ab76a2ec5eec7a43e436c88392ad",
+  "sourceSha256": "a173ead0733a426e417e5a639d8560264608fa90763b5baa1b32c6e8c8cc765c",
+  "losslessManifestSha256": "256e2f324175b8f11b712223a86a32512650a3c45fd54e67d010d7ea85a25f94",
+  "portableLoaderSha256": "4a7e5745f81d8153f74dc405199541d5f582e84ac9f443a4d31b3d46785eb352",
+  "supersedes": "Preliminary FP32-offset sparse evaluation archived privately; selected training weights unchanged.",
+  "lineScoreThreshold": 0.05,
+  "rasterThickness": 1,
+  "newTraining": false,
+  "scope": "Exploratory full HAWP sparse-path supplement after primary dense-head evaluation. No checkpoint, threshold or decoder tuning.",
+  "cnnInformationUsed": false,
+  "trained": "Only the previously selected HAWP dense line and final-stack junction heads; HAT, offsets, EPD LOIAlign and verifier stay official."
+}

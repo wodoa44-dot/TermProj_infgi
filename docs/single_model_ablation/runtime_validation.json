@@ -1,0 +1,1035 @@
+{
+  "checkedAtUtc": "2026-12-08T15:17:51.370658+00:00",
+  "actualModelAndActualImages": true,
+  "independentFreshEncoderInferenceCases": 6,
+  "records": [
+    {
+      "arm": "cnn_only",
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "inputKeys": [
+        "workSize",
+        "cubiFeatures"
+      ],
+      "portableStateMaxAbsoluteError": 0.0,
+      "freshVsCacheFeatureMaxAbsoluteError": 0.0,
+      "portableVsSelectedLogitMaxAbsoluteError": 0.0,
+      "freshVsCachedStructurePixelDifferences": 0,
+      "wallAreaSupported": true
+    },
+    {
+      "arm": "cnn_only",
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "inputKeys": [
+        "workSize",
+        "cubiFeatures"
+      ],
+      "portableStateMaxAbsoluteError": 0.0,
+      "freshVsCacheFeatureMaxAbsoluteError": 0.0,
+      "portableVsSelectedLogitMaxAbsoluteError": 0.0,
+      "freshVsCachedStructurePixelDifferences": 0,
+      "wallAreaSupported": true
+    },
+    {
+      "arm": "cnn_only",
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "inputKeys": [
+        "workSize",
+        "cubiFeatures"
+      ],
+      "portableStateMaxAbsoluteError": 0.0,
+      "freshVsCacheFeatureMaxAbsoluteError": 0.0,
+      "portableVsSelectedLogitMaxAbsoluteError": 0.0,
+      "freshVsCachedStructurePixelDifferences": 0,
+      "wallAreaSupported": true
+    },
+    {
+      "arm": "hawp_only",
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "inputKeys": [
+        "workSize",
+        "hawpFeatures"
+      ],
+      "portableStateMaxAbsoluteError": 0.0,
+      "freshVsCacheFeatureMaxAbsoluteError": 0.0,
+      "portableVsSelectedLogitMaxAbsoluteError": 0.0,
+      "freshVsCachedStructurePixelDifferences": 0,
+      "wallAreaSupported": false
+    },
+    {
+      "arm": "hawp_only",
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "inputKeys": [
+        "workSize",
+        "hawpFeatures"
+      ],
+      "portableStateMaxAbsoluteError": 0.0,
+      "freshVsCacheFeatureMaxAbsoluteError": 0.0,
+      "portableVsSelectedLogitMaxAbsoluteError": 0.0,
+      "freshVsCachedStructurePixelDifferences": 0,
+      "wallAreaSupported": false
+    },
+    {
+      "arm": "hawp_only",
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "inputKeys": [
+        "workSize",
+        "hawpFeatures"
+      ],
+      "portableStateMaxAbsoluteError": 0.0,
+      "freshVsCacheFeatureMaxAbsoluteError": 0.0,
+      "portableVsSelectedLogitMaxAbsoluteError": 0.0,
+      "freshVsCachedStructurePixelDifferences": 0,
+      "wallAreaSupported": false
+    }
+  ],
+  "confidenceAuditScope": "Post-hoc fixed-threshold diagnostic on reused test20; no threshold changes, training or selection. Supplemental native-grid NMS3 then normalized-coordinate matching, without probability resampling; interpret within-model before/after, not as resolution-matched architecture proof.",
+  "confidenceAudit": [
+    {
+      "id": "test-7691",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.742059588432312,
+          "maxProbabilityAfter128Resampling": 0.6929547786712646,
+          "detectedPointsAtFixedThreshold": 11,
+          "nativeGridDetectedPoints": 17,
+          "nativeGridJunctionF1": 0.6530612244897959
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.902317225933075,
+          "maxProbabilityAfter128Resampling": 0.902317225933075,
+          "detectedPointsAtFixedThreshold": 24,
+          "nativeGridDetectedPoints": 24,
+          "nativeGridJunctionF1": 0.5
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.6423584818840027,
+          "maxProbabilityAfter128Resampling": 0.5850950479507446,
+          "detectedPointsAtFixedThreshold": 2,
+          "nativeGridDetectedPoints": 6,
+          "nativeGridJunctionF1": 0.2631578947368421
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5502015948295593,
+          "maxProbabilityAfter128Resampling": 0.5502015948295593,
+          "detectedPointsAtFixedThreshold": 1,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.06060606060606061
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.2880473732948303,
+          "maxProbabilityAfter128Resampling": 0.23883415758609772,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.41076451539993286,
+          "maxProbabilityAfter128Resampling": 0.3262407183647156,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-1264",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8824475407600403,
+          "maxProbabilityAfter128Resampling": 0.8535149693489075,
+          "detectedPointsAtFixedThreshold": 21,
+          "nativeGridDetectedPoints": 32,
+          "nativeGridJunctionF1": 0.7222222222222222
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.968936562538147,
+          "maxProbabilityAfter128Resampling": 0.968936562538147,
+          "detectedPointsAtFixedThreshold": 58,
+          "nativeGridDetectedPoints": 58,
+          "nativeGridJunctionF1": 0.2857142857142857
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.8084343075752258,
+          "maxProbabilityAfter128Resampling": 0.769582211971283,
+          "detectedPointsAtFixedThreshold": 13,
+          "nativeGridDetectedPoints": 27,
+          "nativeGridJunctionF1": 0.6865671641791045
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5352425575256348,
+          "maxProbabilityAfter128Resampling": 0.5352425575256348,
+          "detectedPointsAtFixedThreshold": 2,
+          "nativeGridDetectedPoints": 2,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.47946202754974365,
+          "maxProbabilityAfter128Resampling": 0.42352697253227234,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.4503464698791504,
+          "maxProbabilityAfter128Resampling": 0.3772832751274109,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-5985",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8767421245574951,
+          "maxProbabilityAfter128Resampling": 0.8224215507507324,
+          "detectedPointsAtFixedThreshold": 14,
+          "nativeGridDetectedPoints": 41,
+          "nativeGridJunctionF1": 0.41935483870967744
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9725210666656494,
+          "maxProbabilityAfter128Resampling": 0.9725210666656494,
+          "detectedPointsAtFixedThreshold": 51,
+          "nativeGridDetectedPoints": 51,
+          "nativeGridJunctionF1": 0.1388888888888889
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.8115447163581848,
+          "maxProbabilityAfter128Resampling": 0.7338942289352417,
+          "detectedPointsAtFixedThreshold": 11,
+          "nativeGridDetectedPoints": 21,
+          "nativeGridJunctionF1": 0.47619047619047616
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.533810555934906,
+          "maxProbabilityAfter128Resampling": 0.533810555934906,
+          "detectedPointsAtFixedThreshold": 4,
+          "nativeGridDetectedPoints": 4,
+          "nativeGridJunctionF1": 0.08
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.4882487654685974,
+          "maxProbabilityAfter128Resampling": 0.37806782126426697,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.40976014733314514,
+          "maxProbabilityAfter128Resampling": 0.3100745677947998,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-9488",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.709653913974762,
+          "maxProbabilityAfter128Resampling": 0.6805294752120972,
+          "detectedPointsAtFixedThreshold": 9,
+          "nativeGridDetectedPoints": 31,
+          "nativeGridJunctionF1": 0.7792207792207793
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9492010474205017,
+          "maxProbabilityAfter128Resampling": 0.9492010474205017,
+          "detectedPointsAtFixedThreshold": 45,
+          "nativeGridDetectedPoints": 45,
+          "nativeGridJunctionF1": 0.37362637362637363
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.6103008985519409,
+          "maxProbabilityAfter128Resampling": 0.532477080821991,
+          "detectedPointsAtFixedThreshold": 3,
+          "nativeGridDetectedPoints": 14,
+          "nativeGridJunctionF1": 0.43333333333333335
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.44478610157966614,
+          "maxProbabilityAfter128Resampling": 0.44478610157966614,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.25659051537513733,
+          "maxProbabilityAfter128Resampling": 0.20038825273513794,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.33690622448921204,
+          "maxProbabilityAfter128Resampling": 0.27878889441490173,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-11960",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8461308479309082,
+          "maxProbabilityAfter128Resampling": 0.8015549182891846,
+          "detectedPointsAtFixedThreshold": 23,
+          "nativeGridDetectedPoints": 26,
+          "nativeGridJunctionF1": 0.8620689655172413
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9640107750892639,
+          "maxProbabilityAfter128Resampling": 0.9640107750892639,
+          "detectedPointsAtFixedThreshold": 33,
+          "nativeGridDetectedPoints": 33,
+          "nativeGridJunctionF1": 0.3076923076923077
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.7706461548805237,
+          "maxProbabilityAfter128Resampling": 0.7135828733444214,
+          "detectedPointsAtFixedThreshold": 16,
+          "nativeGridDetectedPoints": 24,
+          "nativeGridJunctionF1": 0.8214285714285714
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.4895702004432678,
+          "maxProbabilityAfter128Resampling": 0.4895702004432678,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.42783260345458984,
+          "maxProbabilityAfter128Resampling": 0.357576847076416,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.45070070028305054,
+          "maxProbabilityAfter128Resampling": 0.38808953762054443,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-11485",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8927739262580872,
+          "maxProbabilityAfter128Resampling": 0.879111647605896,
+          "detectedPointsAtFixedThreshold": 13,
+          "nativeGridDetectedPoints": 23,
+          "nativeGridJunctionF1": 0.4878048780487805
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9467459917068481,
+          "maxProbabilityAfter128Resampling": 0.9467459917068481,
+          "detectedPointsAtFixedThreshold": 28,
+          "nativeGridDetectedPoints": 28,
+          "nativeGridJunctionF1": 0.17391304347826086
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.8215340971946716,
+          "maxProbabilityAfter128Resampling": 0.7998896837234497,
+          "detectedPointsAtFixedThreshold": 10,
+          "nativeGridDetectedPoints": 18,
+          "nativeGridJunctionF1": 0.5555555555555556
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5234012007713318,
+          "maxProbabilityAfter128Resampling": 0.5234012007713318,
+          "detectedPointsAtFixedThreshold": 1,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.505588173866272,
+          "maxProbabilityAfter128Resampling": 0.46494626998901367,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.10526315789473684
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.4733179211616516,
+          "maxProbabilityAfter128Resampling": 0.3960477113723755,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-7696",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.873477041721344,
+          "maxProbabilityAfter128Resampling": 0.8124169707298279,
+          "detectedPointsAtFixedThreshold": 8,
+          "nativeGridDetectedPoints": 19,
+          "nativeGridJunctionF1": 0.4666666666666667
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9375748634338379,
+          "maxProbabilityAfter128Resampling": 0.9375748634338379,
+          "detectedPointsAtFixedThreshold": 30,
+          "nativeGridDetectedPoints": 30,
+          "nativeGridJunctionF1": 0.0975609756097561
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.8086127638816833,
+          "maxProbabilityAfter128Resampling": 0.7044026851654053,
+          "detectedPointsAtFixedThreshold": 6,
+          "nativeGridDetectedPoints": 14,
+          "nativeGridJunctionF1": 0.56
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.38458919525146484,
+          "maxProbabilityAfter128Resampling": 0.38458919525146484,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.4797995984554291,
+          "maxProbabilityAfter128Resampling": 0.34283995628356934,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.42277172207832336,
+          "maxProbabilityAfter128Resampling": 0.279421865940094,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-6378",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.870195746421814,
+          "maxProbabilityAfter128Resampling": 0.8296338319778442,
+          "detectedPointsAtFixedThreshold": 27,
+          "nativeGridDetectedPoints": 34,
+          "nativeGridJunctionF1": 0.8
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.8776381015777588,
+          "maxProbabilityAfter128Resampling": 0.8776381015777588,
+          "detectedPointsAtFixedThreshold": 21,
+          "nativeGridDetectedPoints": 21,
+          "nativeGridJunctionF1": 0.34615384615384615
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.7915849685668945,
+          "maxProbabilityAfter128Resampling": 0.7391523122787476,
+          "detectedPointsAtFixedThreshold": 15,
+          "nativeGridDetectedPoints": 31,
+          "nativeGridJunctionF1": 0.7741935483870968
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.4670645296573639,
+          "maxProbabilityAfter128Resampling": 0.4670645296573639,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.4515686333179474,
+          "maxProbabilityAfter128Resampling": 0.3848671019077301,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.5091617703437805,
+          "maxProbabilityAfter128Resampling": 0.49573853611946106,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.0625
+        }
+      }
+    },
+    {
+      "id": "test-5974",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8149275779724121,
+          "maxProbabilityAfter128Resampling": 0.7980402708053589,
+          "detectedPointsAtFixedThreshold": 8,
+          "nativeGridDetectedPoints": 22,
+          "nativeGridJunctionF1": 0.631578947368421
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9442675113677979,
+          "maxProbabilityAfter128Resampling": 0.9442675113677979,
+          "detectedPointsAtFixedThreshold": 74,
+          "nativeGridDetectedPoints": 74,
+          "nativeGridJunctionF1": 0.29357798165137616
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.7123348116874695,
+          "maxProbabilityAfter128Resampling": 0.6903003454208374,
+          "detectedPointsAtFixedThreshold": 2,
+          "nativeGridDetectedPoints": 7,
+          "nativeGridJunctionF1": 0.3333333333333333
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5012214779853821,
+          "maxProbabilityAfter128Resampling": 0.5012214779853821,
+          "detectedPointsAtFixedThreshold": 1,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.36813461780548096,
+          "maxProbabilityAfter128Resampling": 0.3252522945404053,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.494883269071579,
+          "maxProbabilityAfter128Resampling": 0.39406055212020874,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-1141",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8679897785186768,
+          "maxProbabilityAfter128Resampling": 0.8160625100135803,
+          "detectedPointsAtFixedThreshold": 15,
+          "nativeGridDetectedPoints": 18,
+          "nativeGridJunctionF1": 0.8571428571428571
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9690229892730713,
+          "maxProbabilityAfter128Resampling": 0.9690229892730713,
+          "detectedPointsAtFixedThreshold": 108,
+          "nativeGridDetectedPoints": 108,
+          "nativeGridJunctionF1": 0.016
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.7936741709709167,
+          "maxProbabilityAfter128Resampling": 0.735928475856781,
+          "detectedPointsAtFixedThreshold": 12,
+          "nativeGridDetectedPoints": 16,
+          "nativeGridJunctionF1": 0.8484848484848485
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5574069619178772,
+          "maxProbabilityAfter128Resampling": 0.5574069619178772,
+          "detectedPointsAtFixedThreshold": 4,
+          "nativeGridDetectedPoints": 4,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.45363059639930725,
+          "maxProbabilityAfter128Resampling": 0.3756403923034668,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.4174119532108307,
+          "maxProbabilityAfter128Resampling": 0.34491902589797974,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-9692",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.7707235813140869,
+          "maxProbabilityAfter128Resampling": 0.619108259677887,
+          "detectedPointsAtFixedThreshold": 7,
+          "nativeGridDetectedPoints": 20,
+          "nativeGridJunctionF1": 0.5263157894736842
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9458640217781067,
+          "maxProbabilityAfter128Resampling": 0.9458640217781067,
+          "detectedPointsAtFixedThreshold": 39,
+          "nativeGridDetectedPoints": 39,
+          "nativeGridJunctionF1": 0.3157894736842105
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.658048152923584,
+          "maxProbabilityAfter128Resampling": 0.503057062625885,
+          "detectedPointsAtFixedThreshold": 1,
+          "nativeGridDetectedPoints": 6,
+          "nativeGridJunctionF1": 0.1935483870967742
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.46313589811325073,
+          "maxProbabilityAfter128Resampling": 0.46313589811325073,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.29390156269073486,
+          "maxProbabilityAfter128Resampling": 0.2405034303665161,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.3596222698688507,
+          "maxProbabilityAfter128Resampling": 0.2745872735977173,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-6631",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.7598017454147339,
+          "maxProbabilityAfter128Resampling": 0.720423698425293,
+          "detectedPointsAtFixedThreshold": 5,
+          "nativeGridDetectedPoints": 9,
+          "nativeGridJunctionF1": 0.72
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.7854336500167847,
+          "maxProbabilityAfter128Resampling": 0.7854336500167847,
+          "detectedPointsAtFixedThreshold": 21,
+          "nativeGridDetectedPoints": 21,
+          "nativeGridJunctionF1": 0.05405405405405406
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.6691522598266602,
+          "maxProbabilityAfter128Resampling": 0.6282757520675659,
+          "detectedPointsAtFixedThreshold": 3,
+          "nativeGridDetectedPoints": 8,
+          "nativeGridJunctionF1": 0.6666666666666666
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.4313538074493408,
+          "maxProbabilityAfter128Resampling": 0.4313538074493408,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.32486236095428467,
+          "maxProbabilityAfter128Resampling": 0.3107782304286957,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.4353625774383545,
+          "maxProbabilityAfter128Resampling": 0.41934484243392944,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-1285",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.9028726816177368,
+          "maxProbabilityAfter128Resampling": 0.8247933387756348,
+          "detectedPointsAtFixedThreshold": 30,
+          "nativeGridDetectedPoints": 50,
+          "nativeGridJunctionF1": 0.6857142857142857
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9541068077087402,
+          "maxProbabilityAfter128Resampling": 0.9541068077087402,
+          "detectedPointsAtFixedThreshold": 58,
+          "nativeGridDetectedPoints": 58,
+          "nativeGridJunctionF1": 0.19469026548672566
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.8395265340805054,
+          "maxProbabilityAfter128Resampling": 0.7250811457633972,
+          "detectedPointsAtFixedThreshold": 15,
+          "nativeGridDetectedPoints": 40,
+          "nativeGridJunctionF1": 0.6736842105263158
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.7828196287155151,
+          "maxProbabilityAfter128Resampling": 0.7828196287155151,
+          "detectedPointsAtFixedThreshold": 5,
+          "nativeGridDetectedPoints": 5,
+          "nativeGridJunctionF1": 0.06666666666666667
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.5269266963005066,
+          "maxProbabilityAfter128Resampling": 0.361200213432312,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.03571428571428571
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.48555952310562134,
+          "maxProbabilityAfter128Resampling": 0.4159051477909088,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-13502",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8688216805458069,
+          "maxProbabilityAfter128Resampling": 0.8348249197006226,
+          "detectedPointsAtFixedThreshold": 16,
+          "nativeGridDetectedPoints": 19,
+          "nativeGridJunctionF1": 0.7727272727272727
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9081404805183411,
+          "maxProbabilityAfter128Resampling": 0.9081404805183411,
+          "detectedPointsAtFixedThreshold": 34,
+          "nativeGridDetectedPoints": 34,
+          "nativeGridJunctionF1": 0.2711864406779661
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.7869167327880859,
+          "maxProbabilityAfter128Resampling": 0.7401864528656006,
+          "detectedPointsAtFixedThreshold": 13,
+          "nativeGridDetectedPoints": 16,
+          "nativeGridJunctionF1": 0.7804878048780488
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5210670828819275,
+          "maxProbabilityAfter128Resampling": 0.5210670828819275,
+          "detectedPointsAtFixedThreshold": 1,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.07692307692307693
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.4457836151123047,
+          "maxProbabilityAfter128Resampling": 0.3832012414932251,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.39161691069602966,
+          "maxProbabilityAfter128Resampling": 0.34890037775039673,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-20183",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8995469212532043,
+          "maxProbabilityAfter128Resampling": 0.866344690322876,
+          "detectedPointsAtFixedThreshold": 23,
+          "nativeGridDetectedPoints": 43,
+          "nativeGridJunctionF1": 0.647887323943662
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9385532736778259,
+          "maxProbabilityAfter128Resampling": 0.9385532736778259,
+          "detectedPointsAtFixedThreshold": 52,
+          "nativeGridDetectedPoints": 52,
+          "nativeGridJunctionF1": 0.2
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.8333540558815002,
+          "maxProbabilityAfter128Resampling": 0.7799542546272278,
+          "detectedPointsAtFixedThreshold": 17,
+          "nativeGridDetectedPoints": 29,
+          "nativeGridJunctionF1": 0.7368421052631579
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.574288010597229,
+          "maxProbabilityAfter128Resampling": 0.574288010597229,
+          "detectedPointsAtFixedThreshold": 2,
+          "nativeGridDetectedPoints": 2,
+          "nativeGridJunctionF1": 0.13333333333333333
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.5086056590080261,
+          "maxProbabilityAfter128Resampling": 0.4291993975639343,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.06896551724137931
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.4142436683177948,
+          "maxProbabilityAfter128Resampling": 0.3627823293209076,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-7858",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8775568604469299,
+          "maxProbabilityAfter128Resampling": 0.8115339279174805,
+          "detectedPointsAtFixedThreshold": 20,
+          "nativeGridDetectedPoints": 30,
+          "nativeGridJunctionF1": 0.8275862068965517
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.90884929895401,
+          "maxProbabilityAfter128Resampling": 0.90884929895401,
+          "detectedPointsAtFixedThreshold": 52,
+          "nativeGridDetectedPoints": 52,
+          "nativeGridJunctionF1": 0.2
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.804330050945282,
+          "maxProbabilityAfter128Resampling": 0.721254825592041,
+          "detectedPointsAtFixedThreshold": 17,
+          "nativeGridDetectedPoints": 22,
+          "nativeGridJunctionF1": 0.8
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5406016111373901,
+          "maxProbabilityAfter128Resampling": 0.5406016111373901,
+          "detectedPointsAtFixedThreshold": 1,
+          "nativeGridDetectedPoints": 1,
+          "nativeGridJunctionF1": 0.06896551724137931
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.4657668471336365,
+          "maxProbabilityAfter128Resampling": 0.36266589164733887,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.42414459586143494,
+          "maxProbabilityAfter128Resampling": 0.3522301912307739,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-1778",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.8561314344406128,
+          "maxProbabilityAfter128Resampling": 0.8001814484596252,
+          "detectedPointsAtFixedThreshold": 21,
+          "nativeGridDetectedPoints": 27,
+          "nativeGridJunctionF1": 0.8888888888888888
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.869127631187439,
+          "maxProbabilityAfter128Resampling": 0.869127631187439,
+          "detectedPointsAtFixedThreshold": 54,
+          "nativeGridDetectedPoints": 54,
+          "nativeGridJunctionF1": 0.2962962962962963
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.7823822498321533,
+          "maxProbabilityAfter128Resampling": 0.7038796544075012,
+          "detectedPointsAtFixedThreshold": 11,
+          "nativeGridDetectedPoints": 24,
+          "nativeGridJunctionF1": 0.9019607843137255
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.4932628870010376,
+          "maxProbabilityAfter128Resampling": 0.4932628870010376,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.43499499559402466,
+          "maxProbabilityAfter128Resampling": 0.3445710837841034,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.4292430579662323,
+          "maxProbabilityAfter128Resampling": 0.3461603820323944,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-337",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.7845376133918762,
+          "maxProbabilityAfter128Resampling": 0.7273130416870117,
+          "detectedPointsAtFixedThreshold": 14,
+          "nativeGridDetectedPoints": 24,
+          "nativeGridJunctionF1": 0.6197183098591549
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9088342189788818,
+          "maxProbabilityAfter128Resampling": 0.9088342189788818,
+          "detectedPointsAtFixedThreshold": 42,
+          "nativeGridDetectedPoints": 42,
+          "nativeGridJunctionF1": 0.3595505617977528
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.6859820485115051,
+          "maxProbabilityAfter128Resampling": 0.6170138716697693,
+          "detectedPointsAtFixedThreshold": 4,
+          "nativeGridDetectedPoints": 16,
+          "nativeGridJunctionF1": 0.5079365079365079
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.446196585893631,
+          "maxProbabilityAfter128Resampling": 0.446196585893631,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.3224997818470001,
+          "maxProbabilityAfter128Resampling": 0.26894617080688477,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.38821467757225037,
+          "maxProbabilityAfter128Resampling": 0.3074492812156677,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-6402",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.7991974353790283,
+          "maxProbabilityAfter128Resampling": 0.7090862989425659,
+          "detectedPointsAtFixedThreshold": 11,
+          "nativeGridDetectedPoints": 31,
+          "nativeGridJunctionF1": 0.5376344086021505
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.8939338326454163,
+          "maxProbabilityAfter128Resampling": 0.8939338326454163,
+          "detectedPointsAtFixedThreshold": 66,
+          "nativeGridDetectedPoints": 66,
+          "nativeGridJunctionF1": 0.1875
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.6958376169204712,
+          "maxProbabilityAfter128Resampling": 0.5822336673736572,
+          "detectedPointsAtFixedThreshold": 4,
+          "nativeGridDetectedPoints": 13,
+          "nativeGridJunctionF1": 0.3466666666666667
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.41951343417167664,
+          "maxProbabilityAfter128Resampling": 0.41951343417167664,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.3300391137599945,
+          "maxProbabilityAfter128Resampling": 0.23808234930038452,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.45174166560173035,
+          "maxProbabilityAfter128Resampling": 0.3179543912410736,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        }
+      }
+    },
+    {
+      "id": "test-11402",
+      "arms": {
+        "cnn_pretrained": {
+          "maxJunctionProbability": 0.878481924533844,
+          "maxProbabilityAfter128Resampling": 0.8366838693618774,
+          "detectedPointsAtFixedThreshold": 24,
+          "nativeGridDetectedPoints": 39,
+          "nativeGridJunctionF1": 0.7469879518072289
+        },
+        "hawp_pretrained": {
+          "maxJunctionProbability": 0.9664512872695923,
+          "maxProbabilityAfter128Resampling": 0.9664512872695923,
+          "detectedPointsAtFixedThreshold": 95,
+          "nativeGridDetectedPoints": 95,
+          "nativeGridJunctionF1": 0.2589928057553957
+        },
+        "cnn_trained": {
+          "maxJunctionProbability": 0.7968015670776367,
+          "maxProbabilityAfter128Resampling": 0.7534364461898804,
+          "detectedPointsAtFixedThreshold": 12,
+          "nativeGridDetectedPoints": 25,
+          "nativeGridJunctionF1": 0.6376811594202898
+        },
+        "hawp_trained": {
+          "maxJunctionProbability": 0.5288178324699402,
+          "maxProbabilityAfter128Resampling": 0.5288178324699402,
+          "detectedPointsAtFixedThreshold": 2,
+          "nativeGridDetectedPoints": 2,
+          "nativeGridJunctionF1": 0.0
+        },
+        "fusion_trained": {
+          "maxJunctionProbability": 0.47893524169921875,
+          "maxProbabilityAfter128Resampling": 0.39649516344070435,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 0,
+          "nativeGridJunctionF1": 0.0
+        },
+        "anchored": {
+          "maxJunctionProbability": 0.5993514657020569,
+          "maxProbabilityAfter128Resampling": 0.4544110894203186,
+          "detectedPointsAtFixedThreshold": 0,
+          "nativeGridDetectedPoints": 2,
+          "nativeGridJunctionF1": 0.08695652173913043
+        }
+      }
+    }
+  ],
+  "preservedSourcesRechecked": true
+}

@@ -1,0 +1,35 @@
+{
+  "generatedAtUtc": "2026-12-08T15:14:59.040299+00:00",
+  "selectionSha256": "923b7d542c3876e4b5d3ce9af8695d0ec45ace9a2c66b518f832dc39ca2f4ba9",
+  "modelSourceSha256": "570dd674a4e10de8ace607a55a4e79761a7cf5cd98c59b06edd4f426ecacfdbb",
+  "sourceSha256": "639189ee00b5d889d50359e924c351b53c038385479db24480876f0c061431c3",
+  "arms": {
+    "cnn_only": {
+      "portablePath": "assets/single_model_ablation/cnn_only_lossless.npz",
+      "portableSha256": "c10bc97b6b393ee2c9ea065e30f790ca98d77aff9e51d88f87936c8c29d9e9b1",
+      "portableBytes": 96777,
+      "checkpointSha256": "14eb55113394165c8890435680f621a331a88d1839dc87073cf4673623ec83b5",
+      "stateBitwiseExact": true,
+      "stateMaxAbsoluteError": 0.0
+    },
+    "hawp_only": {
+      "portablePath": "assets/single_model_ablation/hawp_only_lossless.npz",
+      "portableSha256": "34df255a5c5ee803e3ef56b7c717215165fadd5e92ce6a69830ae88c4476e6b9",
+      "portableBytes": 2556666,
+      "checkpointSha256": "3a85098713625abab9345c22c23a8c2c7d877bbb1a04cd5c8ca20c28553cf8ea",
+      "stateBitwiseExact": true,
+      "stateMaxAbsoluteError": 0.0
+    },
+    "fusion": {
+      "portablePath": "assets/single_model_ablation/fusion_lossless.npz",
+      "portableSha256": "b97f66623e299e3fb5ddab41cbcd60ba9dc4799f4fe58444dd0590736994efe6",
+      "portableBytes": 2618258,
+      "checkpointSha256": "b6bc6aab699281c28f84e3c02170c35469cbde16b25cb21db8b4b8d0446eacaa",
+      "stateBitwiseExact": true,
+      "stateMaxAbsoluteError": 0.0
+    }
+  },
+  "reason": "Float64 native-head differences exactly reconstruct selected FP32 weights; avoid TF32 amplification of one-ULP FP32 offset reconstruction.",
+  "originalFp32ArchivesPreserved": true,
+  "newTraining": false
+}

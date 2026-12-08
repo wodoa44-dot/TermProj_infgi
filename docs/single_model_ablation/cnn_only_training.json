@@ -1,0 +1,285 @@
+{
+  "arm": "cnn_only",
+  "startedAtUtc": "2026-12-08T14:58:41.026576+00:00",
+  "protocolSha256": "24a0d628b570ec48df2f328127d1a337b5a3c0f61d0ac912d2edba3c5a870544",
+  "manifestSha256": "94d800c3e0e135ffe92d70356d025b740dc435f696fbb85e47b17602dfffeecb",
+  "sources": {
+    "floorplan_backend/single_model_ablation/model.py": "570dd674a4e10de8ace607a55a4e79761a7cf5cd98c59b06edd4f426ecacfdbb",
+    "floorplan_backend/single_model_ablation/metrics.py": "cd62039223e27decbcb5600a17acb5af6bb790f9df838610bee79a504c87ce77",
+    "floorplan_backend/single_model_ablation/study.py": "1490579fb73ce64baad39f327c6f67cfc25bc81363a69634cd515b858d153137"
+  },
+  "parameterCounts": {
+    "cubi": 42328,
+    "hawp": 0,
+    "gate": 0
+  },
+  "runtime": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "CUDA GPU",
+    "matmulAllowTF32": true,
+    "cudnnAllowTF32": true,
+    "cudnnBenchmark": false,
+    "cudnnDeterministic": false,
+    "threads": 4
+  },
+  "trainingIds": [
+    "train-8150",
+    "train-10668",
+    "train-11832",
+    "train-7075",
+    "train-14656",
+    "train-12780",
+    "train-1694",
+    "train-14052",
+    "train-951",
+    "train-11944",
+    "train-14351",
+    "train-13294",
+    "train-12817",
+    "train-14008",
+    "train-12035",
+    "train-10218",
+    "train-12235",
+    "train-494",
+    "train-11692",
+    "train-13161",
+    "train-3520",
+    "train-3842",
+    "train-1644",
+    "train-4526",
+    "train-3591",
+    "train-10735",
+    "train-848",
+    "train-11693",
+    "train-13645",
+    "train-6076",
+    "train-13008",
+    "train-1483",
+    "train-263",
+    "train-13129",
+    "train-9279",
+    "train-9231",
+    "train-1533",
+    "train-20043",
+    "train-8465",
+    "train-3658",
+    "train-14477",
+    "train-3718",
+    "train-7675",
+    "train-7791",
+    "train-12027",
+    "train-10678",
+    "train-10695",
+    "train-11772",
+    "train-10614",
+    "train-11487",
+    "train-1138",
+    "train-6280",
+    "train-6556",
+    "train-7065",
+    "train-5111",
+    "train-3551",
+    "train-9070",
+    "train-81",
+    "train-11833",
+    "train-10440",
+    "train-10458",
+    "train-1164",
+    "train-11475",
+    "train-1007"
+  ],
+  "validationIds": [
+    "validation-4524",
+    "validation-6537",
+    "validation-6732",
+    "validation-3691",
+    "validation-303",
+    "validation-1331",
+    "validation-575",
+    "validation-14267",
+    "validation-1220",
+    "validation-14328",
+    "validation-1101",
+    "validation-9630",
+    "validation-375",
+    "validation-1066",
+    "validation-14931",
+    "validation-4972"
+  ],
+  "testLabelsUsed": false,
+  "testImagesLoaded": false,
+  "baselineValidation": {
+    "centerline": 0.9354355034769615,
+    "junction": 0.2985390211980934,
+    "wallIoU": 0.7621985012715904,
+    "heatmapJunctionF1": 0.6886036811023151,
+    "selectionScore": 0.6806769105654142
+  },
+  "epochs": [
+    {
+      "stage": "native",
+      "epoch": 1,
+      "meanLoss": 0.7534717069938779,
+      "meanGradientL2": {
+        "cubi": 5.840718527557328,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.9358610056920449,
+        "junction": 0.2931739254959759,
+        "wallIoU": 0.7641697343628077,
+        "heatmapJunctionF1": 0.466411111500308,
+        "selectionScore": 0.6787861736136173
+      },
+      "elapsedSeconds": 6.093656553886831
+    },
+    {
+      "stage": "native",
+      "epoch": 2,
+      "meanLoss": 0.514738940866664,
+      "meanGradientL2": {
+        "cubi": 3.133675917983055,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.9345362014137065,
+        "junction": 0.2938365051848676,
+        "wallIoU": 0.7655774421192172,
+        "heatmapJunctionF1": 0.2906365533170672,
+        "selectionScore": 0.678256322922171
+      },
+      "elapsedSeconds": 10.573050514794886
+    },
+    {
+      "stage": "native",
+      "epoch": 3,
+      "meanLoss": 0.4246137251611799,
+      "meanGradientL2": {
+        "cubi": 1.9223462902009487,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.9343095306630164,
+        "junction": 0.2945335996544404,
+        "wallIoU": 0.766245106507447,
+        "heatmapJunctionF1": 0.1797519434375525,
+        "selectionScore": 0.678399158259586
+      },
+      "elapsedSeconds": 15.066387401893735
+    },
+    {
+      "stage": "native",
+      "epoch": 4,
+      "meanLoss": 0.38295587431639433,
+      "meanGradientL2": {
+        "cubi": 1.301614558789879,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.934238611344404,
+        "junction": 0.2847414402895184,
+        "wallIoU": 0.766762377613412,
+        "heatmapJunctionF1": 0.13119535812235303,
+        "selectionScore": 0.6744397429224498
+      },
+      "elapsedSeconds": 19.554588134400547
+    },
+    {
+      "stage": "native",
+      "epoch": 5,
+      "meanLoss": 0.36258009960874915,
+      "meanGradientL2": {
+        "cubi": 0.9733839936088771,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.9335957046736364,
+        "junction": 0.2850811747679476,
+        "wallIoU": 0.7670422150244438,
+        "heatmapJunctionF1": 0.07595630972757095,
+        "selectionScore": 0.6741898927113609
+      },
+      "elapsedSeconds": 24.092364905402064
+    },
+    {
+      "stage": "native",
+      "epoch": 6,
+      "meanLoss": 0.3526464505121112,
+      "meanGradientL2": {
+        "cubi": 0.7965072568040341,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.9334884870300182,
+        "junction": 0.28513468325936253,
+        "wallIoU": 0.7673504484687208,
+        "heatmapJunctionF1": 0.04249584657960781,
+        "selectionScore": 0.6741469655217559
+      },
+      "elapsedSeconds": 28.566490467637777
+    },
+    {
+      "stage": "native",
+      "epoch": 7,
+      "meanLoss": 0.3476277790032327,
+      "meanGradientL2": {
+        "cubi": 0.6981512133497745,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.9330929505844008,
+        "junction": 0.2863166305705977,
+        "wallIoU": 0.7675150744654505,
+        "heatmapJunctionF1": 0.0316304619642232,
+        "selectionScore": 0.6743824225788796
+      },
+      "elapsedSeconds": 32.97458455525339
+    },
+    {
+      "stage": "native",
+      "epoch": 8,
+      "meanLoss": 0.3445041330996901,
+      "meanGradientL2": {
+        "cubi": 0.6416298542171717,
+        "hawp": 0.0,
+        "gate": 0.0
+      },
+      "validation": {
+        "centerline": 0.9327242963704251,
+        "junction": 0.2839250167174686,
+        "wallIoU": 0.7674508673704468,
+        "heatmapJunctionF1": 0.0316304619642232,
+        "selectionScore": 0.6732045845092425
+      },
+      "elapsedSeconds": 37.31554936990142
+    }
+  ],
+  "selected": {
+    "stage": "native",
+    "epoch": 1,
+    "validation": {
+      "centerline": 0.9358610056920449,
+      "junction": 0.2931739254959759,
+      "wallIoU": 0.7641697343628077,
+      "heatmapJunctionF1": 0.466411111500308,
+      "selectionScore": 0.6787861736136173
+    }
+  },
+  "selectedParameterAbsoluteDelta": {
+    "cubi": 17.221925418823957,
+    "hawp": 0,
+    "gate": 0
+  },
+  "finishedAtUtc": "2026-12-08T14:59:21.346833+00:00",
+  "seconds": 37.31853513699025,
+  "selectedCheckpointSha256": "14eb55113394165c8890435680f621a331a88d1839dc87073cf4673623ec83b5",
+  "maxGpuAllocatedBytes": 880288256
+}

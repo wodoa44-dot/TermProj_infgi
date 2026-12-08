@@ -1,0 +1,501 @@
+{
+  "arm": "fusion",
+  "startedAtUtc": "2026-12-08T15:00:21.407439+00:00",
+  "protocolSha256": "24a0d628b570ec48df2f328127d1a337b5a3c0f61d0ac912d2edba3c5a870544",
+  "manifestSha256": "94d800c3e0e135ffe92d70356d025b740dc435f696fbb85e47b17602dfffeecb",
+  "sources": {
+    "floorplan_backend/single_model_ablation/model.py": "570dd674a4e10de8ace607a55a4e79761a7cf5cd98c59b06edd4f426ecacfdbb",
+    "floorplan_backend/single_model_ablation/metrics.py": "cd62039223e27decbcb5600a17acb5af6bb790f9df838610bee79a504c87ce77",
+    "floorplan_backend/single_model_ablation/study.py": "1490579fb73ce64baad39f327c6f67cfc25bc81363a69634cd515b858d153137"
+  },
+  "parameterCounts": {
+    "cubi": 42328,
+    "hawp": 775332,
+    "gate": 16598
+  },
+  "runtime": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "CUDA GPU",
+    "matmulAllowTF32": true,
+    "cudnnAllowTF32": true,
+    "cudnnBenchmark": false,
+    "cudnnDeterministic": false,
+    "threads": 4
+  },
+  "trainingIds": [
+    "train-8150",
+    "train-10668",
+    "train-11832",
+    "train-7075",
+    "train-14656",
+    "train-12780",
+    "train-1694",
+    "train-14052",
+    "train-951",
+    "train-11944",
+    "train-14351",
+    "train-13294",
+    "train-12817",
+    "train-14008",
+    "train-12035",
+    "train-10218",
+    "train-12235",
+    "train-494",
+    "train-11692",
+    "train-13161",
+    "train-3520",
+    "train-3842",
+    "train-1644",
+    "train-4526",
+    "train-3591",
+    "train-10735",
+    "train-848",
+    "train-11693",
+    "train-13645",
+    "train-6076",
+    "train-13008",
+    "train-1483",
+    "train-263",
+    "train-13129",
+    "train-9279",
+    "train-9231",
+    "train-1533",
+    "train-20043",
+    "train-8465",
+    "train-3658",
+    "train-14477",
+    "train-3718",
+    "train-7675",
+    "train-7791",
+    "train-12027",
+    "train-10678",
+    "train-10695",
+    "train-11772",
+    "train-10614",
+    "train-11487",
+    "train-1138",
+    "train-6280",
+    "train-6556",
+    "train-7065",
+    "train-5111",
+    "train-3551",
+    "train-9070",
+    "train-81",
+    "train-11833",
+    "train-10440",
+    "train-10458",
+    "train-1164",
+    "train-11475",
+    "train-1007"
+  ],
+  "validationIds": [
+    "validation-4524",
+    "validation-6537",
+    "validation-6732",
+    "validation-3691",
+    "validation-303",
+    "validation-1331",
+    "validation-575",
+    "validation-14267",
+    "validation-1220",
+    "validation-14328",
+    "validation-1101",
+    "validation-9630",
+    "validation-375",
+    "validation-1066",
+    "validation-14931",
+    "validation-4972"
+  ],
+  "testLabelsUsed": false,
+  "testImagesLoaded": false,
+  "baselineValidation": {
+    "centerline": 0.9376745750622647,
+    "junction": 0.32815406154798316,
+    "wallIoU": 0.7637143642330039,
+    "heatmapJunctionF1": 0.6886036811023151,
+    "selectionScore": 0.6938663696565521
+  },
+  "epochs": [
+    {
+      "stage": "gate",
+      "epoch": 1,
+      "meanLoss": 0.7031493675895035,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 1.5092895973939449
+      },
+      "validation": {
+        "centerline": 0.93296131042304,
+        "junction": 0.32083844239867004,
+        "wallIoU": 0.7566169051239451,
+        "heatmapJunctionF1": 0.25629844775801397,
+        "selectionScore": 0.688112163213292
+      },
+      "elapsedSeconds": 7.686648115515709
+    },
+    {
+      "stage": "gate",
+      "epoch": 2,
+      "meanLoss": 0.4057736322283745,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.6740597381722182
+      },
+      "validation": {
+        "centerline": 0.937260483184507,
+        "junction": 0.3205379429478299,
+        "wallIoU": 0.7630232778067922,
+        "heatmapJunctionF1": 0.1364054586942957,
+        "selectionScore": 0.6905714670898362
+      },
+      "elapsedSeconds": 13.269612754695117
+    },
+    {
+      "stage": "gate",
+      "epoch": 3,
+      "meanLoss": 0.38140870234929025,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.3990098756039515
+      },
+      "validation": {
+        "centerline": 0.9334910388590012,
+        "junction": 0.32128604912920034,
+        "wallIoU": 0.7570157892490239,
+        "heatmapJunctionF1": 0.11274519717219209,
+        "selectionScore": 0.6886090429670808
+      },
+      "elapsedSeconds": 18.838505717925727
+    },
+    {
+      "stage": "gate",
+      "epoch": 4,
+      "meanLoss": 0.3753694554325193,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.3235622252104804
+      },
+      "validation": {
+        "centerline": 0.9339774642162942,
+        "junction": 0.3232632573863018,
+        "wallIoU": 0.7567510701287546,
+        "heatmapJunctionF1": 0.09326651053624738,
+        "selectionScore": 0.6896917814842972
+      },
+      "elapsedSeconds": 24.442438500002027
+    },
+    {
+      "stage": "gate",
+      "epoch": 5,
+      "meanLoss": 0.3719318623188883,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.288867175928317
+      },
+      "validation": {
+        "centerline": 0.9351689250682074,
+        "junction": 0.3237429308526318,
+        "wallIoU": 0.759442973474366,
+        "heatmapJunctionF1": 0.09326651053624738,
+        "selectionScore": 0.6905985273819771
+      },
+      "elapsedSeconds": 30.111851491965353
+    },
+    {
+      "stage": "gate",
+      "epoch": 6,
+      "meanLoss": 0.36921629891730845,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.25621994212269783
+      },
+      "validation": {
+        "centerline": 0.9365632596377493,
+        "junction": 0.3426935158009845,
+        "wallIoU": 0.759110565973412,
+        "heatmapJunctionF1": 0.09326651053624738,
+        "selectionScore": 0.6990153621030434
+      },
+      "elapsedSeconds": 35.604005109518766
+    },
+    {
+      "stage": "gate",
+      "epoch": 7,
+      "meanLoss": 0.36648397357203066,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.23703635041601956
+      },
+      "validation": {
+        "centerline": 0.9375692307980509,
+        "junction": 0.3355259981486045,
+        "wallIoU": 0.7630970092118734,
+        "heatmapJunctionF1": 0.09029032006005691,
+        "selectionScore": 0.6967519377382723
+      },
+      "elapsedSeconds": 40.91305956337601
+    },
+    {
+      "stage": "gate",
+      "epoch": 8,
+      "meanLoss": 0.364969291491434,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.20528610394103453
+      },
+      "validation": {
+        "centerline": 0.938077053151765,
+        "junction": 0.3428910216241038,
+        "wallIoU": 0.7623694752180683,
+        "heatmapJunctionF1": 0.09029032006005691,
+        "selectionScore": 0.7000026405407005
+      },
+      "elapsedSeconds": 46.2329621585086
+    },
+    {
+      "stage": "gate",
+      "epoch": 9,
+      "meanLoss": 0.36274327361024916,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.18568682865588926
+      },
+      "validation": {
+        "centerline": 0.9392056853483142,
+        "junction": 0.34392434262391003,
+        "wallIoU": 0.7651621407889213,
+        "heatmapJunctionF1": 0.09029032006005691,
+        "selectionScore": 0.7010931482585525
+      },
+      "elapsedSeconds": 51.75952073652297
+    },
+    {
+      "stage": "gate",
+      "epoch": 10,
+      "meanLoss": 0.36235613748431206,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.21653726417571306
+      },
+      "validation": {
+        "centerline": 0.9392195197510467,
+        "junction": 0.3467029050328932,
+        "wallIoU": 0.7635575849740052,
+        "heatmapJunctionF1": 0.09029032006005691,
+        "selectionScore": 0.7022128738637853
+      },
+      "elapsedSeconds": 57.41753498278558
+    },
+    {
+      "stage": "gate",
+      "epoch": 11,
+      "meanLoss": 0.3598873612936586,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.2092861460405402
+      },
+      "validation": {
+        "centerline": 0.9402852906413919,
+        "junction": 0.3521617809728473,
+        "wallIoU": 0.7674726048588822,
+        "heatmapJunctionF1": 0.10385432388568863,
+        "selectionScore": 0.705035886773974
+      },
+      "elapsedSeconds": 62.904405436478555
+    },
+    {
+      "stage": "gate",
+      "epoch": 12,
+      "meanLoss": 0.3604707415215671,
+      "meanGradientL2": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 0.1905322684906423
+      },
+      "validation": {
+        "centerline": 0.940525463586444,
+        "junction": 0.3320094864501181,
+        "wallIoU": 0.7682347545987099,
+        "heatmapJunctionF1": 0.09029032006005691,
+        "selectionScore": 0.6971190727319135
+      },
+      "elapsedSeconds": 68.40684720501304
+    },
+    {
+      "stage": "joint",
+      "epoch": 1,
+      "meanLoss": 0.49856245378032327,
+      "meanGradientL2": {
+        "cubi": 1.2688436601310968,
+        "hawp": 0.49234476825222373,
+        "gate": 0.2448352158535272
+      },
+      "validation": {
+        "centerline": 0.9405664088562926,
+        "junction": 0.3328279990963013,
+        "wallIoU": 0.7666214580820495,
+        "heatmapJunctionF1": 0.03460665244041367,
+        "selectionScore": 0.6974710449522961
+      },
+      "elapsedSeconds": 74.65012485627085
+    },
+    {
+      "stage": "joint",
+      "epoch": 2,
+      "meanLoss": 0.45015957043506205,
+      "meanGradientL2": {
+        "cubi": 0.8909789132885635,
+        "hawp": 0.22982933570165187,
+        "gate": 0.22156126104528084
+      },
+      "validation": {
+        "centerline": 0.9418770367763217,
+        "junction": 0.35034781698211653,
+        "wallIoU": 0.7680336272597108,
+        "heatmapJunctionF1": 0.003289473684210526,
+        "selectionScore": 0.7052653488586396
+      },
+      "elapsedSeconds": 80.83169482741505
+    },
+    {
+      "stage": "joint",
+      "epoch": 3,
+      "meanLoss": 0.43143693543970585,
+      "meanGradientL2": {
+        "cubi": 0.7442428600043058,
+        "hawp": 0.29649065365083516,
+        "gate": 0.2714012424694374
+      },
+      "validation": {
+        "centerline": 0.9420802785763047,
+        "junction": 0.3424769030323749,
+        "wallIoU": 0.770414518239618,
+        "heatmapJunctionF1": 0.015266825600586831,
+        "selectionScore": 0.7022389283587328
+      },
+      "elapsedSeconds": 86.78989066462964
+    },
+    {
+      "stage": "joint",
+      "epoch": 4,
+      "meanLoss": 0.42273475928232074,
+      "meanGradientL2": {
+        "cubi": 0.6960813538171351,
+        "hawp": 0.3993022588547319,
+        "gate": 0.350875016534701
+      },
+      "validation": {
+        "centerline": 0.9414994271457987,
+        "junction": 0.33949468347875394,
+        "wallIoU": 0.7708291907816598,
+        "heatmapJunctionF1": 0.006338254172015404,
+        "selectionScore": 0.7006975296789808
+      },
+      "elapsedSeconds": 92.83043177518994
+    },
+    {
+      "stage": "joint",
+      "epoch": 5,
+      "meanLoss": 0.4183373497799039,
+      "meanGradientL2": {
+        "cubi": 0.7177247658837587,
+        "hawp": 0.40883062896318734,
+        "gate": 0.48532410885673016
+      },
+      "validation": {
+        "centerline": 0.942385247700448,
+        "junction": 0.34523079078543795,
+        "wallIoU": 0.767892157260429,
+        "heatmapJunctionF1": 0.0,
+        "selectionScore": 0.703523464934444
+      },
+      "elapsedSeconds": 98.92717659007758
+    },
+    {
+      "stage": "joint",
+      "epoch": 6,
+      "meanLoss": 0.41230304702185094,
+      "meanGradientL2": {
+        "cubi": 0.5932165519334376,
+        "hawp": 0.3733754181303084,
+        "gate": 0.3517503159819171
+      },
+      "validation": {
+        "centerline": 0.942000684397079,
+        "junction": 0.34069357889154983,
+        "wallIoU": 0.7713959719445141,
+        "heatmapJunctionF1": 0.003289473684210526,
+        "selectionScore": 0.7014778421948673
+      },
+      "elapsedSeconds": 105.01178312115371
+    },
+    {
+      "stage": "joint",
+      "epoch": 7,
+      "meanLoss": 0.4067100901156664,
+      "meanGradientL2": {
+        "cubi": 0.625940129160881,
+        "hawp": 0.42580824135802686,
+        "gate": 0.45917348470538855
+      },
+      "validation": {
+        "centerline": 0.9416439212575213,
+        "junction": 0.34921867287490793,
+        "wallIoU": 0.7709283030378999,
+        "heatmapJunctionF1": 0.003289473684210526,
+        "selectionScore": 0.7046738219044759
+      },
+      "elapsedSeconds": 110.75244656857103
+    },
+    {
+      "stage": "joint",
+      "epoch": 8,
+      "meanLoss": 0.4034525593742728,
+      "meanGradientL2": {
+        "cubi": 0.5936955728102475,
+        "hawp": 0.5032950649037957,
+        "gate": 0.4314490241231397
+      },
+      "validation": {
+        "centerline": 0.941566652988521,
+        "junction": 0.3412945988035053,
+        "wallIoU": 0.7714129170228644,
+        "heatmapJunctionF1": 0.003289473684210526,
+        "selectionScore": 0.7014578313145148
+      },
+      "elapsedSeconds": 116.58350958209485
+    }
+  ],
+  "selected": {
+    "stage": "joint",
+    "epoch": 2,
+    "validation": {
+      "centerline": 0.9418770367763217,
+      "junction": 0.35034781698211653,
+      "wallIoU": 0.7680336272597108,
+      "heatmapJunctionF1": 0.003289473684210526,
+      "selectionScore": 0.7052653488586396
+    }
+  },
+  "selectedParameterAbsoluteDelta": {
+    "cubi": 16.914846122264862,
+    "hawp": 330.04208276607096,
+    "gate": 546.305966948159
+  },
+  "finishedAtUtc": "2026-12-08T15:02:21.402438+00:00",
+  "seconds": 116.59506046306342,
+  "selectedCheckpointSha256": "b6bc6aab699281c28f84e3c02170c35469cbde16b25cb21db8b4b8d0446eacaa",
+  "maxGpuAllocatedBytes": 1726840320
+}
