@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "a3426b1dda0376c2eb9a44ef6dd202baf738afc5",
+  "firstWeightsCommit": "d0a4add",
+  "weightArtifacts": {
+    "gate": {
+      "path": "assets/gate_pilot/gate.npz",
+      "sha256": "93934be7e623b76c399c50920691fdd9ae1850fb145018094d45050170347211",
+      "committed": true
+    },
+    "joint": {
+      "path": "assets/gate_pilot/joint.npz",
+      "sha256": "f4ff0134281429ef126d013dda07cff8a8058bb9e5ff57966100cc1661f20585",
+      "committed": true
+    }
+  }
+}

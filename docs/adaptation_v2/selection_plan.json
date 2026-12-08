@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "seed": 2040,
+  "selectionRule": "Same 64 train and 16 validation identities as v1; new 20 official test identities, excluding all recorded prior plans. Mirror splits ignored.",
+  "v1ManifestSha256": "6fb8df151a3ca10bf7b51c48cd279108f683998d7eef57b8dfcce802c2b3b5a3",
+  "excludedTestNumericIds": [
+    "1007",
+    "10218",
+    "1041",
+    "10440",
+    "10458",
+    "10614",
+    "1066",
+    "10668",
+    "10678",
+    "10695",
+    "10735",
+    "1101",
+    "11261",
+    "1138",
+    "11395",
+    "11398",
+    "1140",
+    "11475",
+    "11487",
+    "11527",
+    "11565",
+    "1164",
+    "11664",
+    "11692",
+    "11693",
+    "11772",
+    "11832",
+    "11833",
+    "11859",
+    "1191",
+    "11944",
+    "11962",
+    "12002",
+    "12027",
+    "12035",
+    "12094",
+    "1220",
+    "12200",
+    "12202",
+    "12217",
+    "12235",
+    "1228",
+    "1235",
+    "12627",
+    "12729",
+    "12769",
+    "12780",
+    "12787",
+    "1279",
+    "12817",
+    "12830",
+    "12871",
+    "12946",
+    "12981",
+    "13008",
+    "13019",
+    "13023",
+    "13129",
+    "13161",
+    "1319",
+    "13195",
+    "13213",
+    "13226",
+    "13294",
+    "1331",
+    "13352",
+    "13438",
+    "13500",
+    "13589",
+    "13645",
+    "14008",
+    "14027",
+    "1403",
+    "14041",
+    "14052",
+    "14127",
+    "14267",
+    "14328",
+    "14351",
+    "1444",
+    "14477",
+    "14656",
+    "1483",
+    "14927",
+    "14931",
+    "1510",
+    "1533",
+    "1554",
+    "1569",
+    "1644",
+    "1652",
+    "1694",
+    "1696",
+    "1801",
+    "1837",
+    "1841",
+    "1877",
+    "1910",
+    "1982",
+    "20021",
+    "20043",
+    "20107",
+    "20188",
+    "20197",
+    "20198",
+    "2036",
+    "22",
+    "2207",
+    "2530",
+    "2536",
+    "2539",
+    "263",
+    "3024",
+    "303",
+    "3060",
+    "3141",
+    "3162",
+    "3247",
+    "3256",
+    "3520",
+    "3529",
+    "3551",
+    "3591",
+    "3638",
+    "3658",
+    "3691",
+    "3718",
+    "375",
+    "3802",
+    "3842",
+    "3954",
+    "4524",
+    "4526",
+    "4617",
+    "4719",
+    "4767",
+    "477",
+    "4813",
+    "4815",
+    "4860",
+    "4884",
+    "494",
+    "4972",
+    "5064",
+    "5111",
+    "5632",
+    "5703",
+    "575",
+    "5773",
+    "5774",
+    "5807",
+    "5845",
+    "5968",
+    "6023",
+    "6042",
+    "6058",
+    "6059",
+    "6076",
+    "6082",
+    "6123",
+    "6226",
+    "6259",
+    "6280",
+    "6303",
+    "6355",
+    "6408",
+    "642",
+    "6521",
+    "6537",
+    "6556",
+    "6624",
+    "6702",
+    "6732",
+    "7037",
+    "7065",
+    "7075",
+    "7516",
+    "7625",
+    "7675",
+    "7715",
+    "774",
+    "7791",
+    "789",
+    "8002",
+    "81",
+    "8150",
+    "84",
+    "8465",
+    "848",
+    "8573",
+    "8731",
+    "8816",
+    "90",
+    "9070",
+    "9096",
+    "9231",
+    "9245",
+    "9279",
+    "9282",
+    "9453",
+    "951",
+    "9630",
+    "9671",
+    "9785",
+    "9787",
+    "9864"
+  ],
+  "mirror": {
+    "repository": "v1nz/cubicasa5k-yolo",
+    "revision": "ecb65e025d2aa2691c81aa4cd31364b422bce74b"
+  },
+  "officialArchive": {
+    "url": "https://zenodo.org/api/records/2613548/files/cubicasa5k.zip/content",
+    "bytes": 5469495706,
+    "license": "CC BY-NC-SA 4.0",
+    "record": "https://zenodo.org/records/2613548"
+  },
+  "samples": [
+    {
+      "id": "train-8150",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "colorful/8150",
+      "mirrorPath": "images/train/8150.png"
+    },
+    {
+      "id": "train-10668",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10668",
+      "mirrorPath": "images/train/10668.png"
+    },
+    {
+      "id": "train-11832",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11832",
+      "mirrorPath": "images/val/11832.png"
+    },
+    {
+      "id": "train-7075",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/7075",
+      "mirrorPath": "images/train/7075.png"
+    },
+    {
+      "id": "train-14656",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14656",
+      "mirrorPath": "images/train/14656.png"
+    },
+    {
+      "id": "train-12780",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12780",
+      "mirrorPath": null
+    },
+    {
+      "id": "train-1694",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1694",
+      "mirrorPath": "images/train/1694.png"
+    },
+    {
+      "id": "train-14052",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14052",
+      "mirrorPath": "images/train/14052.png"
+    },
+    {
+      "id": "train-951",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/951",
+      "mirrorPath": "images/train/951.png"
+    },
+    {
+      "id": "train-11944",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11944",
+      "mirrorPath": "images/train/11944.png"
+    },
+    {
+      "id": "train-14351",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14351",
+      "mirrorPath": "images/train/14351.png"
+    },
+    {
+      "id": "train-13294",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13294",
+      "mirrorPath": "images/train/13294.png"
+    },
+    {
+      "id": "train-12817",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12817",
+      "mirrorPath": "images/train/12817.png"
+    },
+    {
+      "id": "train-14008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14008",
+      "mirrorPath": "images/train/14008.png"
+    },
+    {
+      "id": "train-12035",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12035",
+      "mirrorPath": "images/train/12035.png"
+    },
+    {
+      "id": "train-10218",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10218",
+      "mirrorPath": "images/train/10218.png"
+    },
+    {
+      "id": "train-12235",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/12235",
+      "mirrorPath": "images/train/12235.png"
+    },
+    {
+      "id": "train-494",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/494",
+      "mirrorPath": "images/train/494.png"
+    },
+    {
+      "id": "train-11692",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11692",
+      "mirrorPath": "images/train/11692.png"
+    },
+    {
+      "id": "train-13161",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13161",
+      "mirrorPath": "images/train/13161.png"
+    },
+    {
+      "id": "train-3520",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3520",
+      "mirrorPath": "images/train/3520.png"
+    },
+    {
+      "id": "train-3842",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3842",
+      "mirrorPath": "images/train/3842.png"
+    },
+    {
+      "id": "train-1644",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1644",
+      "mirrorPath": "images/train/1644.png"
+    },
+    {
+      "id": "train-4526",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/4526",
+      "mirrorPath": "images/train/4526.png"
+    },
+    {
+      "id": "train-3591",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/3591",
+      "mirrorPath": "images/train/3591.png"
+    },
+    {
+      "id": "train-10735",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10735",
+      "mirrorPath": "images/train/10735.png"
+    },
+    {
+      "id": "train-848",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/848",
+      "mirrorPath": "images/train/848.png"
+    },
+    {
+      "id": "train-11693",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11693",
+      "mirrorPath": "images/val/11693.png"
+    },
+    {
+      "id": "train-13645",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13645",
+      "mirrorPath": "images/train/13645.png"
+    },
+    {
+      "id": "train-6076",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6076",
+      "mirrorPath": "images/train/6076.png"
+    },
+    {
+      "id": "train-13008",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/13008",
+      "mirrorPath": "images/train/13008.png"
+    },
+    {
+      "id": "train-1483",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1483",
+      "mirrorPath": null
+    },
+    {
+      "id": "train-263",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/263",
+      "mirrorPath": "images/train/263.png"
+    },
+    {
+      "id": "train-13129",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/13129",
+      "mirrorPath": "images/train/13129.png"
+    },
+    {
+      "id": "train-9279",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/9279",
+      "mirrorPath": "images/train/9279.png"
+    },
+    {
+      "id": "train-9231",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9231",
+      "mirrorPath": "images/train/9231.png"
+    },
+    {
+      "id": "train-1533",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1533",
+      "mirrorPath": "images/train/1533.png"
+    },
+    {
+      "id": "train-20043",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/20043",
+      "mirrorPath": null
+    },
+    {
+      "id": "train-8465",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/8465",
+      "mirrorPath": "images/train/8465.png"
+    },
+    {
+      "id": "train-3658",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3658",
+      "mirrorPath": "images/val/3658.png"
+    },
+    {
+      "id": "train-14477",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/14477",
+      "mirrorPath": "images/val/14477.png"
+    },
+    {
+      "id": "train-3718",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3718",
+      "mirrorPath": "images/val/3718.png"
+    },
+    {
+      "id": "train-7675",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7675",
+      "mirrorPath": "images/train/7675.png"
+    },
+    {
+      "id": "train-7791",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7791",
+      "mirrorPath": "images/train/7791.png"
+    },
+    {
+      "id": "train-12027",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/12027",
+      "mirrorPath": "images/train/12027.png"
+    },
+    {
+      "id": "train-10678",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10678",
+      "mirrorPath": "images/train/10678.png"
+    },
+    {
+      "id": "train-10695",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10695",
+      "mirrorPath": "images/train/10695.png"
+    },
+    {
+      "id": "train-11772",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/11772",
+      "mirrorPath": "images/train/11772.png"
+    },
+    {
+      "id": "train-10614",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10614",
+      "mirrorPath": "images/test/10614.png"
+    },
+    {
+      "id": "train-11487",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11487",
+      "mirrorPath": "images/train/11487.png"
+    },
+    {
+      "id": "train-1138",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1138",
+      "mirrorPath": "images/train/1138.png"
+    },
+    {
+      "id": "train-6280",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6280",
+      "mirrorPath": "images/train/6280.png"
+    },
+    {
+      "id": "train-6556",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/6556",
+      "mirrorPath": "images/train/6556.png"
+    },
+    {
+      "id": "train-7065",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/7065",
+      "mirrorPath": "images/train/7065.png"
+    },
+    {
+      "id": "train-5111",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/5111",
+      "mirrorPath": "images/test/5111.png"
+    },
+    {
+      "id": "train-3551",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/3551",
+      "mirrorPath": "images/train/3551.png"
+    },
+    {
+      "id": "train-9070",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/9070",
+      "mirrorPath": "images/train/9070.png"
+    },
+    {
+      "id": "train-81",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/81",
+      "mirrorPath": "images/train/81.png"
+    },
+    {
+      "id": "train-11833",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11833",
+      "mirrorPath": "images/train/11833.png"
+    },
+    {
+      "id": "train-10440",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/10440",
+      "mirrorPath": "images/train/10440.png"
+    },
+    {
+      "id": "train-10458",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/10458",
+      "mirrorPath": "images/train/10458.png"
+    },
+    {
+      "id": "train-1164",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/1164",
+      "mirrorPath": "images/train/1164.png"
+    },
+    {
+      "id": "train-11475",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality_architectural/11475",
+      "mirrorPath": null
+    },
+    {
+      "id": "train-1007",
+      "partition": "train",
+      "officialSplit": "train",
+      "official_folder": "high_quality/1007",
+      "mirrorPath": "images/train/1007.png"
+    },
+    {
+      "id": "validation-4524",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4524",
+      "mirrorPath": "images/train/4524.png"
+    },
+    {
+      "id": "validation-6537",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/6537",
+      "mirrorPath": "images/train/6537.png"
+    },
+    {
+      "id": "validation-6732",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/6732",
+      "mirrorPath": "images/train/6732.png"
+    },
+    {
+      "id": "validation-3691",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/3691",
+      "mirrorPath": "images/train/3691.png"
+    },
+    {
+      "id": "validation-303",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/303",
+      "mirrorPath": "images/train/303.png"
+    },
+    {
+      "id": "validation-1331",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1331",
+      "mirrorPath": "images/test/1331.png"
+    },
+    {
+      "id": "validation-575",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/575",
+      "mirrorPath": "images/train/575.png"
+    },
+    {
+      "id": "validation-14267",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality/14267",
+      "mirrorPath": "images/train/14267.png"
+    },
+    {
+      "id": "validation-1220",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1220",
+      "mirrorPath": "images/train/1220.png"
+    },
+    {
+      "id": "validation-14328",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14328",
+      "mirrorPath": "images/train/14328.png"
+    },
+    {
+      "id": "validation-1101",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1101",
+      "mirrorPath": "images/train/1101.png"
+    },
+    {
+      "id": "validation-9630",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/9630",
+      "mirrorPath": "images/train/9630.png"
+    },
+    {
+      "id": "validation-375",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/375",
+      "mirrorPath": "images/train/375.png"
+    },
+    {
+      "id": "validation-1066",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/1066",
+      "mirrorPath": "images/val/1066.png"
+    },
+    {
+      "id": "validation-14931",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "colorful/14931",
+      "mirrorPath": "images/test/14931.png"
+    },
+    {
+      "id": "validation-4972",
+      "partition": "validation",
+      "officialSplit": "val",
+      "official_folder": "high_quality_architectural/4972",
+      "mirrorPath": "images/train/4972.png"
+    },
+    {
+      "id": "test-7691",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7691",
+      "mirrorPath": "images/train/7691.png"
+    },
+    {
+      "id": "test-1264",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1264",
+      "mirrorPath": "images/train/1264.png"
+    },
+    {
+      "id": "test-5985",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/5985",
+      "mirrorPath": "images/train/5985.png"
+    },
+    {
+      "id": "test-9488",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/9488",
+      "mirrorPath": "images/train/9488.png"
+    },
+    {
+      "id": "test-11960",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/11960",
+      "mirrorPath": "images/train/11960.png"
+    },
+    {
+      "id": "test-11485",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/11485",
+      "mirrorPath": "images/train/11485.png"
+    },
+    {
+      "id": "test-7696",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7696",
+      "mirrorPath": "images/train/7696.png"
+    },
+    {
+      "id": "test-6378",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6378",
+      "mirrorPath": "images/train/6378.png"
+    },
+    {
+      "id": "test-5974",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/5974",
+      "mirrorPath": "images/train/5974.png"
+    },
+    {
+      "id": "test-1141",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1141",
+      "mirrorPath": "images/train/1141.png"
+    },
+    {
+      "id": "test-9692",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/9692",
+      "mirrorPath": "images/train/9692.png"
+    },
+    {
+      "id": "test-6631",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6631",
+      "mirrorPath": "images/train/6631.png"
+    },
+    {
+      "id": "test-1285",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1285",
+      "mirrorPath": "images/train/1285.png"
+    },
+    {
+      "id": "test-13502",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/13502",
+      "mirrorPath": "images/train/13502.png"
+    },
+    {
+      "id": "test-20183",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/20183",
+      "mirrorPath": "images/train/20183.png"
+    },
+    {
+      "id": "test-7858",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/7858",
+      "mirrorPath": "images/train/7858.png"
+    },
+    {
+      "id": "test-1778",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/1778",
+      "mirrorPath": "images/train/1778.png"
+    },
+    {
+      "id": "test-337",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality/337",
+      "mirrorPath": "images/train/337.png"
+    },
+    {
+      "id": "test-6402",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "high_quality_architectural/6402",
+      "mirrorPath": "images/train/6402.png"
+    },
+    {
+      "id": "test-11402",
+      "partition": "test",
+      "officialSplit": "test",
+      "official_folder": "colorful/11402",
+      "mirrorPath": "images/train/11402.png"
+    }
+  ]
+}
