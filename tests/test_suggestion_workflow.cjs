@@ -108,3 +108,49 @@ test("reference release retains pretrained model while sharing the clarified con
     assert.deepEqual(errors,[]);
   } finally {dom.window.close();}
 });
+
+
+test("native-data release loads all measured geometries and labels their comparison",async()=>{
+  const {dom,w,errors}=await open("RoomPlannerAdapted.html");
+  try {
+    const data=JSON.parse(fs.readFileSync("dist/data/adapted_samples.json","utf8"));
+    assert.equal(w.ROOM_PLANNER_RELEASE.modelProfile,"adapted");
+    for(const expected of data.samples){
+      const select=w.document.getElementById("floor-sample-select");select.value=expected.id;
+      select.dispatchEvent(new w.Event("change",{bubbles:true}));
+      await until(()=>w.eval("floorState.plan.id")===expected.id);
+      assert.deepEqual(snapshot(w,"floorState.plan.walls"),expected.walls);
+      assert.equal(w.eval("selectedLearnedStructure()"),true);
+      assert.match(w.document.getElementById("detection-name").textContent,/Fine-tuned CNN\/HAWP heads/);
+      assert.match(w.document.getElementById("model-quality-note").textContent,/Original-demo Wall IoU/);
+      assert.ok(w.document.getElementById("compare-model-link").href.endsWith("RoomPlannerAdaptation.html"));
+      assert.equal(w.document.getElementById("run-optimizer").disabled,true);
+    }
+    assert.match(w.document.querySelector(".user-control-header").textContent,/YOU CONTROL/);
+    assert.match(w.document.querySelector(".optimization-panel").textContent,/LAYOUT SUGGESTIONS/);
+    assert.deepEqual(errors,[]);
+  } finally {dom.window.close();}
+});
+
+test("native-data preview keeps furniture fixed until explicit application",async()=>{
+  const {dom,w,errors}=await open("RoomPlannerAdapted.html");
+  try {
+    w.document.getElementById("new-measured-room").click();
+    await until(()=>w.eval("floorState.plan.id")==="measured-room");
+    assert.equal(w.document.getElementById("detection-role").textContent,"YOUR GEOMETRY");
+    for(const type of ["Desk","Chair"]){
+      [...w.document.querySelectorAll(".furniture-option")].find(n=>n.textContent.includes(type)).click();
+    }
+    const before=snapshot(w,"floorState.furniture");
+    w.document.getElementById("run-optimizer").click();
+    await until(()=>w.eval("plannerExtra.result!==null&&!plannerExtra.busy"));
+    assert.deepEqual(snapshot(w,"floorState.furniture"),before);
+    [...w.document.querySelectorAll(".layout-option button")].find(n=>n.textContent==="Preview layout").click();
+    assert.deepEqual(snapshot(w,"floorState.furniture"),before);
+    assert.deepEqual(snapshot(w,"makeLayoutRecord().furniture"),before);
+    const wanted=snapshot(w,"plannerExtra.preview.items").map(i=>[i.id,i.x,i.y,i.rotation]);
+    w.document.getElementById("apply-preview").click();
+    assert.deepEqual(snapshot(w,"floorState.furniture").map(i=>[i.id,i.x,i.y,i.rotation]),wanted);
+    assert.deepEqual(errors,[]);
+  } finally {dom.window.close();}
+});

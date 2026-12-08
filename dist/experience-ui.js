@@ -48,9 +48,14 @@ function refreshExperienceUI() {
   element("detection-name").textContent=manual?"Your measured or corrected room":learned?"Trained CNN + HAWP + Gate":plan?"Pretrained floorplan reference":"Choose a plan to begin";
   element("detection-summary").textContent=plan?(plan.walls||[]).length+" wall shapes · "+(plan.doors||[]).length+" door shapes"+(edited?" · includes your corrections":""):"Model outlines are editable.";
   element("model-quality-note").hidden=!learned||manual;
+  const adapted=!manual&&plan?.learnedModelSelection?.modelId==="room-planner-native-adaptation-v2",quality=plan?.adaptationComparison;
+  if(adapted){
+    element("detection-name").textContent=plan.learnedModelSelection.stage==="gate"?"Pretrained CNN + HAWP · learned Gate":"Fine-tuned CNN/HAWP heads + learned Gate";
+    element("model-quality-note").textContent=quality?"Original-demo Wall IoU: reference "+(100*quality.pretrained).toFixed(1)+"% · previous trained "+(100*quality.v1).toFixed(1)+"% · native-data trained "+(100*quality.adapted).toFixed(1)+"%. This is a reused diagnostic scan.":"Native-data trained preview. Review geometry and inspect the fixed-cohort comparison.";
+  }else element("model-quality-note").textContent="Trained preview: wall overlap was lower on all 3 original demos. Compare the reference and review boundaries before planning.";
   const link=element("compare-model-link"),distPath=/\/dist\//.test(location.pathname);
-  link.href=(distPath?"../":"")+(learned?"RoomPlanner.html":"RoomPlannerLearned.html");
-  link.textContent=learned?"Compare pretrained reference ↗":"Open trained-model preview ↗";
+  link.href=(distPath?"../":"")+(adapted?"RoomPlannerAdaptation.html":learned?"RoomPlanner.html":"RoomPlannerLearned.html");
+  link.textContent=adapted?"Inspect before / after results ↗":learned?"Compare pretrained reference ↗":"Open trained-model preview ↗";
   const button=element("run-optimizer");button.disabled=!ready||plannerExtra.busy===true;
   button.textContent=plannerExtra.busy?"Finding suggestions…":"Suggest layouts";
   element("suggestion-readiness").textContent=ready?"Your choices stay fixed until you apply a suggestion.":element("setup-next").textContent+".";
@@ -66,9 +71,9 @@ function initializeExperienceUI() {
   const header=createNode("div","user-control-header");
   header.innerHTML='<span class="ownership-badge owner-user">YOU CONTROL</span><h2>Your room, your rules</h2><p id="setup-counts"></p><button id="setup-next" class="setup-next-action" type="button"></button>';
   sidebar.prepend(header);
-  const trained=window.ROOM_PLANNER_RELEASE?.modelProfile==="learned_joint";
-  document.title=trained?"Room Planner · Trained Preview":"Room Planner · Reference";
-  document.querySelector(".header-note").textContent=trained?"EF2039 · Trained preview":"EF2039 · Reference model";
+  const adapted=window.ROOM_PLANNER_RELEASE?.modelProfile==="adapted",trained=adapted||window.ROOM_PLANNER_RELEASE?.modelProfile==="learned_joint";
+  document.title=adapted?"Room Planner · Native-data Preview":trained?"Room Planner · Trained Preview":"Room Planner · Reference";
+  document.querySelector(".header-note").textContent=adapted?"EF2039 · Native-data preview":trained?"EF2039 · Trained preview":"EF2039 · Reference model";
   element("setup-next").onclick=()=>{
     const target=!floorState.plan?element("floor-sample-select"):!floorState.pixelsPerMeter?element("floor-reference-button"):!floorState.plan.rooms.length?element("room-new-width"):!floorState.furniture.length?element("furniture-palette"):element("run-optimizer");
     const folded=target.closest("details");if(folded)folded.open=true;

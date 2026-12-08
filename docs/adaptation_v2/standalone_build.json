@@ -1,0 +1,12 @@
+{
+  "file": "RoomPlannerAdapted.html",
+  "bytes": 4249521,
+  "sha256": "fa8d28d2902a6bf661887e70d061466e0b7780c48d5fff1ece0228c0f6d0bba6",
+  "embedded_photos_and_masks": 9,
+  "inline_scripts": 11,
+  "external_scripts": false,
+  "manual_runtime_downloads": false,
+  "activeModelId": "room-planner-native-adaptation-v2",
+  "activeSampleCount": 3,
+  "notes": "Active profile: adapted. Actual model predictions and browser assets embedded; new-image neural inference requires an optional prepared service. Layout search runs locally and requires explicit user application."
+}

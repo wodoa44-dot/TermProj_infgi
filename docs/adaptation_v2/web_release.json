@@ -1,0 +1,15 @@
+{
+  "generatedAtUtc": "2026-12-08T02:56:32.707284+00:00",
+  "modelId": "room-planner-native-adaptation-v2",
+  "sampleRuntimeDownloads": 0,
+  "browserNeuralInference": false,
+  "neuralOutputCacheUsed": true,
+  "activeGeometryMethod": "adapted",
+  "selectionSha256": "2050d6f74633511b236ea1c58cef412ec6a0dfa7f3fc2fefcc588af858cc269d",
+  "resultsSha256": "97bfa3a9f0a84580e8377d66a5caa1d804d54d5319c8465a0e058af902803110",
+  "automaticAccuracyPromotion": false,
+  "scope": "Three already observed diagnostic scans. Actual selected portable weights on shared cached evidence; non-Wall geometry preserved.",
+  "comparisonBytes": 2047002,
+  "comparisonSha256": "49dd62817125c2d403800140a62d80a594197399a7714fd10b3c2ee9765d65bc",
+  "samplesSha256": "e1c7b20f58eef074916c70b96ea2c9c0d72854507673272d23b31cf98c9a8d4d"
+}

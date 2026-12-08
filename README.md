@@ -5,7 +5,18 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
-- [Use the trained-model planner preview](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerLearned.html).
+- [Compare the native-data repair, original3 and fresh20](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerAdaptation.html).
+  Same-pixel branch ablations, original SVG truth, all regressions and uncertainty.
+  Original3 mean Wall IoU: reference77.33%, v1=70.19%, v2=76.76%.
+  Fresh20: reference75.62%, v1=71.45%, v2=76.15%. The reference gap on original3
+  remains; the small fresh20 gain does not establish general superiority.
+- [Use the native-data trained v2 preview](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerAdapted.html).
+  The validation-selected anchored joint-epoch6 weights are committed in
+  assets/adaptation_v2. Embedded samples and layout search need no downloads.
+  Independent left-settings scrolling and explicit preview/application remain.
+  [Reproduction and measured limits](docs/adaptation_v2/RUNNING.md).
+
+- [Use the preserved trained v1 planner preview](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerLearned.html).
   Actual joint-head/Gate predictions drive its walls, editing and arrangement
   checks. All assets are embedded. The preview shares the clarified controls
   with the reference app: **You control** → **AI detection** → **Layout suggestions**.
