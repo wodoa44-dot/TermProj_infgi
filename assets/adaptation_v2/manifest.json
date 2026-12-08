@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "selectedArm": "anchored",
+  "selectionSha256": "2050d6f74633511b236ea1c58cef412ec6a0dfa7f3fc2fefcc588af858cc269d",
+  "modelSourceSha256": "d8e862cb671d4891bedb2803307031b93be00ecc1b7e3fe78d61435b3ffe2546",
+  "format": "Full FP32 fusion weights; FP32 offsets for changed floating native-head tensors. Official backbones not redistributed.",
+  "baseCheckpoints": {
+    "model_best_val_loss_var.pkl": "dd20b4e1bf1d670f2125107b079df06958b1ccd36e49a464ab739aeb00b8e7a2",
+    "hawpv3-imagenet-03a84.pth": "b722673e5f8de6b8a5fc44b560a96f97cafa367f8958f436d2e93c74f0619dc1"
+  },
+  "license": "Noncommercial research adaptation; retain official model/source/dataset notices.",
+  "arms": {
+    "data_aligned": {
+      "path": "assets/adaptation_v2/data_aligned.npz",
+      "bytes": 64558,
+      "sha256": "d5912a121f7dbe7a73c175ea0ab7a20053816e2944900b7dbab83d6854b0f907",
+      "sourceCheckpointSha256": "98adbd1b389e2b52f6c53dcd49d73bb243daca7fb687aa6ee83f8e8beea623e1",
+      "selectedStage": "gate",
+      "selectedEpoch": 11,
+      "tensorCount": 12
+    },
+    "anchored": {
+      "path": "assets/adaptation_v2/anchored.npz",
+      "bytes": 2163784,
+      "sha256": "cc67336732988f0de32e878a4c617dfc4dbcfacc116da4a1c22e25d52a46eaa2",
+      "sourceCheckpointSha256": "1718a79016d488ff5355705757af78278fa80ad5f214301030e16abf8c30beff",
+      "selectedStage": "joint",
+      "selectedEpoch": 6,
+      "tensorCount": 30
+    }
+  }
+}

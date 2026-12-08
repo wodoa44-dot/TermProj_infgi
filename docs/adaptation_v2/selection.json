@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "selectedArm": "anchored",
+  "arms": {
+    "data_aligned": {
+      "checkpoint": "runs/adaptation_v2/data_aligned/selected.pt",
+      "sha256": "98adbd1b389e2b52f6c53dcd49d73bb243daca7fb687aa6ee83f8e8beea623e1",
+      "trainingReportSha256": "e71d6c7534c5a4365c90083dea0d94d95ad7b0ee1ac6f77fd7ef90cf4784b246",
+      "stage": "gate",
+      "epoch": 11,
+      "score": 0.7174089579813022,
+      "validation": {
+        "wall": 0.7642469820674938,
+        "centerline": 0.9443708918421034,
+        "junction": 0.32472141203827415,
+        "pooledWallIoU": 0.7517360227738337,
+        "validationScore": 0.7174089579813022,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "parameterDelta": {
+        "cubi": 0.0,
+        "hawp": 0.0,
+        "gate": 474.8875648230314
+      }
+    },
+    "anchored": {
+      "checkpoint": "runs/adaptation_v2/anchored/selected.pt",
+      "sha256": "1718a79016d488ff5355705757af78278fa80ad5f214301030e16abf8c30beff",
+      "trainingReportSha256": "879d74a54ce9e89ca2eaaf3d3ae9e00864991a1115d6486da11148b7d5835aee",
+      "stage": "joint",
+      "epoch": 6,
+      "score": 0.7258042174849684,
+      "validation": {
+        "wall": 0.7675911322520341,
+        "centerline": 0.9426187314176646,
+        "junction": 0.35540483435188847,
+        "pooledWallIoU": 0.7569674753577074,
+        "validationScore": 0.7258042174849684,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "parameterDelta": {
+        "cubi": 35.12371425703168,
+        "hawp": 510.7524948269129,
+        "gate": 546.9714892804623
+      }
+    }
+  },
+  "frozenAtUtc": "2026-12-08T02:46:54.865124+00:00",
+  "protocolSha256": "b06529a784daa8cb6f52333753b7cecb25d93033bf7ddc63fc1a5920b5e05ffb",
+  "manifestSha256": "94d800c3e0e135ffe92d70356d025b740dc435f696fbb85e47b17602dfffeecb",
+  "baselineValidation": {
+    "wall": 0.7636650273569641,
+    "centerline": 0.936811213595385,
+    "junction": 0.35351618077073627,
+    "pooledWallIoU": 0.755135600832531,
+    "validationScore": 0.7217289808938544,
+    "openingMasksUnchanged": true,
+    "newWallInPredictedOpenings": 0
+  },
+  "selectedValidation": {
+    "wall": 0.7675911322520341,
+    "centerline": 0.9426187314176646,
+    "junction": 0.35540483435188847,
+    "pooledWallIoU": 0.7569674753577074,
+    "validationScore": 0.7258042174849684,
+    "openingMasksUnchanged": true,
+    "newWallInPredictedOpenings": 0
+  },
+  "validationWallRetained": true,
+  "protectedOpeningsRetained": true,
+  "selectedBeforeFreshTestInference": true,
+  "testUsedForSelection": false,
+  "demosUsedForSelection": false
+}
