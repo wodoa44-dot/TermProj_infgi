@@ -1,0 +1,102 @@
+{
+  "scope": "Actual public GitHub Pages verification using the in-app browser; DOM, canvas screenshots and visible control actions. Not a new model accuracy evaluation.",
+  "servedCommit": "9fa2ee429ba80f26d6fd6d57b5d363ba1477dd2a",
+  "publicFiles": [
+    {
+      "path": "RoomPlannerAdaptation.html",
+      "httpStatus": 200,
+      "publicBytesMatchCommittedFile": true,
+      "sha256": "49dd62817125c2d403800140a62d80a594197399a7714fd10b3c2ee9765d65bc"
+    },
+    {
+      "path": "RoomPlannerAdapted.html",
+      "httpStatus": 200,
+      "publicBytesMatchCommittedFile": true,
+      "sha256": "fa8d28d2902a6bf661887e70d061466e0b7780c48d5fff1ece0228c0f6d0bba6"
+    }
+  ],
+  "comparison": {
+    "allThreeSelectorsWorked": true,
+    "renderedPreviousAndAdaptedWallIoU": [
+      [
+        74.56,
+        80.01
+      ],
+      [
+        64.02,
+        70.08
+      ],
+      [
+        72.01,
+        80.19
+      ]
+    ],
+    "renderedOriginal3Mean": [
+      77.33,
+      70.19,
+      76.76
+    ],
+    "renderedFresh20Mean": [
+      75.62,
+      71.45,
+      76.15
+    ],
+    "canvasImagesRendered": true,
+    "consoleErrorsOrWarnings": 0
+  },
+  "planner": {
+    "modelLabel": "Fine-tuned CNN/HAWP heads + learned Gate",
+    "allThreeSourcePlansLoaded": true,
+    "wallShapes": [
+      19,
+      9,
+      17
+    ],
+    "doorShapes": [
+      19,
+      10,
+      15
+    ],
+    "ownershipLabels": [
+      "YOU CONTROL",
+      "AI DETECTED",
+      "LAYOUT SUGGESTIONS"
+    ],
+    "independentScroll": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "sidebarHeight": 469,
+      "sidebarScrollHeight": 1834,
+      "beforeScrollTop": 0,
+      "afterScrollTop": 720,
+      "pageScrollYBefore": 0,
+      "pageScrollYAfter": 0,
+      "canvasTopBefore": 232.765625,
+      "canvasTopAfter": 232.765625
+    },
+    "manualWorkflow": {
+      "scope": "Synthetic measured5x4m rectangle, Desk and Chair. Not a model-derived building or learned-layout benchmark.",
+      "candidateLayouts": 3,
+      "generationSeconds": 0.93,
+      "originalTransforms": [
+        "translate(270 220) rotate(0)",
+        "translate(282 232) rotate(0)"
+      ],
+      "generationKeptOriginalFurniture": true,
+      "previewKeptOriginalFurniture": true,
+      "explicitApplyChangedFurniture": true,
+      "appliedTransforms": [
+        "translate(49.00000000000001 165.28) rotate(270)",
+        "translate(454 62) rotate(0)"
+      ],
+      "threeDCanvasVisible": true
+    },
+    "savedUserLayoutsChanged": false,
+    "consoleErrorsOrWarnings": 0,
+    "finishedOnFreshSourcePlan": true
+  },
+  "temporaryViewportOverrideReset": true,
+  "privateModelExplanationCommitted": false
+}

@@ -63,5 +63,9 @@
     "floorplan_backend/gate_learning/model.py": "d8e862cb671d4891bedb2803307031b93be00ecc1b7e3fe78d61435b3ffe2546"
   },
   "fullCleanEnvironmentInstalled": false,
-  "browserVerification": "Pending public-page verification, recorded separately."
+  "browserVerification": {
+    "report": "docs/adaptation_v2/browser_validation.json",
+    "sha256": "b77cae25e2a45a0dfe38504eac49b1c6d3ac43adc7e2d9f055543e2a0cb53b2a",
+    "publicPagesAndControlsVerified": true
+  }
 }
