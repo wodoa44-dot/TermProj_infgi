@@ -5,6 +5,12 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
+- [Compare strict CNN-only and HAWP-only training](https://wodoa44-dot.github.io/TermProj_infgi/ModelAblation.html).
+  All23 scans and11 comparison outputs are embedded, including the full HAWP
+  sparse path and all measured regressions. Existing models remain available.
+  Common raw structural metrics and historical graph-decoded results are separate.
+  [Training, exact weight restoration and reproduction](docs/single_model_ablation/RUNNING.md).
+
 - [Compare the native-data repair, original3 and fresh20](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerAdaptation.html).
   Same-pixel branch ablations, original SVG truth, all regressions and uncertainty.
   Original3 mean Wall IoU: reference77.33%, v1=70.19%, v2=76.76%.
