@@ -1,0 +1,19 @@
+{
+  "checkedAtUtc": "2026-12-09T07:27:43.702023+00:00",
+  "pages": [
+    {
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerGraph.html?release=e19e5c5",
+      "status": 200,
+      "bytes": 2694906,
+      "sha256": "3998680a0097782cb0d2e9e7dcf9276e1d8a669438f7db6143b2f316d2a5cf98",
+      "matchesCommittedHtml": true
+    },
+    {
+      "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerGraphComparison.html?release=e19e5c5",
+      "status": 200,
+      "bytes": 5245050,
+      "sha256": "4c25859fc2ec34997544f94f27163db07c6074aa231af74443948d724ba86739",
+      "matchesCommittedHtml": true
+    }
+  ]
+}

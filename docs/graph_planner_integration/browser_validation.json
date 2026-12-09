@@ -1,0 +1,101 @@
+{
+  "checkedAtUtc": "2026-12-09T07:42:39.456Z",
+  "environment": "Actual ChatGPT in-app browser; native AX actions, screenshots and supported read-only DOM checks",
+  "actualVisualRendering": true,
+  "app": {
+    "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerGraph.html",
+    "htmlSha256": "3998680a0097782cb0d2e9e7dcf9276e1d8a669438f7db6143b2f316d2a5cf98",
+    "desktopViewport": [
+      1280,
+      900
+    ],
+    "case": "cubicasa_01",
+    "requests": 4,
+    "walkingWidthM": 0.5,
+    "initialConfiguredFrontDepthM": 0.65,
+    "seed": 2039,
+    "assumedScalePixelsPerMeter": 231.9,
+    "actualSearchReturnedLayouts": 3,
+    "eachReturnedLayoutPlaced": 4,
+    "browserSearchSeconds": [
+      6.8,
+      10.62
+    ],
+    "timingScope": "Separate actual browser observations; do not substitute for the fixed Node-worker paired benchmark.",
+    "searchPreservedFurniture": true,
+    "previewPreservedFurniture": true,
+    "explicitApplyChangedFurniture": true,
+    "postApplyGeometryMessage": "No overlaps in the available geometry.",
+    "configuredFrontUseTargetsPassed": 4,
+    "reviewedRealDoorSwings": 0,
+    "unreviewedRealDoors": 19,
+    "versionSwitchPreservedDisplayedFurnitureScaleAndSeed": true,
+    "versionSwitchInvalidatedSuggestions": true,
+    "regenerationReturnedThreeLayouts": true,
+    "threeDVisible": true,
+    "pointerDragChangedThreeDProjection": true,
+    "independentScroll": {
+      "before": {
+        "bodyY": 2220.5,
+        "asideTop": 1101,
+        "asideHeight": 866,
+        "asideTotal": 1967,
+        "overflow": "auto"
+      },
+      "after": {
+        "bodyY": 2220.5,
+        "asideTop": 201,
+        "asideHeight": 866,
+        "asideTotal": 1967,
+        "overflow": "auto"
+      }
+    },
+    "saveRestoreAndExportScope": "Content and persistence tested separately in mocked-DOM integration; browser download events were not awaited.",
+    "consoleErrors": []
+  },
+  "comparison": {
+    "url": "https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerGraphComparison.html",
+    "htmlSha256": "4c25859fc2ec34997544f94f27163db07c6074aa231af74443948d724ba86739",
+    "casesChecked": [
+      "cubicasa_01",
+      "cubicasa_02",
+      "cubicasa_03"
+    ],
+    "armsChecked": [
+      "current_v2",
+      "refined_mask",
+      "refined_graph"
+    ],
+    "seedsChecked": [
+      2039,
+      2040
+    ],
+    "objectivesChecked": [
+      "circulation",
+      "balance"
+    ],
+    "observedDefaultPair": {
+      "case": "cubicasa_02",
+      "seed": 2039,
+      "objective": "circulation",
+      "beforePlaced": 4,
+      "afterPlaced": 4,
+      "beforeOwnInputPass": true,
+      "afterOwnInputPass": true,
+      "beforeCommonPass": false,
+      "afterCommonPass": true,
+      "beforeCommonRouteErrors": 2,
+      "afterCommonRouteErrors": 0
+    },
+    "visibleMeasurementJsonChecked": true,
+    "mobileViewport": [
+      319,
+      546
+    ],
+    "mobileDocumentWidth": 304,
+    "consoleErrors": []
+  },
+  "viewportResetApiCalled": true,
+  "privateNotesVisualCheck": "Not performed: file-scheme navigation is blocked by browser policy. Private notes passed their separate explicit mock-DOM/content/link audit; no alternative access route was attempted.",
+  "neuralInferenceInBrowser": false
+}
