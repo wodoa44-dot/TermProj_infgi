@@ -1,0 +1,180 @@
+{
+  "checkedAtUtc": "2026-12-09T03:08:06.272946+00:00",
+  "selectionSha256": "45bb00f7416c38fa5fb20bc77422e1b645783272db81a397392d221da3336f67",
+  "resultsSha256": "e3f795d36fe56f6071b3e79f8619ce45a635c3c981c137cc84e2254f7a434dc5",
+  "compactStateChecks": [
+    {
+      "name": "hawp_legacy",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "hawp_stable",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "hawp_balanced",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "hawp_retained",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_legacy",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_balanced",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_retained",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "hawp_integrated",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    }
+  ],
+  "freshImageChecks": [
+    {
+      "arm": "hawp_retained",
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "featureMaxAbsoluteErrors": {
+        "hawpFeatures": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "hawp_integrated",
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "featureMaxAbsoluteErrors": {
+        "hawpFeatures": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "fusion_retained",
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "featureMaxAbsoluteErrors": {
+        "cubiFeatures": 0.0,
+        "hawpFeatures": 0.0,
+        "baseWallMargin": 0.0,
+        "baseJunctionLogits": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "hawp_retained",
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "featureMaxAbsoluteErrors": {
+        "hawpFeatures": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "hawp_integrated",
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "featureMaxAbsoluteErrors": {
+        "hawpFeatures": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "fusion_retained",
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "featureMaxAbsoluteErrors": {
+        "cubiFeatures": 0.0,
+        "hawpFeatures": 0.0,
+        "baseWallMargin": 0.0,
+        "baseJunctionLogits": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "hawp_retained",
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "featureMaxAbsoluteErrors": {
+        "hawpFeatures": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "hawp_integrated",
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "featureMaxAbsoluteErrors": {
+        "hawpFeatures": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    },
+    {
+      "arm": "fusion_retained",
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "featureMaxAbsoluteErrors": {
+        "cubiFeatures": 0.0,
+        "hawpFeatures": 0.0,
+        "baseWallMargin": 0.0,
+        "baseJunctionLogits": 0.0
+      },
+      "freshVsEvaluatedRawPixelDifferences": 0,
+      "freshVsEvaluatedFinalPixelDifferences": 0,
+      "junctionProbabilityMaxAbsoluteError": 0.0,
+      "actualProposalProbabilityMaxAbsoluteError": 0.0,
+      "actualModelFreshImageInference": true
+    }
+  ],
+  "openingProtectionChecks": 184,
+  "allOpeningsProtected": true,
+  "preservedFiles": 101,
+  "oldAppsChanged": false,
+  "scope": "Nine real fresh model/image paths on the original3; all seven public learned states and the mixed-head state."
+}

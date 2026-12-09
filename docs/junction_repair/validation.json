@@ -1,0 +1,26 @@
+{
+  "checkedAtUtc": "2026-12-09T03:20:14.841550+00:00",
+  "python": {
+    "command": "python -m pytest -q",
+    "passed": 307,
+    "skipped": 6,
+    "warnings": 4,
+    "seconds": 82.17,
+    "logSha256": "6289ed8ac13b589aef9ed81c8b6cddcd61d14390f13280432d5728de952cb5fc",
+    "warningScope": "Existing Pydantic __fields__ deprecations"
+  },
+  "javascript": {
+    "command": "npm test",
+    "passed": 16,
+    "failed": 0,
+    "logSha256": "a44cdca349e85a175bb8e616c05e572006966a84d6dbfcb51c741beef0f2c960"
+  },
+  "unitRepairTests": 15,
+  "freshRuntimePaths": 9,
+  "portableStates": 8,
+  "actualCliInference": true,
+  "allFusionOpeningChecksPassed": true,
+  "preservedHistoricalFiles": 101,
+  "cleanInstallOnSecondDevice": false,
+  "publicBrowserCheck": "Recorded separately in browser_validation.json after publication"
+}

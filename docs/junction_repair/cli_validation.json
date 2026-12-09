@@ -1,0 +1,27 @@
+{
+  "checkedAtUtc": "2026-12-09T03:18:42.036235+00:00",
+  "command": [
+    "/bin/bash",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/python.sh",
+    "-m",
+    "floorplan_backend.junction_repair.predict",
+    "--arm",
+    "hawp_integrated",
+    "--image",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/TermProj_infgi/dist/data/floorplan/cubicasa_01.png",
+    "--output",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/private/junction_repair_cli_check.npz",
+    "--device",
+    "cuda"
+  ],
+  "actualCliModelInference": true,
+  "inputSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+  "outputSha256": "70820b8b0423ec8b0f83b906f1a3ddf4b4357b88fa2533884e016bfc89da3c3d",
+  "cachedArrayDifferences": {
+    "raw": 0,
+    "final": 0,
+    "probability": 0,
+    "proposalProbability": 0
+  },
+  "stdout": "{'arm': 'hawp_integrated', 'workSize': (515, 768), 'imageSha256': 'aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8', 'output': '/home/work/AIDC/RoomPlanner_Gate_20261207/private/junction_repair_cli_check.npz', 'selectionSha256': '45bb00f7416c38fa5fb20bc77422e1b645783272db81a397392d221da3336f67', 'learnedJunctionUsedForSparseProposals': False}\n"
+}

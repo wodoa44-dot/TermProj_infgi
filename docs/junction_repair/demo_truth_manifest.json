@@ -1,0 +1,66 @@
+{
+  "restoredAtUtc": "2026-12-09T02:39:58.495469+00:00",
+  "archiveUrl": "https://zenodo.org/api/records/2613548/files/cubicasa5k.zip/content",
+  "sourceSha256": "2178f65a8dc7fe314afe9068544b35499c5d9eb3e6a8f266a3cae8e7acd5b0d2",
+  "scope": "Previously observed original3 diagnostic scans only; no training/selection use.",
+  "transferredBytes": 4096273,
+  "rows": [
+    {
+      "id": "cubicasa_01",
+      "imageSize": [
+        2319,
+        1555
+      ],
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "labels": "data/junction_repair_demos/cubicasa_01/labels.npz",
+      "labelsSha256": "e81593ecb44b2261b174c71680caeeafddbc0db956f5ed870eaad0c3d131a534",
+      "svg": "data/junction_repair_demos/cubicasa_01/model.svg",
+      "svgSha256": "6a548e1daff8178ef70373a74eafa697a7117033668ab77ab4ba2a023750ff55",
+      "officialFolder": "high_quality_architectural/1191",
+      "officialImageMember": "cubicasa5k/high_quality_architectural/1191/F1_scaled.png",
+      "officialSvgMember": "cubicasa5k/high_quality_architectural/1191/model.svg",
+      "svgCrc32": 3446443169,
+      "officialScanPixelsIdentical": true,
+      "preservedMasksIdentical": true,
+      "pointCount": 54
+    },
+    {
+      "id": "cubicasa_02",
+      "imageSize": [
+        1301,
+        1075
+      ],
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "labels": "data/junction_repair_demos/cubicasa_02/labels.npz",
+      "labelsSha256": "ffa2fc51f044e552e88a3ccc26e2d160fde98ea9d51e05eb2d60550d86b9943c",
+      "svg": "data/junction_repair_demos/cubicasa_02/model.svg",
+      "svgSha256": "101d74e6adc44cf89f76ee47c117542f73a52e7dc7c9a955c41bbf8fc4c14cb6",
+      "officialFolder": "high_quality_architectural/2536",
+      "officialImageMember": "cubicasa5k/high_quality_architectural/2536/F1_scaled.png",
+      "officialSvgMember": "cubicasa5k/high_quality_architectural/2536/model.svg",
+      "svgCrc32": 3048693510,
+      "officialScanPixelsIdentical": true,
+      "preservedMasksIdentical": true,
+      "pointCount": 24
+    },
+    {
+      "id": "cubicasa_03",
+      "imageSize": [
+        2220,
+        1578
+      ],
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "labels": "data/junction_repair_demos/cubicasa_03/labels.npz",
+      "labelsSha256": "f5986ffb6202fc88d7a2b954b1ca59804bf2f0b3138525f9e691b1b3b31b1687",
+      "svg": "data/junction_repair_demos/cubicasa_03/model.svg",
+      "svgSha256": "9e6be668138c7deb4f73834aac87f8247eea29da08d1daae96baaa8348735df5",
+      "officialFolder": "high_quality_architectural/2530",
+      "officialImageMember": "cubicasa5k/high_quality_architectural/2530/F1_scaled.png",
+      "officialSvgMember": "cubicasa5k/high_quality_architectural/2530/model.svg",
+      "svgCrc32": 2449745466,
+      "officialScanPixelsIdentical": true,
+      "preservedMasksIdentical": true,
+      "pointCount": 39
+    }
+  ]
+}
