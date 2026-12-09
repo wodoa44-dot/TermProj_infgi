@@ -1,0 +1,19 @@
+{
+  "checkedAtUtc": "2026-12-09T07:12:57.090Z",
+  "environment": "JSDOM26.1.0; explicit Image/canvas and download mocks",
+  "actualVisualRendering": false,
+  "actualUnmodifiedOptimizerExecuted": true,
+  "geometryVersionsChecked": 3,
+  "modelEdgesDrawn": 90,
+  "scaleFurnitureSwingAndManualEditsPreserved": true,
+  "frontUseRequests": 4,
+  "sameSeedRepeatIdentical": true,
+  "previewDoesNotApply": true,
+  "explicitApplyValidated": true,
+  "saveRestoreWithSeparateStorageKey": true,
+  "jsonAndSvgContentsVerified": true,
+  "threeDControl": true,
+  "runtimeAssetRequests": [],
+  "errors": [],
+  "htmlSha256": "3998680a0097782cb0d2e9e7dcf9276e1d8a669438f7db6143b2f316d2a5cf98"
+}

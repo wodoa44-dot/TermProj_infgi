@@ -1,0 +1,32 @@
+{
+  "checkedAtUtc": "2026-12-09T07:12:17.874757+00:00",
+  "appSha256": "3998680a0097782cb0d2e9e7dcf9276e1d8a669438f7db6143b2f316d2a5cf98",
+  "comparisonSha256": "4c25859fc2ec34997544f94f27163db07c6074aa231af74443948d724ba86739",
+  "embeddedOriginalPngsVerified": 3,
+  "embeddedGeometryVersions": 9,
+  "actualPlacementAlternativesVerified": 81,
+  "unchangedEmbeddedOptimizerAndUsageSources": true,
+  "earlierSaveKeyProtected": true,
+  "lockedCoordinatesAndDimensionsPreserved": true,
+  "reviewedSwingFrontRegressionAlternatives": 27,
+  "independentlyOperationalRegressionAlternatives": 27,
+  "correctlyBlockedCaseSeedCalls": 6,
+  "actualPytestSummary": "350 passed, 6 skipped, 6 warnings in 82.10s",
+  "javascriptTests": 16,
+  "originalSvgPixelDiagnostic": {
+    "current_v2": {
+      "bodyWallPixels": 0,
+      "frontWallPixels": 0
+    },
+    "refined_mask": {
+      "bodyWallPixels": 0,
+      "frontWallPixels": 0
+    },
+    "refined_graph": {
+      "bodyWallPixels": 0,
+      "frontWallPixels": 0
+    }
+  },
+  "neuralWeightsChanged": false,
+  "historicalFilesPreserved": 650
+}

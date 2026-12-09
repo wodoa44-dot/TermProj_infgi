@@ -1,0 +1,106 @@
+{
+  "checkedAtUtc": "2026-12-09T07:01:58.826203+00:00",
+  "samplesSha256": "2e70b4babacafc47f829aaee415a25403ae1864e8ea9333a0d5af2db41e43749",
+  "freshImages": [
+    {
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "actualFullModelInference": true,
+      "allThreeClass2ObstacleVersionsMatch": true,
+      "originalCoordinateGraphMatches": true,
+      "nonWallComparison": {
+        "rooms": {
+          "equal": false,
+          "freshCount": 17,
+          "historicalCount": 20
+        },
+        "doors": {
+          "equal": false,
+          "freshCount": 18,
+          "historicalCount": 19
+        },
+        "windows": {
+          "equal": false,
+          "freshCount": 31,
+          "historicalCount": 28
+        },
+        "fixtures": {
+          "equal": false,
+          "freshCount": 28,
+          "historicalCount": 26
+        }
+      },
+      "graphEdges": 90,
+      "wallRegions": 24
+    },
+    {
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "actualFullModelInference": true,
+      "allThreeClass2ObstacleVersionsMatch": true,
+      "originalCoordinateGraphMatches": true,
+      "nonWallComparison": {
+        "rooms": {
+          "equal": false,
+          "freshCount": 25,
+          "historicalCount": 25
+        },
+        "doors": {
+          "equal": false,
+          "freshCount": 10,
+          "historicalCount": 10
+        },
+        "windows": {
+          "equal": false,
+          "freshCount": 7,
+          "historicalCount": 6
+        },
+        "fixtures": {
+          "equal": false,
+          "freshCount": 24,
+          "historicalCount": 21
+        }
+      },
+      "graphEdges": 66,
+      "wallRegions": 11
+    },
+    {
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "actualFullModelInference": true,
+      "allThreeClass2ObstacleVersionsMatch": true,
+      "originalCoordinateGraphMatches": true,
+      "nonWallComparison": {
+        "rooms": {
+          "equal": false,
+          "freshCount": 26,
+          "historicalCount": 25
+        },
+        "doors": {
+          "equal": false,
+          "freshCount": 15,
+          "historicalCount": 15
+        },
+        "windows": {
+          "equal": false,
+          "freshCount": 7,
+          "historicalCount": 7
+        },
+        "fixtures": {
+          "equal": false,
+          "freshCount": 33,
+          "historicalCount": 31
+        }
+      },
+      "graphEdges": 91,
+      "wallRegions": 17
+    }
+  ],
+  "actualApiImageInference": true,
+  "apiStatus": 200,
+  "apiGraphMatchesEmbedded": true,
+  "apiUploadsDeleted": true,
+  "contractTestsAreSeparateMocks": true,
+  "modelWeightsChanged": false,
+  "scope": "Fresh class2 wall obstacles and graph match all3 recorded images. Historical bundled non-wall polygons are deliberately frozen from the preceding planner; live inference recomputes those layers and does not reproduce their counts exactly. The initial overbroad non-wall equality assertion is diagnosed separately."
+}
