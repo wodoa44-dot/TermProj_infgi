@@ -1,0 +1,13 @@
+{
+  "checkedAtUtc": "2026-12-09T05:19:36.729258+00:00",
+  "htmlSha256": "1db0417e6277b134c1214361f1bed95d731d2e9ee2438d0a94b92aa0534476f7",
+  "resultsSha256": "5afc827d043aa2613933553a9271c8da50d8d4083e1ccdb80cd62715a14fff0c",
+  "decodedMeasuredOverlays": 414,
+  "cases": 23,
+  "visualModels": 6,
+  "structurePixelsExact": true,
+  "confidenceQuantizationBound": 0.0022727272727272726,
+  "metricsMatchInference": true,
+  "historicalFilesUnchanged": 578,
+  "runtimeExternalAssets": 0
+}

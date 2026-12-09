@@ -1,0 +1,1681 @@
+{
+  "builtAtUtc": "2026-12-09T05:18:41.633246+00:00",
+  "path": "WallPointRefinement.html",
+  "bytes": 13042593,
+  "htmlSha256": "1db0417e6277b134c1214361f1bed95d731d2e9ee2438d0a94b92aa0534476f7",
+  "resultsSha256": "5afc827d043aa2613933553a9271c8da50d8d4083e1ccdb80cd62715a14fff0c",
+  "selectionSha256": "88266f1ec434b34e5709982e8d455726a98148a2082466e9514ed345f7a6cef4",
+  "builderSha256": "2122e9db086bca560b175a881d3a76e599e5ceb4da225ab37191457377b9d9e3",
+  "templateSha256": "63818ae51d0bc0d49570026faf7fdcee01f4df1de5f53aadeeed758d002871f3",
+  "reusedCssSha256": "2a0e0af94794fb780b8e26f3318fd94631b34d7a741f4f0a95e4726c8da85c14",
+  "visualModels": [
+    "pretrained_system",
+    "current_v2",
+    "fusion_retained",
+    "wall_locked_official",
+    "fusion_scaled_keep",
+    "cnn_scaled"
+  ],
+  "cases": 23,
+  "assets": [
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7691_pretrained_system.npz",
+      "cacheSha256": "52e3ec13841f76c93a3ffde01a2c94506da94a690e8596c830f2ff30959a3dc8",
+      "finalPixels": 15529,
+      "pointGrid": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7691_current_v2.npz",
+      "cacheSha256": "114e830d6f887aeb65c60086439ec6e98bb9c952d60252b43776569e4524a95d",
+      "finalPixels": 18001,
+      "pointGrid": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7691_fusion_retained.npz",
+      "cacheSha256": "8d7119b398c319b04a4dcdab2395157bc38c12ce05166c27df0423aa760e58eb",
+      "finalPixels": 17401,
+      "pointGrid": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7691_wall_locked_official.npz",
+      "cacheSha256": "f17eb254391168e51a630f1c6889aeee5f4d0847fda79367794c4e996cc8cfbf",
+      "finalPixels": 18001,
+      "pointGrid": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7691_cnn_scaled.npz",
+      "cacheSha256": "19a0a9ba3e45694e9de3ee79ac8ba447594e0c2e5ccb9811d60684d612939b4e",
+      "finalPixels": 18001,
+      "pointGrid": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7691_fusion_scaled_keep.npz",
+      "cacheSha256": "9ef336753c169b86cf432f128fd174cd0f0875a7c4d653b6d2c05c295a0a2d17",
+      "finalPixels": 18001,
+      "pointGrid": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1264_pretrained_system.npz",
+      "cacheSha256": "c2daaf01d44567158eb70fb3d153148a40f11b4f48b95a880a76edb742254afd",
+      "finalPixels": 42863,
+      "pointGrid": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1264_current_v2.npz",
+      "cacheSha256": "829e715cf35c6316c34eb1b9a1d51ec3b863f80ee6e7acca6acf43f540b738a0",
+      "finalPixels": 41854,
+      "pointGrid": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1264_fusion_retained.npz",
+      "cacheSha256": "a870f78ae04becff5bc5c624266c6cb4c5a5a8211b91661485cc90959a18e68a",
+      "finalPixels": 42862,
+      "pointGrid": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1264_wall_locked_official.npz",
+      "cacheSha256": "4fb304c1635047efea548c8fe2d08542920a0a5aad24451bc9ad3cadc46f3e82",
+      "finalPixels": 41854,
+      "pointGrid": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1264_cnn_scaled.npz",
+      "cacheSha256": "26cacbfa0b944a3367a8db116e03bf285f300a6f68fb0603c7fa10cce5f0e920",
+      "finalPixels": 41854,
+      "pointGrid": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1264_fusion_scaled_keep.npz",
+      "cacheSha256": "cb144f32ce837997c365e5d9d9f07d5e8e79701971843df221dba824a89af1b8",
+      "finalPixels": 41854,
+      "pointGrid": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-5985_pretrained_system.npz",
+      "cacheSha256": "2ea68b1d8c7d3c525198f0faeb97ce52ca004bf3b57fd2e920d19244ea26b526",
+      "finalPixels": 86621,
+      "pointGrid": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-5985_current_v2.npz",
+      "cacheSha256": "701b1737d9f1f1c6262bc611ea622ac49681088b7b60d85d2cfa9de1553b7c73",
+      "finalPixels": 88919,
+      "pointGrid": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-5985_fusion_retained.npz",
+      "cacheSha256": "bf256dab0e58dae68c07d05b47af5e6cb9f3f72541a4489761012d7ccd017df2",
+      "finalPixels": 90343,
+      "pointGrid": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-5985_wall_locked_official.npz",
+      "cacheSha256": "0116fe48e4c81282fc62f1a3f591d24d5f60739ab31b9fb2fe66fcafea65a896",
+      "finalPixels": 88919,
+      "pointGrid": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-5985_cnn_scaled.npz",
+      "cacheSha256": "ad09dd005ec37cc0b7be28566889b2ecefb43d4d5f67928b7a462704a7451eee",
+      "finalPixels": 88919,
+      "pointGrid": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-5985_fusion_scaled_keep.npz",
+      "cacheSha256": "5df11dd7668a6c7ce2bed0d5adf2ef4e7cd368e74a16a95d91bdf293596cee85",
+      "finalPixels": 88919,
+      "pointGrid": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-9488_pretrained_system.npz",
+      "cacheSha256": "5ec3e670bd0c96620eb7fce490db8c7ea96caaa73270925cd4105c2d0a6652d5",
+      "finalPixels": 30795,
+      "pointGrid": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-9488_current_v2.npz",
+      "cacheSha256": "3a23be3261dce03ac303eba413e072a7ec1f7d9764fedcb475c49b0ff2a51e83",
+      "finalPixels": 33712,
+      "pointGrid": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-9488_fusion_retained.npz",
+      "cacheSha256": "cd3de2570216da7c2180d7ddf11f2d1f1eb3d3a00a944b46ae865bdf9ce72597",
+      "finalPixels": 32739,
+      "pointGrid": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-9488_wall_locked_official.npz",
+      "cacheSha256": "7c9bbbfa71dc3fc7afe61045763cbf64f79652f823b3268b6e70a8c29dde8cf3",
+      "finalPixels": 33712,
+      "pointGrid": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-9488_cnn_scaled.npz",
+      "cacheSha256": "c213b507deb7daac2201fa17cb10a78ca4ea6397280691e81c789e9afcf7f2dc",
+      "finalPixels": 33712,
+      "pointGrid": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-9488_fusion_scaled_keep.npz",
+      "cacheSha256": "eaa53dc1418e7c49431e1e1150bd7bd0cb105fd04798e3df72756a7d47cd0e7e",
+      "finalPixels": 33712,
+      "pointGrid": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11960_pretrained_system.npz",
+      "cacheSha256": "0d72c24f6e973e6c61dceecc8247427b2813a06bf6251ca34010e9cdfb3d16ea",
+      "finalPixels": 43142,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11960_current_v2.npz",
+      "cacheSha256": "37228d8d9fdaecf7131b4523a6285c6755a7e8ad983a4856df12a089781865af",
+      "finalPixels": 44653,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11960_fusion_retained.npz",
+      "cacheSha256": "7df5746ecf36119e92842febc6fdd80a46d3189769aee9eb7ae54fd645394541",
+      "finalPixels": 44371,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11960_wall_locked_official.npz",
+      "cacheSha256": "b02eeadaa7239f4cc5672dc132ca53d9d0b0f5fd289874012b2729cf89e81b6c",
+      "finalPixels": 44653,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11960_cnn_scaled.npz",
+      "cacheSha256": "77ad4feadbaa2126da0bda9c0e154f421ff3872dcc23f1597858fdd60c93741b",
+      "finalPixels": 44653,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11960_fusion_scaled_keep.npz",
+      "cacheSha256": "acf9fa217085746c720c93a974583dc55bef41ced354ee40f230a7a739713c50",
+      "finalPixels": 44653,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11485_pretrained_system.npz",
+      "cacheSha256": "1ab107dcaf1f158d9e69bf6f3bf699f7b4a61f91303fbd7507344138f9795483",
+      "finalPixels": 26938,
+      "pointGrid": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11485_current_v2.npz",
+      "cacheSha256": "aa7170818601070cc50f8b6c6ac0b6eee6468ee0d5dbf50db97e317504d0165d",
+      "finalPixels": 29677,
+      "pointGrid": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11485_fusion_retained.npz",
+      "cacheSha256": "4bb44227eac2ff5360316696d272663707bedccda0070a4ef9f2a8df80b51af0",
+      "finalPixels": 30785,
+      "pointGrid": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11485_wall_locked_official.npz",
+      "cacheSha256": "23bdb5c8a7e079913bc0d10618ffe0a796809061b9828c9888f88a0f8287ad0d",
+      "finalPixels": 29677,
+      "pointGrid": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11485_cnn_scaled.npz",
+      "cacheSha256": "109a356792d185610a28db5b63f25ba254880a4a5f4f8f64b50f96484295d51d",
+      "finalPixels": 29677,
+      "pointGrid": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11485_fusion_scaled_keep.npz",
+      "cacheSha256": "a87c4a18afbc1d31a5f6a8d5ca13cb57196171ff724efedbe0e9e2755c55104e",
+      "finalPixels": 29677,
+      "pointGrid": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7696_pretrained_system.npz",
+      "cacheSha256": "851c556e249ab2ce44cab7609011c790f9f7fabef479eb430edf64cfe6a6adf4",
+      "finalPixels": 41407,
+      "pointGrid": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7696_current_v2.npz",
+      "cacheSha256": "d48695584818eddbc1e727adb7d1f5941c152dca13dc2daad515282a321e28ab",
+      "finalPixels": 43459,
+      "pointGrid": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7696_fusion_retained.npz",
+      "cacheSha256": "e677a9164f4b801d34fc53113dda63876703e13c784c50751f76a20f23f3cb7a",
+      "finalPixels": 44865,
+      "pointGrid": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7696_wall_locked_official.npz",
+      "cacheSha256": "21676ec4804fb639aff25a1361cfcb627ecc17ba8939268c41ebc783a8f8cd36",
+      "finalPixels": 43459,
+      "pointGrid": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7696_cnn_scaled.npz",
+      "cacheSha256": "1e5bc7fa4b3b8949827a523dd5d21b343c29dad68ab9dd8c7ed985980fd4a4ef",
+      "finalPixels": 43459,
+      "pointGrid": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7696_fusion_scaled_keep.npz",
+      "cacheSha256": "8ba3be51f1ce84304d79f06fb34257fbe831d3d2d155af533edc581503368f8d",
+      "finalPixels": 43459,
+      "pointGrid": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6378_pretrained_system.npz",
+      "cacheSha256": "ece221be7fbcd7e33f87c81da652d587ca17357b1bb93abe20f2aa25fcfa38e4",
+      "finalPixels": 32809,
+      "pointGrid": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6378_current_v2.npz",
+      "cacheSha256": "4425223832e72581656ae650598890207db1fd44dbb65b6d96e40c9791317f27",
+      "finalPixels": 35367,
+      "pointGrid": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6378_fusion_retained.npz",
+      "cacheSha256": "3feaaea05a72574096cbdc1259df9ff35463d753b2e19d4cb35c3d9c4be062c6",
+      "finalPixels": 34848,
+      "pointGrid": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6378_wall_locked_official.npz",
+      "cacheSha256": "24a2d46033902f96907e1161b9ab5ed405f4ea008f5f7c1c40546b73ba71431a",
+      "finalPixels": 35367,
+      "pointGrid": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6378_cnn_scaled.npz",
+      "cacheSha256": "5792523c16b95d15d57a6a66c54e0432bcca90ee17baded3e614662084dc074d",
+      "finalPixels": 35367,
+      "pointGrid": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6378_fusion_scaled_keep.npz",
+      "cacheSha256": "580c7ec9b5fe68bc435a18e2c7a908e0134e56e06502e4bd9c15865dc6eaa394",
+      "finalPixels": 35367,
+      "pointGrid": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-5974_pretrained_system.npz",
+      "cacheSha256": "0fb81ff30cd9fc917d6d0599cbc860abca7f3093a05d43bc6e9571d0ac1f70b6",
+      "finalPixels": 44688,
+      "pointGrid": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-5974_current_v2.npz",
+      "cacheSha256": "7dbecccf21aaa9a299dfea2f6d2b1196b16d3c1812ae89bfe6d210397f153b37",
+      "finalPixels": 39948,
+      "pointGrid": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-5974_fusion_retained.npz",
+      "cacheSha256": "24a8c980b5d947ee550d3032ebeec022d35e980c551d9a43663dff6e4adbeb5e",
+      "finalPixels": 45009,
+      "pointGrid": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-5974_wall_locked_official.npz",
+      "cacheSha256": "8ce5918076d90f234213e27251973107f339d36aeef0884ed2b6730e28905448",
+      "finalPixels": 39948,
+      "pointGrid": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-5974_cnn_scaled.npz",
+      "cacheSha256": "aea062930ad54e56739d72671384cc50f79828c10f5967fb3d62a123484f9b6b",
+      "finalPixels": 39948,
+      "pointGrid": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-5974_fusion_scaled_keep.npz",
+      "cacheSha256": "553db9b934ce7c741eeebd3184d68cc1793cfe0c2d1d71644b8b402b6685565c",
+      "finalPixels": 39948,
+      "pointGrid": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1141_pretrained_system.npz",
+      "cacheSha256": "df27d9d5e38172edab4458b69826639fd8bab452128d3efabaeba91fdcf62231",
+      "finalPixels": 35326,
+      "pointGrid": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1141_current_v2.npz",
+      "cacheSha256": "3804a5ddd566d19f6b02c39843a7d05e94f71ff05441e2f8d05169c211d16b3e",
+      "finalPixels": 36645,
+      "pointGrid": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1141_fusion_retained.npz",
+      "cacheSha256": "0557a84e1d1c34d3dff2299a05fafa4678e05b29e33acde9026e61f9180c483a",
+      "finalPixels": 37493,
+      "pointGrid": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1141_wall_locked_official.npz",
+      "cacheSha256": "375c4165cbc6160e610d33f6f4d9f155ab20f9ea911c37b1fb35909bb18f5df0",
+      "finalPixels": 36645,
+      "pointGrid": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1141_cnn_scaled.npz",
+      "cacheSha256": "9b50b4b60cef20ee428d03b5313e962fe58bf4f8af444cbe988ff4b8cdec59fd",
+      "finalPixels": 36645,
+      "pointGrid": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1141_fusion_scaled_keep.npz",
+      "cacheSha256": "20490df5d02c34211bdae10f0d6cb1cd0ee506fabf46d0c5e23c813172a14c42",
+      "finalPixels": 36645,
+      "pointGrid": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-9692_pretrained_system.npz",
+      "cacheSha256": "dde9b4f77a4d96294cec00405ee5a773056bdf127817db858c9d814f0bdee5ac",
+      "finalPixels": 31240,
+      "pointGrid": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-9692_current_v2.npz",
+      "cacheSha256": "f4f4be0c8d7674f607bd8aa0eb79a2c658d94cad040893e5567f8f9e745a7a58",
+      "finalPixels": 32514,
+      "pointGrid": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-9692_fusion_retained.npz",
+      "cacheSha256": "040a4040dadd68f6564974efb394ae63bc06f51958dbcd2aaded99047d1a347a",
+      "finalPixels": 32712,
+      "pointGrid": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-9692_wall_locked_official.npz",
+      "cacheSha256": "80f2138b3a911917b08c9ae240bbf6e09a4dc5ac349d1bb5d16a0543344ab7bb",
+      "finalPixels": 32514,
+      "pointGrid": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-9692_cnn_scaled.npz",
+      "cacheSha256": "497c05fc9890bf0b9dbaa3b4f03ef767c1476307a0c7dfb759df9705bffad15c",
+      "finalPixels": 32514,
+      "pointGrid": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-9692_fusion_scaled_keep.npz",
+      "cacheSha256": "95ca2f28194417d9c8da6e10cb6fab59c9ebaaebee144750bbf340d4183e52ab",
+      "finalPixels": 32514,
+      "pointGrid": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6631_pretrained_system.npz",
+      "cacheSha256": "1857bcc934f3c341d41fa629ee16ca293c8009204deeb241948606d6d783a77a",
+      "finalPixels": 28491,
+      "pointGrid": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6631_current_v2.npz",
+      "cacheSha256": "97893bcae1e8aa328d38734a871226461fcc008a7e80887f5db03936a0dad4bf",
+      "finalPixels": 29536,
+      "pointGrid": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6631_fusion_retained.npz",
+      "cacheSha256": "e6f6c5093240a6414e765688a10be45aacaa91b3aa468f79d54d9cf65e1028fc",
+      "finalPixels": 29757,
+      "pointGrid": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6631_wall_locked_official.npz",
+      "cacheSha256": "0b3225a8ff6105604ddbfdf06fa980ab72f6df6bed8906df5e8bb4abddedf3c5",
+      "finalPixels": 29536,
+      "pointGrid": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6631_cnn_scaled.npz",
+      "cacheSha256": "e501eea5cc7a2517ffdc15e3b3849b7f494d97902b8b6ab8da7aa951b14721a1",
+      "finalPixels": 29536,
+      "pointGrid": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6631_fusion_scaled_keep.npz",
+      "cacheSha256": "04c8ee9d5292ff02d9aa5b4d9c92a59935204fc756a6225c9dce35aeab4a44a7",
+      "finalPixels": 29536,
+      "pointGrid": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1285_pretrained_system.npz",
+      "cacheSha256": "ac76df5945f8f3e94e68c3a732bb8fe509bcc0e1d7cbc9a9cb9c7b5ca5a25358",
+      "finalPixels": 68514,
+      "pointGrid": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1285_current_v2.npz",
+      "cacheSha256": "a31065ffc68d95d1400a38bbad37d46983c6874fb23d03ff00efb231ad398938",
+      "finalPixels": 71011,
+      "pointGrid": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1285_fusion_retained.npz",
+      "cacheSha256": "9abb0f0c0fa580537d663294fa7b13f5c3df73e8d8d279d347fb558421500957",
+      "finalPixels": 70868,
+      "pointGrid": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1285_wall_locked_official.npz",
+      "cacheSha256": "06613ef0147da51cd9487f556c1140235548e3b3bba9014d3eb1a3097ae07909",
+      "finalPixels": 71011,
+      "pointGrid": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1285_cnn_scaled.npz",
+      "cacheSha256": "660bd902e09370445b07ca1b3c062f14ad4261891591bed9ef6152b56e7b90fb",
+      "finalPixels": 71011,
+      "pointGrid": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1285_fusion_scaled_keep.npz",
+      "cacheSha256": "6bbd492b17eeba35ae91ff33dd0d6f4d36f5049400e801f31656194633a7ef47",
+      "finalPixels": 71011,
+      "pointGrid": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-13502_pretrained_system.npz",
+      "cacheSha256": "caf50e23558bceaa48ebecd742376d79710b5df1e3ec1d0b27f2258b984bc3b1",
+      "finalPixels": 23452,
+      "pointGrid": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-13502_current_v2.npz",
+      "cacheSha256": "c39875be9f60aac1f58d1985bf2a6714fd700d1bf2f97ca70bb0fd41c4dc7a89",
+      "finalPixels": 25616,
+      "pointGrid": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-13502_fusion_retained.npz",
+      "cacheSha256": "2bb2ab7d140e5c57f7289daea9f2370e0e2496b558919446e9d2d56b33af661f",
+      "finalPixels": 25520,
+      "pointGrid": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-13502_wall_locked_official.npz",
+      "cacheSha256": "5fe35b9bbcbc980b860fdd4e0ebc0953d7d8ada5bec8edfc2e0a2fa3f50a8efd",
+      "finalPixels": 25616,
+      "pointGrid": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-13502_cnn_scaled.npz",
+      "cacheSha256": "bbad7849cffd37e922a5788e72a94a8a5508b9eff18baadd6394a8b46e1eec7d",
+      "finalPixels": 25616,
+      "pointGrid": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-13502_fusion_scaled_keep.npz",
+      "cacheSha256": "b9cd40709c33fe99c8ee32617a039e6caff7655b95c0f3160e62519ce52d4951",
+      "finalPixels": 25616,
+      "pointGrid": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-20183_pretrained_system.npz",
+      "cacheSha256": "f7e2254d6c80a09cba2f8b0b7b746f7dd035d8af96d21b3c71270e495b142ba1",
+      "finalPixels": 57102,
+      "pointGrid": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-20183_current_v2.npz",
+      "cacheSha256": "8456246eca51f7af76a943216708103c515374445e2093c84a4528aeedb4548f",
+      "finalPixels": 61794,
+      "pointGrid": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-20183_fusion_retained.npz",
+      "cacheSha256": "d0fa7688197138ce6d2a47a43c9d9110ddaa2f1d40c5d621d2dfce2dde6728b9",
+      "finalPixels": 63331,
+      "pointGrid": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-20183_wall_locked_official.npz",
+      "cacheSha256": "458c14018d2fe0c729c4c5ebd86821265237780a9949fd992556200f048fb1f2",
+      "finalPixels": 61794,
+      "pointGrid": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-20183_cnn_scaled.npz",
+      "cacheSha256": "6adf6d3016b874f2641ee2cf3f609921b0ac9f0f69fb5fa7e35923a756deaeab",
+      "finalPixels": 61794,
+      "pointGrid": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-20183_fusion_scaled_keep.npz",
+      "cacheSha256": "529542289b347764a8865ef486a40b4afbe3795bd140fafefa14bb23b0158147",
+      "finalPixels": 61794,
+      "pointGrid": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7858_pretrained_system.npz",
+      "cacheSha256": "e81a3c34a51e12dd30945e27621b22cc362c4f1e315ec653967451e52f187438",
+      "finalPixels": 40881,
+      "pointGrid": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7858_current_v2.npz",
+      "cacheSha256": "42635e0659e08a7252a1e480976b0334af8edcc9b84a1d75466f834ff49f2d8d",
+      "finalPixels": 44325,
+      "pointGrid": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-7858_fusion_retained.npz",
+      "cacheSha256": "0c4ab559a7914b0a6889e2eab10def900d3b289bbf6a756cef30ca0dc41cd3ae",
+      "finalPixels": 44391,
+      "pointGrid": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7858_wall_locked_official.npz",
+      "cacheSha256": "5b842ce151c342cfd4b5751f12c9e63f009daa82462fe184ab870563af2bc146",
+      "finalPixels": 44325,
+      "pointGrid": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7858_cnn_scaled.npz",
+      "cacheSha256": "b1a8fdf3cb439ebb55f98cb7d79f0da21019a37c553b9973d8a1520845b842df",
+      "finalPixels": 44325,
+      "pointGrid": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-7858_fusion_scaled_keep.npz",
+      "cacheSha256": "dee3b170b60f4e5c79242f260e47eb3dbacf05d9819ec9801a3dccacd9ac955a",
+      "finalPixels": 44325,
+      "pointGrid": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1778_pretrained_system.npz",
+      "cacheSha256": "9ddeb8510c3b1a7f858bb4c347ebc4d50c94b5effc573a2167a7a9fed5d9ed08",
+      "finalPixels": 39734,
+      "pointGrid": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1778_current_v2.npz",
+      "cacheSha256": "c05579fa23de6ab69dbe923ebffe942f1049ff529a615465173a6138dfc5bb41",
+      "finalPixels": 43562,
+      "pointGrid": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-1778_fusion_retained.npz",
+      "cacheSha256": "0a0f61ddd6a4a7cc967338dd0dfc9612725b7a2e2f807d706f599648c6d76ecd",
+      "finalPixels": 42648,
+      "pointGrid": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1778_wall_locked_official.npz",
+      "cacheSha256": "22749b5dd6e0027da17f2e27a68d4932869296d10c0a71c2b8f2cab15e36eb1f",
+      "finalPixels": 43562,
+      "pointGrid": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1778_cnn_scaled.npz",
+      "cacheSha256": "7b606d266b431a50bdc6f3cdc00c3869c08bb84bbadbd7c3ba0b57fddd9ce264",
+      "finalPixels": 43562,
+      "pointGrid": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-1778_fusion_scaled_keep.npz",
+      "cacheSha256": "ae29e22d8fdbb32dbcc5b1be3f9df7001bb5ea0ea1a13f3186ea4786bc7ccb10",
+      "finalPixels": 43562,
+      "pointGrid": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-337_pretrained_system.npz",
+      "cacheSha256": "cd8904fdf6b365cb4449029fb87740e17612864ebd9d1fdacaaf29edce2c816d",
+      "finalPixels": 23976,
+      "pointGrid": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-337_current_v2.npz",
+      "cacheSha256": "eb0fe15e984ea13080df1fb0677848eb2c39f996fbb89ca6ffbbf9f08e07cdff",
+      "finalPixels": 25299,
+      "pointGrid": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-337_fusion_retained.npz",
+      "cacheSha256": "b38abe7cec12ca0543e6f4fa0009a5b89b4bd8bbe0fea2c86550c01b48f18d0e",
+      "finalPixels": 25160,
+      "pointGrid": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-337_wall_locked_official.npz",
+      "cacheSha256": "9265a3fb4a8ed5c87da46bdc355bd1185e9c48f6c42981fcb23da7b1c22f2c3d",
+      "finalPixels": 25299,
+      "pointGrid": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-337_cnn_scaled.npz",
+      "cacheSha256": "2a823c7a2a3894ee33e813dec8929e91361c331cf861e8bbc7fc0072527c5e7b",
+      "finalPixels": 25299,
+      "pointGrid": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-337_fusion_scaled_keep.npz",
+      "cacheSha256": "6584c8c35710f213c8eb9b97e4f7dea4ca78f8095ef3b58e40a2c9c8fd894c20",
+      "finalPixels": 25299,
+      "pointGrid": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6402_pretrained_system.npz",
+      "cacheSha256": "5fb4f76346c90602ea75669edce622c2491b3766278cd82f199b7a577633bd1a",
+      "finalPixels": 39254,
+      "pointGrid": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6402_current_v2.npz",
+      "cacheSha256": "f4db2cd8a5d1afca4c34b17d8d4ee7f42776f2e5e6451b527238abfba7490205",
+      "finalPixels": 40777,
+      "pointGrid": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-6402_fusion_retained.npz",
+      "cacheSha256": "aa1b9fea6db6082f3f387d7d97d77533e1c0ad743db914bf2382de8f9d490d33",
+      "finalPixels": 40665,
+      "pointGrid": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6402_wall_locked_official.npz",
+      "cacheSha256": "54d831068e4d259163c249489a0a197510a72ebff55230d982cbd0f3abaf3888",
+      "finalPixels": 40777,
+      "pointGrid": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6402_cnn_scaled.npz",
+      "cacheSha256": "7cb76a16212dae7e054d5392233692b8976f4634ba2b07366b911836c3537457",
+      "finalPixels": 40777,
+      "pointGrid": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-6402_fusion_scaled_keep.npz",
+      "cacheSha256": "e00501b1a828e3165c6025a2f654c3ea884a5f766139026fde238f145a640100",
+      "finalPixels": 40777,
+      "pointGrid": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11402_pretrained_system.npz",
+      "cacheSha256": "07cb6a033804ee77610254f986ce5d9de65cbfd57f54f2321aef1d8415efad8f",
+      "finalPixels": 60670,
+      "pointGrid": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11402_current_v2.npz",
+      "cacheSha256": "19b4b72d778edbb82bc82cb73b929c44a0c76a21be34f1c577cc601fcfaf8eb3",
+      "finalPixels": 61797,
+      "pointGrid": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/fixedTest20/test-11402_fusion_retained.npz",
+      "cacheSha256": "e1251b776f13cb984871722268048d2cbdd1be4e6b6af6918a5db62b7fce765b",
+      "finalPixels": 62480,
+      "pointGrid": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11402_wall_locked_official.npz",
+      "cacheSha256": "61f2bfa79b1af681e99a46f37cc8460b0a9b8ac7671a577effd6b5a76b0a8483",
+      "finalPixels": 61797,
+      "pointGrid": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11402_cnn_scaled.npz",
+      "cacheSha256": "8114ed4210c4b511d5ae3e3574ed16b35f0edeb0202f81218a539350fc11a429",
+      "finalPixels": 61797,
+      "pointGrid": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/fixedTest20/test-11402_fusion_scaled_keep.npz",
+      "cacheSha256": "d8cfb99e96c18ae5ca2ade1d32c470535d53ac1832cfa433fb603e925a221e78",
+      "finalPixels": 61797,
+      "pointGrid": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_01_pretrained_system.npz",
+      "cacheSha256": "108e957b5da62d4d7cdff50661920dbb556565a59287aa5d31ab02dcd32f1b80",
+      "finalPixels": 33110,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_01_current_v2.npz",
+      "cacheSha256": "cae79777888ae32b33025e46ea15e4323f28390a8a9af75d1b3ab1db82fe603a",
+      "finalPixels": 34390,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_01_fusion_retained.npz",
+      "cacheSha256": "1201d8ae7bd9d1bf43689a4a8888f46ad8f45cb1a7e9d085a0c98ff979c39b6e",
+      "finalPixels": 33887,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_01_wall_locked_official.npz",
+      "cacheSha256": "313a668dd9d3c588cf2a0caa83acb2b5d19cc218e6db67f9163cb316e7a77bdc",
+      "finalPixels": 34390,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_01_cnn_scaled.npz",
+      "cacheSha256": "8038462629eb72fb450d14911a8c3dd31818d3b254e2dcbec1bfde31db81c8f4",
+      "finalPixels": 34390,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_01_fusion_scaled_keep.npz",
+      "cacheSha256": "22c3835a7f4d17dc164b457e270bb8a01c40cfbeb6779e9007cf66c91f3ebf7d",
+      "finalPixels": 34390,
+      "pointGrid": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_02_pretrained_system.npz",
+      "cacheSha256": "027c57bc1e39436807e13dcee7aedf235cbaeeb8fbed76616f3d41e64bba5110",
+      "finalPixels": 56044,
+      "pointGrid": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_02_current_v2.npz",
+      "cacheSha256": "3a720d919c5f1b1b83e07407260a883ff7cdcb24b5bc9f619ea1595014ef5cef",
+      "finalPixels": 60560,
+      "pointGrid": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_02_fusion_retained.npz",
+      "cacheSha256": "99407e2b39f1c7035534f296ad23478823dc71173ba3d565708af3b8fe2db5a9",
+      "finalPixels": 60387,
+      "pointGrid": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_02_wall_locked_official.npz",
+      "cacheSha256": "ab9a76538bcb2149262bbd20c6a3b8f27f018f2bd513f083e5550b7282a3a248",
+      "finalPixels": 60560,
+      "pointGrid": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_02_cnn_scaled.npz",
+      "cacheSha256": "13e1476892539e0ef81b10ed7754b787514b6e81bc2d38474ffd5eb008d396f8",
+      "finalPixels": 60560,
+      "pointGrid": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_02_fusion_scaled_keep.npz",
+      "cacheSha256": "303dc14b24d0845f892b87bda771fafc99d71b17882ca94c77f4967b05e4901e",
+      "finalPixels": 60560,
+      "pointGrid": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "pretrained_system",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_03_pretrained_system.npz",
+      "cacheSha256": "e49fe0f7f736c5860665c378bdf16503a749ba0c2e64e4a4a7b41f9cb4e71a53",
+      "finalPixels": 32944,
+      "pointGrid": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "current_v2",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_03_current_v2.npz",
+      "cacheSha256": "922198580920221cfd48eb470b011cd11bec16eef941deef6dd33f772188256b",
+      "finalPixels": 34791,
+      "pointGrid": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "fusion_retained",
+      "cachePath": "cache/junction_repair/diagnostic3/cubicasa_03_fusion_retained.npz",
+      "cacheSha256": "9790b56cc6b16dcac8b1440731ed6f8c4c6f04a489c35cecf3ebad9946528017",
+      "finalPixels": 34512,
+      "pointGrid": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "wall_locked_official",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_03_wall_locked_official.npz",
+      "cacheSha256": "5714d3025f401e09c3d8470e1126ea263dbbc8d94f932d54296aec3709fbdd7a",
+      "finalPixels": 34791,
+      "pointGrid": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "cnn_scaled",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_03_cnn_scaled.npz",
+      "cacheSha256": "21d019f289494b4ebe67e738be7d237e83ad00b6b2f80f119514893b618a37c5",
+      "finalPixels": 34791,
+      "pointGrid": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "fusion_scaled_keep",
+      "cachePath": "cache/wall_point_refinement/diagnostic3/cubicasa_03_fusion_scaled_keep.npz",
+      "cacheSha256": "dd6654c0d17a00a1d5421c04f37e8a3ef87439c85b5e9ff86e7e981483adf6fe",
+      "finalPixels": 34791,
+      "pointGrid": [
+        546,
+        768
+      ]
+    }
+  ],
+  "inBrowserInference": false,
+  "runtimeExternalAssets": 0,
+  "oldFilesPreserved": true
+}

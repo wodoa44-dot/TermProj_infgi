@@ -1,0 +1,11 @@
+{
+  "checkedAtUtc": "2026-12-09T05:19:31.408Z",
+  "environment": "JSDOM26.1.0 with explicit image/canvas mocks",
+  "actualVisualRendering": false,
+  "cohortCaseViewCombinations": 69,
+  "modelOptions": 6,
+  "measurementJsonControl": true,
+  "noRuntimeExternalAssets": true,
+  "errors": [],
+  "htmlSha256": "1db0417e6277b134c1214361f1bed95d731d2e9ee2438d0a94b92aa0534476f7"
+}

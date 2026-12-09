@@ -5,6 +5,14 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
+- [Keep v2 walls and inspect the refined junction heatmap](https://wodoa44-dot.github.io/TermProj_infgi/WallPointRefinement.html).
+  On the same reused test20, final Wall IoU stays76.15% with identical full
+  room/icon pixels, while native junction F1 improves from the pretrained
+  reference68.26% to73.69%. The independent point branch does not edit the wall
+  decoder. All23 scans, six visual comparisons and12 measured arms are embedded;
+  the settings column scrolls independently. Every earlier model stays available.
+  [Training, exact public weights, actual validation and reproduction](docs/wall_point_refinement/RUNNING.md).
+
 - [Inspect the junction-supervision and final HAWP-line repair](https://wodoa44-dot.github.io/TermProj_infgi/JunctionRepair.html).
   All23 scans,10 visual arms,16 measured arms and native probability maps are
   embedded in one offline HTML with an independently scrolling settings column.
