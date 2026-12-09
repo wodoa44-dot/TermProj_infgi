@@ -2,7 +2,7 @@
 
 Open [JunctionRepair.html](https://wodoa44-dot.github.io/TermProj_infgi/JunctionRepair.html).
 The single English HTML embeds 23 scans, 10 visual arms, all 16 measured arms,
-native probability maps, actual proposals, original truth, learning curves and
+native probability maps, the proposal head used by inference, original truth, learning curves and
 paired uncertainty. Save it to use offline. No account, runtime network request
 or separate weight download is required for this measured report.
 It is precomputed evidence; it does not perform PyTorch inference in a browser.
@@ -95,6 +95,8 @@ is retained separately. Centerline/skeleton metrics use the unchanged scorer.
 
 Do not confuse the integrated HAWP's repaired auxiliary head F1 with the
 official proposal head used by final inference (24.36% on test20).
+The proposal-head view shows this actual head's probability map with common
+0.5/NMS3 evaluation points, not HAWP's internal top-k/offset-refined candidates.
 HAWP predicts line pixels, not wall areas; its Wall IoU is unsupported.
 Raw fusion Wall IoU is on the work grid, final Wall IoU on original masks:
 compare models WITHIN the same stage.

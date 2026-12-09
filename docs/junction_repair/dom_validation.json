@@ -1,5 +1,5 @@
 {
-  "checkedAtUtc": "2026-12-09T03:20:49.687Z",
+  "checkedAtUtc": "2026-12-09T04:52:13.375Z",
   "environment": "JSDOM 26.1.0 with explicit canvas/image mocks",
   "actualVisualRendering": false,
   "cohortCaseStageViewCombinations": 138,
@@ -7,5 +7,5 @@
   "noRuntimeExternalAssets": true,
   "measurementExport": true,
   "errors": [],
-  "htmlSha256": "29e90794567fccf6d8a2887e7dc1d56040546530ff653aa0d40619f8d7f04106"
+  "htmlSha256": "263bfe404e76696588affd488dcc2488a7753db979bfd6bb3f432a78c24cd33d"
 }

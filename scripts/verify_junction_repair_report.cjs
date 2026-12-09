@@ -52,7 +52,7 @@ async function main(){
  change("left-model","hawp_previous");change("right-model","repaired_integrated");
  change("view","proposalProbability");await wait();
  assert.match($("right-metrics").textContent,/official proposal head/);
- assert.match($("right-metrics").textContent,/Actual proposal/);
+ assert.match($("right-metrics").textContent,/Proposal head/);
  $("truth").click();$("points").click();await wait();
  $("export").click();assert.match(w.__exportName,/junction-repair-cubicasa_03\.json/);
  const sidebar=doc.querySelector("aside"),style=w.getComputedStyle(sidebar);

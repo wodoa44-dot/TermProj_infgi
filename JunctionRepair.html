@@ -37,7 +37,7 @@ h1{font-size:clamp(28px,3.5vw,46px);line-height:1.15;letter-spacing:-1.3px;margi
 <label for="left-model">Before / left model</label><select id="left-model"></select>
 <label for="right-model">After / right model</label><select id="right-model"></select>
 <label for="stage">Structure output stage</label><select id="stage"><option value="final">Final: HAWP verified / fusion graph</option><option value="raw">Raw: dense evidence</option></select>
-<label for="view">What to inspect</label><select id="view"><option value="structure">Structural prediction</option><option value="probability">Learned junction head</option><option value="proposalProbability">Actual junction proposals</option></select>
+<label for="view">What to inspect</label><select id="view"><option value="structure">Structural prediction</option><option value="probability">Learned junction head</option><option value="proposalProbability">Junction head used for lines</option></select>
 <div class="check"><input id="truth" type="checkbox" checked><label for="truth">Show ground truth</label></div>
 <div class="check"><input id="points" type="checkbox" checked><label for="points">Show detected points</label></div>
 <button id="export" type="button">Export selected measurements</button>
@@ -68,7 +68,7 @@ h1{font-size:clamp(28px,3.5vw,46px);line-height:1.15;letter-spacing:-1.3px;margi
 <article class="panel"><h3 id="right-title"></h3><div class="canvas-wrap"><canvas id="right-canvas" aria-label="After model prediction"></canvas></div><div id="right-metrics" class="metric-line"></div></article>
 </div>
 <p id="render-status" class="status" role="status" aria-live="polite"></p>
-<p class="muted">The stage selector changes structural masks. Point views show the selected native head or the actual proposal head. NMS runs before coordinate conversion. Preview JPEGs are for display; metrics use original PNGs and SVG labels.</p>
+<p class="muted">The stage selector changes structural masks. Point views show the selected native head or the actual proposal head. Point markers use the common evaluation decoder (0.5 threshold, native NMS3). They are not HAWP's internal top-k, offset-refined proposal list. Preview JPEGs are for display; metrics use original PNGs and SVG labels.</p>
 </section>
 
 <section id="causes">
@@ -104,7 +104,7 @@ h1{font-size:clamp(28px,3.5vw,46px);line-height:1.15;letter-spacing:-1.3px;margi
 <p id="table-scope" class="muted"></p>
 <div class="table-wrap"><table id="final-table"><caption>Final structural outputs — all measured arms</caption><thead><tr><th>Model</th><th>Centerline F1</th><th>Skeleton junction F1</th><th>Wall IoU</th><th>Direct head F1</th><th>Old resized head F1</th></tr></thead><tbody></tbody></table></div>
 <div class="table-wrap"><table id="paired-table"><caption>Paired changes against preserved controls</caption><thead><tr><th>Comparison / metric</th><th>Mean Δ (pp)</th><th>95% paired bootstrap (pp)</th><th>Win / tie / loss</th></tr></thead><tbody></tbody></table></div>
-<p class="note amber">The repaired integrated HAWP uses official junction proposals. Its “Direct head F1” is the repaired auxiliary head, not the proposals used for final sparse lines. The “Actual junction proposals” view exposes this distinction.</p>
+<p class="note amber">The repaired integrated HAWP uses official junction proposals. Its “Direct head F1” is the repaired auxiliary head, not the proposals used for final sparse lines. The “Junction head used for lines” view exposes this distinction.</p>
 <details><summary>Raw dense track — do not mix with final geometry scores</summary><div class="table-wrap"><table id="raw-table"><thead><tr><th>Model</th><th>Centerline F1</th><th>Skeleton junction F1</th><th>Work-grid Wall IoU</th><th>Direct head F1</th><th>Old resized head F1</th></tr></thead><tbody></tbody></table></div></details>
 <details><summary>Preserved CNN-only and earlier ablations</summary><p>The previous report, its 11 comparisons, original outputs, source and weights are unchanged. CNN-only was not retrained in this repair study. The following are its historical raw-stage values, not newly measured final-stage values.</p><div class="table-wrap"><table id="historical-table"><thead><tr><th>Historical raw arm</th><th>Centerline F1</th><th>Skeleton junction F1</th><th>Wall IoU</th><th>128-resampled head F1</th></tr></thead><tbody></tbody></table></div><a href="https://wodoa44-dot.github.io/TermProj_infgi/ModelAblation.html">Open the preserved full ablation report ↗</a></details>
 </section>
@@ -205,14 +205,14 @@ async function panel(side,name,row,s,token){
  }
  el(side+"-title").textContent=label(name);
  const m=arm[s.stage],p=points.native;
- el(side+"-metrics").innerHTML="Centerline <b>"+pct(m.centerline)+"</b> · Skeleton junction <b>"+pct(m.junction)+"</b> · Wall IoU <b>"+pct(m.wallIoU)+"</b><br>"+(s.view==="proposalProbability"?"Actual proposal":"Learned head")+" F1 <b>"+pct(p.f1)+"</b> · "+p.predicted+" peaks / "+p.actual+" truth points · Precision "+pct(p.precision)+" / Recall "+pct(p.recall);
+ el(side+"-metrics").innerHTML="Centerline <b>"+pct(m.centerline)+"</b> · Skeleton junction <b>"+pct(m.junction)+"</b> · Wall IoU <b>"+pct(m.wallIoU)+"</b><br>"+(s.view==="proposalProbability"?"Proposal head":"Learned head")+" F1 <b>"+pct(p.f1)+"</b> · "+p.predicted+" peaks / "+p.actual+" truth points · Precision "+pct(p.precision)+" / Recall "+pct(p.recall);
  if(name.endsWith("_integrated"))el(side+"-metrics").innerHTML+="<br><b>α=0:</b> official proposal head; learned line support² after the fixed verifier.";
 }
 async function render(){
  const s=state(),row=rowFor(s),token=++revision;
  el("render-status").textContent="Rendering embedded measured outputs…";
  el("case-note").textContent=row.id+" · work grid "+row.workSize[1]+" × "+row.workSize[0]+" · original image SHA-256 "+row.imageSha256;
- try{await Promise.all([panel("left",s.left,row,s,token),panel("right",s.right,row,s,token)]);if(token===revision)el("render-status").textContent="Ready · "+row.id+" · "+(s.view==="structure"?s.stage+" structure":s.view==="probability"?"native learned junction head":"actual proposal junction head")+" · no network required.";}
+ try{await Promise.all([panel("left",s.left,row,s,token),panel("right",s.right,row,s,token)]);if(token===revision)el("render-status").textContent="Ready · "+row.id+" · "+(s.view==="structure"?s.stage+" structure":s.view==="probability"?"native learned junction head":"proposal head used for lines")+" · no network required.";}
  catch(error){if(token===revision){el("render-status").textContent="Render failed: "+error.message;console.error(error);}}
 }
 function charts(){
