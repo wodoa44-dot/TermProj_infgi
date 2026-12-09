@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Measured refined-junction wall graph restoration: frozen neural outputs, actual vector edges, matched controls and causal interventions.">
+<title>Room Planner | Refined points to wall graphs</title>
+<style>
+:root{--ink:#162b44;--muted:#586b80;--blue:#165db3;--orange:#e36713;--line:#d9e3ef;--bg:#eef3f9;--green:#008b61}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#145ab0;text-underline-offset:3px}button,select,input{font:inherit}button,select{border:1px solid #adbed2;border-radius:8px;padding:9px 11px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover{background:#edf4ff}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f5ac43;outline-offset:3px}select{width:100%}label{display:block;font-weight:650;margin-top:14px}
+.shell{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start}.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:#132b47;color:#eef5ff;padding:25px 22px;scrollbar-gutter:stable}.sidebar a{color:#b7d9ff}.sidebar p,.sidebar small{color:#cad9ec}.sidebar h1{font-size:24px;line-height:1.22;margin:13px 0}.sidebar h2{font-size:15px;margin:22px 0 6px}.sidebar select{background:#fff}.sidebar nav{display:grid;gap:7px;margin:22px 0}.sidebar hr{border:0;border-top:1px solid #45607e;margin:24px 0}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:750;color:#8dc8ff}.sidebar .check{font-weight:450;display:flex;gap:9px;align-items:start}.check input{margin-top:7px}.side-note{font-size:13px;background:#203d5d;border-radius:10px;padding:12px}.sidebar .control-help{font-size:12px;line-height:1.5;margin:5px 0}
+main{padding:32px clamp(18px,3vw,46px) 80px;max-width:1660px;width:100%;min-width:0}section{scroll-margin-top:22px;margin-bottom:30px}h2{font-size:27px;line-height:1.2;margin:0 0 13px}h3{font-size:18px;line-height:1.35;margin:0 0 10px}p{margin:0 0 13px}.muted{color:var(--muted)}.lead{font-size:17px;max-width:1000px}.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;background:#d9e9ff;color:#164c8a;padding:5px 11px;margin:0 5px 12px 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.card,.surface{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px}.card .name{font-size:12px;font-weight:700;color:var(--muted)}.card strong{font-size:23px;display:block;line-height:1.5;white-space:normal}.card small{font-size:12px;display:block;color:var(--muted)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pane{min-width:0;padding:16px}.pane canvas{width:100%;height:auto;display:block;background:white;border:1px solid var(--line);border-radius:8px}.pane h3{font-size:16px;min-height:22px}.pane .scores{font-size:12px;margin:10px 0 0;font-variant-numeric:tabular-nums}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin:12px 0}.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.status{font-size:13px;border-left:3px solid var(--blue);padding:10px 13px;background:#e3edfa;margin-top:12px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 10px;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.035em;background:#eff4fa}tr.selected td{background:#e9f6ef}td.num{text-align:right;font-variant-numeric:tabular-nums}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.step b{font-size:12px;color:var(--blue);display:block;margin-bottom:6px}.step p{font-size:14px;margin:0}.callout{padding:15px 17px;border-radius:9px;background:#fff4dd;border-left:4px solid #c38c22}.metric-list{display:grid;grid-template-columns:1fr 1fr;gap:17px}.metric-list p{font-size:14px}.surface+.surface{margin-top:16px}details{margin-top:16px}summary{cursor:pointer;font-weight:650}pre{overflow:auto;background:#10253d;color:#e7f3ff;padding:15px;border-radius:8px;font-size:12px;line-height:1.6}code{font-family:ui-monospace,Consolas,monospace;font-size:.88em}textarea{display:block;width:100%;min-height:290px;margin-top:12px;font:11px/1.5 ui-monospace,monospace;padding:12px;background:#f2f6fb;border:1px solid #9fb2ca;border-radius:8px}textarea[hidden]{display:none}.link-row{display:flex;gap:13px;flex-wrap:wrap}footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}.hash{overflow-wrap:anywhere;font:11px/1.5 ui-monospace,monospace}
+@media(max-width:1150px){.cards{grid-template-columns:repeat(2,1fr)}.card strong{font-size:23px}.steps{grid-template-columns:1fr}.shell{grid-template-columns:275px minmax(0,1fr)}.pair{grid-template-columns:1fr}}
+@media(max-width:720px){.shell{display:block}.sidebar{position:relative;height:auto;overflow:visible;padding:20px}.sidebar h1{font-size:22px}.sidebar nav{display:flex;gap:12px;flex-wrap:wrap}.sidebar .side-note{margin-top:16px}.metric-list{grid-template-columns:1fr}main{padding:23px 14px 50px}.cards{gap:8px}.card{padding:12px}.card strong{font-size:20px}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Comparison settings">
+<div class="eyebrow">Room Planner · Model study</div>
+<h1>From points<br>to a wall graph</h1>
+<p>Inspect the actual connections made from the improved junction heatmap.</p>
+<nav><a href="#compare">Compare actual outputs</a><a href="#method">Follow the pipeline</a><a href="#evidence">Read the measurements</a><a href="#reproduce">Run it yourself</a></nav>
+<label for="cohort">Evaluation cohort</label><select id="cohort"><option value="fixedTest20">Fixed test · 20 drawings</option><option value="diagnostic3">Original diagnostics · 3 drawings</option></select>
+<label for="case">Drawing</label><select id="case"></select>
+<label for="left">Left comparison</label><select id="left"></select>
+<label for="right">Right comparison</label><select id="right"></select>
+<label for="view">What to inspect</label><select id="view"><option value="graph">Connected vector graph</option><option value="wall">Final wall mask</option><option value="neural">Frozen neural point heatmap</option><option value="graphInput">Actual graph-input confidence</option></select>
+<p class="control-help">The neural heatmap is identical across all arms. The graph input deliberately changes in the controls.</p>
+<label class="check"><input type="checkbox" id="support" checked>Show wall support behind vectors</label>
+<label class="check"><input type="checkbox" id="truth">Overlay original SVG ground truth</label>
+<hr>
+<div class="side-note"><strong>You control the comparison.</strong><br>The page displays measured, precomputed outputs. It does not train a model or run image inference in your browser.</div>
+<h2>Reading the colors</h2>
+<p><span class="swatch" style="background:#e36713"></span>Orange: predicted edges / confidence<br><span class="swatch" style="background:#0c67d3"></span>Blue: predicted wall mask<br><span class="swatch" style="background:#009562"></span>Green: SVG ground truth</p>
+<h2>Preserved comparisons</h2>
+<p><a href="WallPointRefinement.html">Wall + point refinement</a><br><a href="JunctionRepair.html">Previous junction repair</a><br><a href="ModelAblation.html">CNN / HAWP ablation</a><br><a href="RoomPlanner.html">Furniture planning app</a></p>
+<p class="control-help">This panel scrolls independently on desktop. No separate asset download, account or API key is required to inspect these results.</p>
+</aside>
+<main>
+<section id="compare">
+<span class="tag">Actual model outputs</span><span class="tag">No new neural training</span><span class="tag">Offline HTML</span>
+<h2>The improved points now drive reconstruction</h2>
+<p class="lead">The previous point head already detected junctions well, but its refined confidence was detached from the wall decoder. This version routes it through the original typed graph and wall-repair pipeline, then exports connected, opening-safe vector edges.</p>
+<div class="cards">
+<div class="card"><span class="name">Wall IoU · before → after</span><strong id="wall-summary"></strong><small>Original-resolution wall pixels</small></div>
+<div class="card"><span class="name">Neural point F1 · before → after</span><strong id="point-summary"></strong><small>Same probability arrays, bit-for-bit</small></div>
+<div class="card"><span class="name">Vector centerline F1 · before → after</span><strong id="edge-summary"></strong><small>Actual exported edges, rasterized at 1 px</small></div>
+<div class="card"><span class="name">Vector-node F1 · before → after</span><strong id="node-summary"></strong><small>Connected nodes; a separate metric</small></div>
+</div>
+<div class="pair">
+<article class="surface pane"><h3 id="left-title"></h3><canvas id="left-canvas" aria-label="Left measured floorplan comparison" role="img"></canvas><p id="left-scores" class="scores"></p></article>
+<article class="surface pane"><h3 id="right-title"></h3><canvas id="right-canvas" aria-label="Right measured floorplan comparison" role="img"></canvas><p id="right-scores" class="scores"></p></article>
+</div>
+<div class="legend"><span><i class="swatch" style="background:#e36713"></i>Actual vector edges + connected nodes</span><span><i class="swatch" style="background:#0c67d3"></i>Final wall support</span><span><i class="swatch" style="background:#009562"></i>Optional ground truth</span></div>
+<p id="view-help" class="muted"></p>
+<p id="case-status" class="status" role="status" aria-live="polite">Loading embedded outputs…</p>
+<button id="show-json" type="button" aria-controls="case-json" aria-expanded="false">Show current graph and measurements</button>
+<textarea id="case-json" hidden readonly aria-label="Current measured graph JSON"></textarea>
+</section>
+<section id="method">
+<h2>Three steps, with the trained outputs preserved</h2>
+<div class="steps">
+<div class="surface step"><b>01 · CONFIDENCE + DIRECTION</b><h3>Keep the directions, replace the confidence</h3><p>The selected CNN+HAWP point head supplies its binary junction logit. The original 13-channel junction prior retains its relative orientation offsets. Their maximum becomes the refined logit. This does not train a new junction-type classifier.</p></div>
+<div class="surface step"><b>02 · ACTUAL WALL REPAIR</b><h3>Feed the original decoder</h3><p>The projected 13 channels now enter typed line proposals, semantic line support, small-fragment review and gap repair. The frozen wall expert is unchanged, but the decoder can change a small number of final wall pixels.</p></div>
+<div class="surface step"><b>03 · CONNECTED VECTOR OUTPUT</b><h3>Clip, split and connect edges</h3><p>Keep only lines supported by the final wall/railing mask. Split at predicted door/window regions, retain supported short strokes, then create real node IDs, degrees and edges. Export JSON, SVG and a one-pixel graph raster.</p></div>
+</div>
+<pre aria-label="Model and decoder pipeline">Drawing
+  ├─ Frozen CubiCasa CNN + frozen HAWP features
+  │    ├─ Frozen v2 wall expert → wall logits
+  │    └─ Existing trained point head → refined binary junction logit
+  └─ Official 13-direction prior + refined confidence
+       → Original typed graph + guarded wall repair
+       → Opening-safe connected nodes / edges + final wall mask
+       → Python JSON / SVG / NPZ + this precomputed HTML</pre>
+<p class="callout">Validation16 selected full confidence replacement (alpha 1, all pixels, no additional guard). All original graph, wall-support and opening guards still apply. The raw full-replacement control and selected version are identical; they are not two independent improvements.</p>
+</section>
+<section id="evidence">
+<h2>Compare the same drawings, not different examples</h2>
+<div class="surface">
+<h3 id="table-title">Matched cohort results</h3>
+<div class="table-wrap"><table><thead><tr><th>Graph input / arm</th><th>Wall IoU</th><th>Wall-mask centerline F1</th><th>Wall skeleton junction F1</th><th>Vector centerline F1</th><th>Vector-node F1</th><th>Edges / drawing</th></tr></thead><tbody id="metrics-table"></tbody></table></div>
+<p class="muted" style="margin-top:12px">Every row shares the same frozen neural point output. Zero and shifted inputs are causal interventions on the decoder input, not separately trained models. Graph-node F1, neural point F1 and wall-skeleton junction F1 measure different objects.</p>
+</div>
+<div class="metric-list" style="margin-top:18px">
+<div class="surface"><h3>Separate the wiring gain from the learned gain</h3><p id="matched-control"></p><p>The large before/after graph gain mainly comes from activating a strong point confidence source. The matched official-prior control isolates the additional value of the refined confidence. The wall mask was already strong before this integration.</p></div>
+<div class="surface"><h3>Check whether the graph really uses the heatmap</h3><p id="causal-summary"></p><p>Edge geometry comparisons ignore confidence scores. Export checks rasterize edges through their node IDs and verify their actual pixels against wall support and protected openings.</p></div>
+</div>
+<div class="surface">
+<h3>What stayed fixed</h3>
+<p>The pretrained CNN/HAWP encoders, v2 wall expert, selected point head (17,092 trained point parameters), checkpoint, drawing identities, original PNG/SVG labels, preprocessing and metric tolerances all stay fixed. There is no new training in this stage. All 23 native neural point maps exactly match the preceding study.</p>
+<h3>What validation selected</h3><p id="selection-summary"></p>
+<details><summary>Inspect all 12 validation candidates</summary><div class="table-wrap"><table><thead><tr><th>Alpha</th><th>Scope</th><th>Extra guard</th><th>Wall IoU</th><th>Vector centerline F1</th><th>Vector-node F1</th><th>Feasible</th></tr></thead><tbody id="search-table"></tbody></table></div></details>
+</div>
+<div class="surface">
+<h3>Limits that matter</h3>
+<p>The fixed test20 is a reused benchmark, not an unseen population. On the original 3 diagnostics, mean wall IoU changes from 76.758485% to 76.758201% (−0.000285 percentage points). Two individual drawings have tiny wall declines. Strict per-drawing nondecrease is not achieved.</p>
+<p>The graph metric scores exported centerlines against the wall/railing skeleton, and connected nodes against original SVG junctions at the existing 1% normalized-diagonal tolerance. Nodes can include split endpoints, so node F1 is lower than neural point F1. Estimated edge widths are image pixels, not calibrated physical wall thickness.</p>
+<p>No furniture-layout improvement is claimed here. Existing planners and historical comparison files are retained. This page does not replace the default app or imply live browser model inference.</p>
+</div>
+</section>
+<section id="reproduce">
+<h2>Inspect now, or run a new drawing in Python</h2>
+<div class="surface">
+<p>This single HTML embeds 23 original drawing previews, five visual graph arms, six measured arms, masks, confidence maps, actual vector graphs and measurement records. Open it from GitHub Pages or save it locally. No runtime asset fetch, CDN, ChatGPT account or OpenAI API is used.</p>
+<p>New-image model inference is a separate Python workflow with one-time environment and official checkpoint setup. The model does not execute inside this HTML.</p>
+<pre>python -m pip install -r requirements-gate-gpu.txt
+python scripts/prepare_inference.py
+python scripts/prepare_structure_assets.py
+python -m floorplan_backend.wall_graph_integration.predict \
+  --image ../floorplan.png --output ../private/wall_graph.npz --device cuda</pre>
+<p>Output: original-resolution room/icon masks, frozen point probabilities, actual graph-input probabilities, graph raster, connected <code>.graph.json</code> and <code>.graph.svg</code>. Existing output files are preserved. CPU inference is supported by the same code path; CPU latency was not measured.</p>
+<div class="link-row"><a href="https://github.com/wodoa44-dot/TermProj_infgi/blob/main/docs/wall_graph_integration/RUNNING.md">Full reproduction guide</a><a href="https://github.com/wodoa44-dot/TermProj_infgi/tree/main/floorplan_backend/wall_graph_integration">Implementation</a><a href="https://github.com/wodoa44-dot/TermProj_infgi/blob/main/docs/wall_graph_integration/results.json">Measured results</a><a href="https://github.com/wodoa44-dot/TermProj_infgi/blob/main/docs/wall_graph_integration/protocol.json">Frozen protocol</a></div>
+<h3 style="margin-top:22px">Actual verification</h3><p id="runtime-summary"></p>
+<details><summary>Measurement identity</summary><p class="hash" id="identities"></p></details>
+</div>
+</section>
+<footer>
+<p>Dataset: CubiCasa5K, Kalervo et al. (2019), original PNG/SVG drawings and derived labels, CC BY-NC-SA 4.0. <a href="https://doi.org/10.5281/zenodo.2613548">Official dataset</a> · <a href="THIRD_PARTY_NOTICES.md">Source and checkpoint notices</a>. Preview compression does not affect original-resolution measurements.</p>
+<p>English project evidence for EF2039. No presentation slide or private model-explanation file is included.</p>
+</footer>
+</main>
+</div>
+<script id="graph-data" type="application/json">__GRAPH_DATA__</script>
+<script>
+"use strict";
+// The page only renders recorded arrays and graph edges. No model or network inference runs here.
+const D=JSON.parse(document.getElementById("graph-data").textContent);
+const $=id=>document.getElementById(id), pct=(v,n=2)=>v==null?"—":(v*100).toFixed(n)+"%";
+let drawVersion=0,displayed=null;
+const imageCache=new Map();
+function embeddedImage(src){if(!imageCache.has(src)){imageCache.set(src,new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;}));}return imageCache.get(src);}
+function group(){return D.groups[$("cohort").value];}
+function row(){return group().rows[Number($("case").value)];}
+function fillOptions(id){D.visual.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=D.labels[k];$(id).append(o);});}
+fillOptions("left");fillOptions("right");$("left").value="locked";$("right").value="integrated";
+function populateCases(){const list=$("case");list.replaceChildren();group().rows.forEach((r,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=r.id;list.append(o);});updateSummary();render();}
+function updateSummary(){
+ const g=group(),a=g.aggregate.locked,b=g.aggregate.integrated;
+ $("wall-summary").textContent=pct(a.wallIoU,4)+" → "+pct(b.wallIoU,4);
+ $("point-summary").textContent=pct(g.neuralPointF1)+" → "+pct(g.neuralPointF1);
+ $("edge-summary").textContent=pct(a.graphCenterlineF1)+" → "+pct(b.graphCenterlineF1);
+ $("node-summary").textContent=pct(a.graphNodeF1)+" → "+pct(b.graphNodeF1);
+ $("table-title").textContent=($("cohort").value==="fixedTest20"?"Reused fixed test20":"Original 3 diagnostics")+" · macro means";
+ $("metrics-table").replaceChildren();
+ ["locked","official_matched","refined_raw","integrated","zero_input","shifted_input"].forEach(name=>{
+  const v=g.aggregate[name],tr=document.createElement("tr");if(name==="integrated")tr.className="selected";
+  [D.labels[name],pct(v.wallIoU,4),pct(v.maskCenterlineF1),pct(v.maskSkeletonJunctionF1),pct(v.graphCenterlineF1),pct(v.graphNodeF1),v.graphEdges.toFixed(2)].forEach((s,i)=>{const td=document.createElement("td");td.textContent=s;if(i)td.className="num";tr.append(td);});$("metrics-table").append(tr);
+ });
+ const official=g.aggregate.official_matched,ci=g.paired.official_matched.graphCenterlineF1.pairedBootstrap95;
+ $("matched-control").textContent="Official confidence through the same decoder: "+pct(official.graphCenterlineF1)+
+  " vector centerline F1. Refined confidence: "+pct(b.graphCenterlineF1)+". Difference "+
+  ((b.graphCenterlineF1-official.graphCenterlineF1)*100).toFixed(2)+" percentage points; descriptive paired-bootstrap 95% interval ["+(ci[0]*100).toFixed(2)+", "+(ci[1]*100).toFixed(2)+"] pp.";
+ $("causal-summary").textContent="Zero graph input: "+pct(g.aggregate.zero_input.graphCenterlineF1)+
+  " vector centerline F1. Shifted input: "+pct(g.aggregate.shifted_input.graphCenterlineF1)+". Geometry differs from zero/shift on "+
+  g.causalChangedCases.zero_input+"/"+g.rows.length+" and "+g.causalChangedCases.shifted_input+"/"+g.rows.length+" drawings.";
+}
+function pointCircle(ctx,x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+async function drawPane(side,r,name,version){
+ const a=r.arms[name],canvas=$(side+"-canvas"),ctx=canvas.getContext("2d"),h=r.workSize[0],w=r.workSize[1],view=$("view").value;
+ const sources=[{src:r.image,alpha:.72}];
+ if(view==="wall"||(view==="graph"&&$("support").checked))sources.push({src:a.images.wall,alpha:view==="graph"?.24:1});
+ if(view==="neural")sources.push({src:r.pointImage,alpha:1});
+ if(view==="graphInput")sources.push({src:a.images.graphInput,alpha:1});
+ if($("truth").checked)sources.push({src:r.truthImage,alpha:1});
+ const loaded=await Promise.all(sources.map(s=>embeddedImage(s.src)));if(version!==drawVersion)return;
+ canvas.width=w;canvas.height=h;
+ ctx.fillStyle="white";ctx.fillRect(0,0,w,h);
+ loaded.forEach((im,i)=>{ctx.globalAlpha=sources[i].alpha;ctx.imageSmoothingEnabled=i===0;ctx.drawImage(im,0,0,w,h);});ctx.globalAlpha=1;
+ if(view==="graph"){
+  ctx.strokeStyle="#d95600";ctx.lineWidth=2;
+  const nodes=new Map(a.graph.nodes.map(n=>[n.id,n]));
+  a.graph.edges.forEach(e=>{const p=nodes.get(e.first).point,q=nodes.get(e.last).point;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();});
+  a.graph.nodes.forEach(n=>pointCircle(ctx,n.point[0],n.point[1],2.8,"#d95600"));
+ }
+ if(view==="neural"){r.neuralPoint.predictedPoints.forEach(p=>pointCircle(ctx,p[0]/128*w,p[1]/128*h,2.4,"#bb3d00"));}
+ if($("truth").checked){r.neuralPoint.truthPoints.forEach(p=>{ctx.beginPath();ctx.arc(p[0]/128*w,p[1]/128*h,3.8,0,Math.PI*2);ctx.strokeStyle="#007f50";ctx.lineWidth=1.4;ctx.stroke();});}
+ $(side+"-title").textContent=D.labels[name];
+ const m=a.metrics;$(side+"-scores").textContent="Wall "+pct(m.wallIoU,4)+" · Vector F1 "+pct(m.graphCenterlineF1)+" · Nodes "+m.graphNodes+" · Edges "+m.graphEdges+" · Neural point F1 "+pct(r.neuralPoint.native.f1);
+}
+function currentJSON(){const r=row();return {cohort:$("cohort").value,id:r.id,imageSha256:r.imageSha256,labelsSha256:r.labelsSha256,
+ workSize:r.workSize,neuralPoint:r.neuralPoint,neuralProbabilitiesBitwiseUnchanged:true,
+ left:{arm:$("left").value,...r.arms[$("left").value],images:undefined},
+ right:{arm:$("right").value,...r.arms[$("right").value],images:undefined},causal:r.causal};}
+async function render(){
+ const r=row(),version=++drawVersion;$("case-status").textContent="Rendering embedded measurements…";
+ const help={graph:"These are actual exported nodes and edges, clipped to final wall support and split at protected openings.",
+ wall:"Final decoded wall / railing masks. The neural wall expert is frozen; refined graph hints can change a small number of decoded pixels.",
+ neural:"The same trained neural point heatmap on both sides. Dots are native NMS detections; these probabilities never change between graph arms.",
+ graphInput:"Actual confidence fed to the 13-channel graph decoder. The matched official, zero and shifted controls change this input, while the neural head itself stays fixed."};
+ $("view-help").textContent=help[$("view").value];await Promise.all([drawPane("left",r,$("left").value,version),drawPane("right",r,$("right").value,version)]);
+ if(version!==drawVersion)return;displayed=r.id;
+ const a=r.arms.integrated;$("case-status").textContent=r.id+" · "+a.roomPixelChangesVsLocked+" changed decoded room pixels vs before · "+
+  a.changedEdgeGeometryVsLocked+" edge-geometry changes · "+a.physicalChecks.edgePixelsInsideProtectedOpenings+
+  " vector pixels in protected openings · "+a.physicalChecks.edgePixelsOutsideWallSupport+" outside wall support.";
+ if(!$("case-json").hidden)$("case-json").value=JSON.stringify(currentJSON(),null,2);
+}
+$("cohort").addEventListener("change",populateCases);
+["case","left","right","view","support","truth"].forEach(id=>$(id).addEventListener("change",render));
+$("show-json").addEventListener("click",()=>{const open=$("case-json").hidden;$("case-json").hidden=!open;$("show-json").setAttribute("aria-expanded",String(open));$("show-json").textContent=open?"Hide current graph and measurements":"Show current graph and measurements";if(open)$("case-json").value=JSON.stringify(currentJSON(),null,2);});
+const selected=D.selection.selected,ref=D.selection.reference;
+$("selection-summary").textContent="12 predefined decoder profiles, selected only on validation16. Wall IoU "+
+ pct(ref.wallIoU,4)+" → "+pct(selected.aggregate.wallIoU,4)+"; vector centerline F1 "+
+ pct(ref.graphCenterlineF1)+" → "+pct(selected.aggregate.graphCenterlineF1)+". No test or original3 selection.";
+D.search.forEach(v=>{const tr=document.createElement("tr");if(JSON.stringify(v.profile)===JSON.stringify(selected.profile))tr.className="selected";
+ [v.profile.alpha,v.profile.scope,v.profile.guard,pct(v.aggregate.wallIoU,4),pct(v.aggregate.graphCenterlineF1),pct(v.aggregate.graphNodeF1),v.feasible?"Yes":"No"].forEach(x=>{const td=document.createElement("td");td.textContent=String(x);tr.append(td);});$("search-table").append(tr);});
+$("runtime-summary").textContent="Fresh original-image inference: "+D.runtime.actualFreshInferenceChecks.length+
+ " drawings, all room and graph pixels reproduce the evaluated outputs. Independent node-ID graph raster checks: "+
+ D.runtime.independentExportedGraphRasterChecks+" exports. CLI + SVG line-count check passed. "+
+ D.preservedFiles+" historical tracked files retain their hashes. Regression suite: 333 passed / 6 skipped; existing JavaScript checks: 16 passed.";
+$("identities").textContent="Results SHA256: "+D.resultsSha256+" · Protocol SHA256: "+D.protocolSha256+" · Recorded evaluation: "+D.generatedAtUtc;
+populateCases();
+</script>
+</body>
+</html>

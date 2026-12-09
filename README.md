@@ -5,6 +5,16 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
+- [Use the refined junction heatmap for actual wall graph restoration](https://wodoa44-dot.github.io/TermProj_infgi/WallGraphIntegration.html).
+  The same reused test20 changes Wall IoU76.1498%→76.1634%, with unchanged
+  neural point F1 at73.69%. Actual vector centerline F1 changes1.90%→84.04%;
+  the matched official-point control reaches81.22%. These are vector edges,
+  separate from the already strong wall-mask centerline. All23 scans, real
+  nodes/edges and zero/shift interventions are embedded. Original3 mean wall
+  IoU has a tiny−0.000285pp decline, explicitly retained. No new neural training
+  occurs; all earlier models and default planners remain available.
+  [Frozen protocol, actual verification and reproduction](docs/wall_graph_integration/RUNNING.md).
+
 - [Keep v2 walls and inspect the refined junction heatmap](https://wodoa44-dot.github.io/TermProj_infgi/WallPointRefinement.html).
   On the same reused test20, final Wall IoU stays76.15% with identical full
   room/icon pixels, while native junction F1 improves from the pretrained
