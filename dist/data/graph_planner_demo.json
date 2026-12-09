@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "id": "cubicasa_01",
+      "pixelsPerMeter": 231.9,
+      "scaleStatus": "ASSUMED image width10m solely for paired testing; not a real measurement",
+      "furniture": [
+        {
+          "id": "item-1",
+          "label": "Sofa 1",
+          "type": "sofa",
+          "widthM": 1.28,
+          "depthM": 0.64,
+          "roomId": "room-4",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "against wall",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 1.28,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-2",
+          "label": "Desk 2",
+          "type": "desk",
+          "widthM": 0.88,
+          "depthM": 0.48,
+          "roomId": "room-4",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.88,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-3",
+          "label": "Wardrobe 3",
+          "type": "wardrobe",
+          "widthM": 0.8,
+          "depthM": 0.44,
+          "roomId": "room-4",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.8,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-4",
+          "label": "Table 4",
+          "type": "table",
+          "widthM": 0.8,
+          "depthM": 0.52,
+          "roomId": "room-4",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "against wall",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.8,
+            "depthM": 0.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "cubicasa_02",
+      "pixelsPerMeter": 130.1,
+      "scaleStatus": "ASSUMED image width10m solely for paired testing; not a real measurement",
+      "furniture": [
+        {
+          "id": "item-1",
+          "label": "Sofa 1",
+          "type": "sofa",
+          "widthM": 1.28,
+          "depthM": 0.64,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "against wall",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 1.28,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-2",
+          "label": "Desk 2",
+          "type": "desk",
+          "widthM": 0.88,
+          "depthM": 0.48,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.88,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-3",
+          "label": "Wardrobe 3",
+          "type": "wardrobe",
+          "widthM": 0.8,
+          "depthM": 0.44,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.8,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-4",
+          "label": "Table 4",
+          "type": "table",
+          "widthM": 0.8,
+          "depthM": 0.52,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "against wall",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.8,
+            "depthM": 0.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "cubicasa_03",
+      "pixelsPerMeter": 222.0,
+      "scaleStatus": "ASSUMED image width10m solely for paired testing; not a real measurement",
+      "furniture": [
+        {
+          "id": "item-1",
+          "label": "Sofa 1",
+          "type": "sofa",
+          "widthM": 1.28,
+          "depthM": 0.64,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "against wall",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 1.28,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-2",
+          "label": "Desk 2",
+          "type": "desk",
+          "widthM": 0.88,
+          "depthM": 0.48,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.88,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-3",
+          "label": "Wardrobe 3",
+          "type": "wardrobe",
+          "widthM": 0.8,
+          "depthM": 0.44,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.8,
+            "depthM": 0.65
+          }
+        },
+        {
+          "id": "item-4",
+          "label": "Table 4",
+          "type": "table",
+          "widthM": 0.8,
+          "depthM": 0.52,
+          "roomId": "room-2",
+          "rotation": 0,
+          "allowRotation": true,
+          "preference": "against wall",
+          "locked": false,
+          "usage": {
+            "enabled": true,
+            "frontSide": "bottom",
+            "widthM": 0.8,
+            "depthM": 0.65
+          }
+        }
+      ]
+    }
+  ]
+}

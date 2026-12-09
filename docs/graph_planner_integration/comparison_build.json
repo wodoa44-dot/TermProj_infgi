@@ -1,0 +1,15 @@
+{
+  "builtAtUtc": "2026-12-09T07:10:31.422194+00:00",
+  "htmlSha256": "4c25859fc2ec34997544f94f27163db07c6074aa231af74443948d724ba86739",
+  "bytes": 5245050,
+  "resultsSha256": "d23af48116e8967a952079c1005bd37b6c0dc439eec96f311cb9656761db13c2",
+  "templateSha256": "2e6415b9ae24b3330bb738ab18a43e79478ce494296607e30da18dd279408a16",
+  "builderSha256": "dfe7e69fdfff9d072a93949709aa06a98c83cf2e810f625163e1437d89a69072",
+  "caseCount": 3,
+  "measuredRuns": 27,
+  "visualArms": 3,
+  "embeddedPlacementAlternatives": 81,
+  "browserModelInference": false,
+  "runtimeAssetRequests": 0,
+  "actualGeometryAndPaths": true
+}

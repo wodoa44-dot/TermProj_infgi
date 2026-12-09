@@ -5,6 +5,17 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
+- [Use the completed graph-driven Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerGraph.html).
+  Refined connected wall edges now drive actual furniture collisions, front-use
+  spaces and full-width walking paths. The same3 drawings/3 seeds return27/27
+  four-item layouts; independent checks against the common updated predicted
+  geometry improve18/27→27/27. Both versions passed their own supplied geometry.
+  Mean search rises1.90s→3.71s; known-plan scale is explicitly assumed, and real
+  door hinges remain user-reviewed. Desktop settings scroll, preview/application,
+  interactive3D and save/export remain. Earlier planner saves use a separate key.
+  [All paired layouts and limitations](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerGraphComparison.html)
+  · [Actual inference, verification and reproduction](docs/graph_planner_integration/RUNNING.md).
+
 - [Use the refined junction heatmap for actual wall graph restoration](https://wodoa44-dot.github.io/TermProj_infgi/WallGraphIntegration.html).
   The same reused test20 changes Wall IoU76.1498%→76.1634%, with unchanged
   neural point F1 at73.69%. Actual vector centerline F1 changes1.90%→84.04%;

@@ -1,0 +1,32 @@
+{
+  "builtAtUtc": "2026-12-09T07:08:02.672017+00:00",
+  "html": "RoomPlannerGraph.html",
+  "bytes": 2694906,
+  "htmlSha256": "3998680a0097782cb0d2e9e7dcf9276e1d8a669438f7db6143b2f316d2a5cf98",
+  "samplesSha256": "2e70b4babacafc47f829aaee415a25403ae1864e8ea9333a0d5af2db41e43749",
+  "sourceScriptsSha256": {
+    "vendor/polygon-clipping.umd.min.js": "7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688",
+    "usage-geometry.js": "e228a4697b6684070aff7fd2869b0f3e8944228cf6f07c3d94ba5ef8831a6319",
+    "floorplan-method.js": "066955b5c0571a622131d6704a34b9fd00a6eb2b6ad81769a922dfdc6e06eea1",
+    "optimizer.js": "0267a128cf39d9ceedc20d7467c73a1c297140c9f4518bca0f49f0748ecb754c",
+    "app.js": "1280217de862972b855fcbdf631ce01bce08c56fd10ca4c2e04464411a1d2bb3",
+    "planner-ui.js": "79049b479cb8f9891353f4b909244a8f9e552ee92348c726b83e76ec2bb46afe",
+    "operation-ui.js": "a55e23c62eaea66836a77a7c5d8e6525f1df1ee53fd7b085ebb3402e0919c9a2",
+    "structure-ui.js": "a0d06411829e4e11b068ed11b40afdef7376dd076f2fd6062d5c01a4ec8dec92",
+    "experience-ui.js": "a272c202d43475b7696754205da8bab473a01db4ee175abcd77767db0c42766e"
+  },
+  "additionalUiSha256": "f973f15a83761751bee5af4723c318284bbf00617ef4be1efab40369ba1da3f5",
+  "builderSha256": "850438f79267f61affb291f45a98bf54e380978788d6923b9e52d3f49d2f078b",
+  "scriptTransforms": {
+    "app.js": "Only the saved-layout key changes, protecting earlier planner saves."
+  },
+  "embeddedImages": 3,
+  "inlineScripts": 12,
+  "activeSamples": 3,
+  "activeGeometryVersions": 3,
+  "layoutSearchRunsInBrowser": true,
+  "browserNeuralInference": false,
+  "sampleRuntimeDownloads": 0,
+  "preservedFiles": 650,
+  "storageKey": "fieldwork-room-layout-graph-v1"
+}
