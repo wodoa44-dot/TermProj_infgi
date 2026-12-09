@@ -1,0 +1,20 @@
+{
+  "checkedAtUtc": "2026-12-09T05:23:48.105032+00:00",
+  "command": [
+    "/bin/bash",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/python.sh",
+    "-m",
+    "floorplan_backend.wall_point_refinement.predict",
+    "--image",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/TermProj_infgi/dist/data/floorplan/cubicasa_01.png",
+    "--output",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/private/wall_point_cli_check.npz",
+    "--device",
+    "cuda"
+  ],
+  "actualModelInference": true,
+  "pointProbabilityMaxAbsoluteError": 0.0,
+  "inputSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+  "outputSha256": "35bdcde14cfc17d45303719daa24291565ab431a4fdf6ef55998c753396905b2",
+  "stdout": "{'output': '/home/work/AIDC/RoomPlanner_Gate_20261207/private/wall_point_cli_check.npz', 'workSize': (515, 768), 'imageSha256': 'aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8', 'selectionSha256': '88266f1ec434b34e5709982e8d455726a98148a2082466e9514ed345f7a6cef4', 'wallExpert': 'unchanged v2 anchored', 'refinedPointsChangeWallDecoder': False}\n"
+}

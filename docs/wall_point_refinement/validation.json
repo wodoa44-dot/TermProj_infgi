@@ -1,0 +1,29 @@
+{
+  "checkedAtUtc": "2026-12-09T05:25:35.449362+00:00",
+  "python": {
+    "passed": 316,
+    "skipped": 6,
+    "warnings": 6,
+    "seconds": 82.92,
+    "logSha256": "bd434ac2aba665f1cdd8333dbeff4d3e3fd48f9fcb9493c3ad3c25426727a7ae"
+  },
+  "javascript": {
+    "passed": 16,
+    "failed": 0,
+    "logSha256": "5fa15704d3bc303424cf0e165f96b5f6113a13cd2d8ca8e5c8e52b33bfc2ff38"
+  },
+  "newUnitTests": 9,
+  "selectedModel": "fusion_scaled_keep",
+  "test20": {
+    "wallIoUReference": 0.7614983634848875,
+    "wallIoUSelected": 0.7614983634848875,
+    "pointF1Pretrained": 0.6826290908649659,
+    "pointF1Selected": 0.7369130478395256
+  },
+  "wallGoalMet": true,
+  "pointGoalMetOnReusedTest20": true,
+  "pointGoalMetOnOriginal3": true,
+  "all23FullPixelEqualityChecksPassed": true,
+  "historicalFilesUnchanged": 578,
+  "secondDeviceCleanRerun": false
+}

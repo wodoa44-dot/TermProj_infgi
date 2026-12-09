@@ -1,0 +1,23 @@
+{
+  "checkedAtUtc": "2026-12-09T05:23:39.972753+00:00",
+  "scope": "One real diagnostic image; all3 historical reference arrays rebuilt into an empty private folder. Original3 SVG/label hashes verified. Not a clean environment/full-cohort rerun.",
+  "referenceChecks": [
+    {
+      "model": "pretrained_system",
+      "maskPixelsIdentical": true,
+      "probabilitiesIdentical": true
+    },
+    {
+      "model": "current_v2",
+      "maskPixelsIdentical": true,
+      "probabilitiesIdentical": true
+    },
+    {
+      "model": "fusion_retained",
+      "maskPixelsIdentical": true,
+      "probabilitiesIdentical": true
+    }
+  ],
+  "truthStructureIdentical": true,
+  "historicalReportsWritten": 0
+}

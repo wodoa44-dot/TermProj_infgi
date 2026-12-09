@@ -1,0 +1,89 @@
+{
+  "checkedAtUtc": "2026-12-09T05:17:48.957010+00:00",
+  "selectionSha256": "88266f1ec434b34e5709982e8d455726a98148a2082466e9514ed345f7a6cef4",
+  "resultsSha256": "5afc827d043aa2613933553a9271c8da50d8d4083e1ccdb80cd62715a14fff0c",
+  "compactStateChecks": [
+    {
+      "name": "affine_fixed",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "affine_scaled",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "cnn_scaled",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_fixed",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_scaled_w1",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_scaled_w2",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_scaled_w4",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    },
+    {
+      "name": "fusion_scaled_keep",
+      "bitwiseExact": true,
+      "maxAbsoluteError": 0.0
+    }
+  ],
+  "actualFreshInferenceCases": [
+    {
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "featureErrors": {
+        "cubiFeatures": 0.0,
+        "hawpFeatures": 0.0,
+        "baseJunctionLogits": 0.0,
+        "baseWallMargin": 0.0
+      },
+      "freshVsEvaluatedStructurePixelDifferences": 0,
+      "pointProbabilityMaxAbsoluteError": 0.0,
+      "newPointsUsedToAlterWallDecoder": false
+    },
+    {
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "featureErrors": {
+        "cubiFeatures": 0.0,
+        "hawpFeatures": 0.0,
+        "baseJunctionLogits": 0.0,
+        "baseWallMargin": 0.0
+      },
+      "freshVsEvaluatedStructurePixelDifferences": 0,
+      "pointProbabilityMaxAbsoluteError": 0.0,
+      "newPointsUsedToAlterWallDecoder": false
+    },
+    {
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "featureErrors": {
+        "cubiFeatures": 0.0,
+        "hawpFeatures": 0.0,
+        "baseJunctionLogits": 0.0,
+        "baseWallMargin": 0.0
+      },
+      "freshVsEvaluatedStructurePixelDifferences": 0,
+      "pointProbabilityMaxAbsoluteError": 0.0,
+      "newPointsUsedToAlterWallDecoder": false
+    }
+  ],
+  "preservedFiles": 578
+}
