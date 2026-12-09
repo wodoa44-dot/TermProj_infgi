@@ -1,0 +1,4560 @@
+{
+  "name": "fusion_fixed",
+  "config": {
+    "mode": "fusion",
+    "scaled": false,
+    "positive": 2.0,
+    "retention": 0.0
+  },
+  "startedAtUtc": "2026-12-09T05:13:15.650742+00:00",
+  "runtime": {
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "CUDA GPU",
+    "matmulAllowTF32": true,
+    "cudnnAllowTF32": true,
+    "cudnnBenchmark": false,
+    "cudnnDeterministic": false,
+    "threads": 4
+  },
+  "protocolSha256": "f95b305a2788149f0cd745d2801a164d65f466bab98db4da7717bed462b57bd3",
+  "trainIds": [
+    "train-8150",
+    "train-10668",
+    "train-11832",
+    "train-7075",
+    "train-14656",
+    "train-12780",
+    "train-1694",
+    "train-14052",
+    "train-951",
+    "train-11944",
+    "train-14351",
+    "train-13294",
+    "train-12817",
+    "train-14008",
+    "train-12035",
+    "train-10218",
+    "train-12235",
+    "train-494",
+    "train-11692",
+    "train-13161",
+    "train-3520",
+    "train-3842",
+    "train-1644",
+    "train-4526",
+    "train-3591",
+    "train-10735",
+    "train-848",
+    "train-11693",
+    "train-13645",
+    "train-6076",
+    "train-13008",
+    "train-1483",
+    "train-263",
+    "train-13129",
+    "train-9279",
+    "train-9231",
+    "train-1533",
+    "train-20043",
+    "train-8465",
+    "train-3658",
+    "train-14477",
+    "train-3718",
+    "train-7675",
+    "train-7791",
+    "train-12027",
+    "train-10678",
+    "train-10695",
+    "train-11772",
+    "train-10614",
+    "train-11487",
+    "train-1138",
+    "train-6280",
+    "train-6556",
+    "train-7065",
+    "train-5111",
+    "train-3551",
+    "train-9070",
+    "train-81",
+    "train-11833",
+    "train-10440",
+    "train-10458",
+    "train-1164",
+    "train-11475",
+    "train-1007"
+  ],
+  "validationIds": [
+    "validation-4524",
+    "validation-6537",
+    "validation-6732",
+    "validation-3691",
+    "validation-303",
+    "validation-1331",
+    "validation-575",
+    "validation-14267",
+    "validation-1220",
+    "validation-14328",
+    "validation-1101",
+    "validation-9630",
+    "validation-375",
+    "validation-1066",
+    "validation-14931",
+    "validation-4972"
+  ],
+  "parameterCount": 17092,
+  "referenceValidation": {
+    "nativeF1": 0.661213084073451,
+    "resampledF1": 0.6886036811023151,
+    "precision": 0.6553034679899447,
+    "recall": 0.7090955887089622,
+    "rows": [
+      {
+        "id": "validation-4524",
+        "native": {
+          "precision": 0.875,
+          "recall": 0.5,
+          "f1": 0.6363636363636364,
+          "truePositive": 21,
+          "predicted": 24,
+          "actual": 42
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "truePositive": 14,
+          "predicted": 14,
+          "actual": 42
+        }
+      },
+      {
+        "id": "validation-6537",
+        "native": {
+          "precision": 0.5666666666666667,
+          "recall": 0.7083333333333334,
+          "f1": 0.6296296296296297,
+          "truePositive": 17,
+          "predicted": 30,
+          "actual": 24
+        },
+        "resampled128": {
+          "precision": 0.8461538461538461,
+          "recall": 0.4583333333333333,
+          "f1": 0.5945945945945946,
+          "truePositive": 11,
+          "predicted": 13,
+          "actual": 24
+        }
+      },
+      {
+        "id": "validation-6732",
+        "native": {
+          "precision": 0.5172413793103449,
+          "recall": 0.7894736842105263,
+          "f1": 0.625,
+          "truePositive": 15,
+          "predicted": 29,
+          "actual": 19
+        },
+        "resampled128": {
+          "precision": 0.9333333333333333,
+          "recall": 0.7368421052631579,
+          "f1": 0.8235294117647058,
+          "truePositive": 14,
+          "predicted": 15,
+          "actual": 19
+        }
+      },
+      {
+        "id": "validation-3691",
+        "native": {
+          "precision": 0.9117647058823529,
+          "recall": 0.7560975609756098,
+          "f1": 0.8266666666666667,
+          "truePositive": 31,
+          "predicted": 34,
+          "actual": 41
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.5121951219512195,
+          "f1": 0.6774193548387096,
+          "truePositive": 21,
+          "predicted": 21,
+          "actual": 41
+        }
+      },
+      {
+        "id": "validation-303",
+        "native": {
+          "precision": 0.8695652173913043,
+          "recall": 0.6666666666666666,
+          "f1": 0.7547169811320755,
+          "truePositive": 20,
+          "predicted": 23,
+          "actual": 30
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "truePositive": 10,
+          "predicted": 10,
+          "actual": 30
+        }
+      },
+      {
+        "id": "validation-1331",
+        "native": {
+          "precision": 0.3902439024390244,
+          "recall": 0.6956521739130435,
+          "f1": 0.5,
+          "truePositive": 16,
+          "predicted": 41,
+          "actual": 23
+        },
+        "resampled128": {
+          "precision": 0.5882352941176471,
+          "recall": 0.43478260869565216,
+          "f1": 0.5,
+          "truePositive": 10,
+          "predicted": 17,
+          "actual": 23
+        }
+      },
+      {
+        "id": "validation-575",
+        "native": {
+          "precision": 0.7741935483870968,
+          "recall": 0.6153846153846154,
+          "f1": 0.6857142857142857,
+          "truePositive": 24,
+          "predicted": 31,
+          "actual": 39
+        },
+        "resampled128": {
+          "precision": 0.9333333333333333,
+          "recall": 0.358974358974359,
+          "f1": 0.5185185185185185,
+          "truePositive": 14,
+          "predicted": 15,
+          "actual": 39
+        }
+      },
+      {
+        "id": "validation-14267",
+        "native": {
+          "precision": 0.6111111111111112,
+          "recall": 0.8461538461538461,
+          "f1": 0.7096774193548387,
+          "truePositive": 11,
+          "predicted": 18,
+          "actual": 13
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.9230769230769231,
+          "f1": 0.96,
+          "truePositive": 12,
+          "predicted": 12,
+          "actual": 13
+        }
+      },
+      {
+        "id": "validation-1220",
+        "native": {
+          "precision": 0.8857142857142857,
+          "recall": 0.8157894736842105,
+          "f1": 0.8493150684931506,
+          "truePositive": 31,
+          "predicted": 35,
+          "actual": 38
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.6052631578947368,
+          "f1": 0.7540983606557377,
+          "truePositive": 23,
+          "predicted": 23,
+          "actual": 38
+        }
+      },
+      {
+        "id": "validation-14328",
+        "native": {
+          "precision": 0.3488372093023256,
+          "recall": 0.625,
+          "f1": 0.44776119402985076,
+          "truePositive": 15,
+          "predicted": 43,
+          "actual": 24
+        },
+        "resampled128": {
+          "precision": 0.9333333333333333,
+          "recall": 0.5833333333333334,
+          "f1": 0.717948717948718,
+          "truePositive": 14,
+          "predicted": 15,
+          "actual": 24
+        }
+      },
+      {
+        "id": "validation-1101",
+        "native": {
+          "precision": 0.65625,
+          "recall": 0.7,
+          "f1": 0.6774193548387096,
+          "truePositive": 21,
+          "predicted": 32,
+          "actual": 30
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.5333333333333333,
+          "f1": 0.6956521739130435,
+          "truePositive": 16,
+          "predicted": 16,
+          "actual": 30
+        }
+      },
+      {
+        "id": "validation-9630",
+        "native": {
+          "precision": 0.3181818181818182,
+          "recall": 0.7,
+          "f1": 0.4375,
+          "truePositive": 7,
+          "predicted": 22,
+          "actual": 10
+        },
+        "resampled128": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "truePositive": 6,
+          "predicted": 8,
+          "actual": 10
+        }
+      },
+      {
+        "id": "validation-375",
+        "native": {
+          "precision": 0.7222222222222222,
+          "recall": 0.7027027027027027,
+          "f1": 0.7123287671232876,
+          "truePositive": 26,
+          "predicted": 36,
+          "actual": 37
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.5675675675675675,
+          "f1": 0.7241379310344828,
+          "truePositive": 21,
+          "predicted": 21,
+          "actual": 37
+        }
+      },
+      {
+        "id": "validation-1066",
+        "native": {
+          "precision": 0.6666666666666666,
+          "recall": 0.782608695652174,
+          "f1": 0.72,
+          "truePositive": 18,
+          "predicted": 27,
+          "actual": 23
+        },
+        "resampled128": {
+          "precision": 0.8421052631578947,
+          "recall": 0.6956521739130435,
+          "f1": 0.7619047619047619,
+          "truePositive": 16,
+          "predicted": 19,
+          "actual": 23
+        }
+      },
+      {
+        "id": "validation-14931",
+        "native": {
+          "precision": 0.6470588235294118,
+          "recall": 0.9166666666666666,
+          "f1": 0.7586206896551724,
+          "truePositive": 11,
+          "predicted": 17,
+          "actual": 12
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348,
+          "truePositive": 11,
+          "predicted": 11,
+          "actual": 12
+        }
+      },
+      {
+        "id": "validation-4972",
+        "native": {
+          "precision": 0.7241379310344828,
+          "recall": 0.525,
+          "f1": 0.6086956521739131,
+          "truePositive": 21,
+          "predicted": 29,
+          "actual": 40
+        },
+        "resampled128": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "truePositive": 20,
+          "predicted": 20,
+          "actual": 40
+        }
+      }
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "meanLoss": 7.183783037588,
+      "meanGradientNorm": 107.33049039542675,
+      "validation": {
+        "nativeF1": 0.2901227815654728,
+        "resampledF1": 0.11243122021347828,
+        "precision": 0.8969408369408369,
+        "recall": 0.19951987871857968,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.07142857142857142,
+              "f1": 0.13333333333333333,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": 0.8,
+              "recall": 0.16666666666666666,
+              "f1": 0.27586206896551724,
+              "truePositive": 4,
+              "predicted": 5,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.041666666666666664,
+              "f1": 0.08,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": 0.8333333333333334,
+              "recall": 0.2631578947368421,
+              "f1": 0.4,
+              "truePositive": 5,
+              "predicted": 6,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "f1": 0.1,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.0975609756097561,
+              "f1": 0.17777777777777778,
+              "truePositive": 4,
+              "predicted": 4,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": 0.45454545454545453,
+              "recall": 0.21739130434782608,
+              "f1": 0.29411764705882354,
+              "truePositive": 5,
+              "predicted": 11,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08695652173913043,
+              "f1": 0.16,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.02564102564102564,
+              "f1": 0.05,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": 0.9090909090909091,
+              "recall": 0.7692307692307693,
+              "f1": 0.8333333333333334,
+              "truePositive": 10,
+              "predicted": 11,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "f1": 0.5555555555555556,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.23684210526315788,
+              "f1": 0.3829787234042553,
+              "truePositive": 9,
+              "predicted": 9,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": 0.8571428571428571,
+              "recall": 0.25,
+              "f1": 0.3870967741935484,
+              "truePositive": 6,
+              "predicted": 7,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": 0.6,
+              "recall": 0.3,
+              "f1": 0.4,
+              "truePositive": 3,
+              "predicted": 5,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333333333333333,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.2972972972972973,
+              "f1": 0.4583333333333333,
+              "truePositive": 11,
+              "predicted": 11,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05405405405405406,
+              "f1": 0.10256410256410256,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.13043478260869565,
+              "f1": 0.23076923076923078,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4,
+              "truePositive": 10,
+              "predicted": 10,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05,
+              "f1": 0.09523809523809523,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 1.2431420078501105
+    },
+    {
+      "epoch": 2,
+      "meanLoss": 4.158979911357164,
+      "meanGradientNorm": 57.33665019646287,
+      "validation": {
+        "nativeF1": 0.30417306293490043,
+        "resampledF1": 0.1112615815556992,
+        "precision": 0.8431637806637806,
+        "recall": 0.20263439150512183,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.09523809523809523,
+              "f1": 0.17391304347826086,
+              "truePositive": 4,
+              "predicted": 4,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": 0.8571428571428571,
+              "recall": 0.25,
+              "f1": 0.3870967741935484,
+              "truePositive": 6,
+              "predicted": 7,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.041666666666666664,
+              "f1": 0.08,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": 0.8571428571428571,
+              "recall": 0.3157894736842105,
+              "f1": 0.46153846153846156,
+              "truePositive": 6,
+              "predicted": 7,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "f1": 0.1,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.12195121951219512,
+              "f1": 0.21739130434782608,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 1,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": 0.45454545454545453,
+              "recall": 0.21739130434782608,
+              "f1": 0.29411764705882354,
+              "truePositive": 5,
+              "predicted": 11,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08695652173913043,
+              "f1": 0.16,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.02564102564102564,
+              "f1": 0.05,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": 0.8888888888888888,
+              "recall": 0.6153846153846154,
+              "f1": 0.7272727272727273,
+              "truePositive": 8,
+              "predicted": 9,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.3076923076923077,
+              "f1": 0.47058823529411764,
+              "truePositive": 4,
+              "predicted": 4,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.2894736842105263,
+              "f1": 0.4489795918367347,
+              "truePositive": 11,
+              "predicted": 11,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": 0.8571428571428571,
+              "recall": 0.25,
+              "f1": 0.3870967741935484,
+              "truePositive": 6,
+              "predicted": 7,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333333333333333,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333333333333333,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.32432432432432434,
+              "f1": 0.4897959183673469,
+              "truePositive": 12,
+              "predicted": 12,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": 0.6666666666666666,
+              "recall": 0.08695652173913043,
+              "f1": 0.15384615384615385,
+              "truePositive": 2,
+              "predicted": 3,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.043478260869565216,
+              "f1": 0.08333333333333333,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 0.9090909090909091,
+              "recall": 0.25,
+              "f1": 0.39215686274509803,
+              "truePositive": 10,
+              "predicted": 11,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05,
+              "f1": 0.09523809523809523,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 2.1847379487007856
+    },
+    {
+      "epoch": 3,
+      "meanLoss": 3.960781442001462,
+      "meanGradientNorm": 45.66687329299748,
+      "validation": {
+        "nativeF1": 0.3258729947517916,
+        "resampledF1": 0.08369193306693307,
+        "precision": 0.8563988095238095,
+        "recall": 0.21143488456009385,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "truePositive": 7,
+              "predicted": 7,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": 0.5714285714285714,
+              "recall": 0.16666666666666666,
+              "f1": 0.25806451612903225,
+              "truePositive": 4,
+              "predicted": 7,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.041666666666666664,
+              "f1": 0.08,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": 0.75,
+              "recall": 0.3157894736842105,
+              "f1": 0.4444444444444444,
+              "truePositive": 6,
+              "predicted": 8,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "f1": 0.1,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.21951219512195122,
+              "f1": 0.36,
+              "truePositive": 9,
+              "predicted": 9,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.024390243902439025,
+              "f1": 0.047619047619047616,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 0.6666666666666666,
+              "recall": 0.06666666666666667,
+              "f1": 0.12121212121212122,
+              "truePositive": 2,
+              "predicted": 3,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": 0.3333333333333333,
+              "recall": 0.13043478260869565,
+              "f1": 0.1875,
+              "truePositive": 3,
+              "predicted": 9,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": 0.6666666666666666,
+              "recall": 0.08695652173913043,
+              "f1": 0.15384615384615385,
+              "truePositive": 2,
+              "predicted": 3,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.6666666666666666,
+              "recall": 0.10256410256410256,
+              "f1": 0.17777777777777778,
+              "truePositive": 4,
+              "predicted": 6,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.46153846153846156,
+              "f1": 0.631578947368421,
+              "truePositive": 6,
+              "predicted": 6,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.07692307692307693,
+              "f1": 0.14285714285714285,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.39473684210526316,
+              "f1": 0.5660377358490566,
+              "truePositive": 15,
+              "predicted": 15,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.20833333333333334,
+              "f1": 0.3448275862068966,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.32432432432432434,
+              "f1": 0.4897959183673469,
+              "truePositive": 12,
+              "predicted": 12,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": 0.7142857142857143,
+              "recall": 0.21739130434782608,
+              "f1": 0.3333333333333333,
+              "truePositive": 5,
+              "predicted": 7,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": 0.5,
+              "recall": 0.043478260869565216,
+              "f1": 0.08,
+              "truePositive": 1,
+              "predicted": 2,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.225,
+              "f1": 0.3673469387755102,
+              "truePositive": 9,
+              "predicted": 9,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05,
+              "f1": 0.09523809523809523,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 3.1627202220261097
+    },
+    {
+      "epoch": 4,
+      "meanLoss": 3.5798972472548485,
+      "meanGradientNorm": 26.375517267733812,
+      "validation": {
+        "nativeF1": 0.3599371145595224,
+        "resampledF1": 0.05652596862225107,
+        "precision": 0.8922247023809524,
+        "recall": 0.2348739079792339,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.2619047619047619,
+              "f1": 0.41509433962264153,
+              "truePositive": 11,
+              "predicted": 11,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": 0.5714285714285714,
+              "recall": 0.16666666666666666,
+              "f1": 0.25806451612903225,
+              "truePositive": 4,
+              "predicted": 7,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.041666666666666664,
+              "f1": 0.08,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": 0.8333333333333334,
+              "recall": 0.2631578947368421,
+              "f1": 0.4,
+              "truePositive": 5,
+              "predicted": 6,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "f1": 0.1,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 0.9375,
+              "recall": 0.36585365853658536,
+              "f1": 0.5263157894736842,
+              "truePositive": 15,
+              "predicted": 16,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.07317073170731707,
+              "f1": 0.13636363636363635,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 0.8333333333333334,
+              "recall": 0.16666666666666666,
+              "f1": 0.2777777777777778,
+              "truePositive": 5,
+              "predicted": 6,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": 0.6,
+              "recall": 0.13043478260869565,
+              "f1": 0.21428571428571427,
+              "truePositive": 3,
+              "predicted": 5,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 1,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.8333333333333334,
+              "recall": 0.2564102564102564,
+              "f1": 0.39215686274509803,
+              "truePositive": 10,
+              "predicted": 12,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "f1": 0.5555555555555556,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.4473684210526316,
+              "f1": 0.6181818181818182,
+              "truePositive": 17,
+              "predicted": 17,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.125,
+              "f1": 0.2222222222222222,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.32432432432432434,
+              "f1": 0.4897959183673469,
+              "truePositive": 12,
+              "predicted": 12,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": 0.6666666666666666,
+              "recall": 0.17391304347826086,
+              "f1": 0.27586206896551724,
+              "truePositive": 4,
+              "predicted": 6,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": 0.5,
+              "recall": 0.043478260869565216,
+              "f1": 0.08,
+              "truePositive": 1,
+              "predicted": 2,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "truePositive": 4,
+              "predicted": 4,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.225,
+              "f1": 0.3673469387755102,
+              "truePositive": 9,
+              "predicted": 9,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.04878048780487805,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 4.153417408466339
+    },
+    {
+      "epoch": 5,
+      "meanLoss": 3.3672136403620243,
+      "meanGradientNorm": 17.591830637305975,
+      "validation": {
+        "nativeF1": 0.07104570480332675,
+        "resampledF1": 0.012092074592074592,
+        "precision": 0.9259259259259258,
+        "recall": 0.038692203370476796,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25,
+              "truePositive": 6,
+              "predicted": 6,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.041666666666666664,
+              "f1": 0.08,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.07317073170731707,
+              "f1": 0.13636363636363635,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.06666666666666667,
+              "f1": 0.125,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.3333333333333333,
+              "recall": 0.02564102564102564,
+              "f1": 0.047619047619047616,
+              "truePositive": 1,
+              "predicted": 3,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "f1": 0.1,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.10810810810810811,
+              "f1": 0.1951219512195122,
+              "truePositive": 4,
+              "predicted": 4,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05405405405405406,
+              "f1": 0.10256410256410256,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.04878048780487805,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 5.0236762054264545
+    },
+    {
+      "epoch": 6,
+      "meanLoss": 3.2371191922575235,
+      "meanGradientNorm": 10.122404426336288,
+      "validation": {
+        "nativeF1": 0.04758522727272727,
+        "resampledF1": 0.008971291866028708,
+        "precision": 0.8333333333333334,
+        "recall": 0.026025450078723505,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25,
+              "truePositive": 6,
+              "predicted": 6,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.07317073170731707,
+              "f1": 0.13636363636363635,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.06666666666666667,
+              "f1": 0.125,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 1,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "f1": 0.1,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.02702702702702703,
+              "f1": 0.05263157894736842,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 5.91859245672822
+    },
+    {
+      "epoch": 7,
+      "meanLoss": 3.1702971514314413,
+      "meanGradientNorm": 8.019528625532985,
+      "validation": {
+        "nativeF1": 0.03971156281661601,
+        "resampledF1": 0.008971291866028708,
+        "precision": 0.8333333333333334,
+        "recall": 0.02148857435282339,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.11904761904761904,
+              "f1": 0.2127659574468085,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.024390243902439025,
+              "f1": 0.047619047619047616,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.06666666666666667,
+              "f1": 0.125,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 1,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "f1": 0.1,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.02702702702702703,
+              "f1": 0.05263157894736842,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 6.7814847538247705
+    },
+    {
+      "epoch": 8,
+      "meanLoss": 3.1353536397218704,
+      "meanGradientNorm": 7.740169921889901,
+      "validation": {
+        "nativeF1": 0.0749480981416957,
+        "resampledF1": 0.015068265068265068,
+        "precision": 0.875,
+        "recall": 0.04258451492668647,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "truePositive": 7,
+              "predicted": 7,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.21951219512195122,
+              "f1": 0.36,
+              "truePositive": 9,
+              "predicted": 9,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.024390243902439025,
+              "f1": 0.047619047619047616,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.06666666666666667,
+              "f1": 0.125,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 2,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.07894736842105263,
+              "f1": 0.14634146341463414,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05405405405405406,
+              "f1": 0.10256410256410256,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.043478260869565216,
+              "f1": 0.08333333333333333,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.04878048780487805,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 7.670497644692659
+    },
+    {
+      "epoch": 9,
+      "meanLoss": 3.1100346241146326,
+      "meanGradientNorm": 9.55249834805727,
+      "validation": {
+        "nativeF1": 0.045262008306085885,
+        "resampledF1": 0.008971291866028708,
+        "precision": 0.8571428571428571,
+        "recall": 0.024455117998523006,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.11904761904761904,
+              "f1": 0.2127659574468085,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.07317073170731707,
+              "f1": 0.13636363636363635,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.06666666666666667,
+              "f1": 0.125,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 1,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.02631578947368421,
+              "f1": 0.05128205128205128,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.02702702702702703,
+              "f1": 0.05263157894736842,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.04878048780487805,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 8.533746236935258
+    },
+    {
+      "epoch": 10,
+      "meanLoss": 3.075395440682769,
+      "meanGradientNorm": 9.443330477923155,
+      "validation": {
+        "nativeF1": 0.12647375282774737,
+        "resampledF1": 0.01597974040673531,
+        "precision": 0.9523809523809523,
+        "recall": 0.07629123328119045,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.30952380952380953,
+              "f1": 0.4727272727272727,
+              "truePositive": 13,
+              "predicted": 13,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.3170731707317073,
+              "f1": 0.48148148148148145,
+              "truePositive": 13,
+              "predicted": 13,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.024390243902439025,
+              "f1": 0.047619047619047616,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.5714285714285714,
+              "recall": 0.10256410256410256,
+              "f1": 0.17391304347826086,
+              "truePositive": 4,
+              "predicted": 7,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.13157894736842105,
+              "f1": 0.23255813953488372,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.10810810810810811,
+              "f1": 0.1951219512195122,
+              "truePositive": 4,
+              "predicted": 4,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.02702702702702703,
+              "f1": 0.05263157894736842,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.043478260869565216,
+              "f1": 0.08333333333333333,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08333333333333333,
+              "f1": 0.15384615384615385,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.04878048780487805,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 9.428121270611882
+    },
+    {
+      "epoch": 11,
+      "meanLoss": 3.0255647134035826,
+      "meanGradientNorm": 8.327920250594616,
+      "validation": {
+        "nativeF1": 0.139846314094549,
+        "resampledF1": 0.024647059929317993,
+        "precision": 0.9575757575757575,
+        "recall": 0.08734524746404176,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 0.9333333333333333,
+              "recall": 0.3333333333333333,
+              "f1": 0.49122807017543857,
+              "truePositive": 14,
+              "predicted": 15,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.34146341463414637,
+              "f1": 0.509090909090909,
+              "truePositive": 14,
+              "predicted": 14,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.07317073170731707,
+              "f1": 0.13636363636363635,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "truePositive": 5,
+              "predicted": 5,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.03333333333333333,
+              "f1": 0.06451612903225806,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.7272727272727273,
+              "recall": 0.20512820512820512,
+              "f1": 0.32,
+              "truePositive": 8,
+              "predicted": 11,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.15789473684210525,
+              "f1": 0.2727272727272727,
+              "truePositive": 6,
+              "predicted": 6,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08108108108108109,
+              "f1": 0.15,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.05405405405405406,
+              "f1": 0.10256410256410256,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.08695652173913043,
+              "f1": 0.16,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.04878048780487805,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 10.319509088993073
+    },
+    {
+      "epoch": 12,
+      "meanLoss": 3.011681951582432,
+      "meanGradientNorm": 9.774356916546822,
+      "validation": {
+        "nativeF1": 0.08400551243510287,
+        "resampledF1": 0.008971291866028708,
+        "precision": 0.9047619047619049,
+        "recall": 0.0495698346809547,
+        "rows": [
+          {
+            "id": "validation-4524",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.19047619047619047,
+              "f1": 0.32,
+              "truePositive": 8,
+              "predicted": 8,
+              "actual": 42
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.047619047619047616,
+              "f1": 0.09090909090909091,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 42
+            }
+          },
+          {
+            "id": "validation-6537",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-6732",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 19
+            }
+          },
+          {
+            "id": "validation-3691",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.2926829268292683,
+              "f1": 0.4528301886792453,
+              "truePositive": 12,
+              "predicted": 12,
+              "actual": 41
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 41
+            }
+          },
+          {
+            "id": "validation-303",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "truePositive": 3,
+              "predicted": 3,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-1331",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-575",
+            "native": {
+              "precision": 0.3333333333333333,
+              "recall": 0.02564102564102564,
+              "f1": 0.047619047619047616,
+              "truePositive": 1,
+              "predicted": 3,
+              "actual": 39
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 39
+            }
+          },
+          {
+            "id": "validation-14267",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 13
+            }
+          },
+          {
+            "id": "validation-1220",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.10526315789473684,
+              "f1": 0.19047619047619047,
+              "truePositive": 4,
+              "predicted": 4,
+              "actual": 38
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 38
+            }
+          },
+          {
+            "id": "validation-14328",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 24
+            }
+          },
+          {
+            "id": "validation-1101",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 30
+            }
+          },
+          {
+            "id": "validation-9630",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 10
+            }
+          },
+          {
+            "id": "validation-375",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.05405405405405406,
+              "f1": 0.10256410256410256,
+              "truePositive": 2,
+              "predicted": 2,
+              "actual": 37
+            },
+            "resampled128": {
+              "precision": 1.0,
+              "recall": 0.02702702702702703,
+              "f1": 0.05263157894736842,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 37
+            }
+          },
+          {
+            "id": "validation-1066",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 23
+            }
+          },
+          {
+            "id": "validation-14931",
+            "native": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 12
+            }
+          },
+          {
+            "id": "validation-4972",
+            "native": {
+              "precision": 1.0,
+              "recall": 0.025,
+              "f1": 0.04878048780487805,
+              "truePositive": 1,
+              "predicted": 1,
+              "actual": 40
+            },
+            "resampled128": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "truePositive": 0,
+              "predicted": 0,
+              "actual": 40
+            }
+          }
+        ]
+      },
+      "elapsedSeconds": 11.206676172092557
+    }
+  ],
+  "testImagesLoaded": false,
+  "testLabelsUsed": false,
+  "wallParametersUpdated": 0,
+  "selected": {
+    "epoch": 0,
+    "validation": {
+      "nativeF1": 0.661213084073451,
+      "resampledF1": 0.6886036811023151,
+      "precision": 0.6553034679899447,
+      "recall": 0.7090955887089622,
+      "rows": [
+        {
+          "id": "validation-4524",
+          "native": {
+            "precision": 0.875,
+            "recall": 0.5,
+            "f1": 0.6363636363636364,
+            "truePositive": 21,
+            "predicted": 24,
+            "actual": 42
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "truePositive": 14,
+            "predicted": 14,
+            "actual": 42
+          }
+        },
+        {
+          "id": "validation-6537",
+          "native": {
+            "precision": 0.5666666666666667,
+            "recall": 0.7083333333333334,
+            "f1": 0.6296296296296297,
+            "truePositive": 17,
+            "predicted": 30,
+            "actual": 24
+          },
+          "resampled128": {
+            "precision": 0.8461538461538461,
+            "recall": 0.4583333333333333,
+            "f1": 0.5945945945945946,
+            "truePositive": 11,
+            "predicted": 13,
+            "actual": 24
+          }
+        },
+        {
+          "id": "validation-6732",
+          "native": {
+            "precision": 0.5172413793103449,
+            "recall": 0.7894736842105263,
+            "f1": 0.625,
+            "truePositive": 15,
+            "predicted": 29,
+            "actual": 19
+          },
+          "resampled128": {
+            "precision": 0.9333333333333333,
+            "recall": 0.7368421052631579,
+            "f1": 0.8235294117647058,
+            "truePositive": 14,
+            "predicted": 15,
+            "actual": 19
+          }
+        },
+        {
+          "id": "validation-3691",
+          "native": {
+            "precision": 0.9117647058823529,
+            "recall": 0.7560975609756098,
+            "f1": 0.8266666666666667,
+            "truePositive": 31,
+            "predicted": 34,
+            "actual": 41
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.5121951219512195,
+            "f1": 0.6774193548387096,
+            "truePositive": 21,
+            "predicted": 21,
+            "actual": 41
+          }
+        },
+        {
+          "id": "validation-303",
+          "native": {
+            "precision": 0.8695652173913043,
+            "recall": 0.6666666666666666,
+            "f1": 0.7547169811320755,
+            "truePositive": 20,
+            "predicted": 23,
+            "actual": 30
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "truePositive": 10,
+            "predicted": 10,
+            "actual": 30
+          }
+        },
+        {
+          "id": "validation-1331",
+          "native": {
+            "precision": 0.3902439024390244,
+            "recall": 0.6956521739130435,
+            "f1": 0.5,
+            "truePositive": 16,
+            "predicted": 41,
+            "actual": 23
+          },
+          "resampled128": {
+            "precision": 0.5882352941176471,
+            "recall": 0.43478260869565216,
+            "f1": 0.5,
+            "truePositive": 10,
+            "predicted": 17,
+            "actual": 23
+          }
+        },
+        {
+          "id": "validation-575",
+          "native": {
+            "precision": 0.7741935483870968,
+            "recall": 0.6153846153846154,
+            "f1": 0.6857142857142857,
+            "truePositive": 24,
+            "predicted": 31,
+            "actual": 39
+          },
+          "resampled128": {
+            "precision": 0.9333333333333333,
+            "recall": 0.358974358974359,
+            "f1": 0.5185185185185185,
+            "truePositive": 14,
+            "predicted": 15,
+            "actual": 39
+          }
+        },
+        {
+          "id": "validation-14267",
+          "native": {
+            "precision": 0.6111111111111112,
+            "recall": 0.8461538461538461,
+            "f1": 0.7096774193548387,
+            "truePositive": 11,
+            "predicted": 18,
+            "actual": 13
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1": 0.96,
+            "truePositive": 12,
+            "predicted": 12,
+            "actual": 13
+          }
+        },
+        {
+          "id": "validation-1220",
+          "native": {
+            "precision": 0.8857142857142857,
+            "recall": 0.8157894736842105,
+            "f1": 0.8493150684931506,
+            "truePositive": 31,
+            "predicted": 35,
+            "actual": 38
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.6052631578947368,
+            "f1": 0.7540983606557377,
+            "truePositive": 23,
+            "predicted": 23,
+            "actual": 38
+          }
+        },
+        {
+          "id": "validation-14328",
+          "native": {
+            "precision": 0.3488372093023256,
+            "recall": 0.625,
+            "f1": 0.44776119402985076,
+            "truePositive": 15,
+            "predicted": 43,
+            "actual": 24
+          },
+          "resampled128": {
+            "precision": 0.9333333333333333,
+            "recall": 0.5833333333333334,
+            "f1": 0.717948717948718,
+            "truePositive": 14,
+            "predicted": 15,
+            "actual": 24
+          }
+        },
+        {
+          "id": "validation-1101",
+          "native": {
+            "precision": 0.65625,
+            "recall": 0.7,
+            "f1": 0.6774193548387096,
+            "truePositive": 21,
+            "predicted": 32,
+            "actual": 30
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.5333333333333333,
+            "f1": 0.6956521739130435,
+            "truePositive": 16,
+            "predicted": 16,
+            "actual": 30
+          }
+        },
+        {
+          "id": "validation-9630",
+          "native": {
+            "precision": 0.3181818181818182,
+            "recall": 0.7,
+            "f1": 0.4375,
+            "truePositive": 7,
+            "predicted": 22,
+            "actual": 10
+          },
+          "resampled128": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666666,
+            "truePositive": 6,
+            "predicted": 8,
+            "actual": 10
+          }
+        },
+        {
+          "id": "validation-375",
+          "native": {
+            "precision": 0.7222222222222222,
+            "recall": 0.7027027027027027,
+            "f1": 0.7123287671232876,
+            "truePositive": 26,
+            "predicted": 36,
+            "actual": 37
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.5675675675675675,
+            "f1": 0.7241379310344828,
+            "truePositive": 21,
+            "predicted": 21,
+            "actual": 37
+          }
+        },
+        {
+          "id": "validation-1066",
+          "native": {
+            "precision": 0.6666666666666666,
+            "recall": 0.782608695652174,
+            "f1": 0.72,
+            "truePositive": 18,
+            "predicted": 27,
+            "actual": 23
+          },
+          "resampled128": {
+            "precision": 0.8421052631578947,
+            "recall": 0.6956521739130435,
+            "f1": 0.7619047619047619,
+            "truePositive": 16,
+            "predicted": 19,
+            "actual": 23
+          }
+        },
+        {
+          "id": "validation-14931",
+          "native": {
+            "precision": 0.6470588235294118,
+            "recall": 0.9166666666666666,
+            "f1": 0.7586206896551724,
+            "truePositive": 11,
+            "predicted": 17,
+            "actual": 12
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1": 0.9565217391304348,
+            "truePositive": 11,
+            "predicted": 11,
+            "actual": 12
+          }
+        },
+        {
+          "id": "validation-4972",
+          "native": {
+            "precision": 0.7241379310344828,
+            "recall": 0.525,
+            "f1": 0.6086956521739131,
+            "truePositive": 21,
+            "predicted": 29,
+            "actual": 40
+          },
+          "resampled128": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "truePositive": 20,
+            "predicted": 20,
+            "actual": 40
+          }
+        }
+      ]
+    }
+  },
+  "finishedAtUtc": "2026-12-09T05:13:26.867800+00:00",
+  "seconds": 11.215407987125218,
+  "portablePath": "assets/wall_point_refinement/fusion_fixed.npz",
+  "portableSha256": "9dc473457d3a43b45e18e8b33c8a226011cf09521335ba7c537bbd90ae3084ae",
+  "selectedCheckpointSha256": "c1a4508b01ed74376db439caa9f5f49728cbfceaeaff3d1ee87902f026bec139",
+  "parameterAbsoluteDelta": 0.0
+}
