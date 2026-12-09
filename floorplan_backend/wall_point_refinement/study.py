@@ -17,7 +17,7 @@ from ..junction_repair.metrics import junctions
 
 STUDY=ROOT/"docs/wall_point_refinement"
 ASSETS=ROOT/"assets/wall_point_refinement"
-RUNS=WORK/"runs/wall_point_refinement"
+RUNS=WORK/"runs/wall_point_refinement_v2"
 OUTPUT=WORK/"cache/wall_point_refinement"
 ARMS={
  "affine_fixed":{"mode":"affine","scaled":False,"positive":1.,"retention":0.},
@@ -89,10 +89,11 @@ def score(model,rows,device):
             prediction=model(move(cache,device))
             point=junctions(prediction,truth)
             records.append({"id":sample["id"],"native":point["native"],"resampled128":point["resampled128"]})
-    return {"nativeF1":float(np.mean([r["native"]["f1"] for r in records])),
-       "resampledF1":float(np.mean([r["resampled128"]["f1"] for r in records])),
-       "precision":float(np.mean([r["native"]["precision"] for r in records])),
-       "recall":float(np.mean([r["native"]["recall"] for r in records])),"rows":records}
+    def average(stage,key):
+        values=[r[stage][key] for r in records if r[stage].get(key) is not None]
+        return float(np.mean(values)) if values else None
+    return {"nativeF1":average("native","f1"),"resampledF1":average("resampled128","f1"),
+       "precision":average("native","precision"),"recall":average("native","recall"),"rows":records}
 
 
 def train(name,device="cuda"):

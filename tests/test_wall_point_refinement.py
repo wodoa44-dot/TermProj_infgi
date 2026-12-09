@@ -76,3 +76,13 @@ def test_point_updates_cannot_modify_wall_or_decoder_hints():
     assert torch.equal(geometry["junctionLogits"],cache["baseJunctionLogits"])
     assert geometry["junctionLogits"].shape[1]==13
     assert after["junctionLogits"].shape[1]==1
+
+
+def test_validation_can_record_an_empty_prediction_without_fake_precision():
+    from floorplan_backend.wall_point_refinement.study import score
+    cache=example();cache["baseJunctionLogits"].fill_(-30)
+    truth=torch.zeros(1,1,128,128);truth[0,0,64,64]=1.
+    result=score(PointRefiner("affine"),[({"id":"empty-prediction"},cache,{"shapeJunction":truth})],"cpu")
+    assert result["nativeF1"]==0.
+    assert result["precision"] is None
+    assert result["recall"]==0.

@@ -3,7 +3,7 @@
   "baseCommit": "a8853b13d362983bf83b58db923aa95e29c53074",
   "sources": {
     "floorplan_backend/wall_point_refinement/model.py": "8380569adf8e32d84ccb797c8e6ea8b9f4a2d72b1374c3d407225559b88d5022",
-    "floorplan_backend/wall_point_refinement/study.py": "808c05767326c6c117333dd6932cd3b8e3f5f3dd50720c37f3e1812977199377"
+    "floorplan_backend/wall_point_refinement/study.py": "5f472ab87b1763b9ba733d88557e5ef66dfb659c3761450a358825d3c6370121"
   },
   "preserved": {
     ".dockerignore": "811e7fe86125569bd5818253c11a4a5b412367ddd6697c3c3faaa5a805114e18",
@@ -655,5 +655,12 @@
     "One seed, small cohort, reused benchmark; no fresh-population claim.",
     "Native binary point F1 does not establish typed-junction classification quality.",
     "Refined points do not drive the frozen final wall decoder."
-  ]
+  ],
+  "amendedAtUtc": "2026-12-09T05:11:22.249841+00:00",
+  "amendment": {
+    "initialProtocolSha256": "e6047804b2cd29138e6ef71861cb88450bd868ccaf3a0c2871edd2b93867b36a",
+    "reason": "Undefined per-image precision is None for no detections; macro precision now excludes undefined entries, leaving F1/selection/loss unchanged. The initial affine_fixed run stopped in validation at epoch12; it remains under runs/wall_point_refinement. All arms restart in runs/wall_point_refinement_v2. No test or demo inference has occurred.",
+    "hyperparametersChanged": false,
+    "selectionChanged": false
+  }
 }
