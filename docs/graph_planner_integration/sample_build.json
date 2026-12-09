@@ -1,0 +1,43 @@
+{
+  "generatedAtUtc": "2026-12-09T06:48:45.621757+00:00",
+  "samplesSha256": "2e70b4babacafc47f829aaee415a25403ae1864e8ea9333a0d5af2db41e43749",
+  "samples": {
+    "cubicasa_01": {
+      "graphEdges": 90,
+      "supportedEdges": 86,
+      "graphNodes": 125,
+      "supplementalAreaImagePixels": 7348.644729898242,
+      "combinedWallAreaImagePixels": 331626.64472989837,
+      "graphStripAreaWorkPixels": 12107.336433069482,
+      "graphStripAreaOutsidePredictedWallSupport": 0.0,
+      "protectedOpeningDilationWorkPixels": 1,
+      "wallMasksChangedByThisExport": false,
+      "scope": "Graph strips are intersected with exact predicted class2 pixel cells and exclude dilated predicted openings. Existing contour walls/railing are retained. Widths are segmentation-derived image estimates, not physical measurements."
+    },
+    "cubicasa_02": {
+      "graphEdges": 66,
+      "supportedEdges": 66,
+      "graphNodes": 82,
+      "supplementalAreaImagePixels": 5016.8732010304975,
+      "combinedWallAreaImagePixels": 173563.71238469714,
+      "graphStripAreaWorkPixels": 31354.88119107831,
+      "graphStripAreaOutsidePredictedWallSupport": 0.0,
+      "protectedOpeningDilationWorkPixels": 1,
+      "wallMasksChangedByThisExport": false,
+      "scope": "Graph strips are intersected with exact predicted class2 pixel cells and exclude dilated predicted openings. Existing contour walls/railing are retained. Widths are segmentation-derived image estimates, not physical measurements."
+    },
+    "cubicasa_03": {
+      "graphEdges": 91,
+      "supportedEdges": 91,
+      "graphNodes": 108,
+      "supplementalAreaImagePixels": 11803.2864359506,
+      "combinedWallAreaImagePixels": 323452.78643595806,
+      "graphStripAreaWorkPixels": 20366.490862398154,
+      "graphStripAreaOutsidePredictedWallSupport": 0.0,
+      "protectedOpeningDilationWorkPixels": 1,
+      "wallMasksChangedByThisExport": false,
+      "scope": "Graph strips are intersected with exact predicted class2 pixel cells and exclude dilated predicted openings. Existing contour walls/railing are retained. Widths are segmentation-derived image estimates, not physical measurements."
+    }
+  },
+  "historicalGraphFilesPreserved": 621
+}
