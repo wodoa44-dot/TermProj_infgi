@@ -1,0 +1,16 @@
+{
+  "recordedAtUtc": "2026-12-09T06:25:03.021989+00:00",
+  "actualPytestSummary": "333 passed, 6 skipped, 6 warnings in 82.48s",
+  "pythonTests": {
+    "passed": 333,
+    "skipped": 6,
+    "warnings": 6
+  },
+  "existingJavaScriptTests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "pytestLogSha256": "4d50c0b0c2deb4c70a16ae6f100a43cfe7497c83d19904fe8d9ec96c702148bf",
+  "javascriptLogSha256": "447a093d27ea1b932e152465e5aa7eefdf9d0e74a2ec261101c42922f403632e",
+  "scope": "Actual regression logs from this graph integration run; report DOM/image audits are recorded separately. No new training or layout benchmark."
+}

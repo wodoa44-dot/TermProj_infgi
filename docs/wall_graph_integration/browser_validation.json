@@ -1,0 +1,92 @@
+{
+  "checkedAtUtc": "2026-12-09T06:32:36.520Z",
+  "url": "https://wodoa44-dot.github.io/TermProj_infgi/WallGraphIntegration.html",
+  "htmlSha256": "d509f4d64eecf2777245645e3738adc40b4dc6a080ab5d10ffe6f916d3b37b3b",
+  "environment": "Actual ChatGPT in-app browser, native AX actions, supported read-only DOM checks and screenshots",
+  "actualVisualRendering": true,
+  "desktopViewport": [
+    1280,
+    720
+  ],
+  "defaultMobileViewport": [
+    319,
+    546
+  ],
+  "temporaryViewportReset": true,
+  "cohortsChecked": [
+    "fixedTest20",
+    "diagnostic3"
+  ],
+  "casesChecked": [
+    "test-7691",
+    "cubicasa_01",
+    "cubicasa_02",
+    "cubicasa_03"
+  ],
+  "viewsChecked": [
+    "Connected vector graph",
+    "Final wall mask",
+    "Frozen neural point heatmap",
+    "Actual graph-input confidence"
+  ],
+  "armsChecked": [
+    "locked",
+    "official_matched",
+    "integrated",
+    "zero_input",
+    "shifted_input"
+  ],
+  "visibleTest20Cards": [
+    "76.1498% → 76.1634%",
+    "73.69% → 73.69%",
+    "1.90% → 84.04%",
+    "2.72% → 48.38%"
+  ],
+  "readOnlyGraphJson": {
+    "visible": true,
+    "id": "cubicasa_03",
+    "leftArm": "official_matched",
+    "leftNodes": 111,
+    "leftEdges": 93,
+    "rightArm": "integrated",
+    "rightNodes": 108,
+    "rightEdges": 91,
+    "neuralProbabilitiesBitwiseUnchanged": true
+  },
+  "independentSidebarScroll": {
+    "before": {
+      "bodyY": 665.5,
+      "asideTop": 365,
+      "asideHeight": 720,
+      "asideTotal": 1487,
+      "overflow": "auto"
+    },
+    "after": {
+      "bodyY": 665.5,
+      "asideTop": 0,
+      "asideHeight": 720,
+      "asideTotal": 1487,
+      "overflow": "auto"
+    },
+    "bodyPositionUnchanged": true
+  },
+  "mobile": {
+    "documentWidth": 304,
+    "viewportWidth": 319,
+    "asidePosition": "relative",
+    "asideOverflow": "visible",
+    "noHorizontalPageOverflow": true,
+    "comparisonAnchorWorked": true,
+    "leadAndCardsVisuallyVerified": true
+  },
+  "consoleErrors": [],
+  "screenshotsInspected": [
+    "Original3 actual vector before/after",
+    "Wall masks",
+    "Zero graph-input confidence",
+    "Current JSON and graph counts",
+    "Fixed test20 vector summary",
+    "Restored mobile breakpoint"
+  ],
+  "scope": "Four real drawings and five arms exercised manually. All23 drawings are additionally covered by the separate92-state DOM audit and measured-asset checks. This is precomputed browser rendering, not browser model inference."
+}
