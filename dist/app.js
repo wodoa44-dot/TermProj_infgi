@@ -243,18 +243,90 @@ async function loadFloorPlan(plan, mode = "precomputed", keepFurniture = false) 
   refreshFloor();
 }
 async function uploadFloorImage(file) {
+
+  // Step 1. Validate the uploaded image.
   if (!validImageFile(file)) return;
+
   const inputVersion = ++floorState.inputVersion;
+  const fileInput = element("floor-file-input");
+
   try {
-    const source = await fileAsDataUrl(file);
-    const size = await imageDimensions(source);
+
+    // Step 2. Open the manual crop dialog.
+    if (typeof openManualCrop !== "function") {
+      throw new Error("The image crop module could not be loaded.");
+    }
+
+    const processedFile = await openManualCrop(file);
+
+    // Ignore outdated upload requests.
     if (inputVersion !== floorState.inputVersion) return;
-    floorState.uploadedFile = file;
+
+    // Step 3. Handle cancelled uploads.
+    if (!processedFile) {
+      announce("Image upload cancelled.");
+      return;
+    }
+
+    // Step 4. Read the selected image and its dimensions.
+    const source = await fileAsDataUrl(processedFile);
+    const size = await imageDimensions(source);
+
+    if (inputVersion !== floorState.inputVersion) return;
+
+    // Step 5. Store the selected image for AI inference.
+    floorState.uploadedFile = processedFile;
+
     element("floor-sample-select").value = "";
-    await loadFloorPlan({ id: `upload-${file.name}`, name: file.name, image: source, imageSize: size }, "manual");
+
+    // Step 6. Load the image into the editor.
+    await loadFloorPlan({
+      id: `upload-${processedFile.name}`,
+      name: processedFile.name,
+      image: source,
+      imageSize: size
+    }, "manual");
+
+    if (inputVersion !== floorState.inputVersion) return;
+    if (floorState.uploadedFile !== processedFile) return;
+
+    // Step 7. Prepare automatic AI analysis.
     element("floor-analyze").disabled = false;
-    announce("Floor plan loaded. Set a measured scale to begin, or analyze it with the connected model.");
-  } catch (error) { announce(error.message); }
+
+    if (processedFile === file) {
+
+      announce(
+        "Original floor plan loaded. " +
+        "Starting AI analysis automatically."
+      );
+
+    } else {
+
+      announce(
+        "Cropped floor plan loaded. " +
+        "Starting AI analysis automatically."
+      );
+
+    }
+
+    // Step 8. Run the existing AI inference function.
+    await analyzeFloorImage();
+
+  } catch (error) {
+
+    announce(error.message);
+
+  } finally {
+
+    // Allow the same image to be selected again.
+    if (
+      fileInput &&
+      inputVersion === floorState.inputVersion
+    ) {
+      fileInput.value = "";
+    }
+
+  }
 }
 async function analyzeFloorImage() {
   if (!floorState.uploadedFile) return;
