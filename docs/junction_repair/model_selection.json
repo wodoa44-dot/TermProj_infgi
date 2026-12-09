@@ -1,0 +1,437 @@
+{
+  "frozenAtUtc": "2026-12-09T02:49:27.733211+00:00",
+  "records": {
+    "hawp_legacy": {
+      "checkpointSha256": "39a75062bb30d3d7675a1183dea4ebd70d6a279b0d90fe4e0fb46396c286d0ad",
+      "portablePath": "assets/junction_repair/hawp_legacy.npz",
+      "portableSha256": "442dec3545b124c3827a2888fe18c2ca537042a47de54d62531fc9f3330a1f20",
+      "selected": {
+        "stage": "native",
+        "epoch": 1,
+        "score": 0.3290153259662551,
+        "validation": {
+          "primary": {
+            "centerline": 0.5511489825989793,
+            "junction": 0.08307654811221599,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1306867905548458,
+            "resampledJunctionF1": 0.1306867905548458
+          },
+          "raw": {
+            "centerline": 0.596134974805592,
+            "junction": 0.037953426821196706,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1306867905548458,
+            "resampledJunctionF1": 0.1306867905548458
+          },
+          "dense": {
+            "centerline": 0.596134974805592,
+            "junction": 0.037953426821196706,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1306867905548458,
+            "resampledJunctionF1": 0.1306867905548458
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.475521697553268,
+        "validation": {
+          "primary": {
+            "centerline": 0.5312336317278445,
+            "junction": 0.06209376476047129,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "raw": {
+            "centerline": 0.742899333894699,
+            "junction": 0.07445524304112165,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "dense": {
+            "centerline": 0.742899333894699,
+            "junction": 0.07445524304112165,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 245.10219801496714,
+        "gate": 0
+      }
+    },
+    "hawp_stable": {
+      "checkpointSha256": "a16e8bcd71309836e7f1fb90c6d6960e55b122ba38f780a932318aa3e671a856",
+      "portablePath": "assets/junction_repair/hawp_stable.npz",
+      "portableSha256": "2cdfca0441a902aeb73ae3af9cc382b36fa75b2bdc7c555432fc203a57cc7d75",
+      "selected": {
+        "stage": "native",
+        "epoch": 1,
+        "score": 0.3288796175982423,
+        "validation": {
+          "primary": {
+            "centerline": 0.551001404868894,
+            "junction": 0.083110401631867,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1304052590233143,
+            "resampledJunctionF1": 0.1304052590233143
+          },
+          "raw": {
+            "centerline": 0.5960408727125925,
+            "junction": 0.03765335425262016,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1304052590233143,
+            "resampledJunctionF1": 0.1304052590233143
+          },
+          "dense": {
+            "centerline": 0.5960408727125925,
+            "junction": 0.03765335425262016,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1304052590233143,
+            "resampledJunctionF1": 0.1304052590233143
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.47583207471730204,
+        "validation": {
+          "primary": {
+            "centerline": 0.5335699721426037,
+            "junction": 0.062155855876463925,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "raw": {
+            "centerline": 0.743039446930874,
+            "junction": 0.07502101639694422,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "dense": {
+            "centerline": 0.743039446930874,
+            "junction": 0.07502101639694422,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 244.3027414828539,
+        "gate": 0
+      }
+    },
+    "hawp_balanced": {
+      "checkpointSha256": "996f5ff11c2ecb676344b58da1e625289185026ae50f493842bd1815ab20292a",
+      "portablePath": "assets/junction_repair/hawp_balanced.npz",
+      "portableSha256": "dbf813fd7e30e453b1078708e06cecd090ce0112f9b74546ab4318232bcefbbc",
+      "selected": {
+        "stage": "native",
+        "epoch": 7,
+        "score": 0.3510539231698644,
+        "validation": {
+          "primary": {
+            "centerline": 0.5325549357827152,
+            "junction": 0.06511337349906682,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.27399244761496044,
+            "resampledJunctionF1": 0.27399244761496044
+          },
+          "raw": {
+            "centerline": 0.6829054655912281,
+            "junction": 0.059969439460289806,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.27399244761496044,
+            "resampledJunctionF1": 0.27399244761496044
+          },
+          "dense": {
+            "centerline": 0.6829054655912281,
+            "junction": 0.059969439460289806,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.27399244761496044,
+            "resampledJunctionF1": 0.27399244761496044
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.47175277668725735,
+        "validation": {
+          "primary": {
+            "centerline": 0.5296631593668895,
+            "junction": 0.06548351986206172,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2774189153850785,
+            "resampledJunctionF1": 0.2774189153850785
+          },
+          "raw": {
+            "centerline": 0.7407001331530303,
+            "junction": 0.06833174198859807,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2774189153850785,
+            "resampledJunctionF1": 0.2774189153850785
+          },
+          "dense": {
+            "centerline": 0.7407001331530303,
+            "junction": 0.06833174198859807,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2774189153850785,
+            "resampledJunctionF1": 0.2774189153850785
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 561.0841513341293,
+        "gate": 0
+      }
+    },
+    "hawp_retained": {
+      "checkpointSha256": "dff19b05fb01e4953ffa93627360791283c7f39bc14c2ca89f3db5b5578ee8fb",
+      "portablePath": "assets/junction_repair/hawp_retained.npz",
+      "portableSha256": "7609135dd5a2283d5ed9a1e091d0deb771121aeb9140699c1d15288991f309fd",
+      "selected": {
+        "stage": "native",
+        "epoch": 2,
+        "score": 0.35153417391462827,
+        "validation": {
+          "primary": {
+            "centerline": 0.5532374836523812,
+            "junction": 0.07909599017735917,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.22056573817639147,
+            "resampledJunctionF1": 0.22056573817639147
+          },
+          "raw": {
+            "centerline": 0.6301904135937741,
+            "junction": 0.03448669839017364,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.22056573817639147,
+            "resampledJunctionF1": 0.22056573817639147
+          },
+          "dense": {
+            "centerline": 0.6301904135937741,
+            "junction": 0.03448669839017364,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.22056573817639147,
+            "resampledJunctionF1": 0.22056573817639147
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.4715474326781613,
+        "validation": {
+          "primary": {
+            "centerline": 0.5289851185574304,
+            "junction": 0.06822239046104087,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2709797232542446,
+            "resampledJunctionF1": 0.2709797232542446
+          },
+          "raw": {
+            "centerline": 0.7406755252192386,
+            "junction": 0.06785529386654526,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2709797232542446,
+            "resampledJunctionF1": 0.2709797232542446
+          },
+          "dense": {
+            "centerline": 0.7406755252192386,
+            "junction": 0.06785529386654526,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2709797232542446,
+            "resampledJunctionF1": 0.2709797232542446
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 365.44420614279807,
+        "gate": 0
+      }
+    },
+    "fusion_legacy": {
+      "checkpointSha256": "569208c4d031a0b460745a2d2c21e683e88be163e86688fe6dbdc4263a9266c5",
+      "portablePath": "assets/junction_repair/fusion_legacy.npz",
+      "portableSha256": "186d9df3d0e6c9701b4b1b9ba742f2017e51af7bbfee1aa768958481eb7a4f12",
+      "selected": {
+        "stage": "joint",
+        "epoch": 1,
+        "score": 0.6166157939600869,
+        "validation": {
+          "primary": {
+            "centerline": 0.9403659794048038,
+            "junction": 0.3302767400641349,
+            "wallIoU": 0.7665614592936834,
+            "nativeJunctionF1": 0.12679102190896158,
+            "resampledJunctionF1": 0.03460665244041367
+          },
+          "raw": {
+            "centerline": 0.9403659794048038,
+            "junction": 0.3302767400641349,
+            "wallIoU": 0.7665614592936834,
+            "nativeJunctionF1": 0.12679102190896158,
+            "resampledJunctionF1": 0.03460665244041367
+          },
+          "dense": null
+        }
+      },
+      "shadowSelected": {
+        "stage": "joint",
+        "epoch": 2,
+        "score": 0.7051816980303732,
+        "validation": {
+          "primary": {
+            "centerline": 0.9417954097702445,
+            "junction": 0.35026113042056634,
+            "wallIoU": 0.7679566291721545,
+            "nativeJunctionF1": 0.07218384570855502,
+            "resampledJunctionF1": 0.003289473684210526
+          },
+          "raw": {
+            "centerline": 0.9417954097702445,
+            "junction": 0.35026113042056634,
+            "wallIoU": 0.7679566291721545,
+            "nativeJunctionF1": 0.07218384570855502,
+            "resampledJunctionF1": 0.003289473684210526
+          },
+          "dense": null
+        }
+      },
+      "parameterDelta": {
+        "cubi": 9.926749020814896,
+        "hawp": 223.6878759721294,
+        "gate": 545.2352951224893
+      }
+    },
+    "fusion_balanced": {
+      "checkpointSha256": "caeb57ea58a9ded242b4062490c70a149a0927352e6060f365e2bbda5d3375f7",
+      "portablePath": "assets/junction_repair/fusion_balanced.npz",
+      "portableSha256": "a061c7d7e20f3a6745bc33b0b1c28d9a68cceb132450ffaec301ea46bcaa9cda",
+      "selected": {
+        "stage": "joint",
+        "epoch": 4,
+        "score": 0.6890428969885859,
+        "validation": {
+          "primary": {
+            "centerline": 0.9388644349776569,
+            "junction": 0.3266044602210337,
+            "wallIoU": 0.7654681818760611,
+            "nativeJunctionF1": 0.4957442323029604,
+            "resampledJunctionF1": 0.19105686439765684
+          },
+          "raw": {
+            "centerline": 0.9388644349776569,
+            "junction": 0.3266044602210337,
+            "wallIoU": 0.7654681818760611,
+            "nativeJunctionF1": 0.4957442323029604,
+            "resampledJunctionF1": 0.19105686439765684
+          },
+          "dense": null
+        }
+      },
+      "shadowSelected": {
+        "stage": "joint",
+        "epoch": 1,
+        "score": 0.6994199805785312,
+        "validation": {
+          "primary": {
+            "centerline": 0.9388826881630887,
+            "junction": 0.3402259192016948,
+            "wallIoU": 0.7616941021742971,
+            "nativeJunctionF1": 0.4261880235420716,
+            "resampledJunctionF1": 0.14629653236546877
+          },
+          "raw": {
+            "centerline": 0.9388826881630887,
+            "junction": 0.3402259192016948,
+            "wallIoU": 0.7616941021742971,
+            "nativeJunctionF1": 0.4261880235420716,
+            "resampledJunctionF1": 0.14629653236546877
+          },
+          "dense": null
+        }
+      },
+      "parameterDelta": {
+        "cubi": 20.964936086907983,
+        "hawp": 460.32358282152563,
+        "gate": 498.1118401931599
+      }
+    },
+    "fusion_retained": {
+      "checkpointSha256": "8c2f6289daea5b9ebf5a789ddb5c15596352f925e641215527c9f994674156fa",
+      "portablePath": "assets/junction_repair/fusion_retained.npz",
+      "portableSha256": "983663cec8871c9647841e07ddc8c6af3bed0f81553a0933ddafb7d7857185a2",
+      "selected": {
+        "stage": "joint",
+        "epoch": 3,
+        "score": 0.7051530054397177,
+        "validation": {
+          "primary": {
+            "centerline": 0.9387585440381044,
+            "junction": 0.32808864816542155,
+            "wallIoU": 0.7656291421531155,
+            "nativeJunctionF1": 0.5749920767206603,
+            "resampledJunctionF1": 0.3446982327413724
+          },
+          "raw": {
+            "centerline": 0.9387585440381044,
+            "junction": 0.32808864816542155,
+            "wallIoU": 0.7656291421531155,
+            "nativeJunctionF1": 0.5749920767206603,
+            "resampledJunctionF1": 0.3446982327413724
+          },
+          "dense": null
+        }
+      },
+      "shadowSelected": {
+        "stage": "joint",
+        "epoch": 1,
+        "score": 0.6993992662061,
+        "validation": {
+          "primary": {
+            "centerline": 0.9389238627205863,
+            "junction": 0.3401123714343706,
+            "wallIoU": 0.763539219712398,
+            "nativeJunctionF1": 0.5484560639040772,
+            "resampledJunctionF1": 0.32043208219202846
+          },
+          "raw": {
+            "centerline": 0.9389238627205863,
+            "junction": 0.3401123714343706,
+            "wallIoU": 0.763539219712398,
+            "nativeJunctionF1": 0.5484560639040772,
+            "resampledJunctionF1": 0.32043208219202846
+          },
+          "dense": null
+        }
+      },
+      "parameterDelta": {
+        "cubi": 15.43870765529573,
+        "hawp": 407.5625918107107,
+        "gate": 387.11956350691617
+      }
+    }
+  },
+  "selectedModels": {
+    "hawp": "hawp_retained",
+    "fusion": "fusion_retained"
+  },
+  "testUsed": false,
+  "protocolSha256": "80da4a5d0899428fada974aac526866e8195f7db19ae8204c212048a1adfad84"
+}

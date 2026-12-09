@@ -1,0 +1,868 @@
+{
+  "frozenAtUtc": "2026-12-09T02:50:36.963995+00:00",
+  "selectedModels": {
+    "hawp": "hawp_retained",
+    "fusion": "fusion_retained"
+  },
+  "modelRecords": {
+    "hawp_legacy": {
+      "checkpointSha256": "39a75062bb30d3d7675a1183dea4ebd70d6a279b0d90fe4e0fb46396c286d0ad",
+      "portablePath": "assets/junction_repair/hawp_legacy.npz",
+      "portableSha256": "442dec3545b124c3827a2888fe18c2ca537042a47de54d62531fc9f3330a1f20",
+      "selected": {
+        "stage": "native",
+        "epoch": 1,
+        "score": 0.3290153259662551,
+        "validation": {
+          "primary": {
+            "centerline": 0.5511489825989793,
+            "junction": 0.08307654811221599,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1306867905548458,
+            "resampledJunctionF1": 0.1306867905548458
+          },
+          "raw": {
+            "centerline": 0.596134974805592,
+            "junction": 0.037953426821196706,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1306867905548458,
+            "resampledJunctionF1": 0.1306867905548458
+          },
+          "dense": {
+            "centerline": 0.596134974805592,
+            "junction": 0.037953426821196706,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1306867905548458,
+            "resampledJunctionF1": 0.1306867905548458
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.475521697553268,
+        "validation": {
+          "primary": {
+            "centerline": 0.5312336317278445,
+            "junction": 0.06209376476047129,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "raw": {
+            "centerline": 0.742899333894699,
+            "junction": 0.07445524304112165,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "dense": {
+            "centerline": 0.742899333894699,
+            "junction": 0.07445524304112165,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 245.10219801496714,
+        "gate": 0
+      }
+    },
+    "hawp_stable": {
+      "checkpointSha256": "a16e8bcd71309836e7f1fb90c6d6960e55b122ba38f780a932318aa3e671a856",
+      "portablePath": "assets/junction_repair/hawp_stable.npz",
+      "portableSha256": "2cdfca0441a902aeb73ae3af9cc382b36fa75b2bdc7c555432fc203a57cc7d75",
+      "selected": {
+        "stage": "native",
+        "epoch": 1,
+        "score": 0.3288796175982423,
+        "validation": {
+          "primary": {
+            "centerline": 0.551001404868894,
+            "junction": 0.083110401631867,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1304052590233143,
+            "resampledJunctionF1": 0.1304052590233143
+          },
+          "raw": {
+            "centerline": 0.5960408727125925,
+            "junction": 0.03765335425262016,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1304052590233143,
+            "resampledJunctionF1": 0.1304052590233143
+          },
+          "dense": {
+            "centerline": 0.5960408727125925,
+            "junction": 0.03765335425262016,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.1304052590233143,
+            "resampledJunctionF1": 0.1304052590233143
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.47583207471730204,
+        "validation": {
+          "primary": {
+            "centerline": 0.5335699721426037,
+            "junction": 0.062155855876463925,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "raw": {
+            "centerline": 0.743039446930874,
+            "junction": 0.07502101639694422,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          },
+          "dense": {
+            "centerline": 0.743039446930874,
+            "junction": 0.07502101639694422,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.01814102564102564,
+            "resampledJunctionF1": 0.01814102564102564
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 244.3027414828539,
+        "gate": 0
+      }
+    },
+    "hawp_balanced": {
+      "checkpointSha256": "996f5ff11c2ecb676344b58da1e625289185026ae50f493842bd1815ab20292a",
+      "portablePath": "assets/junction_repair/hawp_balanced.npz",
+      "portableSha256": "dbf813fd7e30e453b1078708e06cecd090ce0112f9b74546ab4318232bcefbbc",
+      "selected": {
+        "stage": "native",
+        "epoch": 7,
+        "score": 0.3510539231698644,
+        "validation": {
+          "primary": {
+            "centerline": 0.5325549357827152,
+            "junction": 0.06511337349906682,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.27399244761496044,
+            "resampledJunctionF1": 0.27399244761496044
+          },
+          "raw": {
+            "centerline": 0.6829054655912281,
+            "junction": 0.059969439460289806,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.27399244761496044,
+            "resampledJunctionF1": 0.27399244761496044
+          },
+          "dense": {
+            "centerline": 0.6829054655912281,
+            "junction": 0.059969439460289806,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.27399244761496044,
+            "resampledJunctionF1": 0.27399244761496044
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.47175277668725735,
+        "validation": {
+          "primary": {
+            "centerline": 0.5296631593668895,
+            "junction": 0.06548351986206172,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2774189153850785,
+            "resampledJunctionF1": 0.2774189153850785
+          },
+          "raw": {
+            "centerline": 0.7407001331530303,
+            "junction": 0.06833174198859807,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2774189153850785,
+            "resampledJunctionF1": 0.2774189153850785
+          },
+          "dense": {
+            "centerline": 0.7407001331530303,
+            "junction": 0.06833174198859807,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2774189153850785,
+            "resampledJunctionF1": 0.2774189153850785
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 561.0841513341293,
+        "gate": 0
+      }
+    },
+    "hawp_retained": {
+      "checkpointSha256": "dff19b05fb01e4953ffa93627360791283c7f39bc14c2ca89f3db5b5578ee8fb",
+      "portablePath": "assets/junction_repair/hawp_retained.npz",
+      "portableSha256": "7609135dd5a2283d5ed9a1e091d0deb771121aeb9140699c1d15288991f309fd",
+      "selected": {
+        "stage": "native",
+        "epoch": 2,
+        "score": 0.35153417391462827,
+        "validation": {
+          "primary": {
+            "centerline": 0.5532374836523812,
+            "junction": 0.07909599017735917,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.22056573817639147,
+            "resampledJunctionF1": 0.22056573817639147
+          },
+          "raw": {
+            "centerline": 0.6301904135937741,
+            "junction": 0.03448669839017364,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.22056573817639147,
+            "resampledJunctionF1": 0.22056573817639147
+          },
+          "dense": {
+            "centerline": 0.6301904135937741,
+            "junction": 0.03448669839017364,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.22056573817639147,
+            "resampledJunctionF1": 0.22056573817639147
+          }
+        }
+      },
+      "shadowSelected": {
+        "stage": "native",
+        "epoch": 8,
+        "score": 0.4715474326781613,
+        "validation": {
+          "primary": {
+            "centerline": 0.5289851185574304,
+            "junction": 0.06822239046104087,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2709797232542446,
+            "resampledJunctionF1": 0.2709797232542446
+          },
+          "raw": {
+            "centerline": 0.7406755252192386,
+            "junction": 0.06785529386654526,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2709797232542446,
+            "resampledJunctionF1": 0.2709797232542446
+          },
+          "dense": {
+            "centerline": 0.7406755252192386,
+            "junction": 0.06785529386654526,
+            "wallIoU": null,
+            "nativeJunctionF1": 0.2709797232542446,
+            "resampledJunctionF1": 0.2709797232542446
+          }
+        }
+      },
+      "parameterDelta": {
+        "cubi": 0,
+        "hawp": 365.44420614279807,
+        "gate": 0
+      }
+    },
+    "fusion_legacy": {
+      "checkpointSha256": "569208c4d031a0b460745a2d2c21e683e88be163e86688fe6dbdc4263a9266c5",
+      "portablePath": "assets/junction_repair/fusion_legacy.npz",
+      "portableSha256": "186d9df3d0e6c9701b4b1b9ba742f2017e51af7bbfee1aa768958481eb7a4f12",
+      "selected": {
+        "stage": "joint",
+        "epoch": 1,
+        "score": 0.6166157939600869,
+        "validation": {
+          "primary": {
+            "centerline": 0.9403659794048038,
+            "junction": 0.3302767400641349,
+            "wallIoU": 0.7665614592936834,
+            "nativeJunctionF1": 0.12679102190896158,
+            "resampledJunctionF1": 0.03460665244041367
+          },
+          "raw": {
+            "centerline": 0.9403659794048038,
+            "junction": 0.3302767400641349,
+            "wallIoU": 0.7665614592936834,
+            "nativeJunctionF1": 0.12679102190896158,
+            "resampledJunctionF1": 0.03460665244041367
+          },
+          "dense": null
+        }
+      },
+      "shadowSelected": {
+        "stage": "joint",
+        "epoch": 2,
+        "score": 0.7051816980303732,
+        "validation": {
+          "primary": {
+            "centerline": 0.9417954097702445,
+            "junction": 0.35026113042056634,
+            "wallIoU": 0.7679566291721545,
+            "nativeJunctionF1": 0.07218384570855502,
+            "resampledJunctionF1": 0.003289473684210526
+          },
+          "raw": {
+            "centerline": 0.9417954097702445,
+            "junction": 0.35026113042056634,
+            "wallIoU": 0.7679566291721545,
+            "nativeJunctionF1": 0.07218384570855502,
+            "resampledJunctionF1": 0.003289473684210526
+          },
+          "dense": null
+        }
+      },
+      "parameterDelta": {
+        "cubi": 9.926749020814896,
+        "hawp": 223.6878759721294,
+        "gate": 545.2352951224893
+      }
+    },
+    "fusion_balanced": {
+      "checkpointSha256": "caeb57ea58a9ded242b4062490c70a149a0927352e6060f365e2bbda5d3375f7",
+      "portablePath": "assets/junction_repair/fusion_balanced.npz",
+      "portableSha256": "a061c7d7e20f3a6745bc33b0b1c28d9a68cceb132450ffaec301ea46bcaa9cda",
+      "selected": {
+        "stage": "joint",
+        "epoch": 4,
+        "score": 0.6890428969885859,
+        "validation": {
+          "primary": {
+            "centerline": 0.9388644349776569,
+            "junction": 0.3266044602210337,
+            "wallIoU": 0.7654681818760611,
+            "nativeJunctionF1": 0.4957442323029604,
+            "resampledJunctionF1": 0.19105686439765684
+          },
+          "raw": {
+            "centerline": 0.9388644349776569,
+            "junction": 0.3266044602210337,
+            "wallIoU": 0.7654681818760611,
+            "nativeJunctionF1": 0.4957442323029604,
+            "resampledJunctionF1": 0.19105686439765684
+          },
+          "dense": null
+        }
+      },
+      "shadowSelected": {
+        "stage": "joint",
+        "epoch": 1,
+        "score": 0.6994199805785312,
+        "validation": {
+          "primary": {
+            "centerline": 0.9388826881630887,
+            "junction": 0.3402259192016948,
+            "wallIoU": 0.7616941021742971,
+            "nativeJunctionF1": 0.4261880235420716,
+            "resampledJunctionF1": 0.14629653236546877
+          },
+          "raw": {
+            "centerline": 0.9388826881630887,
+            "junction": 0.3402259192016948,
+            "wallIoU": 0.7616941021742971,
+            "nativeJunctionF1": 0.4261880235420716,
+            "resampledJunctionF1": 0.14629653236546877
+          },
+          "dense": null
+        }
+      },
+      "parameterDelta": {
+        "cubi": 20.964936086907983,
+        "hawp": 460.32358282152563,
+        "gate": 498.1118401931599
+      }
+    },
+    "fusion_retained": {
+      "checkpointSha256": "8c2f6289daea5b9ebf5a789ddb5c15596352f925e641215527c9f994674156fa",
+      "portablePath": "assets/junction_repair/fusion_retained.npz",
+      "portableSha256": "983663cec8871c9647841e07ddc8c6af3bed0f81553a0933ddafb7d7857185a2",
+      "selected": {
+        "stage": "joint",
+        "epoch": 3,
+        "score": 0.7051530054397177,
+        "validation": {
+          "primary": {
+            "centerline": 0.9387585440381044,
+            "junction": 0.32808864816542155,
+            "wallIoU": 0.7656291421531155,
+            "nativeJunctionF1": 0.5749920767206603,
+            "resampledJunctionF1": 0.3446982327413724
+          },
+          "raw": {
+            "centerline": 0.9387585440381044,
+            "junction": 0.32808864816542155,
+            "wallIoU": 0.7656291421531155,
+            "nativeJunctionF1": 0.5749920767206603,
+            "resampledJunctionF1": 0.3446982327413724
+          },
+          "dense": null
+        }
+      },
+      "shadowSelected": {
+        "stage": "joint",
+        "epoch": 1,
+        "score": 0.6993992662061,
+        "validation": {
+          "primary": {
+            "centerline": 0.9389238627205863,
+            "junction": 0.3401123714343706,
+            "wallIoU": 0.763539219712398,
+            "nativeJunctionF1": 0.5484560639040772,
+            "resampledJunctionF1": 0.32043208219202846
+          },
+          "raw": {
+            "centerline": 0.9389238627205863,
+            "junction": 0.3401123714343706,
+            "wallIoU": 0.763539219712398,
+            "nativeJunctionF1": 0.5484560639040772,
+            "resampledJunctionF1": 0.32043208219202846
+          },
+          "dense": null
+        }
+      },
+      "parameterDelta": {
+        "cubi": 15.43870765529573,
+        "hawp": 407.5625918107107,
+        "gate": 387.11956350691617
+      }
+    }
+  },
+  "integrationProtocolSha256": "2893cc6293d40ec236810a24348d7c861956752e687d755c38f0f423db8b68f0",
+  "modelSelectionSha256": "f91d635e18291e4223680011d65eaf8bc88d9f5df6b4622b57d0dff8555ab00c",
+  "mixedHeadArtifact": {
+    "path": "assets/junction_repair/hawp_integrated_native.npz",
+    "sha256": "5cb99396c6e7740e11f5b0ffccb0b5a44e3d1c31cc048429bdd1dea2c27bab19",
+    "bytes": 2537636,
+    "bitwiseExact": true,
+    "junctionSource": "hawp_retained",
+    "junctionCheckpointSha256": "dff19b05fb01e4953ffa93627360791283c7f39bc14c2ca89f3db5b5578ee8fb",
+    "lineSource": "hawp_retained",
+    "lineCheckpointSha256": "0731a0f9948088b0f57aad2f6fb759e533a6c131a0266e769e3b66f57b49fb85",
+    "lineEpoch": 8,
+    "junctionEpoch": 2
+  },
+  "decoderCalibration": {
+    "old_hawp": {
+      "alphaCandidates": [
+        {
+          "alpha": 0,
+          "score": 0.366995868496697,
+          "aggregate": {
+            "centerline": 0.5520225979416732,
+            "junction": 0.08945577432923277,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.366995868496697
+          }
+        },
+        {
+          "alpha": 0.25,
+          "score": 0.3628442776224081,
+          "aggregate": {
+            "centerline": 0.5471398824276974,
+            "junction": 0.08640087041447421,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3628442776224081
+          }
+        },
+        {
+          "alpha": 0.5,
+          "score": 0.36264225472903444,
+          "aggregate": {
+            "centerline": 0.5479312972454173,
+            "junction": 0.08470869095446014,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.36264225472903444
+          }
+        },
+        {
+          "alpha": 0.75,
+          "score": 0.35968795819234073,
+          "aggregate": {
+            "centerline": 0.5461231964829059,
+            "junction": 0.08003510075649316,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.35968795819234073
+          }
+        },
+        {
+          "alpha": 1,
+          "score": 0.34357768494089524,
+          "aggregate": {
+            "centerline": 0.5312336317278445,
+            "junction": 0.06209376476047129,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.34357768494089524
+          }
+        }
+      ],
+      "supportCandidates": [
+        {
+          "alpha": 0,
+          "exponent": 0,
+          "radius512": 0,
+          "score": 0.366995868496697,
+          "aggregate": {
+            "centerline": 0.5520225979416732,
+            "junction": 0.08945577432923277,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.366995868496697
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 0.5,
+          "radius512": 0,
+          "score": 0.3926338500897183,
+          "aggregate": {
+            "centerline": 0.5817038333851177,
+            "junction": 0.10902887514661916,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3926338500897183
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 0.5,
+          "radius512": 2,
+          "score": 0.3877813189636321,
+          "aggregate": {
+            "centerline": 0.5773919185422558,
+            "junction": 0.10336541959569659,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3877813189636321
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 0.5,
+          "radius512": 4,
+          "score": 0.3843507246797143,
+          "aggregate": {
+            "centerline": 0.574492440491449,
+            "junction": 0.09913815096211236,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3843507246797143
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 1,
+          "radius512": 0,
+          "score": 0.40879170614338556,
+          "aggregate": {
+            "centerline": 0.5902505084547032,
+            "junction": 0.1366035026764091,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.40879170614338556
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 1,
+          "radius512": 2,
+          "score": 0.4049316858691244,
+          "aggregate": {
+            "centerline": 0.5942463328863544,
+            "junction": 0.12095971534327943,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.4049316858691244
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 1,
+          "radius512": 4,
+          "score": 0.4030079330145856,
+          "aggregate": {
+            "centerline": 0.5958949394849009,
+            "junction": 0.11367742330911262,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.4030079330145856
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 2,
+          "radius512": 0,
+          "score": 0.3905688822376438,
+          "aggregate": {
+            "centerline": 0.5270144218611185,
+            "junction": 0.18590057280243183,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3905688822376438
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 2,
+          "radius512": 2,
+          "score": 0.428639332613339,
+          "aggregate": {
+            "centerline": 0.608591789232335,
+            "junction": 0.15871064768484486,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.428639332613339
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 2,
+          "radius512": 4,
+          "score": 0.42540244026996277,
+          "aggregate": {
+            "centerline": 0.6175049958455796,
+            "junction": 0.13724860690653745,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.42540244026996277
+          }
+        }
+      ],
+      "selected": {
+        "alpha": 0,
+        "exponent": 2,
+        "radius512": 2,
+        "score": 0.428639332613339,
+        "aggregate": {
+          "centerline": 0.608591789232335,
+          "junction": 0.15871064768484486,
+          "wallIoU": null,
+          "heatmapJunctionF1": null,
+          "selectionScore": 0.428639332613339
+        }
+      },
+      "usedPartitions": [
+        "validation"
+      ]
+    },
+    "repaired_hawp": {
+      "alphaCandidates": [
+        {
+          "alpha": 0,
+          "score": 0.366995868496697,
+          "aggregate": {
+            "centerline": 0.5520225979416732,
+            "junction": 0.08945577432923277,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.366995868496697
+          }
+        },
+        {
+          "alpha": 0.25,
+          "score": 0.3626984888923468,
+          "aggregate": {
+            "centerline": 0.5469773040861751,
+            "junction": 0.0862802661016045,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3626984888923468
+          }
+        },
+        {
+          "alpha": 0.5,
+          "score": 0.3640338106056889,
+          "aggregate": {
+            "centerline": 0.5510965103340597,
+            "junction": 0.08343976101313272,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3640338106056889
+          }
+        },
+        {
+          "alpha": 0.75,
+          "score": 0.36137949570094297,
+          "aggregate": {
+            "centerline": 0.5478902338771547,
+            "junction": 0.0816133884366253,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.36137949570094297
+          }
+        },
+        {
+          "alpha": 1,
+          "score": 0.3635808862623724,
+          "aggregate": {
+            "centerline": 0.5532374836523812,
+            "junction": 0.07909599017735917,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3635808862623724
+          }
+        }
+      ],
+      "supportCandidates": [
+        {
+          "alpha": 0,
+          "exponent": 0,
+          "radius512": 0,
+          "score": 0.366995868496697,
+          "aggregate": {
+            "centerline": 0.5520225979416732,
+            "junction": 0.08945577432923277,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.366995868496697
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 0.5,
+          "radius512": 0,
+          "score": 0.39129482281315275,
+          "aggregate": {
+            "centerline": 0.5797225928798866,
+            "junction": 0.10865316771305197,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.39129482281315275
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 0.5,
+          "radius512": 2,
+          "score": 0.3867419705175976,
+          "aggregate": {
+            "centerline": 0.577071922293889,
+            "junction": 0.10124704285316052,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.3867419705175976
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 0.5,
+          "radius512": 4,
+          "score": 0.38394748033057674,
+          "aggregate": {
+            "centerline": 0.5740787581523294,
+            "junction": 0.09875056359794766,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.38394748033057674
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 1,
+          "radius512": 0,
+          "score": 0.40712253237469975,
+          "aggregate": {
+            "centerline": 0.5914225019968574,
+            "junction": 0.13067257794146322,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.40712253237469975
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 1,
+          "radius512": 2,
+          "score": 0.40361797193925597,
+          "aggregate": {
+            "centerline": 0.5929235712453813,
+            "junction": 0.11965957298006794,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.40361797193925597
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 1,
+          "radius512": 4,
+          "score": 0.40181840941363023,
+          "aggregate": {
+            "centerline": 0.594115982416264,
+            "junction": 0.1133720499096797,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.40181840941363023
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 2,
+          "radius512": 0,
+          "score": 0.4076935281436313,
+          "aggregate": {
+            "centerline": 0.5538570837040834,
+            "junction": 0.1884481948029531,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.4076935281436313
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 2,
+          "radius512": 2,
+          "score": 0.42840352823909744,
+          "aggregate": {
+            "centerline": 0.6127864531749385,
+            "junction": 0.15182914083533589,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.42840352823909744
+          }
+        },
+        {
+          "alpha": 0,
+          "exponent": 2,
+          "radius512": 4,
+          "score": 0.4201095857454219,
+          "aggregate": {
+            "centerline": 0.6114774794535962,
+            "junction": 0.13305774518316055,
+            "wallIoU": null,
+            "heatmapJunctionF1": null,
+            "selectionScore": 0.4201095857454219
+          }
+        }
+      ],
+      "selected": {
+        "alpha": 0,
+        "exponent": 2,
+        "radius512": 2,
+        "score": 0.42840352823909744,
+        "aggregate": {
+          "centerline": 0.6127864531749385,
+          "junction": 0.15182914083533589,
+          "wallIoU": null,
+          "heatmapJunctionF1": null,
+          "selectionScore": 0.42840352823909744
+        }
+      },
+      "usedPartitions": [
+        "validation"
+      ]
+    }
+  },
+  "testUsed": false,
+  "sourceSha256": "71bf0f5446cb46d07709bce32ddc9e5e548cc577c11060e99063ebb6d4fbde68",
+  "trainingProtocolSha256": "80da4a5d0899428fada974aac526866e8195f7db19ae8204c212048a1adfad84"
+}

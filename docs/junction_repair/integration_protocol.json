@@ -1,0 +1,36 @@
+{
+  "frozenAtUtc": "2026-12-09T02:49:27.732856+00:00",
+  "trainingProtocolSha256": "80da4a5d0899428fada974aac526866e8195f7db19ae8204c212048a1adfad84",
+  "sourceSha256": "71bf0f5446cb46d07709bce32ddc9e5e548cc577c11060e99063ebb6d4fbde68",
+  "decoderGrid": {
+    "junctionAlpha": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "supportExponent": [
+      0,
+      0.5,
+      1,
+      2
+    ],
+    "supportRadius512": [
+      0,
+      2,
+      4
+    ],
+    "samplesPerLine": 32,
+    "plan": "Select alpha by validation-only full-sparse structural score first. Then select support exponent/radius on validation with selected alpha and alpha0. Native learned line probabilities rescore verified lines. Exponent0 exactly preserves verifier scores; alpha0 exactly preserves official junction proposals.",
+    "criterion": ".6 centerline+.4 skeleton-junction F1; earliest declared tuple wins ties."
+  },
+  "denseExpertPolicy": "Use the same condition's shadow validation checkpoint for the line decoder, and its point-aware selected checkpoint for the junction head. This separates two already-recorded validation-selected tasks; no further optimization.",
+  "sources": [
+    "old_hawp",
+    "repaired_hawp"
+  ],
+  "fixedLineThreshold": 0.05,
+  "fixedPointThreshold": 0.5,
+  "testUsed": false
+}
