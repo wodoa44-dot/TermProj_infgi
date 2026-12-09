@@ -88,6 +88,7 @@ is retained separately. Centerline/skeleton metrics use the unchanged scorer.
 | Retained HAWP, before integration | 59.94% | 11.27% | 27.71% | N/A |
 | Previous trained HAWP + integration | 65.99% | 19.92% | 2.43% | N/A |
 | Repaired HAWP + integration | 66.64% | 19.46% | 27.71% | N/A |
+| Preserved pretrained system | 95.04% | 38.65% | 68.26% | 75.62% |
 | Preserved current v2 fusion | 95.78% | 38.63% | 0.75% | 76.15% |
 | Matched legacy fusion | 95.74% | 38.61% | 7.67% | 75.84% |
 | Positive ×8 fusion | 95.74% | 38.26% | 56.68% | 76.00% |
@@ -112,6 +113,7 @@ and loses on 1/20, mean +9.55 pp, descriptive paired-bootstrap 95% interval
 [+5.65,+13.75] pp. Against equally integrated old weights, centerline gains
 only +0.65 pp and skeleton junction falls -0.47 pp. Fusion native point F1
 gains +60.67 pp over v2, but centerline falls -0.39 pp and Wall IoU -0.25 pp.
+The repaired fusion direct head remains below the pretrained system's 68.26%.
 There is no universal superiority claim and no default-model promotion.
 
 ## Sources, data and weights
