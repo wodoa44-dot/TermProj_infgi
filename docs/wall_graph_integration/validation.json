@@ -1,0 +1,28 @@
+{
+  "checkedAtUtc": "2026-12-09T06:20:46.818336+00:00",
+  "htmlSha256": "d509f4d64eecf2777245645e3738adc40b4dc6a080ab5d10ffe6f916d3b37b3b",
+  "embeddedImagesVerified": 299,
+  "embeddedVectorGraphsVerified": 115,
+  "independentNodeIdRasterChecks": 138,
+  "freshModelImages": 3,
+  "cliAndSvgVerified": true,
+  "bitwiseUnchangedNeuralMaps": 23,
+  "test20MeanWallIoUNondecrease": true,
+  "original3StrictMeanWallIoUNondecrease": false,
+  "original3WallDeltaPercentagePoints": -0.0002847256703519818,
+  "allGraphArmsOpeningAndSupportViolations": 0,
+  "pytest": {
+    "passed": 333,
+    "skipped": 6,
+    "warnings": 6
+  },
+  "existingJavaScriptTests": 16,
+  "historicalFilesPreserved": 621,
+  "notClaimed": [
+    "Every drawing Wall IoU nondecrease",
+    "Unseen-population superiority",
+    "Furniture layout improvement",
+    "Live browser neural inference",
+    "New neural training"
+  ]
+}

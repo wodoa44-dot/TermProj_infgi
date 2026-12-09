@@ -1,0 +1,23 @@
+{
+  "checkedAtUtc": "2026-12-09T06:20:09.332859+00:00",
+  "command": [
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/.venv/bin/python",
+    "-m",
+    "floorplan_backend.wall_graph_integration.predict",
+    "--image",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/TermProj_infgi/dist/data/floorplan/cubicasa_01.png",
+    "--output",
+    "/home/work/AIDC/RoomPlanner_Gate_20261207/private/graph_cli_20261209T062002457261.npz",
+    "--device",
+    "cuda"
+  ],
+  "actualImageModelInference": true,
+  "roomPixelsAndGraphRasterMatchEvaluation": true,
+  "exportedEdges": 90,
+  "exportedNodes": 125,
+  "svgLineCountMatchesGraph": true,
+  "svgLineCoordinatesMatchGraph": true,
+  "outputSha256": "2ceea27d5cb91e990ef4868fc665b83bfa30ce223d3ae7cef626c02678b7ecd5",
+  "svgSha256": "a59364f9e0906c2140f767622f65567178dd0e11eb200d986899956d6591af58",
+  "stdout": "{'output': '/home/work/AIDC/RoomPlanner_Gate_20261207/private/graph_cli_20261209T062002457261.npz', 'graphJson': '/home/work/AIDC/RoomPlanner_Gate_20261207/private/graph_cli_20261209T062002457261.graph.json', 'graphSvg': '/home/work/AIDC/RoomPlanner_Gate_20261207/private/graph_cli_20261209T062002457261.graph.svg', 'nodes': 125, 'edges': 90, 'newHeatmapUsedByWallDecoder': True, 'changedRoomPixels': 229}\n"
+}

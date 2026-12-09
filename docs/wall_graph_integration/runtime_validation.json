@@ -1,0 +1,39 @@
+{
+  "checkedAtUtc": "2026-12-09T06:07:03.176185+00:00",
+  "selectionSha256": "291f9ba07d5c8bbb4345a221c898b7a93927f961417c8f150b2e2a7d77fd3ce0",
+  "resultsSha256": "7a19caeca0fbc085d04aa07737a215b2b088283ea69c68d7b850068749f50563",
+  "actualFreshInferenceChecks": [
+    {
+      "id": "cubicasa_01",
+      "imageSha256": "aedd3b9f1fc8f69024c9e4690d77b3edf158ffc8cfadfc1ec44b7e2c561534e8",
+      "roomPixelDifferences": 0,
+      "graphRasterDifferences": 0,
+      "pointProbabilityMaxDifference": 0.0,
+      "freshGraphNodes": 125,
+      "freshGraphEdges": 90,
+      "newGraphInputUsed": true
+    },
+    {
+      "id": "cubicasa_02",
+      "imageSha256": "c4ab50bef59596d913099166886216769daa369aea54546650a54fc888c7ee75",
+      "roomPixelDifferences": 0,
+      "graphRasterDifferences": 0,
+      "pointProbabilityMaxDifference": 0.0,
+      "freshGraphNodes": 82,
+      "freshGraphEdges": 66,
+      "newGraphInputUsed": true
+    },
+    {
+      "id": "cubicasa_03",
+      "imageSha256": "60d5f4ac2f63fc0b3017ffd2b7177017352d2eece1aefc14a458aef94ca1f419",
+      "roomPixelDifferences": 0,
+      "graphRasterDifferences": 0,
+      "pointProbabilityMaxDifference": 0.0,
+      "freshGraphNodes": 108,
+      "freshGraphEdges": 91,
+      "newGraphInputUsed": true
+    }
+  ],
+  "independentExportedGraphRasterChecks": 138,
+  "preservedFiles": 621
+}

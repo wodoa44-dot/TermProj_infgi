@@ -1,0 +1,15 @@
+{
+  "checkedAtUtc": "2026-12-09T06:20:43.147Z",
+  "environment": "JSDOM26.1.0 with explicit image/canvas mocks",
+  "actualVisualRendering": false,
+  "cohortCaseViewCombinations": 92,
+  "visualArms": 5,
+  "measuredArms": 6,
+  "realNodeEdgesRoutedToCanvas": true,
+  "readOnlyGraphJsonControl": true,
+  "frozenPointLabelCorrect": true,
+  "independentScrollCss": true,
+  "noRuntimeExternalAssets": true,
+  "errors": [],
+  "htmlSha256": "d509f4d64eecf2777245645e3738adc40b4dc6a080ab5d10ffe6f916d3b37b3b"
+}
