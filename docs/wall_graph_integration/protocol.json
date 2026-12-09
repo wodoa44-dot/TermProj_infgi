@@ -2,7 +2,7 @@
   "frozenAtUtc": "2026-12-09T05:54:57.276886+00:00",
   "baseCommit": "283dbe68aaaf4754ca065fa8d09e241dfc5e8b86",
   "sources": {
-    "floorplan_backend/wall_graph_integration/decoder.py": "57dbad27e820c6a5a50c296bb899a38bafc84114838ac1eaf26de73ca7194037",
+    "floorplan_backend/wall_graph_integration/decoder.py": "06b0877811e293fffe105e417cce3b9392fb7e013f19375133eeda7701d3d5d8",
     "floorplan_backend/wall_graph_integration/study.py": "c26e9a8df33e66a763ea2d78cd3fd16f2fd2ec7a521815ff923fec4e379fe31a"
   },
   "preserved": {
@@ -707,5 +707,11 @@
     "No new neural training or improved typed-classification claim.",
     "Graph-node F1 differs from direct heatmap F1 and mask-derived skeleton junction F1.",
     "One reused cohort, one existing training seed; no unseen-population claim."
-  ]
+  ],
+  "amendedAtUtc": "2026-12-09T05:58:33.175071+00:00",
+  "amendment": {
+    "initialProtocolSha256": "1e3b10278764225cb7798412617aa62e61f50666a062d050ed7510ab5b5601e2",
+    "reason": "Align unchanged CPU typed priors and official-prior controls to the GPU decoder device/dtype. The first validation profile failed before any candidate/selection was recorded. All4 graph-input sources now pass actual GPU routing tests. No threshold, metric, profile or selection change.",
+    "testInferenceOccurred": false
+  }
 }

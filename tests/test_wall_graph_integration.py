@@ -105,3 +105,23 @@ def test_graph_geometry_comparison_does_not_count_score_only_changes():
 def test_no_supported_wall_produces_no_vector_edges():
     graph=vector_graph(graph_fixture(),np.zeros((64,64),np.uint8),np.zeros((64,64),np.uint8))
     assert graph["nodes"]==[] and graph["edges"]==[] and not line_mask(graph).any()
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(),reason="CUDA device unavailable")
+def test_cpu_feature_cache_can_feed_gpu_refined_confidence():
+    cache,output=inputs();prior=cache["baseJunctionLogits"]
+    confidence=output["junctionLogits"].cuda()
+    result=typed_projection(prior,confidence)
+    assert result.is_cuda
+    assert torch.allclose(result.amax(1,keepdim=True),confidence,atol=1e-6)
+    assert prior.device.type=="cpu"
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(),reason="CUDA device unavailable")
+@pytest.mark.parametrize("source",["refined","official","zero","shifted"])
+def test_every_graph_source_routes_cpu_cache_to_gpu_decoder(source):
+    cache,output=inputs();gpu_output={k:v.cuda() for k,v in output.items()}
+    result=graph_prediction(cache,gpu_output,{"alpha":.5,"scope":"wall"},source)
+    assert result["junctionLogits"].is_cuda
+    assert torch.equal(result["wallLogits"],gpu_output["wallLogits"])
+    assert cache["baseJunctionLogits"].device.type=="cpu"

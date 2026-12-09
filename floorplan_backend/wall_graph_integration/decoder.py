@@ -14,6 +14,7 @@ def typed_projection(typed_prior,binary_logits):
         raise ValueError("Expected13 typed priors and one binary confidence channel")
     if typed_prior.shape[-2:]!=binary_logits.shape[-2:]:
         raise ValueError("Junction grids must agree")
+    typed_prior=typed_prior.to(device=binary_logits.device,dtype=binary_logits.dtype)
     return typed_prior+(binary_logits-typed_prior.amax(1,keepdim=True))
 
 
@@ -26,6 +27,7 @@ def graph_prediction(cache,output,profile,source="refined"):
     elif source=="shifted":
         confidence=torch.roll(confidence,shifts=confidence.shape[-1]//4,dims=-1)
     elif source!="refined":raise ValueError("Unknown graph-input source")
+    confidence=confidence.to(device=old.device,dtype=old.dtype)
     typed=typed_projection(cache["baseJunctionLogits"],confidence)
     alpha=profile["alpha"]
     blended=old if alpha==0 else typed if alpha==1 else old+alpha*(typed-old)
