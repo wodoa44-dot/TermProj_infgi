@@ -1,0 +1,75 @@
+{
+  "recordedAtUtc": "2026-12-09T05:38:01.718052+00:00",
+  "url": "https://wodoa44-dot.github.io/TermProj_infgi/WallPointRefinement.html",
+  "htmlSha256": "1db0417e6277b134c1214361f1bed95d731d2e9ee2438d0a94b92aa0534476f7",
+  "actualBrowser": "ChatGPT in-app browser",
+  "publicHttpMatchesCommittedHtml": true,
+  "observedCohorts": [
+    "fixedTest20 default test-7691",
+    "diagnostic3 cubicasa_01"
+  ],
+  "observedViews": [
+    "Direct junction heatmap",
+    "Final wall structure",
+    "Frozen wall-decoder junction head"
+  ],
+  "screenshotsVisuallyInspected": [
+    "narrow default layout",
+    "pretrained vs refined point overlay on cubicasa_01",
+    "identical v2 vs selected wall overlays on cubicasa_01"
+  ],
+  "observedPointComparison": {
+    "id": "cubicasa_01",
+    "officialF1Displayed": 0.7209,
+    "selectedF1Displayed": 0.8085,
+    "officialPeaks": 32,
+    "selectedPeaks": 40,
+    "truthPoints": 54
+  },
+  "observedWallComparison": {
+    "id": "cubicasa_01",
+    "v2WallIoUDisplayed": 0.8001,
+    "selectedWallIoUDisplayed": 0.8001,
+    "roomPixelDifferencesDisplayed": 0,
+    "iconPixelDifferencesDisplayed": 0
+  },
+  "oldGeometryHeadRemainsVisible": {
+    "selectedModelGeometryHintF1Displayed": 0.0364,
+    "newPointMapDrivesWallDecoder": false
+  },
+  "pretrainedComparisonButtonPassed": true,
+  "measurementJsonShownInBrowser": true,
+  "measurementJsonModelNames": [
+    "current_v2",
+    "fusion_scaled_keep"
+  ],
+  "independentSidebarScroll": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "before": {
+      "mainScrollY": 580.5,
+      "asideScrollTop": 712.5
+    },
+    "after": {
+      "mainScrollY": 580.5,
+      "asideScrollTop": 0
+    },
+    "clientHeight": 720,
+    "scrollHeight": 1461,
+    "overflowY": "auto",
+    "passed": true
+  },
+  "temporaryViewportOverrideReset": true,
+  "restoredDefaultViewport": [
+    319,
+    546
+  ],
+  "defaultSidebarClientHeight": 370,
+  "defaultSidebarOverflowY": "auto",
+  "observedConsoleErrors": [],
+  "browserAttachmentRecovery": "New-tab webview attachment failed; navigation of the existing task report tab succeeded. No unrelated browser or control mechanism used.",
+  "scope": "Representative real browser controls/rendering plus separate69-state mocked DOM contract and414 actual-array image audits. Not exhaustive multi-browser testing.",
+  "historicalFilesUnchanged": 578
+}

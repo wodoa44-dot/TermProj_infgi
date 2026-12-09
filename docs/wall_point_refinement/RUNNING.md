@@ -185,4 +185,7 @@ The actual CLI was exercised. A one-image reference-cache restoration smoke
 test rebuilds all three reference outputs in an empty private directory.
 414 embedded overlays match actual output arrays;69 cohort/case/view DOM
 combinations and all six model options pass with explicit image/canvas mocks.
-Actual visual browser observations are recorded separately.
+browser_validation.json records actual point/wall overlays, native keyboard
+cohort/view controls, visible measurement JSON, zero console errors, and
+independent desktop sidebar scrolling. A temporary1280x720 viewport was reset
+to the normal319x546 view after the responsive check.
