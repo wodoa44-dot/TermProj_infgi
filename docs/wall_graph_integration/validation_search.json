@@ -1,0 +1,5009 @@
+{
+  "generatedAtUtc": "2026-12-09T06:01:03.148692+00:00",
+  "protocolSha256": "5d56b15e2ffe99ec2f48b4d69a3f04a004a6be326c6de774899caabc8dc34779",
+  "sourceSha256": {
+    "floorplan_backend/wall_graph_integration/decoder.py": "06b0877811e293fffe105e417cce3b9392fb7e013f19375133eeda7701d3d5d8",
+    "floorplan_backend/wall_graph_integration/study.py": "c26e9a8df33e66a763ea2d78cd3fd16f2fd2ec7a521815ff923fec4e379fe31a"
+  },
+  "reference": {
+    "wallIoU": 0.7675911322520341,
+    "maskCenterlineF1": 0.9426187314176646,
+    "maskSkeletonJunctionF1": 0.35540483435188847,
+    "graphCenterlineF1": 0.07204041563365185,
+    "graphNodeF1": 0.0857360029662588,
+    "graphNodes": 4.3125,
+    "graphEdges": 2.5625
+  },
+  "rows": [
+    {
+      "id": "validation-4524",
+      "reference": {
+        "wallIoU": 0.7024022082494464,
+        "maskCenterlineF1": 0.972370975921733,
+        "maskSkeletonJunctionF1": 0.2361111111111111,
+        "graphCenterlineF1": 0.04320601127113337,
+        "graphNodeF1": 0.16,
+        "graphNodeDetails": {
+          "precision": 0.5,
+          "recall": 0.09523809523809523,
+          "f1": 0.16,
+          "truePositive": 4,
+          "predicted": 8,
+          "actual": 42
+        },
+        "graphNodes": 8,
+        "graphEdges": 4,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.8857142857142857,
+        "recall": 0.7380952380952381,
+        "f1": 0.8051948051948052,
+        "truePositive": 31,
+        "predicted": 35,
+        "actual": 42
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7028151987918119,
+          "maskCenterlineF1": 0.9723690043918882,
+          "maskSkeletonJunctionF1": 0.2482758620689655,
+          "graphCenterlineF1": 0.5545790934320074,
+          "graphNodeF1": 0.43478260869565216,
+          "graphNodeDetails": {
+            "precision": 0.4,
+            "recall": 0.47619047619047616,
+            "f1": 0.43478260869565216,
+            "truePositive": 20,
+            "predicted": 50,
+            "actual": 42
+          },
+          "graphNodes": 50,
+          "graphEdges": 34,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 314,
+          "rawRoomChanges": 314
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7024826056807485,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.5545790934320074,
+          "graphNodeF1": 0.43478260869565216,
+          "graphNodeDetails": {
+            "precision": 0.4,
+            "recall": 0.47619047619047616,
+            "f1": 0.43478260869565216,
+            "truePositive": 20,
+            "predicted": 50,
+            "actual": 42
+          },
+          "graphNodes": 50,
+          "graphEdges": 34,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 24,
+          "rawRoomChanges": 314
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7024826056807485,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.5545790934320074,
+          "graphNodeF1": 0.43478260869565216,
+          "graphNodeDetails": {
+            "precision": 0.4,
+            "recall": 0.47619047619047616,
+            "f1": 0.43478260869565216,
+            "truePositive": 20,
+            "predicted": 50,
+            "actual": 42
+          },
+          "graphNodes": 50,
+          "graphEdges": 34,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 24,
+          "rawRoomChanges": 314
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7028151987918119,
+          "maskCenterlineF1": 0.9723690043918882,
+          "maskSkeletonJunctionF1": 0.2482758620689655,
+          "graphCenterlineF1": 0.5545790934320074,
+          "graphNodeF1": 0.43478260869565216,
+          "graphNodeDetails": {
+            "precision": 0.4,
+            "recall": 0.47619047619047616,
+            "f1": 0.43478260869565216,
+            "truePositive": 20,
+            "predicted": 50,
+            "actual": 42
+          },
+          "graphNodes": 50,
+          "graphEdges": 34,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 314,
+          "rawRoomChanges": 314
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7024826056807485,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.5545790934320074,
+          "graphNodeF1": 0.43478260869565216,
+          "graphNodeDetails": {
+            "precision": 0.4,
+            "recall": 0.47619047619047616,
+            "f1": 0.43478260869565216,
+            "truePositive": 20,
+            "predicted": 50,
+            "actual": 42
+          },
+          "graphNodes": 50,
+          "graphEdges": 34,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 24,
+          "rawRoomChanges": 314
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7024826056807485,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.5545790934320074,
+          "graphNodeF1": 0.43478260869565216,
+          "graphNodeDetails": {
+            "precision": 0.4,
+            "recall": 0.47619047619047616,
+            "f1": 0.43478260869565216,
+            "truePositive": 20,
+            "predicted": 50,
+            "actual": 42
+          },
+          "graphNodes": 50,
+          "graphEdges": 34,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 24,
+          "rawRoomChanges": 314
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7029573401342785,
+          "maskCenterlineF1": 0.9724062510297558,
+          "maskSkeletonJunctionF1": 0.23841059602649006,
+          "graphCenterlineF1": 0.7723393851847353,
+          "graphNodeF1": 0.5076923076923077,
+          "graphNodeDetails": {
+            "precision": 0.375,
+            "recall": 0.7857142857142857,
+            "f1": 0.5076923076923077,
+            "truePositive": 33,
+            "predicted": 88,
+            "actual": 42
+          },
+          "graphNodes": 88,
+          "graphEdges": 64,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 635,
+          "rawRoomChanges": 635
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.7024254137539483,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.7723391213305056,
+          "graphNodeF1": 0.5,
+          "graphNodeDetails": {
+            "precision": 0.36666666666666664,
+            "recall": 0.7857142857142857,
+            "f1": 0.5,
+            "truePositive": 33,
+            "predicted": 90,
+            "actual": 42
+          },
+          "graphNodes": 90,
+          "graphEdges": 65,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 58,
+          "rawRoomChanges": 635
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.7024254137539483,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.7723391213305056,
+          "graphNodeF1": 0.5,
+          "graphNodeDetails": {
+            "precision": 0.36666666666666664,
+            "recall": 0.7857142857142857,
+            "f1": 0.5,
+            "truePositive": 33,
+            "predicted": 90,
+            "actual": 42
+          },
+          "graphNodes": 90,
+          "graphEdges": 65,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 58,
+          "rawRoomChanges": 635
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7029573401342785,
+          "maskCenterlineF1": 0.9724062510297558,
+          "maskSkeletonJunctionF1": 0.23841059602649006,
+          "graphCenterlineF1": 0.7723393851847353,
+          "graphNodeF1": 0.5076923076923077,
+          "graphNodeDetails": {
+            "precision": 0.375,
+            "recall": 0.7857142857142857,
+            "f1": 0.5076923076923077,
+            "truePositive": 33,
+            "predicted": 88,
+            "actual": 42
+          },
+          "graphNodes": 88,
+          "graphEdges": 64,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 635,
+          "rawRoomChanges": 635
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.7024254137539483,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.7723391213305056,
+          "graphNodeF1": 0.5,
+          "graphNodeDetails": {
+            "precision": 0.36666666666666664,
+            "recall": 0.7857142857142857,
+            "f1": 0.5,
+            "truePositive": 33,
+            "predicted": 90,
+            "actual": 42
+          },
+          "graphNodes": 90,
+          "graphEdges": 65,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 58,
+          "rawRoomChanges": 635
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.7024254137539483,
+          "maskCenterlineF1": 0.9723749152357131,
+          "maskSkeletonJunctionF1": 0.23448275862068965,
+          "graphCenterlineF1": 0.7723391213305056,
+          "graphNodeF1": 0.5,
+          "graphNodeDetails": {
+            "precision": 0.36666666666666664,
+            "recall": 0.7857142857142857,
+            "f1": 0.5,
+            "truePositive": 33,
+            "predicted": 90,
+            "actual": 42
+          },
+          "graphNodes": 90,
+          "graphEdges": 65,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 58,
+          "rawRoomChanges": 635
+        }
+      }
+    },
+    {
+      "id": "validation-6537",
+      "reference": {
+        "wallIoU": 0.8613531156272841,
+        "maskCenterlineF1": 0.9310115562973986,
+        "maskSkeletonJunctionF1": 0.325,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 24
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.5217391304347826,
+        "recall": 0.5,
+        "f1": 0.5106382978723404,
+        "truePositive": 12,
+        "predicted": 23,
+        "actual": 24
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.8612879920697593,
+          "maskCenterlineF1": 0.930704217420342,
+          "maskSkeletonJunctionF1": 0.32098765432098764,
+          "graphCenterlineF1": 0.5306240253559696,
+          "graphNodeF1": 0.36,
+          "graphNodeDetails": {
+            "precision": 0.34615384615384615,
+            "recall": 0.375,
+            "f1": 0.36,
+            "truePositive": 9,
+            "predicted": 26,
+            "actual": 24
+          },
+          "graphNodes": 26,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 9,
+          "rawRoomChanges": 9
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.8613241706081507,
+          "maskCenterlineF1": 0.9306664954289062,
+          "maskSkeletonJunctionF1": 0.3291139240506329,
+          "graphCenterlineF1": 0.5306240253559696,
+          "graphNodeF1": 0.36,
+          "graphNodeDetails": {
+            "precision": 0.34615384615384615,
+            "recall": 0.375,
+            "f1": 0.36,
+            "truePositive": 9,
+            "predicted": 26,
+            "actual": 24
+          },
+          "graphNodes": 26,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 9
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.8613241706081507,
+          "maskCenterlineF1": 0.9306664954289062,
+          "maskSkeletonJunctionF1": 0.3291139240506329,
+          "graphCenterlineF1": 0.5306240253559696,
+          "graphNodeF1": 0.36,
+          "graphNodeDetails": {
+            "precision": 0.34615384615384615,
+            "recall": 0.375,
+            "f1": 0.36,
+            "truePositive": 9,
+            "predicted": 26,
+            "actual": 24
+          },
+          "graphNodes": 26,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 9
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.8613169346573248,
+          "maskCenterlineF1": 0.9310491274256559,
+          "maskSkeletonJunctionF1": 0.3170731707317073,
+          "graphCenterlineF1": 0.5369390554575739,
+          "graphNodeF1": 0.375,
+          "graphNodeDetails": {
+            "precision": 0.375,
+            "recall": 0.375,
+            "f1": 0.375,
+            "truePositive": 9,
+            "predicted": 24,
+            "actual": 24
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 5,
+          "rawRoomChanges": 5
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.8613531156272841,
+          "maskCenterlineF1": 0.9310115562973986,
+          "maskSkeletonJunctionF1": 0.325,
+          "graphCenterlineF1": 0.5369390554575739,
+          "graphNodeF1": 0.375,
+          "graphNodeDetails": {
+            "precision": 0.375,
+            "recall": 0.375,
+            "f1": 0.375,
+            "truePositive": 9,
+            "predicted": 24,
+            "actual": 24
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 5
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.8613531156272841,
+          "maskCenterlineF1": 0.9310115562973986,
+          "maskSkeletonJunctionF1": 0.325,
+          "graphCenterlineF1": 0.5369390554575739,
+          "graphNodeF1": 0.375,
+          "graphNodeDetails": {
+            "precision": 0.375,
+            "recall": 0.375,
+            "f1": 0.375,
+            "truePositive": 9,
+            "predicted": 24,
+            "actual": 24
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 5
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.8613169346573248,
+          "maskCenterlineF1": 0.9306539084670418,
+          "maskSkeletonJunctionF1": 0.3132530120481928,
+          "graphCenterlineF1": 0.8407395779017071,
+          "graphNodeF1": 0.5128205128205128,
+          "graphNodeDetails": {
+            "precision": 0.37037037037037035,
+            "recall": 0.8333333333333334,
+            "f1": 0.5128205128205128,
+            "truePositive": 20,
+            "predicted": 54,
+            "actual": 24
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 13,
+          "rawRoomChanges": 13
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.8613241706081507,
+          "maskCenterlineF1": 0.9306664954289062,
+          "maskSkeletonJunctionF1": 0.3291139240506329,
+          "graphCenterlineF1": 0.8407395779017071,
+          "graphNodeF1": 0.5128205128205128,
+          "graphNodeDetails": {
+            "precision": 0.37037037037037035,
+            "recall": 0.8333333333333334,
+            "f1": 0.5128205128205128,
+            "truePositive": 20,
+            "predicted": 54,
+            "actual": 24
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 13
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.8613241706081507,
+          "maskCenterlineF1": 0.9306664954289062,
+          "maskSkeletonJunctionF1": 0.3291139240506329,
+          "graphCenterlineF1": 0.8407395779017071,
+          "graphNodeF1": 0.5128205128205128,
+          "graphNodeDetails": {
+            "precision": 0.37037037037037035,
+            "recall": 0.8333333333333334,
+            "f1": 0.5128205128205128,
+            "truePositive": 20,
+            "predicted": 54,
+            "actual": 24
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 13
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.8613458791901202,
+          "maskCenterlineF1": 0.9309990196351815,
+          "maskSkeletonJunctionF1": 0.30952380952380953,
+          "graphCenterlineF1": 0.8494211825929958,
+          "graphNodeF1": 0.5194805194805194,
+          "graphNodeDetails": {
+            "precision": 0.37735849056603776,
+            "recall": 0.8333333333333334,
+            "f1": 0.5194805194805194,
+            "truePositive": 20,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 40,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 9,
+          "rawRoomChanges": 9
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.8613531156272841,
+          "maskCenterlineF1": 0.9310115562973986,
+          "maskSkeletonJunctionF1": 0.325,
+          "graphCenterlineF1": 0.8494211825929958,
+          "graphNodeF1": 0.5194805194805194,
+          "graphNodeDetails": {
+            "precision": 0.37735849056603776,
+            "recall": 0.8333333333333334,
+            "f1": 0.5194805194805194,
+            "truePositive": 20,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 40,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 9
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.8613531156272841,
+          "maskCenterlineF1": 0.9310115562973986,
+          "maskSkeletonJunctionF1": 0.325,
+          "graphCenterlineF1": 0.8494211825929958,
+          "graphNodeF1": 0.5194805194805194,
+          "graphNodeDetails": {
+            "precision": 0.37735849056603776,
+            "recall": 0.8333333333333334,
+            "f1": 0.5194805194805194,
+            "truePositive": 20,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 40,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 9
+        }
+      }
+    },
+    {
+      "id": "validation-6732",
+      "reference": {
+        "wallIoU": 0.7423621538936526,
+        "maskCenterlineF1": 0.8706372218754342,
+        "maskSkeletonJunctionF1": 0.1896551724137931,
+        "graphCenterlineF1": 0.3632710468153506,
+        "graphNodeF1": 0.27586206896551724,
+        "graphNodeDetails": {
+          "precision": 0.4,
+          "recall": 0.21052631578947367,
+          "f1": 0.27586206896551724,
+          "truePositive": 4,
+          "predicted": 10,
+          "actual": 19
+        },
+        "graphNodes": 10,
+        "graphEdges": 6,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.5384615384615384,
+        "recall": 0.7368421052631579,
+        "f1": 0.6222222222222222,
+        "truePositive": 14,
+        "predicted": 26,
+        "actual": 19
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7423569448829948,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.5842891901286063,
+          "graphNodeF1": 0.5217391304347826,
+          "graphNodeDetails": {
+            "precision": 0.4444444444444444,
+            "recall": 0.631578947368421,
+            "f1": 0.5217391304347826,
+            "truePositive": 12,
+            "predicted": 27,
+            "actual": 19
+          },
+          "graphNodes": 27,
+          "graphEdges": 21,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 1,
+          "rawRoomChanges": 1
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7423569448829948,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.5842891901286063,
+          "graphNodeF1": 0.5217391304347826,
+          "graphNodeDetails": {
+            "precision": 0.4444444444444444,
+            "recall": 0.631578947368421,
+            "f1": 0.5217391304347826,
+            "truePositive": 12,
+            "predicted": 27,
+            "actual": 19
+          },
+          "graphNodes": 27,
+          "graphEdges": 21,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 1,
+          "rawRoomChanges": 1
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7423569448829948,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.5842891901286063,
+          "graphNodeF1": 0.5217391304347826,
+          "graphNodeDetails": {
+            "precision": 0.4444444444444444,
+            "recall": 0.631578947368421,
+            "f1": 0.5217391304347826,
+            "truePositive": 12,
+            "predicted": 27,
+            "actual": 19
+          },
+          "graphNodes": 27,
+          "graphEdges": 21,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 1,
+          "rawRoomChanges": 1
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7423569448829948,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.5842891901286063,
+          "graphNodeF1": 0.5217391304347826,
+          "graphNodeDetails": {
+            "precision": 0.4444444444444444,
+            "recall": 0.631578947368421,
+            "f1": 0.5217391304347826,
+            "truePositive": 12,
+            "predicted": 27,
+            "actual": 19
+          },
+          "graphNodes": 27,
+          "graphEdges": 21,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 1,
+          "rawRoomChanges": 1
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7423569448829948,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.5842891901286063,
+          "graphNodeF1": 0.5217391304347826,
+          "graphNodeDetails": {
+            "precision": 0.4444444444444444,
+            "recall": 0.631578947368421,
+            "f1": 0.5217391304347826,
+            "truePositive": 12,
+            "predicted": 27,
+            "actual": 19
+          },
+          "graphNodes": 27,
+          "graphEdges": 21,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 1,
+          "rawRoomChanges": 1
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7423569448829948,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.5842891901286063,
+          "graphNodeF1": 0.5217391304347826,
+          "graphNodeDetails": {
+            "precision": 0.4444444444444444,
+            "recall": 0.631578947368421,
+            "f1": 0.5217391304347826,
+            "truePositive": 12,
+            "predicted": 27,
+            "actual": 19
+          },
+          "graphNodes": 27,
+          "graphEdges": 21,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 1,
+          "rawRoomChanges": 1
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7423535437877586,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.7879818402010889,
+          "graphNodeF1": 0.4657534246575342,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.8947368421052632,
+            "f1": 0.4657534246575342,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 19
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 4
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.7423535437877586,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.7879818402010889,
+          "graphNodeF1": 0.4657534246575342,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.8947368421052632,
+            "f1": 0.4657534246575342,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 19
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 4
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.7423535437877586,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.7879818402010889,
+          "graphNodeF1": 0.4657534246575342,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.8947368421052632,
+            "f1": 0.4657534246575342,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 19
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 4
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7423535437877586,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.7879818402010889,
+          "graphNodeF1": 0.4657534246575342,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.8947368421052632,
+            "f1": 0.4657534246575342,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 19
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 4
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.7423535437877586,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.7879818402010889,
+          "graphNodeF1": 0.4657534246575342,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.8947368421052632,
+            "f1": 0.4657534246575342,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 19
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 4
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.7423535437877586,
+          "maskCenterlineF1": 0.8706372218754342,
+          "maskSkeletonJunctionF1": 0.1896551724137931,
+          "graphCenterlineF1": 0.7879818402010889,
+          "graphNodeF1": 0.4657534246575342,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.8947368421052632,
+            "f1": 0.4657534246575342,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 19
+          },
+          "graphNodes": 54,
+          "graphEdges": 41,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 4,
+          "rawRoomChanges": 4
+        }
+      }
+    },
+    {
+      "id": "validation-3691",
+      "reference": {
+        "wallIoU": 0.8105930552642057,
+        "maskCenterlineF1": 0.9957810837183304,
+        "maskSkeletonJunctionF1": 0.6764705882352942,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 41
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.8421052631578947,
+        "recall": 0.7804878048780488,
+        "f1": 0.810126582278481,
+        "truePositive": 32,
+        "predicted": 38,
+        "actual": 41
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.8108233058084732,
+          "maskCenterlineF1": 0.9957819559379977,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8498826128987709,
+          "graphNodeF1": 0.40816326530612246,
+          "graphNodeDetails": {
+            "precision": 0.2830188679245283,
+            "recall": 0.7317073170731707,
+            "f1": 0.40816326530612246,
+            "truePositive": 30,
+            "predicted": 106,
+            "actual": 41
+          },
+          "graphNodes": 106,
+          "graphEdges": 78,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 90,
+          "rawRoomChanges": 90
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.8107636064759719,
+          "maskCenterlineF1": 0.9957819559379977,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8498826128987709,
+          "graphNodeF1": 0.40816326530612246,
+          "graphNodeDetails": {
+            "precision": 0.2830188679245283,
+            "recall": 0.7317073170731707,
+            "f1": 0.40816326530612246,
+            "truePositive": 30,
+            "predicted": 106,
+            "actual": 41
+          },
+          "graphNodes": 106,
+          "graphEdges": 78,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 90
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.8107636064759719,
+          "maskCenterlineF1": 0.9957819559379977,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8498826128987709,
+          "graphNodeF1": 0.40816326530612246,
+          "graphNodeDetails": {
+            "precision": 0.2830188679245283,
+            "recall": 0.7317073170731707,
+            "f1": 0.40816326530612246,
+            "truePositive": 30,
+            "predicted": 106,
+            "actual": 41
+          },
+          "graphNodes": 106,
+          "graphEdges": 78,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 90
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.8108233058084732,
+          "maskCenterlineF1": 0.9957819559379977,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8498826128987709,
+          "graphNodeF1": 0.40816326530612246,
+          "graphNodeDetails": {
+            "precision": 0.2830188679245283,
+            "recall": 0.7317073170731707,
+            "f1": 0.40816326530612246,
+            "truePositive": 30,
+            "predicted": 106,
+            "actual": 41
+          },
+          "graphNodes": 106,
+          "graphEdges": 78,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 90,
+          "rawRoomChanges": 90
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.8107636064759719,
+          "maskCenterlineF1": 0.9957819559379977,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8498826128987709,
+          "graphNodeF1": 0.40816326530612246,
+          "graphNodeDetails": {
+            "precision": 0.2830188679245283,
+            "recall": 0.7317073170731707,
+            "f1": 0.40816326530612246,
+            "truePositive": 30,
+            "predicted": 106,
+            "actual": 41
+          },
+          "graphNodes": 106,
+          "graphEdges": 78,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 90
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.8107636064759719,
+          "maskCenterlineF1": 0.9957819559379977,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8498826128987709,
+          "graphNodeF1": 0.40816326530612246,
+          "graphNodeDetails": {
+            "precision": 0.2830188679245283,
+            "recall": 0.7317073170731707,
+            "f1": 0.40816326530612246,
+            "truePositive": 30,
+            "predicted": 106,
+            "actual": 41
+          },
+          "graphNodes": 106,
+          "graphEdges": 78,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 90
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.8109865461254296,
+          "maskCenterlineF1": 0.9957821874629725,
+          "maskSkeletonJunctionF1": 0.7164179104477612,
+          "graphCenterlineF1": 0.8900439824070372,
+          "graphNodeF1": 0.42038216560509556,
+          "graphNodeDetails": {
+            "precision": 0.28448275862068967,
+            "recall": 0.8048780487804879,
+            "f1": 0.42038216560509556,
+            "truePositive": 33,
+            "predicted": 116,
+            "actual": 41
+          },
+          "graphNodes": 116,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 139,
+          "rawRoomChanges": 139
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.8108669223656724,
+          "maskCenterlineF1": 0.9957820138611945,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8900439824070372,
+          "graphNodeF1": 0.42038216560509556,
+          "graphNodeDetails": {
+            "precision": 0.28448275862068967,
+            "recall": 0.8048780487804879,
+            "f1": 0.42038216560509556,
+            "truePositive": 33,
+            "predicted": 116,
+            "actual": 41
+          },
+          "graphNodes": 116,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 102,
+          "rawRoomChanges": 139
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.8108669223656724,
+          "maskCenterlineF1": 0.9957820138611945,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8900439824070372,
+          "graphNodeF1": 0.42038216560509556,
+          "graphNodeDetails": {
+            "precision": 0.28448275862068967,
+            "recall": 0.8048780487804879,
+            "f1": 0.42038216560509556,
+            "truePositive": 33,
+            "predicted": 116,
+            "actual": 41
+          },
+          "graphNodes": 116,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 102,
+          "rawRoomChanges": 139
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.8109865461254296,
+          "maskCenterlineF1": 0.9957821874629725,
+          "maskSkeletonJunctionF1": 0.7164179104477612,
+          "graphCenterlineF1": 0.8900439824070372,
+          "graphNodeF1": 0.42038216560509556,
+          "graphNodeDetails": {
+            "precision": 0.28448275862068967,
+            "recall": 0.8048780487804879,
+            "f1": 0.42038216560509556,
+            "truePositive": 33,
+            "predicted": 116,
+            "actual": 41
+          },
+          "graphNodes": 116,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 139,
+          "rawRoomChanges": 139
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.8108669223656724,
+          "maskCenterlineF1": 0.9957820138611945,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8900439824070372,
+          "graphNodeF1": 0.42038216560509556,
+          "graphNodeDetails": {
+            "precision": 0.28448275862068967,
+            "recall": 0.8048780487804879,
+            "f1": 0.42038216560509556,
+            "truePositive": 33,
+            "predicted": 116,
+            "actual": 41
+          },
+          "graphNodes": 116,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 102,
+          "rawRoomChanges": 139
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.8108669223656724,
+          "maskCenterlineF1": 0.9957820138611945,
+          "maskSkeletonJunctionF1": 0.6857142857142857,
+          "graphCenterlineF1": 0.8900439824070372,
+          "graphNodeF1": 0.42038216560509556,
+          "graphNodeDetails": {
+            "precision": 0.28448275862068967,
+            "recall": 0.8048780487804879,
+            "f1": 0.42038216560509556,
+            "truePositive": 33,
+            "predicted": 116,
+            "actual": 41
+          },
+          "graphNodes": 116,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 102,
+          "rawRoomChanges": 139
+        }
+      }
+    },
+    {
+      "id": "validation-303",
+      "reference": {
+        "wallIoU": 0.6508380480155955,
+        "maskCenterlineF1": 0.9100296115111667,
+        "maskSkeletonJunctionF1": 0.27419354838709675,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 30
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.8148148148148148,
+        "recall": 0.7333333333333333,
+        "f1": 0.7719298245614035,
+        "truePositive": 22,
+        "predicted": 27,
+        "actual": 30
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.6510736521113041,
+          "maskCenterlineF1": 0.9101819467464012,
+          "maskSkeletonJunctionF1": 0.2857142857142857,
+          "graphCenterlineF1": 0.6706081531986627,
+          "graphNodeF1": 0.4367816091954023,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.4367816091954023,
+            "truePositive": 19,
+            "predicted": 57,
+            "actual": 30
+          },
+          "graphNodes": 57,
+          "graphEdges": 37,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 295,
+          "rawRoomChanges": 295
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.6509207705150044,
+          "maskCenterlineF1": 0.9102493591285136,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.6705734712071912,
+          "graphNodeF1": 0.4367816091954023,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.4367816091954023,
+            "truePositive": 19,
+            "predicted": 57,
+            "actual": 30
+          },
+          "graphNodes": 57,
+          "graphEdges": 37,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 74,
+          "rawRoomChanges": 295
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.6509207705150044,
+          "maskCenterlineF1": 0.9102493591285136,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.6705734712071912,
+          "graphNodeF1": 0.4367816091954023,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.4367816091954023,
+            "truePositive": 19,
+            "predicted": 57,
+            "actual": 30
+          },
+          "graphNodes": 57,
+          "graphEdges": 37,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 74,
+          "rawRoomChanges": 295
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.6510736521113041,
+          "maskCenterlineF1": 0.9101819467464012,
+          "maskSkeletonJunctionF1": 0.2857142857142857,
+          "graphCenterlineF1": 0.6706081531986627,
+          "graphNodeF1": 0.4367816091954023,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.4367816091954023,
+            "truePositive": 19,
+            "predicted": 57,
+            "actual": 30
+          },
+          "graphNodes": 57,
+          "graphEdges": 37,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 295,
+          "rawRoomChanges": 295
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.6509207705150044,
+          "maskCenterlineF1": 0.9102493591285136,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.6705734712071912,
+          "graphNodeF1": 0.4367816091954023,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.4367816091954023,
+            "truePositive": 19,
+            "predicted": 57,
+            "actual": 30
+          },
+          "graphNodes": 57,
+          "graphEdges": 37,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 74,
+          "rawRoomChanges": 295
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.6509207705150044,
+          "maskCenterlineF1": 0.9102493591285136,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.6705734712071912,
+          "graphNodeF1": 0.4367816091954023,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6333333333333333,
+            "f1": 0.4367816091954023,
+            "truePositive": 19,
+            "predicted": 57,
+            "actual": 30
+          },
+          "graphNodes": 57,
+          "graphEdges": 37,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 74,
+          "rawRoomChanges": 295
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.6510389324482228,
+          "maskCenterlineF1": 0.9101149155564674,
+          "maskSkeletonJunctionF1": 0.2786885245901639,
+          "graphCenterlineF1": 0.868080179661499,
+          "graphNodeF1": 0.39416058394160586,
+          "graphNodeDetails": {
+            "precision": 0.2523364485981308,
+            "recall": 0.9,
+            "f1": 0.39416058394160586,
+            "truePositive": 27,
+            "predicted": 107,
+            "actual": 30
+          },
+          "graphNodes": 107,
+          "graphEdges": 77,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 460,
+          "rawRoomChanges": 460
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.650988966288707,
+          "maskCenterlineF1": 0.9104679983636607,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.8684497006591135,
+          "graphNodeF1": 0.39416058394160586,
+          "graphNodeDetails": {
+            "precision": 0.2523364485981308,
+            "recall": 0.9,
+            "f1": 0.39416058394160586,
+            "truePositive": 27,
+            "predicted": 107,
+            "actual": 30
+          },
+          "graphNodes": 107,
+          "graphEdges": 77,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 100,
+          "rawRoomChanges": 460
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.650988966288707,
+          "maskCenterlineF1": 0.9104679983636607,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.8684497006591135,
+          "graphNodeF1": 0.39416058394160586,
+          "graphNodeDetails": {
+            "precision": 0.2523364485981308,
+            "recall": 0.9,
+            "f1": 0.39416058394160586,
+            "truePositive": 27,
+            "predicted": 107,
+            "actual": 30
+          },
+          "graphNodes": 107,
+          "graphEdges": 77,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 100,
+          "rawRoomChanges": 460
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.6510389324482228,
+          "maskCenterlineF1": 0.9101149155564674,
+          "maskSkeletonJunctionF1": 0.2786885245901639,
+          "graphCenterlineF1": 0.868080179661499,
+          "graphNodeF1": 0.39416058394160586,
+          "graphNodeDetails": {
+            "precision": 0.2523364485981308,
+            "recall": 0.9,
+            "f1": 0.39416058394160586,
+            "truePositive": 27,
+            "predicted": 107,
+            "actual": 30
+          },
+          "graphNodes": 107,
+          "graphEdges": 77,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 460,
+          "rawRoomChanges": 460
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.650988966288707,
+          "maskCenterlineF1": 0.9104679983636607,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.8684497006591135,
+          "graphNodeF1": 0.39416058394160586,
+          "graphNodeDetails": {
+            "precision": 0.2523364485981308,
+            "recall": 0.9,
+            "f1": 0.39416058394160586,
+            "truePositive": 27,
+            "predicted": 107,
+            "actual": 30
+          },
+          "graphNodes": 107,
+          "graphEdges": 77,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 100,
+          "rawRoomChanges": 460
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.650988966288707,
+          "maskCenterlineF1": 0.9104679983636607,
+          "maskSkeletonJunctionF1": 0.2764227642276423,
+          "graphCenterlineF1": 0.8684497006591135,
+          "graphNodeF1": 0.39416058394160586,
+          "graphNodeDetails": {
+            "precision": 0.2523364485981308,
+            "recall": 0.9,
+            "f1": 0.39416058394160586,
+            "truePositive": 27,
+            "predicted": 107,
+            "actual": 30
+          },
+          "graphNodes": 107,
+          "graphEdges": 77,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 100,
+          "rawRoomChanges": 460
+        }
+      }
+    },
+    {
+      "id": "validation-1331",
+      "reference": {
+        "wallIoU": 0.7552701131197801,
+        "maskCenterlineF1": 0.9018324607329844,
+        "maskSkeletonJunctionF1": 0.24242424242424243,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 23
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.4,
+        "recall": 0.5217391304347826,
+        "f1": 0.4528301886792453,
+        "truePositive": 12,
+        "predicted": 30,
+        "actual": 23
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.41527214734180795,
+          "graphNodeF1": 0.46808510638297873,
+          "graphNodeDetails": {
+            "precision": 0.4583333333333333,
+            "recall": 0.4782608695652174,
+            "f1": 0.46808510638297873,
+            "truePositive": 11,
+            "predicted": 24,
+            "actual": 23
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.41527214734180795,
+          "graphNodeF1": 0.46808510638297873,
+          "graphNodeDetails": {
+            "precision": 0.4583333333333333,
+            "recall": 0.4782608695652174,
+            "f1": 0.46808510638297873,
+            "truePositive": 11,
+            "predicted": 24,
+            "actual": 23
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.41527214734180795,
+          "graphNodeF1": 0.46808510638297873,
+          "graphNodeDetails": {
+            "precision": 0.4583333333333333,
+            "recall": 0.4782608695652174,
+            "f1": 0.46808510638297873,
+            "truePositive": 11,
+            "predicted": 24,
+            "actual": 23
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.41527214734180795,
+          "graphNodeF1": 0.46808510638297873,
+          "graphNodeDetails": {
+            "precision": 0.4583333333333333,
+            "recall": 0.4782608695652174,
+            "f1": 0.46808510638297873,
+            "truePositive": 11,
+            "predicted": 24,
+            "actual": 23
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.41527214734180795,
+          "graphNodeF1": 0.46808510638297873,
+          "graphNodeDetails": {
+            "precision": 0.4583333333333333,
+            "recall": 0.4782608695652174,
+            "f1": 0.46808510638297873,
+            "truePositive": 11,
+            "predicted": 24,
+            "actual": 23
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.41527214734180795,
+          "graphNodeF1": 0.46808510638297873,
+          "graphNodeDetails": {
+            "precision": 0.4583333333333333,
+            "recall": 0.4782608695652174,
+            "f1": 0.46808510638297873,
+            "truePositive": 11,
+            "predicted": 24,
+            "actual": 23
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.8573412925176048,
+          "graphNodeF1": 0.56,
+          "graphNodeDetails": {
+            "precision": 0.40384615384615385,
+            "recall": 0.9130434782608695,
+            "f1": 0.56,
+            "truePositive": 21,
+            "predicted": 52,
+            "actual": 23
+          },
+          "graphNodes": 52,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.8573412925176048,
+          "graphNodeF1": 0.56,
+          "graphNodeDetails": {
+            "precision": 0.40384615384615385,
+            "recall": 0.9130434782608695,
+            "f1": 0.56,
+            "truePositive": 21,
+            "predicted": 52,
+            "actual": 23
+          },
+          "graphNodes": 52,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.8573412925176048,
+          "graphNodeF1": 0.56,
+          "graphNodeDetails": {
+            "precision": 0.40384615384615385,
+            "recall": 0.9130434782608695,
+            "f1": 0.56,
+            "truePositive": 21,
+            "predicted": 52,
+            "actual": 23
+          },
+          "graphNodes": 52,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.8370173673643206,
+          "graphNodeF1": 0.5405405405405406,
+          "graphNodeDetails": {
+            "precision": 0.39215686274509803,
+            "recall": 0.8695652173913043,
+            "f1": 0.5405405405405406,
+            "truePositive": 20,
+            "predicted": 51,
+            "actual": 23
+          },
+          "graphNodes": 51,
+          "graphEdges": 42,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.8370173673643206,
+          "graphNodeF1": 0.5405405405405406,
+          "graphNodeDetails": {
+            "precision": 0.39215686274509803,
+            "recall": 0.8695652173913043,
+            "f1": 0.5405405405405406,
+            "truePositive": 20,
+            "predicted": 51,
+            "actual": 23
+          },
+          "graphNodes": 51,
+          "graphEdges": 42,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.7552701131197801,
+          "maskCenterlineF1": 0.9018324607329844,
+          "maskSkeletonJunctionF1": 0.24242424242424243,
+          "graphCenterlineF1": 0.8370173673643206,
+          "graphNodeF1": 0.5405405405405406,
+          "graphNodeDetails": {
+            "precision": 0.39215686274509803,
+            "recall": 0.8695652173913043,
+            "f1": 0.5405405405405406,
+            "truePositive": 20,
+            "predicted": 51,
+            "actual": 23
+          },
+          "graphNodes": 51,
+          "graphEdges": 42,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        }
+      }
+    },
+    {
+      "id": "validation-575",
+      "reference": {
+        "wallIoU": 0.7744888666822471,
+        "maskCenterlineF1": 0.9402416281521122,
+        "maskSkeletonJunctionF1": 0.25925925925925924,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 39
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.7878787878787878,
+        "recall": 0.6666666666666666,
+        "f1": 0.7222222222222222,
+        "truePositive": 26,
+        "predicted": 33,
+        "actual": 39
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7746701910756163,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.6741866520727123,
+          "graphNodeF1": 0.35398230088495575,
+          "graphNodeDetails": {
+            "precision": 0.2702702702702703,
+            "recall": 0.5128205128205128,
+            "f1": 0.35398230088495575,
+            "truePositive": 20,
+            "predicted": 74,
+            "actual": 39
+          },
+          "graphNodes": 74,
+          "graphEdges": 54,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 45,
+          "rawRoomChanges": 45
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7746701910756163,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.6741866520727123,
+          "graphNodeF1": 0.35398230088495575,
+          "graphNodeDetails": {
+            "precision": 0.2702702702702703,
+            "recall": 0.5128205128205128,
+            "f1": 0.35398230088495575,
+            "truePositive": 20,
+            "predicted": 74,
+            "actual": 39
+          },
+          "graphNodes": 74,
+          "graphEdges": 54,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 45,
+          "rawRoomChanges": 45
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7746701910756163,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.6741866520727123,
+          "graphNodeF1": 0.35398230088495575,
+          "graphNodeDetails": {
+            "precision": 0.2702702702702703,
+            "recall": 0.5128205128205128,
+            "f1": 0.35398230088495575,
+            "truePositive": 20,
+            "predicted": 74,
+            "actual": 39
+          },
+          "graphNodes": 74,
+          "graphEdges": 54,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 45,
+          "rawRoomChanges": 45
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7746701910756163,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.6741866520727123,
+          "graphNodeF1": 0.35398230088495575,
+          "graphNodeDetails": {
+            "precision": 0.2702702702702703,
+            "recall": 0.5128205128205128,
+            "f1": 0.35398230088495575,
+            "truePositive": 20,
+            "predicted": 74,
+            "actual": 39
+          },
+          "graphNodes": 74,
+          "graphEdges": 54,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 45,
+          "rawRoomChanges": 45
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7746701910756163,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.6741866520727123,
+          "graphNodeF1": 0.35398230088495575,
+          "graphNodeDetails": {
+            "precision": 0.2702702702702703,
+            "recall": 0.5128205128205128,
+            "f1": 0.35398230088495575,
+            "truePositive": 20,
+            "predicted": 74,
+            "actual": 39
+          },
+          "graphNodes": 74,
+          "graphEdges": 54,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 45,
+          "rawRoomChanges": 45
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7746701910756163,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.6741866520727123,
+          "graphNodeF1": 0.35398230088495575,
+          "graphNodeDetails": {
+            "precision": 0.2702702702702703,
+            "recall": 0.5128205128205128,
+            "f1": 0.35398230088495575,
+            "truePositive": 20,
+            "predicted": 74,
+            "actual": 39
+          },
+          "graphNodes": 74,
+          "graphEdges": 54,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 45,
+          "rawRoomChanges": 45
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.774758838556819,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.8870060538038465,
+          "graphNodeF1": 0.3973509933774834,
+          "graphNodeDetails": {
+            "precision": 0.26785714285714285,
+            "recall": 0.7692307692307693,
+            "f1": 0.3973509933774834,
+            "truePositive": 30,
+            "predicted": 112,
+            "actual": 39
+          },
+          "graphNodes": 112,
+          "graphEdges": 83,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 67
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.774758838556819,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.8870060538038465,
+          "graphNodeF1": 0.3973509933774834,
+          "graphNodeDetails": {
+            "precision": 0.26785714285714285,
+            "recall": 0.7692307692307693,
+            "f1": 0.3973509933774834,
+            "truePositive": 30,
+            "predicted": 112,
+            "actual": 39
+          },
+          "graphNodes": 112,
+          "graphEdges": 83,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 67
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.774758838556819,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.8870060538038465,
+          "graphNodeF1": 0.3973509933774834,
+          "graphNodeDetails": {
+            "precision": 0.26785714285714285,
+            "recall": 0.7692307692307693,
+            "f1": 0.3973509933774834,
+            "truePositive": 30,
+            "predicted": 112,
+            "actual": 39
+          },
+          "graphNodes": 112,
+          "graphEdges": 83,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 67
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.774758838556819,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.8870060538038465,
+          "graphNodeF1": 0.3973509933774834,
+          "graphNodeDetails": {
+            "precision": 0.26785714285714285,
+            "recall": 0.7692307692307693,
+            "f1": 0.3973509933774834,
+            "truePositive": 30,
+            "predicted": 112,
+            "actual": 39
+          },
+          "graphNodes": 112,
+          "graphEdges": 83,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 67
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.774758838556819,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.8870060538038465,
+          "graphNodeF1": 0.3973509933774834,
+          "graphNodeDetails": {
+            "precision": 0.26785714285714285,
+            "recall": 0.7692307692307693,
+            "f1": 0.3973509933774834,
+            "truePositive": 30,
+            "predicted": 112,
+            "actual": 39
+          },
+          "graphNodes": 112,
+          "graphEdges": 83,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 67
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.774758838556819,
+          "maskCenterlineF1": 0.9403131399036014,
+          "maskSkeletonJunctionF1": 0.2777777777777778,
+          "graphCenterlineF1": 0.8870060538038465,
+          "graphNodeF1": 0.3973509933774834,
+          "graphNodeDetails": {
+            "precision": 0.26785714285714285,
+            "recall": 0.7692307692307693,
+            "f1": 0.3973509933774834,
+            "truePositive": 30,
+            "predicted": 112,
+            "actual": 39
+          },
+          "graphNodes": 112,
+          "graphEdges": 83,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 67,
+          "rawRoomChanges": 67
+        }
+      }
+    },
+    {
+      "id": "validation-14267",
+      "reference": {
+        "wallIoU": 0.9074820126885862,
+        "maskCenterlineF1": 0.9492075377511544,
+        "maskSkeletonJunctionF1": 0.5,
+        "graphCenterlineF1": 0.34587774635631935,
+        "graphNodeF1": 0.3225806451612903,
+        "graphNodeDetails": {
+          "precision": 0.2777777777777778,
+          "recall": 0.38461538461538464,
+          "f1": 0.3225806451612903,
+          "truePositive": 5,
+          "predicted": 18,
+          "actual": 13
+        },
+        "graphNodes": 18,
+        "graphEdges": 12,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.4782608695652174,
+        "recall": 0.8461538461538461,
+        "f1": 0.6111111111111112,
+        "truePositive": 11,
+        "predicted": 23,
+        "actual": 13
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.7503697617091207,
+          "graphNodeF1": 0.5238095238095238,
+          "graphNodeDetails": {
+            "precision": 0.3793103448275862,
+            "recall": 0.8461538461538461,
+            "f1": 0.5238095238095238,
+            "truePositive": 11,
+            "predicted": 29,
+            "actual": 13
+          },
+          "graphNodes": 29,
+          "graphEdges": 22,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.7503697617091207,
+          "graphNodeF1": 0.5238095238095238,
+          "graphNodeDetails": {
+            "precision": 0.3793103448275862,
+            "recall": 0.8461538461538461,
+            "f1": 0.5238095238095238,
+            "truePositive": 11,
+            "predicted": 29,
+            "actual": 13
+          },
+          "graphNodes": 29,
+          "graphEdges": 22,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.7503697617091207,
+          "graphNodeF1": 0.5238095238095238,
+          "graphNodeDetails": {
+            "precision": 0.3793103448275862,
+            "recall": 0.8461538461538461,
+            "f1": 0.5238095238095238,
+            "truePositive": 11,
+            "predicted": 29,
+            "actual": 13
+          },
+          "graphNodes": 29,
+          "graphEdges": 22,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.7503697617091207,
+          "graphNodeF1": 0.5238095238095238,
+          "graphNodeDetails": {
+            "precision": 0.3793103448275862,
+            "recall": 0.8461538461538461,
+            "f1": 0.5238095238095238,
+            "truePositive": 11,
+            "predicted": 29,
+            "actual": 13
+          },
+          "graphNodes": 29,
+          "graphEdges": 22,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.7503697617091207,
+          "graphNodeF1": 0.5238095238095238,
+          "graphNodeDetails": {
+            "precision": 0.3793103448275862,
+            "recall": 0.8461538461538461,
+            "f1": 0.5238095238095238,
+            "truePositive": 11,
+            "predicted": 29,
+            "actual": 13
+          },
+          "graphNodes": 29,
+          "graphEdges": 22,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.7503697617091207,
+          "graphNodeF1": 0.5238095238095238,
+          "graphNodeDetails": {
+            "precision": 0.3793103448275862,
+            "recall": 0.8461538461538461,
+            "f1": 0.5238095238095238,
+            "truePositive": 11,
+            "predicted": 29,
+            "actual": 13
+          },
+          "graphNodes": 29,
+          "graphEdges": 22,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.8422836520120334,
+          "graphNodeF1": 0.5106382978723404,
+          "graphNodeDetails": {
+            "precision": 0.35294117647058826,
+            "recall": 0.9230769230769231,
+            "f1": 0.5106382978723404,
+            "truePositive": 12,
+            "predicted": 34,
+            "actual": 13
+          },
+          "graphNodes": 34,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.8422836520120334,
+          "graphNodeF1": 0.5106382978723404,
+          "graphNodeDetails": {
+            "precision": 0.35294117647058826,
+            "recall": 0.9230769230769231,
+            "f1": 0.5106382978723404,
+            "truePositive": 12,
+            "predicted": 34,
+            "actual": 13
+          },
+          "graphNodes": 34,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.8422836520120334,
+          "graphNodeF1": 0.5106382978723404,
+          "graphNodeDetails": {
+            "precision": 0.35294117647058826,
+            "recall": 0.9230769230769231,
+            "f1": 0.5106382978723404,
+            "truePositive": 12,
+            "predicted": 34,
+            "actual": 13
+          },
+          "graphNodes": 34,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.8422836520120334,
+          "graphNodeF1": 0.5106382978723404,
+          "graphNodeDetails": {
+            "precision": 0.35294117647058826,
+            "recall": 0.9230769230769231,
+            "f1": 0.5106382978723404,
+            "truePositive": 12,
+            "predicted": 34,
+            "actual": 13
+          },
+          "graphNodes": 34,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.8422836520120334,
+          "graphNodeF1": 0.5106382978723404,
+          "graphNodeDetails": {
+            "precision": 0.35294117647058826,
+            "recall": 0.9230769230769231,
+            "f1": 0.5106382978723404,
+            "truePositive": 12,
+            "predicted": 34,
+            "actual": 13
+          },
+          "graphNodes": 34,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.9074820126885862,
+          "maskCenterlineF1": 0.9492075377511544,
+          "maskSkeletonJunctionF1": 0.5,
+          "graphCenterlineF1": 0.8422836520120334,
+          "graphNodeF1": 0.5106382978723404,
+          "graphNodeDetails": {
+            "precision": 0.35294117647058826,
+            "recall": 0.9230769230769231,
+            "f1": 0.5106382978723404,
+            "truePositive": 12,
+            "predicted": 34,
+            "actual": 13
+          },
+          "graphNodes": 34,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        }
+      }
+    },
+    {
+      "id": "validation-1220",
+      "reference": {
+        "wallIoU": 0.7662317351088074,
+        "maskCenterlineF1": 0.9810175460667633,
+        "maskSkeletonJunctionF1": 0.4406779661016949,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 38
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.8947368421052632,
+        "recall": 0.8947368421052632,
+        "f1": 0.8947368421052632,
+        "truePositive": 34,
+        "predicted": 38,
+        "actual": 38
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7661618192378145,
+          "maskCenterlineF1": 0.9810271292800218,
+          "maskSkeletonJunctionF1": 0.43333333333333335,
+          "graphCenterlineF1": 0.8467934795334495,
+          "graphNodeF1": 0.40764331210191085,
+          "graphNodeDetails": {
+            "precision": 0.2689075630252101,
+            "recall": 0.8421052631578947,
+            "f1": 0.40764331210191085,
+            "truePositive": 32,
+            "predicted": 119,
+            "actual": 38
+          },
+          "graphNodes": 119,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 55,
+          "rawRoomChanges": 55
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7662713697173343,
+          "maskCenterlineF1": 0.9810271292800218,
+          "maskSkeletonJunctionF1": 0.4369747899159664,
+          "graphCenterlineF1": 0.8467934795334495,
+          "graphNodeF1": 0.40764331210191085,
+          "graphNodeDetails": {
+            "precision": 0.2689075630252101,
+            "recall": 0.8421052631578947,
+            "f1": 0.40764331210191085,
+            "truePositive": 32,
+            "predicted": 119,
+            "actual": 38
+          },
+          "graphNodes": 119,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 23,
+          "rawRoomChanges": 55
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7662713697173343,
+          "maskCenterlineF1": 0.9810271292800218,
+          "maskSkeletonJunctionF1": 0.4369747899159664,
+          "graphCenterlineF1": 0.8467934795334495,
+          "graphNodeF1": 0.40764331210191085,
+          "graphNodeDetails": {
+            "precision": 0.2689075630252101,
+            "recall": 0.8421052631578947,
+            "f1": 0.40764331210191085,
+            "truePositive": 32,
+            "predicted": 119,
+            "actual": 38
+          },
+          "graphNodes": 119,
+          "graphEdges": 91,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 23,
+          "rawRoomChanges": 55
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7661618192378145,
+          "maskCenterlineF1": 0.9810271292800218,
+          "maskSkeletonJunctionF1": 0.43333333333333335,
+          "graphCenterlineF1": 0.8443737596186248,
+          "graphNodeF1": 0.3974358974358974,
+          "graphNodeDetails": {
+            "precision": 0.2627118644067797,
+            "recall": 0.8157894736842105,
+            "f1": 0.3974358974358974,
+            "truePositive": 31,
+            "predicted": 118,
+            "actual": 38
+          },
+          "graphNodes": 118,
+          "graphEdges": 90,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 55,
+          "rawRoomChanges": 55
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7662713697173343,
+          "maskCenterlineF1": 0.9810271292800218,
+          "maskSkeletonJunctionF1": 0.4369747899159664,
+          "graphCenterlineF1": 0.8443737596186248,
+          "graphNodeF1": 0.3974358974358974,
+          "graphNodeDetails": {
+            "precision": 0.2627118644067797,
+            "recall": 0.8157894736842105,
+            "f1": 0.3974358974358974,
+            "truePositive": 31,
+            "predicted": 118,
+            "actual": 38
+          },
+          "graphNodes": 118,
+          "graphEdges": 90,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 23,
+          "rawRoomChanges": 55
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7662713697173343,
+          "maskCenterlineF1": 0.9810271292800218,
+          "maskSkeletonJunctionF1": 0.4369747899159664,
+          "graphCenterlineF1": 0.8443737596186248,
+          "graphNodeF1": 0.3974358974358974,
+          "graphNodeDetails": {
+            "precision": 0.2627118644067797,
+            "recall": 0.8157894736842105,
+            "f1": 0.3974358974358974,
+            "truePositive": 31,
+            "predicted": 118,
+            "actual": 38
+          },
+          "graphNodes": 118,
+          "graphEdges": 90,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 23,
+          "rawRoomChanges": 55
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7659919353758357,
+          "maskCenterlineF1": 0.981052629982038,
+          "maskSkeletonJunctionF1": 0.453781512605042,
+          "graphCenterlineF1": 0.9045366689282757,
+          "graphNodeF1": 0.3954802259887006,
+          "graphNodeDetails": {
+            "precision": 0.2517985611510791,
+            "recall": 0.9210526315789473,
+            "f1": 0.3954802259887006,
+            "truePositive": 35,
+            "predicted": 139,
+            "actual": 38
+          },
+          "graphNodes": 139,
+          "graphEdges": 112,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 213,
+          "rawRoomChanges": 213
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.7663013612949056,
+          "maskCenterlineF1": 0.9810589927948455,
+          "maskSkeletonJunctionF1": 0.453781512605042,
+          "graphCenterlineF1": 0.9045366689282757,
+          "graphNodeF1": 0.3954802259887006,
+          "graphNodeDetails": {
+            "precision": 0.2517985611510791,
+            "recall": 0.9210526315789473,
+            "f1": 0.3954802259887006,
+            "truePositive": 35,
+            "predicted": 139,
+            "actual": 38
+          },
+          "graphNodes": 139,
+          "graphEdges": 112,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 88,
+          "rawRoomChanges": 213
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.7663013612949056,
+          "maskCenterlineF1": 0.9810589927948455,
+          "maskSkeletonJunctionF1": 0.453781512605042,
+          "graphCenterlineF1": 0.9045366689282757,
+          "graphNodeF1": 0.3954802259887006,
+          "graphNodeDetails": {
+            "precision": 0.2517985611510791,
+            "recall": 0.9210526315789473,
+            "f1": 0.3954802259887006,
+            "truePositive": 35,
+            "predicted": 139,
+            "actual": 38
+          },
+          "graphNodes": 139,
+          "graphEdges": 112,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 88,
+          "rawRoomChanges": 213
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7659919353758357,
+          "maskCenterlineF1": 0.981052629982038,
+          "maskSkeletonJunctionF1": 0.453781512605042,
+          "graphCenterlineF1": 0.9020226247757958,
+          "graphNodeF1": 0.38857142857142857,
+          "graphNodeDetails": {
+            "precision": 0.24817518248175183,
+            "recall": 0.8947368421052632,
+            "f1": 0.38857142857142857,
+            "truePositive": 34,
+            "predicted": 137,
+            "actual": 38
+          },
+          "graphNodes": 137,
+          "graphEdges": 110,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 213,
+          "rawRoomChanges": 213
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.7663013612949056,
+          "maskCenterlineF1": 0.9810589927948455,
+          "maskSkeletonJunctionF1": 0.453781512605042,
+          "graphCenterlineF1": 0.9020226247757958,
+          "graphNodeF1": 0.38857142857142857,
+          "graphNodeDetails": {
+            "precision": 0.24817518248175183,
+            "recall": 0.8947368421052632,
+            "f1": 0.38857142857142857,
+            "truePositive": 34,
+            "predicted": 137,
+            "actual": 38
+          },
+          "graphNodes": 137,
+          "graphEdges": 110,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 88,
+          "rawRoomChanges": 213
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.7663013612949056,
+          "maskCenterlineF1": 0.9810589927948455,
+          "maskSkeletonJunctionF1": 0.453781512605042,
+          "graphCenterlineF1": 0.9020226247757958,
+          "graphNodeF1": 0.38857142857142857,
+          "graphNodeDetails": {
+            "precision": 0.24817518248175183,
+            "recall": 0.8947368421052632,
+            "f1": 0.38857142857142857,
+            "truePositive": 34,
+            "predicted": 137,
+            "actual": 38
+          },
+          "graphNodes": 137,
+          "graphEdges": 110,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 88,
+          "rawRoomChanges": 213
+        }
+      }
+    },
+    {
+      "id": "validation-14328",
+      "reference": {
+        "wallIoU": 0.8208735931270013,
+        "maskCenterlineF1": 0.9936516698868342,
+        "maskSkeletonJunctionF1": 0.5,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 24
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.45454545454545453,
+        "recall": 0.625,
+        "f1": 0.5263157894736842,
+        "truePositive": 15,
+        "predicted": 33,
+        "actual": 24
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.8208812099392675,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.3458757078493115,
+          "graphNodeF1": 0.43137254901960786,
+          "graphNodeDetails": {
+            "precision": 0.4074074074074074,
+            "recall": 0.4583333333333333,
+            "f1": 0.43137254901960786,
+            "truePositive": 11,
+            "predicted": 27,
+            "actual": 24
+          },
+          "graphNodes": 27,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 5,
+          "rawRoomChanges": 5
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.8208812099392675,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.3458757078493115,
+          "graphNodeF1": 0.43137254901960786,
+          "graphNodeDetails": {
+            "precision": 0.4074074074074074,
+            "recall": 0.4583333333333333,
+            "f1": 0.43137254901960786,
+            "truePositive": 11,
+            "predicted": 27,
+            "actual": 24
+          },
+          "graphNodes": 27,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 5,
+          "rawRoomChanges": 5
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.8208812099392675,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.3458757078493115,
+          "graphNodeF1": 0.43137254901960786,
+          "graphNodeDetails": {
+            "precision": 0.4074074074074074,
+            "recall": 0.4583333333333333,
+            "f1": 0.43137254901960786,
+            "truePositive": 11,
+            "predicted": 27,
+            "actual": 24
+          },
+          "graphNodes": 27,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 5,
+          "rawRoomChanges": 5
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.8208812099392675,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.3458757078493115,
+          "graphNodeF1": 0.43137254901960786,
+          "graphNodeDetails": {
+            "precision": 0.4074074074074074,
+            "recall": 0.4583333333333333,
+            "f1": 0.43137254901960786,
+            "truePositive": 11,
+            "predicted": 27,
+            "actual": 24
+          },
+          "graphNodes": 27,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 5,
+          "rawRoomChanges": 5
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.8208812099392675,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.3458757078493115,
+          "graphNodeF1": 0.43137254901960786,
+          "graphNodeDetails": {
+            "precision": 0.4074074074074074,
+            "recall": 0.4583333333333333,
+            "f1": 0.43137254901960786,
+            "truePositive": 11,
+            "predicted": 27,
+            "actual": 24
+          },
+          "graphNodes": 27,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 5,
+          "rawRoomChanges": 5
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.8208812099392675,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.3458757078493115,
+          "graphNodeF1": 0.43137254901960786,
+          "graphNodeDetails": {
+            "precision": 0.4074074074074074,
+            "recall": 0.4583333333333333,
+            "f1": 0.43137254901960786,
+            "truePositive": 11,
+            "predicted": 27,
+            "actual": 24
+          },
+          "graphNodes": 27,
+          "graphEdges": 19,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 5,
+          "rawRoomChanges": 5
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.8208520015925264,
+          "maskCenterlineF1": 0.9936586710780259,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.7990961294402955,
+          "graphNodeF1": 0.4675324675324675,
+          "graphNodeDetails": {
+            "precision": 0.33962264150943394,
+            "recall": 0.75,
+            "f1": 0.4675324675324675,
+            "truePositive": 18,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 18,
+          "rawRoomChanges": 18
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.8208535908349175,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.7990961294402955,
+          "graphNodeF1": 0.4675324675324675,
+          "graphNodeDetails": {
+            "precision": 0.33962264150943394,
+            "recall": 0.75,
+            "f1": 0.4675324675324675,
+            "truePositive": 18,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 11,
+          "rawRoomChanges": 18
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.8208535908349175,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.7990961294402955,
+          "graphNodeF1": 0.4675324675324675,
+          "graphNodeDetails": {
+            "precision": 0.33962264150943394,
+            "recall": 0.75,
+            "f1": 0.4675324675324675,
+            "truePositive": 18,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 11,
+          "rawRoomChanges": 18
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.8208520015925264,
+          "maskCenterlineF1": 0.9936586710780259,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.7990961294402955,
+          "graphNodeF1": 0.4675324675324675,
+          "graphNodeDetails": {
+            "precision": 0.33962264150943394,
+            "recall": 0.75,
+            "f1": 0.4675324675324675,
+            "truePositive": 18,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 18,
+          "rawRoomChanges": 18
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.8208535908349175,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.7990961294402955,
+          "graphNodeF1": 0.4675324675324675,
+          "graphNodeDetails": {
+            "precision": 0.33962264150943394,
+            "recall": 0.75,
+            "f1": 0.4675324675324675,
+            "truePositive": 18,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 11,
+          "rawRoomChanges": 18
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.8208535908349175,
+          "maskCenterlineF1": 0.9936569222283508,
+          "maskSkeletonJunctionF1": 0.509090909090909,
+          "graphCenterlineF1": 0.7990961294402955,
+          "graphNodeF1": 0.4675324675324675,
+          "graphNodeDetails": {
+            "precision": 0.33962264150943394,
+            "recall": 0.75,
+            "f1": 0.4675324675324675,
+            "truePositive": 18,
+            "predicted": 53,
+            "actual": 24
+          },
+          "graphNodes": 53,
+          "graphEdges": 43,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 11,
+          "rawRoomChanges": 18
+        }
+      }
+    },
+    {
+      "id": "validation-1101",
+      "reference": {
+        "wallIoU": 0.7675297090096171,
+        "maskCenterlineF1": 0.9684893419833179,
+        "maskSkeletonJunctionF1": 0.4,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 30
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.6052631578947368,
+        "recall": 0.7666666666666667,
+        "f1": 0.6764705882352942,
+        "truePositive": 23,
+        "predicted": 38,
+        "actual": 30
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7675297090096171,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.6183762314464848,
+          "graphNodeF1": 0.47761194029850745,
+          "graphNodeDetails": {
+            "precision": 0.43243243243243246,
+            "recall": 0.5333333333333333,
+            "f1": 0.47761194029850745,
+            "truePositive": 16,
+            "predicted": 37,
+            "actual": 30
+          },
+          "graphNodes": 37,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7675297090096171,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.6183762314464848,
+          "graphNodeF1": 0.47761194029850745,
+          "graphNodeDetails": {
+            "precision": 0.43243243243243246,
+            "recall": 0.5333333333333333,
+            "f1": 0.47761194029850745,
+            "truePositive": 16,
+            "predicted": 37,
+            "actual": 30
+          },
+          "graphNodes": 37,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7675297090096171,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.6183762314464848,
+          "graphNodeF1": 0.47761194029850745,
+          "graphNodeDetails": {
+            "precision": 0.43243243243243246,
+            "recall": 0.5333333333333333,
+            "f1": 0.47761194029850745,
+            "truePositive": 16,
+            "predicted": 37,
+            "actual": 30
+          },
+          "graphNodes": 37,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7675297090096171,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.6183762314464848,
+          "graphNodeF1": 0.47761194029850745,
+          "graphNodeDetails": {
+            "precision": 0.43243243243243246,
+            "recall": 0.5333333333333333,
+            "f1": 0.47761194029850745,
+            "truePositive": 16,
+            "predicted": 37,
+            "actual": 30
+          },
+          "graphNodes": 37,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7675297090096171,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.6183762314464848,
+          "graphNodeF1": 0.47761194029850745,
+          "graphNodeDetails": {
+            "precision": 0.43243243243243246,
+            "recall": 0.5333333333333333,
+            "f1": 0.47761194029850745,
+            "truePositive": 16,
+            "predicted": 37,
+            "actual": 30
+          },
+          "graphNodes": 37,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7675297090096171,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.6183762314464848,
+          "graphNodeF1": 0.47761194029850745,
+          "graphNodeDetails": {
+            "precision": 0.43243243243243246,
+            "recall": 0.5333333333333333,
+            "f1": 0.47761194029850745,
+            "truePositive": 16,
+            "predicted": 37,
+            "actual": 30
+          },
+          "graphNodes": 37,
+          "graphEdges": 27,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7675065171489254,
+          "maskCenterlineF1": 0.9682649988417883,
+          "maskSkeletonJunctionF1": 0.39473684210526316,
+          "graphCenterlineF1": 0.8648798297918235,
+          "graphNodeF1": 0.5045045045045045,
+          "graphNodeDetails": {
+            "precision": 0.345679012345679,
+            "recall": 0.9333333333333333,
+            "f1": 0.5045045045045045,
+            "truePositive": 28,
+            "predicted": 81,
+            "actual": 30
+          },
+          "graphNodes": 81,
+          "graphEdges": 66,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 21,
+          "rawRoomChanges": 21
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.767573057225838,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.8648798297918235,
+          "graphNodeF1": 0.5045045045045045,
+          "graphNodeDetails": {
+            "precision": 0.345679012345679,
+            "recall": 0.9333333333333333,
+            "f1": 0.5045045045045045,
+            "truePositive": 28,
+            "predicted": 81,
+            "actual": 30
+          },
+          "graphNodes": 81,
+          "graphEdges": 66,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 7,
+          "rawRoomChanges": 21
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.767573057225838,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.8648798297918235,
+          "graphNodeF1": 0.5045045045045045,
+          "graphNodeDetails": {
+            "precision": 0.345679012345679,
+            "recall": 0.9333333333333333,
+            "f1": 0.5045045045045045,
+            "truePositive": 28,
+            "predicted": 81,
+            "actual": 30
+          },
+          "graphNodes": 81,
+          "graphEdges": 66,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 7,
+          "rawRoomChanges": 21
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7675065171489254,
+          "maskCenterlineF1": 0.9682649988417883,
+          "maskSkeletonJunctionF1": 0.39473684210526316,
+          "graphCenterlineF1": 0.8648798297918235,
+          "graphNodeF1": 0.5045045045045045,
+          "graphNodeDetails": {
+            "precision": 0.345679012345679,
+            "recall": 0.9333333333333333,
+            "f1": 0.5045045045045045,
+            "truePositive": 28,
+            "predicted": 81,
+            "actual": 30
+          },
+          "graphNodes": 81,
+          "graphEdges": 66,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 21,
+          "rawRoomChanges": 21
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.767573057225838,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.8648798297918235,
+          "graphNodeF1": 0.5045045045045045,
+          "graphNodeDetails": {
+            "precision": 0.345679012345679,
+            "recall": 0.9333333333333333,
+            "f1": 0.5045045045045045,
+            "truePositive": 28,
+            "predicted": 81,
+            "actual": 30
+          },
+          "graphNodes": 81,
+          "graphEdges": 66,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 7,
+          "rawRoomChanges": 21
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.767573057225838,
+          "maskCenterlineF1": 0.9684893419833179,
+          "maskSkeletonJunctionF1": 0.4,
+          "graphCenterlineF1": 0.8648798297918235,
+          "graphNodeF1": 0.5045045045045045,
+          "graphNodeDetails": {
+            "precision": 0.345679012345679,
+            "recall": 0.9333333333333333,
+            "f1": 0.5045045045045045,
+            "truePositive": 28,
+            "predicted": 81,
+            "actual": 30
+          },
+          "graphNodes": 81,
+          "graphEdges": 66,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 7,
+          "rawRoomChanges": 21
+        }
+      }
+    },
+    {
+      "id": "validation-9630",
+      "reference": {
+        "wallIoU": 0.6595714820359282,
+        "maskCenterlineF1": 0.8381670420690367,
+        "maskSkeletonJunctionF1": 0.08108108108108109,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 10
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.4,
+        "recall": 0.6,
+        "f1": 0.48,
+        "truePositive": 6,
+        "predicted": 15,
+        "actual": 10
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.4955106621773288,
+          "graphNodeF1": 0.38095238095238093,
+          "graphNodeDetails": {
+            "precision": 0.36363636363636365,
+            "recall": 0.4,
+            "f1": 0.38095238095238093,
+            "truePositive": 4,
+            "predicted": 11,
+            "actual": 10
+          },
+          "graphNodes": 11,
+          "graphEdges": 6,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.4955106621773288,
+          "graphNodeF1": 0.38095238095238093,
+          "graphNodeDetails": {
+            "precision": 0.36363636363636365,
+            "recall": 0.4,
+            "f1": 0.38095238095238093,
+            "truePositive": 4,
+            "predicted": 11,
+            "actual": 10
+          },
+          "graphNodes": 11,
+          "graphEdges": 6,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.4955106621773288,
+          "graphNodeF1": 0.38095238095238093,
+          "graphNodeDetails": {
+            "precision": 0.36363636363636365,
+            "recall": 0.4,
+            "f1": 0.38095238095238093,
+            "truePositive": 4,
+            "predicted": 11,
+            "actual": 10
+          },
+          "graphNodes": 11,
+          "graphEdges": 6,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.4955106621773288,
+          "graphNodeF1": 0.38095238095238093,
+          "graphNodeDetails": {
+            "precision": 0.36363636363636365,
+            "recall": 0.4,
+            "f1": 0.38095238095238093,
+            "truePositive": 4,
+            "predicted": 11,
+            "actual": 10
+          },
+          "graphNodes": 11,
+          "graphEdges": 6,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.4955106621773288,
+          "graphNodeF1": 0.38095238095238093,
+          "graphNodeDetails": {
+            "precision": 0.36363636363636365,
+            "recall": 0.4,
+            "f1": 0.38095238095238093,
+            "truePositive": 4,
+            "predicted": 11,
+            "actual": 10
+          },
+          "graphNodes": 11,
+          "graphEdges": 6,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.4955106621773288,
+          "graphNodeF1": 0.38095238095238093,
+          "graphNodeDetails": {
+            "precision": 0.36363636363636365,
+            "recall": 0.4,
+            "f1": 0.38095238095238093,
+            "truePositive": 4,
+            "predicted": 11,
+            "actual": 10
+          },
+          "graphNodes": 11,
+          "graphEdges": 6,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.840774373246854,
+          "graphNodeF1": 0.47058823529411764,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.8,
+            "f1": 0.47058823529411764,
+            "truePositive": 8,
+            "predicted": 24,
+            "actual": 10
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.840774373246854,
+          "graphNodeF1": 0.47058823529411764,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.8,
+            "f1": 0.47058823529411764,
+            "truePositive": 8,
+            "predicted": 24,
+            "actual": 10
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.840774373246854,
+          "graphNodeF1": 0.47058823529411764,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.8,
+            "f1": 0.47058823529411764,
+            "truePositive": 8,
+            "predicted": 24,
+            "actual": 10
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.840774373246854,
+          "graphNodeF1": 0.47058823529411764,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.8,
+            "f1": 0.47058823529411764,
+            "truePositive": 8,
+            "predicted": 24,
+            "actual": 10
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.840774373246854,
+          "graphNodeF1": 0.47058823529411764,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.8,
+            "f1": 0.47058823529411764,
+            "truePositive": 8,
+            "predicted": 24,
+            "actual": 10
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.6595714820359282,
+          "maskCenterlineF1": 0.8381670420690367,
+          "maskSkeletonJunctionF1": 0.08108108108108109,
+          "graphCenterlineF1": 0.840774373246854,
+          "graphNodeF1": 0.47058823529411764,
+          "graphNodeDetails": {
+            "precision": 0.3333333333333333,
+            "recall": 0.8,
+            "f1": 0.47058823529411764,
+            "truePositive": 8,
+            "predicted": 24,
+            "actual": 10
+          },
+          "graphNodes": 24,
+          "graphEdges": 17,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        }
+      }
+    },
+    {
+      "id": "validation-375",
+      "reference": {
+        "wallIoU": 0.766348973150644,
+        "maskCenterlineF1": 0.918392247987926,
+        "maskSkeletonJunctionF1": 0.49382716049382713,
+        "graphCenterlineF1": 0.24421128798842262,
+        "graphNodeF1": 0.3333333333333333,
+        "graphNodeDetails": {
+          "precision": 0.43478260869565216,
+          "recall": 0.2702702702702703,
+          "f1": 0.3333333333333333,
+          "truePositive": 10,
+          "predicted": 23,
+          "actual": 37
+        },
+        "graphNodes": 23,
+        "graphEdges": 13,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.7714285714285715,
+        "recall": 0.7297297297297297,
+        "f1": 0.75,
+        "truePositive": 27,
+        "predicted": 35,
+        "actual": 37
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7664126794407301,
+          "maskCenterlineF1": 0.918458857031853,
+          "maskSkeletonJunctionF1": 0.4878048780487805,
+          "graphCenterlineF1": 0.6218110962578248,
+          "graphNodeF1": 0.39285714285714285,
+          "graphNodeDetails": {
+            "precision": 0.29333333333333333,
+            "recall": 0.5945945945945946,
+            "f1": 0.39285714285714285,
+            "truePositive": 22,
+            "predicted": 75,
+            "actual": 37
+          },
+          "graphNodes": 75,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 24,
+          "rawRoomChanges": 24
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7663877787323049,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.6218110962578248,
+          "graphNodeF1": 0.39285714285714285,
+          "graphNodeDetails": {
+            "precision": 0.29333333333333333,
+            "recall": 0.5945945945945946,
+            "f1": 0.39285714285714285,
+            "truePositive": 22,
+            "predicted": 75,
+            "actual": 37
+          },
+          "graphNodes": 75,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 16,
+          "rawRoomChanges": 24
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7663877787323049,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.6218110962578248,
+          "graphNodeF1": 0.39285714285714285,
+          "graphNodeDetails": {
+            "precision": 0.29333333333333333,
+            "recall": 0.5945945945945946,
+            "f1": 0.39285714285714285,
+            "truePositive": 22,
+            "predicted": 75,
+            "actual": 37
+          },
+          "graphNodes": 75,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 16,
+          "rawRoomChanges": 24
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7664126794407301,
+          "maskCenterlineF1": 0.918458857031853,
+          "maskSkeletonJunctionF1": 0.4878048780487805,
+          "graphCenterlineF1": 0.6218110962578248,
+          "graphNodeF1": 0.39285714285714285,
+          "graphNodeDetails": {
+            "precision": 0.29333333333333333,
+            "recall": 0.5945945945945946,
+            "f1": 0.39285714285714285,
+            "truePositive": 22,
+            "predicted": 75,
+            "actual": 37
+          },
+          "graphNodes": 75,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 24,
+          "rawRoomChanges": 24
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7663877787323049,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.6218110962578248,
+          "graphNodeF1": 0.39285714285714285,
+          "graphNodeDetails": {
+            "precision": 0.29333333333333333,
+            "recall": 0.5945945945945946,
+            "f1": 0.39285714285714285,
+            "truePositive": 22,
+            "predicted": 75,
+            "actual": 37
+          },
+          "graphNodes": 75,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 16,
+          "rawRoomChanges": 24
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7663877787323049,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.6218110962578248,
+          "graphNodeF1": 0.39285714285714285,
+          "graphNodeDetails": {
+            "precision": 0.29333333333333333,
+            "recall": 0.5945945945945946,
+            "f1": 0.39285714285714285,
+            "truePositive": 22,
+            "predicted": 75,
+            "actual": 37
+          },
+          "graphNodes": 75,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 16,
+          "rawRoomChanges": 24
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7664388294395578,
+          "maskCenterlineF1": 0.918458857031853,
+          "maskSkeletonJunctionF1": 0.4878048780487805,
+          "graphCenterlineF1": 0.8726092440195059,
+          "graphNodeF1": 0.42028985507246375,
+          "graphNodeDetails": {
+            "precision": 0.2871287128712871,
+            "recall": 0.7837837837837838,
+            "f1": 0.42028985507246375,
+            "truePositive": 29,
+            "predicted": 101,
+            "actual": 37
+          },
+          "graphNodes": 101,
+          "graphEdges": 81,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 43,
+          "rawRoomChanges": 43
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.7664139291961579,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.8726092440195059,
+          "graphNodeF1": 0.42028985507246375,
+          "graphNodeDetails": {
+            "precision": 0.2871287128712871,
+            "recall": 0.7837837837837838,
+            "f1": 0.42028985507246375,
+            "truePositive": 29,
+            "predicted": 101,
+            "actual": 37
+          },
+          "graphNodes": 101,
+          "graphEdges": 81,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 35,
+          "rawRoomChanges": 43
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.7664139291961579,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.8726092440195059,
+          "graphNodeF1": 0.42028985507246375,
+          "graphNodeDetails": {
+            "precision": 0.2871287128712871,
+            "recall": 0.7837837837837838,
+            "f1": 0.42028985507246375,
+            "truePositive": 29,
+            "predicted": 101,
+            "actual": 37
+          },
+          "graphNodes": 101,
+          "graphEdges": 81,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 35,
+          "rawRoomChanges": 43
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7664388294395578,
+          "maskCenterlineF1": 0.918458857031853,
+          "maskSkeletonJunctionF1": 0.4878048780487805,
+          "graphCenterlineF1": 0.8726092440195059,
+          "graphNodeF1": 0.42028985507246375,
+          "graphNodeDetails": {
+            "precision": 0.2871287128712871,
+            "recall": 0.7837837837837838,
+            "f1": 0.42028985507246375,
+            "truePositive": 29,
+            "predicted": 101,
+            "actual": 37
+          },
+          "graphNodes": 101,
+          "graphEdges": 81,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 43,
+          "rawRoomChanges": 43
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.7664139291961579,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.8726092440195059,
+          "graphNodeF1": 0.42028985507246375,
+          "graphNodeDetails": {
+            "precision": 0.2871287128712871,
+            "recall": 0.7837837837837838,
+            "f1": 0.42028985507246375,
+            "truePositive": 29,
+            "predicted": 101,
+            "actual": 37
+          },
+          "graphNodes": 101,
+          "graphEdges": 81,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 35,
+          "rawRoomChanges": 43
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.7664139291961579,
+          "maskCenterlineF1": 0.9184366721094543,
+          "maskSkeletonJunctionF1": 0.49382716049382713,
+          "graphCenterlineF1": 0.8726092440195059,
+          "graphNodeF1": 0.42028985507246375,
+          "graphNodeDetails": {
+            "precision": 0.2871287128712871,
+            "recall": 0.7837837837837838,
+            "f1": 0.42028985507246375,
+            "truePositive": 29,
+            "predicted": 101,
+            "actual": 37
+          },
+          "graphNodes": 101,
+          "graphEdges": 81,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 35,
+          "rawRoomChanges": 43
+        }
+      }
+    },
+    {
+      "id": "validation-1066",
+      "reference": {
+        "wallIoU": 0.720442453547229,
+        "maskCenterlineF1": 0.9835342546309909,
+        "maskSkeletonJunctionF1": 0.296875,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 23
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.6896551724137931,
+        "recall": 0.8695652173913043,
+        "f1": 0.7692307692307693,
+        "truePositive": 20,
+        "predicted": 29,
+        "actual": 23
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7205715117250449,
+          "maskCenterlineF1": 0.9834613112817483,
+          "maskSkeletonJunctionF1": 0.296875,
+          "graphCenterlineF1": 0.5741042212361183,
+          "graphNodeF1": 0.41025641025641024,
+          "graphNodeDetails": {
+            "precision": 0.2909090909090909,
+            "recall": 0.6956521739130435,
+            "f1": 0.41025641025641024,
+            "truePositive": 16,
+            "predicted": 55,
+            "actual": 23
+          },
+          "graphNodes": 55,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 91,
+          "rawRoomChanges": 91
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7207018300406975,
+          "maskCenterlineF1": 0.9834564254062038,
+          "maskSkeletonJunctionF1": 0.304,
+          "graphCenterlineF1": 0.5741042212361183,
+          "graphNodeF1": 0.41025641025641024,
+          "graphNodeDetails": {
+            "precision": 0.2909090909090909,
+            "recall": 0.6956521739130435,
+            "f1": 0.41025641025641024,
+            "truePositive": 16,
+            "predicted": 55,
+            "actual": 23
+          },
+          "graphNodes": 55,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 55,
+          "rawRoomChanges": 91
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7207018300406975,
+          "maskCenterlineF1": 0.9834564254062038,
+          "maskSkeletonJunctionF1": 0.304,
+          "graphCenterlineF1": 0.5741042212361183,
+          "graphNodeF1": 0.41025641025641024,
+          "graphNodeDetails": {
+            "precision": 0.2909090909090909,
+            "recall": 0.6956521739130435,
+            "f1": 0.41025641025641024,
+            "truePositive": 16,
+            "predicted": 55,
+            "actual": 23
+          },
+          "graphNodes": 55,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 55,
+          "rawRoomChanges": 91
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7205715117250449,
+          "maskCenterlineF1": 0.9834613112817483,
+          "maskSkeletonJunctionF1": 0.296875,
+          "graphCenterlineF1": 0.5741042212361183,
+          "graphNodeF1": 0.41025641025641024,
+          "graphNodeDetails": {
+            "precision": 0.2909090909090909,
+            "recall": 0.6956521739130435,
+            "f1": 0.41025641025641024,
+            "truePositive": 16,
+            "predicted": 55,
+            "actual": 23
+          },
+          "graphNodes": 55,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 91,
+          "rawRoomChanges": 91
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7207018300406975,
+          "maskCenterlineF1": 0.9834564254062038,
+          "maskSkeletonJunctionF1": 0.304,
+          "graphCenterlineF1": 0.5741042212361183,
+          "graphNodeF1": 0.41025641025641024,
+          "graphNodeDetails": {
+            "precision": 0.2909090909090909,
+            "recall": 0.6956521739130435,
+            "f1": 0.41025641025641024,
+            "truePositive": 16,
+            "predicted": 55,
+            "actual": 23
+          },
+          "graphNodes": 55,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 55,
+          "rawRoomChanges": 91
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7207018300406975,
+          "maskCenterlineF1": 0.9834564254062038,
+          "maskSkeletonJunctionF1": 0.304,
+          "graphCenterlineF1": 0.5741042212361183,
+          "graphNodeF1": 0.41025641025641024,
+          "graphNodeDetails": {
+            "precision": 0.2909090909090909,
+            "recall": 0.6956521739130435,
+            "f1": 0.41025641025641024,
+            "truePositive": 16,
+            "predicted": 55,
+            "actual": 23
+          },
+          "graphNodes": 55,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 55,
+          "rawRoomChanges": 91
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7207327586206896,
+          "maskCenterlineF1": 0.9825907347300089,
+          "maskSkeletonJunctionF1": 0.2923076923076923,
+          "graphCenterlineF1": 0.7846782281143752,
+          "graphNodeF1": 0.37254901960784315,
+          "graphNodeDetails": {
+            "precision": 0.24050632911392406,
+            "recall": 0.8260869565217391,
+            "f1": 0.37254901960784315,
+            "truePositive": 19,
+            "predicted": 79,
+            "actual": 23
+          },
+          "graphNodes": 79,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 219,
+          "rawRoomChanges": 219
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.7208117997661172,
+          "maskCenterlineF1": 0.9825855962219598,
+          "maskSkeletonJunctionF1": 0.2992125984251969,
+          "graphCenterlineF1": 0.7846782281143752,
+          "graphNodeF1": 0.37254901960784315,
+          "graphNodeDetails": {
+            "precision": 0.24050632911392406,
+            "recall": 0.8260869565217391,
+            "f1": 0.37254901960784315,
+            "truePositive": 19,
+            "predicted": 79,
+            "actual": 23
+          },
+          "graphNodes": 79,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 158,
+          "rawRoomChanges": 219
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.7208117997661172,
+          "maskCenterlineF1": 0.9825855962219598,
+          "maskSkeletonJunctionF1": 0.2992125984251969,
+          "graphCenterlineF1": 0.7846782281143752,
+          "graphNodeF1": 0.37254901960784315,
+          "graphNodeDetails": {
+            "precision": 0.24050632911392406,
+            "recall": 0.8260869565217391,
+            "f1": 0.37254901960784315,
+            "truePositive": 19,
+            "predicted": 79,
+            "actual": 23
+          },
+          "graphNodes": 79,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 158,
+          "rawRoomChanges": 219
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7207327586206896,
+          "maskCenterlineF1": 0.9825907347300089,
+          "maskSkeletonJunctionF1": 0.2923076923076923,
+          "graphCenterlineF1": 0.7846782281143752,
+          "graphNodeF1": 0.37254901960784315,
+          "graphNodeDetails": {
+            "precision": 0.24050632911392406,
+            "recall": 0.8260869565217391,
+            "f1": 0.37254901960784315,
+            "truePositive": 19,
+            "predicted": 79,
+            "actual": 23
+          },
+          "graphNodes": 79,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 219,
+          "rawRoomChanges": 219
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.7208117997661172,
+          "maskCenterlineF1": 0.9825855962219598,
+          "maskSkeletonJunctionF1": 0.2992125984251969,
+          "graphCenterlineF1": 0.7846782281143752,
+          "graphNodeF1": 0.37254901960784315,
+          "graphNodeDetails": {
+            "precision": 0.24050632911392406,
+            "recall": 0.8260869565217391,
+            "f1": 0.37254901960784315,
+            "truePositive": 19,
+            "predicted": 79,
+            "actual": 23
+          },
+          "graphNodes": 79,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 158,
+          "rawRoomChanges": 219
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.7208117997661172,
+          "maskCenterlineF1": 0.9825855962219598,
+          "maskSkeletonJunctionF1": 0.2992125984251969,
+          "graphCenterlineF1": 0.7846782281143752,
+          "graphNodeF1": 0.37254901960784315,
+          "graphNodeDetails": {
+            "precision": 0.24050632911392406,
+            "recall": 0.8260869565217391,
+            "f1": 0.37254901960784315,
+            "truePositive": 19,
+            "predicted": 79,
+            "actual": 23
+          },
+          "graphNodes": 79,
+          "graphEdges": 58,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 158,
+          "rawRoomChanges": 219
+        }
+      }
+    },
+    {
+      "id": "validation-14931",
+      "reference": {
+        "wallIoU": 0.8714097891035029,
+        "maskCenterlineF1": 0.9944109099038676,
+        "maskSkeletonJunctionF1": 0.5517241379310345,
+        "graphCenterlineF1": 0.0,
+        "graphNodeF1": 0.0,
+        "graphNodeDetails": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "truePositive": 0,
+          "predicted": 0,
+          "actual": 12
+        },
+        "graphNodes": 0,
+        "graphEdges": 0,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.6470588235294118,
+        "recall": 0.9166666666666666,
+        "f1": 0.7586206896551724,
+        "truePositive": 11,
+        "predicted": 17,
+        "actual": 12
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.6392779333955805,
+          "graphNodeF1": 0.5517241379310345,
+          "graphNodeDetails": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6666666666666666,
+            "f1": 0.5517241379310345,
+            "truePositive": 8,
+            "predicted": 17,
+            "actual": 12
+          },
+          "graphNodes": 17,
+          "graphEdges": 14,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.6392779333955805,
+          "graphNodeF1": 0.5517241379310345,
+          "graphNodeDetails": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6666666666666666,
+            "f1": 0.5517241379310345,
+            "truePositive": 8,
+            "predicted": 17,
+            "actual": 12
+          },
+          "graphNodes": 17,
+          "graphEdges": 14,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.6392779333955805,
+          "graphNodeF1": 0.5517241379310345,
+          "graphNodeDetails": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6666666666666666,
+            "f1": 0.5517241379310345,
+            "truePositive": 8,
+            "predicted": 17,
+            "actual": 12
+          },
+          "graphNodes": 17,
+          "graphEdges": 14,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.6392779333955805,
+          "graphNodeF1": 0.5517241379310345,
+          "graphNodeDetails": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6666666666666666,
+            "f1": 0.5517241379310345,
+            "truePositive": 8,
+            "predicted": 17,
+            "actual": 12
+          },
+          "graphNodes": 17,
+          "graphEdges": 14,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.6392779333955805,
+          "graphNodeF1": 0.5517241379310345,
+          "graphNodeDetails": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6666666666666666,
+            "f1": 0.5517241379310345,
+            "truePositive": 8,
+            "predicted": 17,
+            "actual": 12
+          },
+          "graphNodes": 17,
+          "graphEdges": 14,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.6392779333955805,
+          "graphNodeF1": 0.5517241379310345,
+          "graphNodeDetails": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6666666666666666,
+            "f1": 0.5517241379310345,
+            "truePositive": 8,
+            "predicted": 17,
+            "actual": 12
+          },
+          "graphNodes": 17,
+          "graphEdges": 14,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.9009552538964304,
+          "graphNodeF1": 0.5581395348837209,
+          "graphNodeDetails": {
+            "precision": 0.3870967741935484,
+            "recall": 1.0,
+            "f1": 0.5581395348837209,
+            "truePositive": 12,
+            "predicted": 31,
+            "actual": 12
+          },
+          "graphNodes": 31,
+          "graphEdges": 25,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.9009552538964304,
+          "graphNodeF1": 0.5581395348837209,
+          "graphNodeDetails": {
+            "precision": 0.3870967741935484,
+            "recall": 1.0,
+            "f1": 0.5581395348837209,
+            "truePositive": 12,
+            "predicted": 31,
+            "actual": 12
+          },
+          "graphNodes": 31,
+          "graphEdges": 25,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.9009552538964304,
+          "graphNodeF1": 0.5581395348837209,
+          "graphNodeDetails": {
+            "precision": 0.3870967741935484,
+            "recall": 1.0,
+            "f1": 0.5581395348837209,
+            "truePositive": 12,
+            "predicted": 31,
+            "actual": 12
+          },
+          "graphNodes": 31,
+          "graphEdges": 25,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.9009552538964304,
+          "graphNodeF1": 0.5581395348837209,
+          "graphNodeDetails": {
+            "precision": 0.3870967741935484,
+            "recall": 1.0,
+            "f1": 0.5581395348837209,
+            "truePositive": 12,
+            "predicted": 31,
+            "actual": 12
+          },
+          "graphNodes": 31,
+          "graphEdges": 25,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.9009552538964304,
+          "graphNodeF1": 0.5581395348837209,
+          "graphNodeDetails": {
+            "precision": 0.3870967741935484,
+            "recall": 1.0,
+            "f1": 0.5581395348837209,
+            "truePositive": 12,
+            "predicted": 31,
+            "actual": 12
+          },
+          "graphNodes": 31,
+          "graphEdges": 25,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.8714097891035029,
+          "maskCenterlineF1": 0.9944109099038676,
+          "maskSkeletonJunctionF1": 0.5517241379310345,
+          "graphCenterlineF1": 0.9009552538964304,
+          "graphNodeF1": 0.5581395348837209,
+          "graphNodeDetails": {
+            "precision": 0.3870967741935484,
+            "recall": 1.0,
+            "f1": 0.5581395348837209,
+            "truePositive": 12,
+            "predicted": 31,
+            "actual": 12
+          },
+          "graphNodes": 31,
+          "graphEdges": 25,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        }
+      }
+    },
+    {
+      "id": "validation-4972",
+      "reference": {
+        "wallIoU": 0.7042608074090189,
+        "maskCenterlineF1": 0.9331246141935836,
+        "maskSkeletonJunctionF1": 0.2191780821917808,
+        "graphCenterlineF1": 0.15608055770720372,
+        "graphNodeF1": 0.28,
+        "graphNodeDetails": {
+          "precision": 0.7,
+          "recall": 0.175,
+          "f1": 0.28,
+          "truePositive": 7,
+          "predicted": 10,
+          "actual": 40
+        },
+        "graphNodes": 10,
+        "graphEdges": 6,
+        "openingMasksUnchanged": true,
+        "newWallInPredictedOpenings": 0
+      },
+      "neuralPoint": {
+        "precision": 0.6875,
+        "recall": 0.55,
+        "f1": 0.6111111111111112,
+        "truePositive": 22,
+        "predicted": 32,
+        "actual": 40
+      },
+      "profiles": {
+        "a0.5_all_none": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.6512747875354108,
+          "graphNodeF1": 0.3617021276595745,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.425,
+            "f1": 0.3617021276595745,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 40
+          },
+          "graphNodes": 54,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_ink_confidence": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.6512747875354108,
+          "graphNodeF1": 0.3617021276595745,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.425,
+            "f1": 0.3617021276595745,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 40
+          },
+          "graphNodes": 54,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_all_add_only": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.6512747875354108,
+          "graphNodeF1": 0.3617021276595745,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.425,
+            "f1": 0.3617021276595745,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 40
+          },
+          "graphNodes": 54,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_none": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.6512747875354108,
+          "graphNodeF1": 0.3617021276595745,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.425,
+            "f1": 0.3617021276595745,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 40
+          },
+          "graphNodes": 54,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_ink_confidence": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.6512747875354108,
+          "graphNodeF1": 0.3617021276595745,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.425,
+            "f1": 0.3617021276595745,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 40
+          },
+          "graphNodes": 54,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a0.5_wall_add_only": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.6512747875354108,
+          "graphNodeF1": 0.3617021276595745,
+          "graphNodeDetails": {
+            "precision": 0.3148148148148148,
+            "recall": 0.425,
+            "f1": 0.3617021276595745,
+            "truePositive": 17,
+            "predicted": 54,
+            "actual": 40
+          },
+          "graphNodes": 54,
+          "graphEdges": 39,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_none": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.7362033340402845,
+          "graphNodeF1": 0.4158415841584158,
+          "graphNodeDetails": {
+            "precision": 0.3442622950819672,
+            "recall": 0.525,
+            "f1": 0.4158415841584158,
+            "truePositive": 21,
+            "predicted": 61,
+            "actual": 40
+          },
+          "graphNodes": 61,
+          "graphEdges": 46,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_ink_confidence": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.7362033340402845,
+          "graphNodeF1": 0.4158415841584158,
+          "graphNodeDetails": {
+            "precision": 0.3442622950819672,
+            "recall": 0.525,
+            "f1": 0.4158415841584158,
+            "truePositive": 21,
+            "predicted": 61,
+            "actual": 40
+          },
+          "graphNodes": 61,
+          "graphEdges": 46,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_all_add_only": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.7362033340402845,
+          "graphNodeF1": 0.4158415841584158,
+          "graphNodeDetails": {
+            "precision": 0.3442622950819672,
+            "recall": 0.525,
+            "f1": 0.4158415841584158,
+            "truePositive": 21,
+            "predicted": 61,
+            "actual": 40
+          },
+          "graphNodes": 61,
+          "graphEdges": 46,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_none": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.7362033340402845,
+          "graphNodeF1": 0.4158415841584158,
+          "graphNodeDetails": {
+            "precision": 0.3442622950819672,
+            "recall": 0.525,
+            "f1": 0.4158415841584158,
+            "truePositive": 21,
+            "predicted": 61,
+            "actual": 40
+          },
+          "graphNodes": 61,
+          "graphEdges": 46,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_ink_confidence": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.7362033340402845,
+          "graphNodeF1": 0.4158415841584158,
+          "graphNodeDetails": {
+            "precision": 0.3442622950819672,
+            "recall": 0.525,
+            "f1": 0.4158415841584158,
+            "truePositive": 21,
+            "predicted": 61,
+            "actual": 40
+          },
+          "graphNodes": 61,
+          "graphEdges": 46,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        },
+        "a1.0_wall_add_only": {
+          "wallIoU": 0.7042608074090189,
+          "maskCenterlineF1": 0.9331246141935836,
+          "maskSkeletonJunctionF1": 0.2191780821917808,
+          "graphCenterlineF1": 0.7362033340402845,
+          "graphNodeF1": 0.4158415841584158,
+          "graphNodeDetails": {
+            "precision": 0.3442622950819672,
+            "recall": 0.525,
+            "f1": 0.4158415841584158,
+            "truePositive": 21,
+            "predicted": 61,
+            "actual": 40
+          },
+          "graphNodes": 61,
+          "graphEdges": 46,
+          "openingMasksUnchanged": true,
+          "newWallInPredictedOpenings": 0,
+          "changedEdgeGeometry": true,
+          "changedRoomPixels": 0,
+          "rawRoomChanges": 0
+        }
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "profile": {
+        "alpha": 0.5,
+        "scope": "all",
+        "guard": "none"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676611511530781,
+        "maskCenterlineF1": 0.9426139757957239,
+        "maskSkeletonJunctionF1": 0.3581022938819536,
+        "graphCenterlineF1": 0.6139272347230729,
+        "graphNodeF1": 0.43259147161162415,
+        "graphNodes": 49.25,
+        "graphEdges": 35.9375
+      },
+      "feasible": true,
+      "score": 0.5413929294784934,
+      "changedGraphCases": 16,
+      "changedWallCases": 10,
+      "order": 0
+    },
+    {
+      "profile": {
+        "alpha": 0.5,
+        "scope": "all",
+        "guard": "ink_confidence"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676427744396577,
+        "maskCenterlineF1": 0.9426145089480088,
+        "maskSkeletonJunctionF1": 0.3582166928708539,
+        "graphCenterlineF1": 0.6139250670986058,
+        "graphNodeF1": 0.43259147161162415,
+        "graphNodes": 49.25,
+        "graphEdges": 35.9375
+      },
+      "feasible": true,
+      "score": 0.5413916289038132,
+      "changedGraphCases": 16,
+      "changedWallCases": 10,
+      "order": 1
+    },
+    {
+      "profile": {
+        "alpha": 0.5,
+        "scope": "all",
+        "guard": "add_only"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676427744396577,
+        "maskCenterlineF1": 0.9426145089480088,
+        "maskSkeletonJunctionF1": 0.3582166928708539,
+        "graphCenterlineF1": 0.6139250670986058,
+        "graphNodeF1": 0.43259147161162415,
+        "graphNodes": 49.25,
+        "graphEdges": 35.9375
+      },
+      "feasible": true,
+      "score": 0.5413916289038132,
+      "changedGraphCases": 16,
+      "changedWallCases": 10,
+      "order": 2
+    },
+    {
+      "profile": {
+        "alpha": 0.5,
+        "scope": "wall",
+        "guard": "none"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676629600648008,
+        "maskCenterlineF1": 0.942635532671056,
+        "maskSkeletonJunctionF1": 0.35785763865762354,
+        "graphCenterlineF1": 0.6141706916097467,
+        "graphNodeF1": 0.4328910081949984,
+        "graphNodes": 49.0625,
+        "graphEdges": 35.75
+      },
+      "feasible": true,
+      "score": 0.5416588182438473,
+      "changedGraphCases": 16,
+      "changedWallCases": 10,
+      "order": 3
+    },
+    {
+      "profile": {
+        "alpha": 0.5,
+        "scope": "wall",
+        "guard": "ink_confidence"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676445835033535,
+        "maskCenterlineF1": 0.9426360752522895,
+        "maskSkeletonJunctionF1": 0.3579595726176894,
+        "graphCenterlineF1": 0.6141685239852797,
+        "graphNodeF1": 0.4328910081949984,
+        "graphNodes": 49.0625,
+        "graphEdges": 35.75
+      },
+      "feasible": true,
+      "score": 0.5416575176691671,
+      "changedGraphCases": 16,
+      "changedWallCases": 9,
+      "order": 4
+    },
+    {
+      "profile": {
+        "alpha": 0.5,
+        "scope": "wall",
+        "guard": "add_only"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676445835033535,
+        "maskCenterlineF1": 0.9426360752522895,
+        "maskSkeletonJunctionF1": 0.3579595726176894,
+        "graphCenterlineF1": 0.6141685239852797,
+        "graphNodeF1": 0.4328910081949984,
+        "graphNodes": 49.0625,
+        "graphEdges": 35.75
+      },
+      "feasible": true,
+      "score": 0.5416575176691671,
+      "changedGraphCases": 16,
+      "changedWallCases": 9,
+      "order": 5
+    },
+    {
+      "profile": {
+        "alpha": 1.0,
+        "scope": "all",
+        "guard": "none"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676830238902616,
+        "maskCenterlineF1": 0.9425422550381009,
+        "maskSkeletonJunctionF1": 0.3591457731931253,
+        "graphCenterlineF1": 0.8405968140729623,
+        "graphNodeF1": 0.46085773206306957,
+        "graphNodes": 74.125,
+        "graphEdges": 57.1875
+      },
+      "feasible": true,
+      "score": 0.6887011812690053,
+      "changedGraphCases": 16,
+      "changedWallCases": 11,
+      "order": 6
+    },
+    {
+      "profile": {
+        "alpha": 1.0,
+        "scope": "all",
+        "guard": "ink_confidence"
+      },
+      "aggregate": {
+        "wallIoU": 0.767666612377238,
+        "maskCenterlineF1": 0.9425757421660665,
+        "maskSkeletonJunctionF1": 0.358967900440496,
+        "graphCenterlineF1": 0.8406198926444238,
+        "graphNodeF1": 0.46037696283230034,
+        "graphNodes": 74.25,
+        "graphEdges": 57.25
+      },
+      "feasible": true,
+      "score": 0.6885227207195744,
+      "changedGraphCases": 16,
+      "changedWallCases": 11,
+      "order": 7
+    },
+    {
+      "profile": {
+        "alpha": 1.0,
+        "scope": "all",
+        "guard": "add_only"
+      },
+      "aggregate": {
+        "wallIoU": 0.767666612377238,
+        "maskCenterlineF1": 0.9425757421660665,
+        "maskSkeletonJunctionF1": 0.358967900440496,
+        "graphCenterlineF1": 0.8406198926444238,
+        "graphNodeF1": 0.46037696283230034,
+        "graphNodes": 74.25,
+        "graphEdges": 57.25
+      },
+      "feasible": true,
+      "score": 0.6885227207195744,
+      "changedGraphCases": 16,
+      "changedWallCases": 11,
+      "order": 8
+    },
+    {
+      "profile": {
+        "alpha": 1.0,
+        "scope": "wall",
+        "guard": "none"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676848329235613,
+        "maskCenterlineF1": 0.9425638244861096,
+        "maskSkeletonJunctionF1": 0.35891269803535136,
+        "graphCenterlineF1": 0.8397120412845576,
+        "graphNodeF1": 0.4596259664245243,
+        "graphNodes": 73.875,
+        "graphEdges": 56.9375
+      },
+      "feasible": true,
+      "score": 0.6876776113405443,
+      "changedGraphCases": 16,
+      "changedWallCases": 11,
+      "order": 9
+    },
+    {
+      "profile": {
+        "alpha": 1.0,
+        "scope": "wall",
+        "guard": "ink_confidence"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676684214409338,
+        "maskCenterlineF1": 0.9425973084703474,
+        "maskSkeletonJunctionF1": 0.3587107801873314,
+        "graphCenterlineF1": 0.8397351198560192,
+        "graphNodeF1": 0.4591451971937551,
+        "graphNodes": 74.0,
+        "graphEdges": 57.0
+      },
+      "feasible": true,
+      "score": 0.6874991507911136,
+      "changedGraphCases": 16,
+      "changedWallCases": 10,
+      "order": 10
+    },
+    {
+      "profile": {
+        "alpha": 1.0,
+        "scope": "wall",
+        "guard": "add_only"
+      },
+      "aggregate": {
+        "wallIoU": 0.7676684214409338,
+        "maskCenterlineF1": 0.9425973084703474,
+        "maskSkeletonJunctionF1": 0.3587107801873314,
+        "graphCenterlineF1": 0.8397351198560192,
+        "graphNodeF1": 0.4591451971937551,
+        "graphNodes": 74.0,
+        "graphEdges": 57.0
+      },
+      "feasible": true,
+      "score": 0.6874991507911136,
+      "changedGraphCases": 16,
+      "changedWallCases": 10,
+      "order": 11
+    }
+  ]
+}

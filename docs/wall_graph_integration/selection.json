@@ -1,0 +1,37 @@
+{
+  "frozenAtUtc": "2026-12-09T06:01:03.153604+00:00",
+  "protocolSha256": "5d56b15e2ffe99ec2f48b4d69a3f04a004a6be326c6de774899caabc8dc34779",
+  "searchSha256": "f0311bc85f29cf47c53eea07c0f4db9d9ca0608f649b437e0ec57c2812e2a126",
+  "selected": {
+    "profile": {
+      "alpha": 1.0,
+      "scope": "all",
+      "guard": "none"
+    },
+    "aggregate": {
+      "wallIoU": 0.7676830238902616,
+      "maskCenterlineF1": 0.9425422550381009,
+      "maskSkeletonJunctionF1": 0.3591457731931253,
+      "graphCenterlineF1": 0.8405968140729623,
+      "graphNodeF1": 0.46085773206306957,
+      "graphNodes": 74.125,
+      "graphEdges": 57.1875
+    },
+    "feasible": true,
+    "score": 0.6887011812690053,
+    "changedGraphCases": 16,
+    "changedWallCases": 11,
+    "order": 6
+  },
+  "reference": {
+    "wallIoU": 0.7675911322520341,
+    "maskCenterlineF1": 0.9426187314176646,
+    "maskSkeletonJunctionF1": 0.35540483435188847,
+    "graphCenterlineF1": 0.07204041563365185,
+    "graphNodeF1": 0.0857360029662588,
+    "graphNodes": 4.3125,
+    "graphEdges": 2.5625
+  },
+  "testUsed": false,
+  "neuralWeightsChanged": false
+}
