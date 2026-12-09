@@ -5,6 +5,16 @@ recognition, measured furniture editing and constrained automatic arrangement.
 
 ## Open without installation
 
+- [Inspect the junction-supervision and final HAWP-line repair](https://wodoa44-dot.github.io/TermProj_infgi/JunctionRepair.html).
+  All23 scans,10 visual arms,16 measured arms and native probability maps are
+  embedded in one offline HTML with an independently scrolling settings column.
+  On the reused test20, HAWP verified centerline changes57.09%→66.64% and its
+  direct learned junction head2.43%→27.71%. The integrated final lines still
+  use official proposals; an equally integrated old-weight control is shown.
+  Fusion head recovery has small geometry tradeoffs. Every old model and the
+  default planner remain unchanged.
+  [Actual training, compact weights and reproducibility](docs/junction_repair/RUNNING.md).
+
 - [Compare strict CNN-only and HAWP-only training](https://wodoa44-dot.github.io/TermProj_infgi/ModelAblation.html).
   All23 scans and11 comparison outputs are embedded, including the full HAWP
   sparse path and all measured regressions. Existing models remain available.

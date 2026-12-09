@@ -1,0 +1,3712 @@
+{
+  "builtAtUtc": "2026-12-09T03:20:47.324577+00:00",
+  "htmlPath": "JunctionRepair.html",
+  "htmlSha256": "29e90794567fccf6d8a2887e7dc1d56040546530ff653aa0d40619f8d7f04106",
+  "bytes": 16121388,
+  "resultsSha256": "e3f795d36fe56f6071b3e79f8619ce45a635c3c981c137cc84e2254f7a434dc5",
+  "selectionSha256": "45bb00f7416c38fa5fb20bc77422e1b645783272db81a397392d221da3336f67",
+  "templateSha256": "c441b37df7e6bfa70a14795dfb4d33bda938f1b168951fc6d6e4f780272521ee",
+  "builderSha256": "c353ee827506aa4a9b04d9b5f55e1317a51ab6132e71d3b947993c928fc53311",
+  "groups": {
+    "fixedTest20": 20,
+    "diagnostic3": 3
+  },
+  "visualModels": [
+    "hawp_official",
+    "hawp_previous",
+    "hawp_balanced",
+    "hawp_retained",
+    "old_integrated",
+    "repaired_integrated",
+    "current_v2",
+    "fusion_legacy",
+    "fusion_balanced",
+    "fusion_retained"
+  ],
+  "embeddedOutputs": [
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "hawp_official",
+      "cacheSha256": "e3500175cf186b24756e001682ca37209652e3510e2e68ef13c522e516ecca81",
+      "rawPixels": 165,
+      "finalPixels": 9565,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "hawp_previous",
+      "cacheSha256": "9c54650f914bae4400946ddeb2fd0f841e3028f41563f8808051247e79f11563",
+      "rawPixels": 11512,
+      "finalPixels": 14141,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "current_v2",
+      "cacheSha256": "114e830d6f887aeb65c60086439ec6e98bb9c952d60252b43776569e4524a95d",
+      "rawPixels": 18249,
+      "finalPixels": 18001,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "hawp_balanced",
+      "cacheSha256": "7823aca74bdebbf9da2f8bf13e83ab2cd1b9afcc9a0c8ed921c4b297d4e94e35",
+      "rawPixels": 42283,
+      "finalPixels": 14417,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "hawp_retained",
+      "cacheSha256": "93e455fe3c4af0dd50d090256dfd83cf407ce1b0dce57a0cc9de77895051879a",
+      "rawPixels": 38230,
+      "finalPixels": 12155,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "fusion_legacy",
+      "cacheSha256": "1fee7e6767c8fa5a9546fcf623b2118e4da01d1654d8c5a6b849537fe438883c",
+      "rawPixels": 19243,
+      "finalPixels": 18899,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "fusion_balanced",
+      "cacheSha256": "be2239ce7e3142d2b244408e899f65c5b9136b324397f747805a45c0e3ab2260",
+      "rawPixels": 18247,
+      "finalPixels": 18027,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "fusion_retained",
+      "cacheSha256": "8d7119b398c319b04a4dcdab2395157bc38c12ce05166c27df0423aa760e58eb",
+      "rawPixels": 17604,
+      "finalPixels": 17401,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        768,
+        437
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "old_integrated",
+      "cacheSha256": "b4c2d59f63ec81b4156e68e036c213060533331abdb630a204d572efbad22437",
+      "rawPixels": 11512,
+      "finalPixels": 4415,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7691",
+      "model": "repaired_integrated",
+      "cacheSha256": "c5ee29ff203a000f5d85b8a5a81797298b8e7923c0f62afc0eba6d4e8a4c9044",
+      "rawPixels": 13930,
+      "finalPixels": 4560,
+      "workSize": [
+        768,
+        437
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "hawp_official",
+      "cacheSha256": "a5a12fe9f5a36a51bb15231cdff23bd0adfadd790adbb0ef128562dcdcab39d3",
+      "rawPixels": 456,
+      "finalPixels": 18965,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "hawp_previous",
+      "cacheSha256": "8bd66c2dc44688d709a6b2b81cd70c3289334c41909b9b872927ad73a56fa689",
+      "rawPixels": 32176,
+      "finalPixels": 20413,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "current_v2",
+      "cacheSha256": "829e715cf35c6316c34eb1b9a1d51ec3b863f80ee6e7acca6acf43f540b738a0",
+      "rawPixels": 42501,
+      "finalPixels": 41854,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "hawp_balanced",
+      "cacheSha256": "b7574779cb940102186debd941c0babe53d5c40be4dc0e4b10f55894aed692f3",
+      "rawPixels": 103982,
+      "finalPixels": 20366,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "hawp_retained",
+      "cacheSha256": "89b691ec7cf7c83963d8a612e7a9c8cf80945a635d6a17868fc4e63065efdb9a",
+      "rawPixels": 97621,
+      "finalPixels": 18638,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "fusion_legacy",
+      "cacheSha256": "61fe3eafce1a85f9d93eb3205fe0720c3092a806db47e0944aed23423692f0a3",
+      "rawPixels": 43941,
+      "finalPixels": 43208,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "fusion_balanced",
+      "cacheSha256": "0328782021ad92fcd74f24c747ea432f52bbf22d38bd79a113576c003febfefb",
+      "rawPixels": 43544,
+      "finalPixels": 42949,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "fusion_retained",
+      "cacheSha256": "a870f78ae04becff5bc5c624266c6cb4c5a5a8211b91661485cc90959a18e68a",
+      "rawPixels": 43410,
+      "finalPixels": 42862,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        682,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "old_integrated",
+      "cacheSha256": "531e700afdc7f1867336bba791d9ed3142882a1539d8b5d03acc6862a65f6590",
+      "rawPixels": 32176,
+      "finalPixels": 9121,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1264",
+      "model": "repaired_integrated",
+      "cacheSha256": "2aa645cbf42f6fda52f4769d3a38a13fefeb4d0f45b71090b4399385e07f2455",
+      "rawPixels": 38177,
+      "finalPixels": 9668,
+      "workSize": [
+        682,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "hawp_official",
+      "cacheSha256": "e2dd19a27d45bc21769018717f45213e66c619d2c4e03e1941e05542ad54ac83",
+      "rawPixels": 468,
+      "finalPixels": 13893,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "hawp_previous",
+      "cacheSha256": "c31b8dcc21fab07b9ca1a5b565c6a2e38d5800850cc2bb54101e75b13446b41c",
+      "rawPixels": 45436,
+      "finalPixels": 21908,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "current_v2",
+      "cacheSha256": "701b1737d9f1f1c6262bc611ea622ac49681088b7b60d85d2cfa9de1553b7c73",
+      "rawPixels": 89276,
+      "finalPixels": 88919,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "hawp_balanced",
+      "cacheSha256": "26b84d45f89b6d7bf4002bb1a2d86900a6dff0810ee493f7b56faa032cd23706",
+      "rawPixels": 113042,
+      "finalPixels": 21369,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "hawp_retained",
+      "cacheSha256": "eee5fff4a5ecc5faa59faae6e78556436ce84ebc298de554ad5aa49d093f5450",
+      "rawPixels": 112650,
+      "finalPixels": 17106,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "fusion_legacy",
+      "cacheSha256": "6843243f1bb24a59b1f06581a86143b89f74580b9a87141fbe6d68ddc03572eb",
+      "rawPixels": 90637,
+      "finalPixels": 90222,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "fusion_balanced",
+      "cacheSha256": "4bb3abc7c7f4e2d54233ab2d27043955604b8227dd25e0bb4a90ed7f206e4d0b",
+      "rawPixels": 90928,
+      "finalPixels": 90493,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "fusion_retained",
+      "cacheSha256": "bf256dab0e58dae68c07d05b47af5e6cb9f3f72541a4489761012d7ccd017df2",
+      "rawPixels": 90754,
+      "finalPixels": 90343,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        768,
+        701
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "old_integrated",
+      "cacheSha256": "cd6c4f7cefc60ce93ac512c56488288f21c02c95783281ff4b3a898a2659694d",
+      "rawPixels": 45436,
+      "finalPixels": 8168,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5985",
+      "model": "repaired_integrated",
+      "cacheSha256": "54f06b76d3fc3af4f7818ff343135a0bbaa1e7ba7bf0a84bb7b748bb42adb3dd",
+      "rawPixels": 50289,
+      "finalPixels": 8439,
+      "workSize": [
+        768,
+        701
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "hawp_official",
+      "cacheSha256": "74b8e9878bf752e84aef745affe41862fcfcdd335560dbb58c11b9124729f606",
+      "rawPixels": 252,
+      "finalPixels": 16550,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "hawp_previous",
+      "cacheSha256": "07edc7b7f89c7cfdbb9580b893872d46ea5a6de6eb07e5f1d44819fc5c087b16",
+      "rawPixels": 22140,
+      "finalPixels": 19936,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "current_v2",
+      "cacheSha256": "3a23be3261dce03ac303eba413e072a7ec1f7d9764fedcb475c49b0ff2a51e83",
+      "rawPixels": 34139,
+      "finalPixels": 33712,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "hawp_balanced",
+      "cacheSha256": "7d1c8090d5b75d8a703d64e87ed8b747b3e07d539bf192ed6eaafa2b466f72d9",
+      "rawPixels": 72727,
+      "finalPixels": 17747,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "hawp_retained",
+      "cacheSha256": "ecc976b4fbedece025047b504266fecccc555f2aa220b16c55be73e7f6bd46da",
+      "rawPixels": 66417,
+      "finalPixels": 16685,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "fusion_legacy",
+      "cacheSha256": "91057796ed25ee9e3fb5bb65f7ace9fedb2ddaffa2b6e0f6cf834977cd538cd2",
+      "rawPixels": 35540,
+      "finalPixels": 34967,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "fusion_balanced",
+      "cacheSha256": "03a390207e2ca92c4603d7bef7a792a310b52123375088f3c81565687235908b",
+      "rawPixels": 34249,
+      "finalPixels": 33831,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "fusion_retained",
+      "cacheSha256": "cd3de2570216da7c2180d7ddf11f2d1f1eb3d3a00a944b46ae865bdf9ce72597",
+      "rawPixels": 33055,
+      "finalPixels": 32739,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        524,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "old_integrated",
+      "cacheSha256": "71ef3a627327ec20143a87d9ebcd70b39e73478e5f7f7f3fb0e071d5bebc0174",
+      "rawPixels": 22140,
+      "finalPixels": 7128,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9488",
+      "model": "repaired_integrated",
+      "cacheSha256": "d4ea10f997c2e782a56b4d9f5c06d5baf3b7a162826df1ecdde5630b916aacd9",
+      "rawPixels": 26159,
+      "finalPixels": 7317,
+      "workSize": [
+        524,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "hawp_official",
+      "cacheSha256": "676e410d1e40adfe3e58d66812cb53d8c9497918e345c026e41b80337768db1f",
+      "rawPixels": 263,
+      "finalPixels": 12037,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "hawp_previous",
+      "cacheSha256": "630479e65d4ebbcfe7a004862c3cc43a32f3bd005c1a2d1b10269519a8b49189",
+      "rawPixels": 31230,
+      "finalPixels": 12851,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "current_v2",
+      "cacheSha256": "37228d8d9fdaecf7131b4523a6285c6755a7e8ad983a4856df12a089781865af",
+      "rawPixels": 44863,
+      "finalPixels": 44653,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "hawp_balanced",
+      "cacheSha256": "0d2d1ac7d2da4729e7fc290848820c3838983edeb1e78121cf2951df6d825a5b",
+      "rawPixels": 74423,
+      "finalPixels": 12930,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "hawp_retained",
+      "cacheSha256": "dfcbde900e623e0b95934b982e72561b23c2a6037dbf7845d10af5648dac66e1",
+      "rawPixels": 68470,
+      "finalPixels": 13271,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "fusion_legacy",
+      "cacheSha256": "e153399a6eb2b7e422458c9982b89db86358888ae9fb5d78af51388f378bc5ea",
+      "rawPixels": 45596,
+      "finalPixels": 45315,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "fusion_balanced",
+      "cacheSha256": "39c4c1b9a2d545cd9175d9e92f92987c503123064f152107a4b750284ecae639",
+      "rawPixels": 45006,
+      "finalPixels": 44763,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "fusion_retained",
+      "cacheSha256": "7df5746ecf36119e92842febc6fdd80a46d3189769aee9eb7ae54fd645394541",
+      "rawPixels": 44583,
+      "finalPixels": 44371,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "old_integrated",
+      "cacheSha256": "02e92d857d9df3041d2b395e7b88010226eae2b893c18bd90495f78a912d850d",
+      "rawPixels": 31230,
+      "finalPixels": 6376,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11960",
+      "model": "repaired_integrated",
+      "cacheSha256": "ce7887ad5fdb27b4667fa6d79572338786db80ae7ce449c9f5a3ab3ff957d78f",
+      "rawPixels": 34127,
+      "finalPixels": 6904,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "hawp_official",
+      "cacheSha256": "a9722312b273b59935222aa8495abad844601140d63df20ac455a2ed538d0385",
+      "rawPixels": 156,
+      "finalPixels": 7681,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "hawp_previous",
+      "cacheSha256": "e642653417a8b488e5aff32b99316e339453fd7108fa7ced38d15cb99d8c5bbc",
+      "rawPixels": 13881,
+      "finalPixels": 13972,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "current_v2",
+      "cacheSha256": "aa7170818601070cc50f8b6c6ac0b6eee6468ee0d5dbf50db97e317504d0165d",
+      "rawPixels": 29833,
+      "finalPixels": 29677,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "hawp_balanced",
+      "cacheSha256": "a02434f8ad9d7c6a1645541758f0ada84d7b26e6777812fb92dbe7ca4862352c",
+      "rawPixels": 52819,
+      "finalPixels": 14611,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "hawp_retained",
+      "cacheSha256": "5804a337a9e671697113d3ad468ed203a0968da575937673de56624f36297edb",
+      "rawPixels": 50854,
+      "finalPixels": 11458,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "fusion_legacy",
+      "cacheSha256": "d93c61cb2d32362c11d8494c0750bf1732539561da159d4e1aafe7f35307122f",
+      "rawPixels": 31009,
+      "finalPixels": 30817,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "fusion_balanced",
+      "cacheSha256": "10202c74720450e71297dbd400b4fdcc8461d3d43dd7cebc52308e359358f529",
+      "rawPixels": 31421,
+      "finalPixels": 31208,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "fusion_retained",
+      "cacheSha256": "4bb44227eac2ff5360316696d272663707bedccda0070a4ef9f2a8df80b51af0",
+      "rawPixels": 30968,
+      "finalPixels": 30785,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        768,
+        494
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "old_integrated",
+      "cacheSha256": "1a6848441c679face12f985a298a33d6789dd6690c2cddb2bcb1293928765c3d",
+      "rawPixels": 13881,
+      "finalPixels": 3755,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11485",
+      "model": "repaired_integrated",
+      "cacheSha256": "75d9ff5182fbf578c621883fa357fbe46949172875b3dd7a32e836fa4bf1ad4c",
+      "rawPixels": 17586,
+      "finalPixels": 4101,
+      "workSize": [
+        768,
+        494
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "hawp_official",
+      "cacheSha256": "4f8f554876debd58e250bd53e3a9fa350706b36d12e02d67bf6fcdef6bf25797",
+      "rawPixels": 65,
+      "finalPixels": 10125,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "hawp_previous",
+      "cacheSha256": "4525e33d90f62f1839f196288b3ffda960c6c0ca64d0f763dd34fb697ecaec12",
+      "rawPixels": 8495,
+      "finalPixels": 12875,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "current_v2",
+      "cacheSha256": "d48695584818eddbc1e727adb7d1f5941c152dca13dc2daad515282a321e28ab",
+      "rawPixels": 43540,
+      "finalPixels": 43459,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "hawp_balanced",
+      "cacheSha256": "9d980d5e5773d9b6a6a69cb2e5c946a28e5cc0e50bd8b38ee0ff613af81a29ae",
+      "rawPixels": 35241,
+      "finalPixels": 12760,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "hawp_retained",
+      "cacheSha256": "30d3c782cacf00ddd6c0fea50b9cdead85d61dc1af0344fd4ba16a22ce3deb9a",
+      "rawPixels": 26677,
+      "finalPixels": 12180,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "fusion_legacy",
+      "cacheSha256": "7e3a905c011117a73b7812e22efd94c190a2273495fbc21218509ef761607bc7",
+      "rawPixels": 44310,
+      "finalPixels": 44216,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "fusion_balanced",
+      "cacheSha256": "2088a25d0e0d2bd1ca06d734e94c00d1a415774c318ca4d46a57b261f8df9f14",
+      "rawPixels": 44777,
+      "finalPixels": 44692,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "fusion_retained",
+      "cacheSha256": "e677a9164f4b801d34fc53113dda63876703e13c784c50751f76a20f23f3cb7a",
+      "rawPixels": 44945,
+      "finalPixels": 44865,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        768,
+        454
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "old_integrated",
+      "cacheSha256": "eacca2585152753359c13f7d95a35be8e4d28d0985a21c075bac4d2f22f41911",
+      "rawPixels": 8495,
+      "finalPixels": 4059,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7696",
+      "model": "repaired_integrated",
+      "cacheSha256": "c3b3b0a6a9997bd4bdbbf1af74f219c80759fd34101d4a8170d8604c63013794",
+      "rawPixels": 9866,
+      "finalPixels": 4251,
+      "workSize": [
+        768,
+        454
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "hawp_official",
+      "cacheSha256": "78d35d48733e939faf54546b40c4215edcdae5d8b69c73fb19337d879abf3f96",
+      "rawPixels": 193,
+      "finalPixels": 9469,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "hawp_previous",
+      "cacheSha256": "2295509369a1c970b08a495952e7848aaea3b5460b001a2e3e19042410067b71",
+      "rawPixels": 27298,
+      "finalPixels": 15138,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "current_v2",
+      "cacheSha256": "4425223832e72581656ae650598890207db1fd44dbb65b6d96e40c9791317f27",
+      "rawPixels": 35451,
+      "finalPixels": 35367,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "hawp_balanced",
+      "cacheSha256": "0f4778622b05b0545d8273002cfa4f188cec1fe942f4d36ec5ac1fb61ef5923d",
+      "rawPixels": 59872,
+      "finalPixels": 14201,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "hawp_retained",
+      "cacheSha256": "d542db37b4a01b8c6b5a56fe17674c98132b65031d67a1e0d4c80eb691ae7b17",
+      "rawPixels": 52786,
+      "finalPixels": 12279,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "fusion_legacy",
+      "cacheSha256": "d77be20b1829ba07009297292459615c68f0bcbb3550f16b4c79acbd33520099",
+      "rawPixels": 35740,
+      "finalPixels": 35638,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "fusion_balanced",
+      "cacheSha256": "db38d16ba2e7fa9f153a0db62ae23dca4f971d2c6f0c593edaf4b4e0d9afcd4d",
+      "rawPixels": 35355,
+      "finalPixels": 35252,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "fusion_retained",
+      "cacheSha256": "3feaaea05a72574096cbdc1259df9ff35463d753b2e19d4cb35c3d9c4be062c6",
+      "rawPixels": 34939,
+      "finalPixels": 34848,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        499,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "old_integrated",
+      "cacheSha256": "b154e68a479bb4519a752d027b8e8e7436c3aaaf01fe25cec2d89b51cc8db59b",
+      "rawPixels": 27298,
+      "finalPixels": 6687,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6378",
+      "model": "repaired_integrated",
+      "cacheSha256": "8cd01f8c3a75bf6df2b101ed6a75deee03a786bf9a1b19e3b7f0a9120dcb7030",
+      "rawPixels": 29381,
+      "finalPixels": 6949,
+      "workSize": [
+        499,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "hawp_official",
+      "cacheSha256": "647ac602c1aebb9e78be6a541b0e16ca11aca090cc7e343a06a6c0e15c3b9ac0",
+      "rawPixels": 431,
+      "finalPixels": 13316,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "hawp_previous",
+      "cacheSha256": "982a60371b3fdeebd36a165ec6a760b8a8cef845b7f8b469a49854f2a11200f7",
+      "rawPixels": 10708,
+      "finalPixels": 14008,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "current_v2",
+      "cacheSha256": "7dbecccf21aaa9a299dfea2f6d2b1196b16d3c1812ae89bfe6d210397f153b37",
+      "rawPixels": 40359,
+      "finalPixels": 39948,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "hawp_balanced",
+      "cacheSha256": "fd2503925122a7d6e969f8c8faac74f30977937b64d8b5343186c0942da0bb2c",
+      "rawPixels": 52369,
+      "finalPixels": 12643,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "hawp_retained",
+      "cacheSha256": "b4c1eebc4c5041fc4deedc3d83d0579c8cdc6c8f8c8d6b1882a31634fc214e17",
+      "rawPixels": 54817,
+      "finalPixels": 13693,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "fusion_legacy",
+      "cacheSha256": "d9316cd2bfb5abaaedcb2f9cae7b82196f43ba36a1663ff8625c0b8a76dc477d",
+      "rawPixels": 43995,
+      "finalPixels": 43220,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "fusion_balanced",
+      "cacheSha256": "5ef3f6460100af415e06cebb91bedaab1873d927ad54d2b5d991b6005cfce9a5",
+      "rawPixels": 43777,
+      "finalPixels": 43081,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "fusion_retained",
+      "cacheSha256": "24a8c980b5d947ee550d3032ebeec022d35e980c551d9a43663dff6e4adbeb5e",
+      "rawPixels": 45564,
+      "finalPixels": 45009,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        768,
+        389
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "old_integrated",
+      "cacheSha256": "1dbb0393683a896ddd27e147be56a02707244851903f63da36f43ec08dc4965c",
+      "rawPixels": 10708,
+      "finalPixels": 6529,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-5974",
+      "model": "repaired_integrated",
+      "cacheSha256": "8c480ea09b4cfc018313a73ce49f527f39d94a725c8126c4aa260eca159b6cf6",
+      "rawPixels": 13223,
+      "finalPixels": 7177,
+      "workSize": [
+        768,
+        389
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "hawp_official",
+      "cacheSha256": "6685d1ed66d2649411dcae79b77e0322124e985ea4a68b5330178572b7d61bad",
+      "rawPixels": 954,
+      "finalPixels": 14243,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "hawp_previous",
+      "cacheSha256": "0fef1b220b4775238fff08f59b268ae0770e00ec50ef36be69d5cffde04cbe20",
+      "rawPixels": 33536,
+      "finalPixels": 12271,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "current_v2",
+      "cacheSha256": "3804a5ddd566d19f6b02c39843a7d05e94f71ff05441e2f8d05169c211d16b3e",
+      "rawPixels": 36781,
+      "finalPixels": 36645,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "hawp_balanced",
+      "cacheSha256": "0236f46b879dd0fc3820c67a1d205c9f2a3311c4dafd3a0961e810470443613d",
+      "rawPixels": 96693,
+      "finalPixels": 11818,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "hawp_retained",
+      "cacheSha256": "ffa993157e153bffe4316d9b7a8a01b23effd41e97526576069e0102898e1936",
+      "rawPixels": 92954,
+      "finalPixels": 13475,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "fusion_legacy",
+      "cacheSha256": "82c2cbd63693535bf6f054f652a43d6e06ffd7fa8e88e0338d31b652c04c7213",
+      "rawPixels": 37852,
+      "finalPixels": 37666,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "fusion_balanced",
+      "cacheSha256": "d005d02030909b9b1258bfd3035ba3360f559345586ae165ecae285566714de0",
+      "rawPixels": 37839,
+      "finalPixels": 37667,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "fusion_retained",
+      "cacheSha256": "0557a84e1d1c34d3dff2299a05fafa4678e05b29e33acde9026e61f9180c483a",
+      "rawPixels": 37641,
+      "finalPixels": 37493,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        378,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "old_integrated",
+      "cacheSha256": "83430f1e6564ebd4cd682f593d7b037b64666901da57bdca36cf1d2ca03b073f",
+      "rawPixels": 33536,
+      "finalPixels": 9806,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1141",
+      "model": "repaired_integrated",
+      "cacheSha256": "e0eea75fea09ca75e1d32f53773eba390d54484e141df1b2bb0dce6fa3b3259c",
+      "rawPixels": 38512,
+      "finalPixels": 10183,
+      "workSize": [
+        378,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "hawp_official",
+      "cacheSha256": "3b44a9328a54368157dc6f3e21d017c8fdb302ee3f92c5a4043d7375f0760d7e",
+      "rawPixels": 68,
+      "finalPixels": 13515,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "hawp_previous",
+      "cacheSha256": "d7b0de442228d040652c630f1a26cca4fb1ecad277895c993507eba6c679c7e6",
+      "rawPixels": 24812,
+      "finalPixels": 14709,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "current_v2",
+      "cacheSha256": "f4f4be0c8d7674f607bd8aa0eb79a2c658d94cad040893e5567f8f9e745a7a58",
+      "rawPixels": 32937,
+      "finalPixels": 32514,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "hawp_balanced",
+      "cacheSha256": "637fdc1be7dee012b37db1c8d848c16d7927e38eb1ebe1454c8b92c66b91dcbd",
+      "rawPixels": 74963,
+      "finalPixels": 12815,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "hawp_retained",
+      "cacheSha256": "aed88e46a3622d6a7af68548bd7d221537e5612e01d1676d99bc0e6c565b3652",
+      "rawPixels": 66286,
+      "finalPixels": 13564,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "fusion_legacy",
+      "cacheSha256": "2116d43c64cd10d1a7b6e770b463c93a2dac5c65157c2ae4b0faaefe91bfe5d3",
+      "rawPixels": 34327,
+      "finalPixels": 33844,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "fusion_balanced",
+      "cacheSha256": "53bafbd503978138b84443c578ea3081c501cffeff8c3b8cd56cbf550ae9819e",
+      "rawPixels": 33726,
+      "finalPixels": 33366,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "fusion_retained",
+      "cacheSha256": "040a4040dadd68f6564974efb394ae63bc06f51958dbcd2aaded99047d1a347a",
+      "rawPixels": 33031,
+      "finalPixels": 32712,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        564,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "old_integrated",
+      "cacheSha256": "f799f6b7f66eb81298c4b7b310f3efe639bc4373afc6a5de5ab467fa91dbcfe3",
+      "rawPixels": 24812,
+      "finalPixels": 6959,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-9692",
+      "model": "repaired_integrated",
+      "cacheSha256": "6dd776120480949f7475751e82b832a9c3eb25ff956580f50963b7416e31b25b",
+      "rawPixels": 29282,
+      "finalPixels": 7587,
+      "workSize": [
+        564,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "hawp_official",
+      "cacheSha256": "dab91dfd2465c8766ca34ef3c621d61a1cc726f9f2647905671ebe548e678858",
+      "rawPixels": 0,
+      "finalPixels": 20789,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "hawp_previous",
+      "cacheSha256": "ade65f063a381539da26f1c8ffe3350035e3b6d2880cb3cd254ad1acc3e3d50a",
+      "rawPixels": 16484,
+      "finalPixels": 25119,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "current_v2",
+      "cacheSha256": "97893bcae1e8aa328d38734a871226461fcc008a7e80887f5db03936a0dad4bf",
+      "rawPixels": 29574,
+      "finalPixels": 29536,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "hawp_balanced",
+      "cacheSha256": "70fc5cb6775e27d2365cdcf9ba834f5e2b92c69cfccdf4b3f6c28b7005be1518",
+      "rawPixels": 57705,
+      "finalPixels": 24505,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "hawp_retained",
+      "cacheSha256": "718e453a6cba6488600ab473456c17d26ea86ac541073be6da6d1180158d9946",
+      "rawPixels": 63307,
+      "finalPixels": 22368,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "fusion_legacy",
+      "cacheSha256": "5af3290fd09554aeb91bb0a5033ddb6b64361e5de4389e1d87db14a491de7ecc",
+      "rawPixels": 30617,
+      "finalPixels": 30553,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "fusion_balanced",
+      "cacheSha256": "e2a0e9ad1abc445d34e6fb0907a4ec08bcf57708558c6eb9939766d28365cc45",
+      "rawPixels": 30276,
+      "finalPixels": 30212,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "fusion_retained",
+      "cacheSha256": "e6f6c5093240a6414e765688a10be45aacaa91b3aa468f79d54d9cf65e1028fc",
+      "rawPixels": 29842,
+      "finalPixels": 29757,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        768,
+        697
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "old_integrated",
+      "cacheSha256": "1c59a63267f3dd0ed7c2f2dd1045fe948d58b53b25b8a189ab8e9b5a2ab38e38",
+      "rawPixels": 16484,
+      "finalPixels": 6667,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6631",
+      "model": "repaired_integrated",
+      "cacheSha256": "5d5c6f1e843d9a0179550440daeaebdb1880f0f16f595208c6fb1d478e4b85a5",
+      "rawPixels": 18800,
+      "finalPixels": 7128,
+      "workSize": [
+        768,
+        697
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "hawp_official",
+      "cacheSha256": "051f39dbb03edb12620758129cfbc372951aae4c9f6493d514e34b38a8278388",
+      "rawPixels": 455,
+      "finalPixels": 20208,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "hawp_previous",
+      "cacheSha256": "9f6ebe7534b8b40e64df100b28a1c1bf2a95ef2c3d7ddef983de275dbcd8f42f",
+      "rawPixels": 31100,
+      "finalPixels": 18744,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "current_v2",
+      "cacheSha256": "a31065ffc68d95d1400a38bbad37d46983c6874fb23d03ff00efb231ad398938",
+      "rawPixels": 71216,
+      "finalPixels": 71011,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "hawp_balanced",
+      "cacheSha256": "e18d737dce441cc50265f34d3f3e9f8e141c24000a79275696e8a58783fefb2c",
+      "rawPixels": 117881,
+      "finalPixels": 17652,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "hawp_retained",
+      "cacheSha256": "3e9a7a54857d199662f7f424d28c77d27723574d005b400e33465e8e7c541945",
+      "rawPixels": 101300,
+      "finalPixels": 19458,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "fusion_legacy",
+      "cacheSha256": "7573708186fa2c5122affa13354bb0505d9ec0d75ddb9a7e24641e54e5fe0705",
+      "rawPixels": 72058,
+      "finalPixels": 71812,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "fusion_balanced",
+      "cacheSha256": "189aa02c658f37330596cb450130ef7c249a824f65e4a08c14e0ce1f56a24f13",
+      "rawPixels": 71491,
+      "finalPixels": 71271,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "fusion_retained",
+      "cacheSha256": "9abb0f0c0fa580537d663294fa7b13f5c3df73e8d8d279d347fb558421500957",
+      "rawPixels": 71052,
+      "finalPixels": 70868,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        768,
+        719
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "old_integrated",
+      "cacheSha256": "51883743b00fe10e5677ce3d15baee5c48a95e8eca3a08f3c094c2daf0547d4e",
+      "rawPixels": 31100,
+      "finalPixels": 9407,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1285",
+      "model": "repaired_integrated",
+      "cacheSha256": "a37a49f3fb1c64ff967929f0ce07e8bdf893455fbe8ebbfdd673d502459c3dc3",
+      "rawPixels": 39648,
+      "finalPixels": 10189,
+      "workSize": [
+        768,
+        719
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "hawp_official",
+      "cacheSha256": "3e1ced0289f3c4d3ceecf3dd4080c1e49111b29e48e850323cbd7006204fd3c9",
+      "rawPixels": 231,
+      "finalPixels": 9008,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "hawp_previous",
+      "cacheSha256": "4e74fe629ed72177eacc396108d4c3e47761c830ff04bc1c56dd37175fe5b25d",
+      "rawPixels": 14221,
+      "finalPixels": 13253,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "current_v2",
+      "cacheSha256": "c39875be9f60aac1f58d1985bf2a6714fd700d1bf2f97ca70bb0fd41c4dc7a89",
+      "rawPixels": 25747,
+      "finalPixels": 25616,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "hawp_balanced",
+      "cacheSha256": "ee86c94bc15466fc602f7e88c2f6905e0b6be8d076551c4cc85c454c9b3c766d",
+      "rawPixels": 40829,
+      "finalPixels": 13397,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "hawp_retained",
+      "cacheSha256": "a5cb2871ec2ab542db67e7f4616077614baa62dfaf2f2da3d04c28fdd2d0fd60",
+      "rawPixels": 36156,
+      "finalPixels": 12279,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "fusion_legacy",
+      "cacheSha256": "82fa7b2b27db2b9d7606a8fea626ebebe8fbc647858d4927d5d45e9a20a779bc",
+      "rawPixels": 26215,
+      "finalPixels": 26069,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "fusion_balanced",
+      "cacheSha256": "1aa17a5b85be2f43730276f505dc785efe890d1f61863161c5071107b740ecc0",
+      "rawPixels": 25947,
+      "finalPixels": 25816,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "fusion_retained",
+      "cacheSha256": "2bb2ab7d140e5c57f7289daea9f2370e0e2496b558919446e9d2d56b33af661f",
+      "rawPixels": 25646,
+      "finalPixels": 25520,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        768,
+        388
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "old_integrated",
+      "cacheSha256": "435b8659e6069a3adeebaf7625e3c8b9c059b9f003506c289828409ed2a91469",
+      "rawPixels": 14221,
+      "finalPixels": 3911,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-13502",
+      "model": "repaired_integrated",
+      "cacheSha256": "035707c0ebe0edf7985a3a914eebaf5cf340a4bfd76c455fd1734bbccf74823d",
+      "rawPixels": 16076,
+      "finalPixels": 4380,
+      "workSize": [
+        768,
+        388
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "hawp_official",
+      "cacheSha256": "e185cbbf80aebfb50cc77f815537b9a35a810cc4799b76c9266ae0a0e1b93283",
+      "rawPixels": 400,
+      "finalPixels": 9416,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "hawp_previous",
+      "cacheSha256": "b1c7b1e73683f05361844239fd3611e5facd8ac6e7176f060a368f96b60af059",
+      "rawPixels": 33406,
+      "finalPixels": 13330,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "current_v2",
+      "cacheSha256": "8456246eca51f7af76a943216708103c515374445e2093c84a4528aeedb4548f",
+      "rawPixels": 62211,
+      "finalPixels": 61794,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "hawp_balanced",
+      "cacheSha256": "8860e17bedf1fc7769410580d3a7ad7295fea33ad92bca11003c39085121f407",
+      "rawPixels": 76212,
+      "finalPixels": 12818,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "hawp_retained",
+      "cacheSha256": "5936b41523850ea798f19d2833e3fbe972162beef703ed1126c632ddcac4abc0",
+      "rawPixels": 58078,
+      "finalPixels": 11403,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "fusion_legacy",
+      "cacheSha256": "81923f77e4f1a41f4000cb08671ef96dfa6dfdc2811e503a2a7fa5b7ade34253",
+      "rawPixels": 64015,
+      "finalPixels": 63503,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "fusion_balanced",
+      "cacheSha256": "2ae305391bc45f38bbff52acdc9cd25ab369a3ea83738b404dd026e9521f2e13",
+      "rawPixels": 64067,
+      "finalPixels": 63568,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "fusion_retained",
+      "cacheSha256": "d0fa7688197138ce6d2a47a43c9d9110ddaa2f1d40c5d621d2dfce2dde6728b9",
+      "rawPixels": 63781,
+      "finalPixels": 63331,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        510,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "old_integrated",
+      "cacheSha256": "c73387d4abb57bec8714cfd70195d49af3f658b3308d5ef62f39dea3fd0d2e03",
+      "rawPixels": 33406,
+      "finalPixels": 5275,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-20183",
+      "model": "repaired_integrated",
+      "cacheSha256": "d566f9e7eee427ab2ac0a35e5c0d752266de1e1b2d4ddbd874c0e31552442fe4",
+      "rawPixels": 34566,
+      "finalPixels": 5629,
+      "workSize": [
+        510,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "hawp_official",
+      "cacheSha256": "a8428220c6403acd795cbe8cc22c7289e74b7fcf4470fb25b514c389b83feed3",
+      "rawPixels": 114,
+      "finalPixels": 16766,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "hawp_previous",
+      "cacheSha256": "4be11dc68b751de18015d575033e5b5920272f875c8dceaa46972f3780c80e76",
+      "rawPixels": 14624,
+      "finalPixels": 14073,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "current_v2",
+      "cacheSha256": "42635e0659e08a7252a1e480976b0334af8edcc9b84a1d75466f834ff49f2d8d",
+      "rawPixels": 44657,
+      "finalPixels": 44325,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "hawp_balanced",
+      "cacheSha256": "5ab7971576f1b252bdaf9b1c0d97a11902e8f8aa6781841204ce968109d8d27d",
+      "rawPixels": 60334,
+      "finalPixels": 14609,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "hawp_retained",
+      "cacheSha256": "ede9fd9965a9ce6b7fd58624dc313036c4e3e0a8f846ba305018fb2d7d5ebf23",
+      "rawPixels": 66126,
+      "finalPixels": 16500,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "fusion_legacy",
+      "cacheSha256": "2382e8eba25a5c4ea64e5e521d441ea4cd0d4f20cf3a783318476653fe2f77e5",
+      "rawPixels": 45729,
+      "finalPixels": 45389,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "fusion_balanced",
+      "cacheSha256": "559b9080bf598dea9c69ba03e3caaa9410e0c8080348bca5317499c66d3533c6",
+      "rawPixels": 45089,
+      "finalPixels": 44795,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "fusion_retained",
+      "cacheSha256": "0c4ab559a7914b0a6889e2eab10def900d3b289bbf6a756cef30ca0dc41cd3ae",
+      "rawPixels": 44668,
+      "finalPixels": 44391,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        768,
+        538
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "old_integrated",
+      "cacheSha256": "85451eff5dc814f54c61d579777323843cf36036e6b0a614fe39784871a8c1a1",
+      "rawPixels": 14624,
+      "finalPixels": 6163,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-7858",
+      "model": "repaired_integrated",
+      "cacheSha256": "48ee741403ccff67bca7406d452081e743cdda70774ff5fc4dbe3e2a308ad0d2",
+      "rawPixels": 18336,
+      "finalPixels": 7030,
+      "workSize": [
+        768,
+        538
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "hawp_official",
+      "cacheSha256": "9c8dab3fefe7f99e04d0da64ffb0e8c7329090bfb8875f6c5a88c6478acbf03c",
+      "rawPixels": 424,
+      "finalPixels": 18664,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "hawp_previous",
+      "cacheSha256": "5e1f693b75bc2f37d12e7c0dd0cd37c18490d56750720eaa903af1f028c1faa4",
+      "rawPixels": 16287,
+      "finalPixels": 14816,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "current_v2",
+      "cacheSha256": "c05579fa23de6ab69dbe923ebffe942f1049ff529a615465173a6138dfc5bb41",
+      "rawPixels": 44114,
+      "finalPixels": 43562,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "hawp_balanced",
+      "cacheSha256": "89c852221fca5993e311cd3a55d91df5dc319f9efb8710b2b4390ebf1179044a",
+      "rawPixels": 62023,
+      "finalPixels": 14850,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "hawp_retained",
+      "cacheSha256": "be71619393855d915fdcc95e69d7370927d004924eb7bff938e667a1e79cc651",
+      "rawPixels": 74792,
+      "finalPixels": 17747,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "fusion_legacy",
+      "cacheSha256": "30ea58fb337f289997484f8873a92052ed3b70d77dbd09ad7a6a8c78cd1a738a",
+      "rawPixels": 45363,
+      "finalPixels": 44768,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "fusion_balanced",
+      "cacheSha256": "d1ad8a46f10c8ccafb32da4aba015c3ed6cdd0c1fb376d5945b861e0a9674f84",
+      "rawPixels": 44174,
+      "finalPixels": 43641,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "fusion_retained",
+      "cacheSha256": "0a0f61ddd6a4a7cc967338dd0dfc9612725b7a2e2f807d706f599648c6d76ecd",
+      "rawPixels": 43164,
+      "finalPixels": 42648,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        582,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "old_integrated",
+      "cacheSha256": "552d1ac442180f7275f3f9aeb04d3c2695a51f54967255005fa8c0febacb502b",
+      "rawPixels": 16287,
+      "finalPixels": 6760,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-1778",
+      "model": "repaired_integrated",
+      "cacheSha256": "45fcacadd993251721abd8d7b9db8d2685f86d01dab4adfeee43753f730f05af",
+      "rawPixels": 20570,
+      "finalPixels": 8004,
+      "workSize": [
+        582,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "hawp_official",
+      "cacheSha256": "35798292b21c38ad5b7c4b3edfa9262cbb188792942bf90dc203a8543067e97a",
+      "rawPixels": 93,
+      "finalPixels": 11284,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "hawp_previous",
+      "cacheSha256": "393cbe05f9adf86aa52ca5c85334942a5931c70dabc65bdba13bdc9f7748d49f",
+      "rawPixels": 10378,
+      "finalPixels": 13690,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "current_v2",
+      "cacheSha256": "eb0fe15e984ea13080df1fb0677848eb2c39f996fbb89ca6ffbbf9f08e07cdff",
+      "rawPixels": 25361,
+      "finalPixels": 25299,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "hawp_balanced",
+      "cacheSha256": "3216515f505b29b392df5f22b41fe4d11f7cf63e1e02b4fbba1377377fdfeb03",
+      "rawPixels": 42192,
+      "finalPixels": 13589,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "hawp_retained",
+      "cacheSha256": "414bfc79453780173cc97f128bfb162d04b9ec2241adacd01c627dada165b090",
+      "rawPixels": 45788,
+      "finalPixels": 12464,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "fusion_legacy",
+      "cacheSha256": "27a84f56918b07a4019e6e94771479205fb3f1356af750be7402d328efeb2374",
+      "rawPixels": 25888,
+      "finalPixels": 25803,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "fusion_balanced",
+      "cacheSha256": "57d65809b0cc44bbe93dab8427f14a916d92932d7f5652cd892b665afe048602",
+      "rawPixels": 25463,
+      "finalPixels": 25427,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "fusion_retained",
+      "cacheSha256": "b38abe7cec12ca0543e6f4fa0009a5b89b4bd8bbe0fea2c86550c01b48f18d0e",
+      "rawPixels": 25191,
+      "finalPixels": 25160,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        311,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "old_integrated",
+      "cacheSha256": "96db244ecdfbaeb732f0347e58313f9dd056a65c6071d604dbf9f4c4367f1392",
+      "rawPixels": 10378,
+      "finalPixels": 6151,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-337",
+      "model": "repaired_integrated",
+      "cacheSha256": "470809f1a273292e07cd3360322b5b35d6064c9f08dfc6143e3a777ede53fe77",
+      "rawPixels": 12565,
+      "finalPixels": 6668,
+      "workSize": [
+        311,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "hawp_official",
+      "cacheSha256": "aa644a397bb99e63cd1cb88d25a2c234af64dd7c877fb967f14607ee76a486dc",
+      "rawPixels": 172,
+      "finalPixels": 14945,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "hawp_previous",
+      "cacheSha256": "9713c38cf1d2df2e029c9a26b703c938e91658e08cc69b0125c0d230ebb72e5c",
+      "rawPixels": 17129,
+      "finalPixels": 12737,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "current_v2",
+      "cacheSha256": "f4db2cd8a5d1afca4c34b17d8d4ee7f42776f2e5e6451b527238abfba7490205",
+      "rawPixels": 40976,
+      "finalPixels": 40777,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "hawp_balanced",
+      "cacheSha256": "f991c1ddbd95b192141a9a2945184e56fa63b90c5ef92ec2c53e67769c4689b3",
+      "rawPixels": 58694,
+      "finalPixels": 13425,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "hawp_retained",
+      "cacheSha256": "ff2838c02d68a492cbdb8cf8ce621960b96312e7f782ae63064e248be980eee2",
+      "rawPixels": 60954,
+      "finalPixels": 14577,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "fusion_legacy",
+      "cacheSha256": "01836031ce0db03382589368f8e72bb96aa3ffbb174da9390b70e49048541b55",
+      "rawPixels": 42205,
+      "finalPixels": 41932,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "fusion_balanced",
+      "cacheSha256": "ba8924ec6affee35f313fbb1f931b3b8fe2ae9251e2eac7dea9b499e4ab809bb",
+      "rawPixels": 41512,
+      "finalPixels": 41280,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "fusion_retained",
+      "cacheSha256": "aa1b9fea6db6082f3f387d7d97d77533e1c0ad743db914bf2382de8f9d490d33",
+      "rawPixels": 40879,
+      "finalPixels": 40665,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        420,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "old_integrated",
+      "cacheSha256": "cf63a378a80dd78992146a54618d2e0b096261b4c27aae90ad6d9aea2def8f98",
+      "rawPixels": 17129,
+      "finalPixels": 6576,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-6402",
+      "model": "repaired_integrated",
+      "cacheSha256": "0e8a159118375047d74c86bd544209c145340751320653addf0e0066e9f163c9",
+      "rawPixels": 20260,
+      "finalPixels": 7357,
+      "workSize": [
+        420,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "hawp_official",
+      "cacheSha256": "6e473ce428af7840576f45a9f894b87f37e9d872a403b6874e1db2d8adb2c2fe",
+      "rawPixels": 416,
+      "finalPixels": 17423,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "hawp_previous",
+      "cacheSha256": "1f520a5878e14250dff4b9b4a96531ec264657d2505dc29e8b37ffcb3e5f6149",
+      "rawPixels": 25455,
+      "finalPixels": 14421,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "current_v2",
+      "cacheSha256": "19b4b72d778edbb82bc82cb73b929c44a0c76a21be34f1c577cc601fcfaf8eb3",
+      "rawPixels": 61990,
+      "finalPixels": 61797,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "hawp_balanced",
+      "cacheSha256": "7e5e569e7e0abdd89112be8b95889f55ee8c3008eae18b40ccfc361fa4286b12",
+      "rawPixels": 84357,
+      "finalPixels": 15033,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "hawp_retained",
+      "cacheSha256": "5ebefc0f40e87490947e9507fa0d5bc3007a8fb46c8f04771de467289393e2c2",
+      "rawPixels": 100327,
+      "finalPixels": 16857,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "fusion_legacy",
+      "cacheSha256": "ff21f39971bedaba2779cb062c04ba90c4cb04cb28a2af4f06363678ccd4792e",
+      "rawPixels": 63652,
+      "finalPixels": 63276,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "fusion_balanced",
+      "cacheSha256": "02b8d4e48af5023ed95225457dbc1333c4ff604bf056e1eefe6abdaae0562ae0",
+      "rawPixels": 63629,
+      "finalPixels": 63289,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "fusion_retained",
+      "cacheSha256": "e1251b776f13cb984871722268048d2cbdd1be4e6b6af6918a5db62b7fce765b",
+      "rawPixels": 62746,
+      "finalPixels": 62480,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        585,
+        768
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "old_integrated",
+      "cacheSha256": "4d0fbadbd40d586d350c5bc8e680285c3de89a211e861ac08a008c49f8e03aeb",
+      "rawPixels": 25455,
+      "finalPixels": 7640,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "fixedTest20",
+      "id": "test-11402",
+      "model": "repaired_integrated",
+      "cacheSha256": "56fb8a93b6e744f577a770403255126fd4fe85f16a2c8b22166c440ad3119653",
+      "rawPixels": 29751,
+      "finalPixels": 8570,
+      "workSize": [
+        585,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "hawp_official",
+      "cacheSha256": "977ede5575f8c61c9b042b2f3b1c3ce85823275ada90b769200cc39764f8a76d",
+      "rawPixels": 512,
+      "finalPixels": 17492,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "hawp_previous",
+      "cacheSha256": "7000f303b2f16cfd64d1a6917ca0f489972320da73b96eb3977a009665a573fc",
+      "rawPixels": 27271,
+      "finalPixels": 16741,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "current_v2",
+      "cacheSha256": "cae79777888ae32b33025e46ea15e4323f28390a8a9af75d1b3ab1db82fe603a",
+      "rawPixels": 34646,
+      "finalPixels": 34390,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "hawp_balanced",
+      "cacheSha256": "d94ca23e6d61e1289d6ebf1fb3a3076ff335d3aac4ca44ecf21ea463fce0f5aa",
+      "rawPixels": 95661,
+      "finalPixels": 15701,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "hawp_retained",
+      "cacheSha256": "439ece2c55db05b390fa7e0ac2e2c7f10b32ae1f41e3566fa41aedfbd07ac9ab",
+      "rawPixels": 83829,
+      "finalPixels": 16907,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "fusion_legacy",
+      "cacheSha256": "cf4862c79c02b591b4b621b4aa54594a6fd26817b86ad4bf21082249c06b08ce",
+      "rawPixels": 35222,
+      "finalPixels": 34924,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "fusion_balanced",
+      "cacheSha256": "a0d1adbb6fe5dc8e9e1575e2e7cf38eb12ea046ae58fbea096f67943c492eb88",
+      "rawPixels": 34419,
+      "finalPixels": 34259,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "fusion_retained",
+      "cacheSha256": "1201d8ae7bd9d1bf43689a4a8888f46ad8f45cb1a7e9d085a0c98ff979c39b6e",
+      "rawPixels": 34002,
+      "finalPixels": 33887,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        515,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "old_integrated",
+      "cacheSha256": "0f9fd29421ab1c8b3ba884458c40c41060eb17e68b68671257f0a01cc9f866d0",
+      "rawPixels": 27271,
+      "finalPixels": 9233,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_01",
+      "model": "repaired_integrated",
+      "cacheSha256": "9fe6bb26a3a4d3dd2c62c40fa8ac963b87786d847c49681ab70ba336b871ffbb",
+      "rawPixels": 32475,
+      "finalPixels": 9993,
+      "workSize": [
+        515,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "hawp_official",
+      "cacheSha256": "9d4b5dca1c354807a16d6c1c1bd768bbd716b1b4c2b61b3f7d0f0073d18d9fbd",
+      "rawPixels": 170,
+      "finalPixels": 19595,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "hawp_previous",
+      "cacheSha256": "10b724b67890f441e99561268b04a410d11aabb62bab3b5e07ae16eb94b8b0fc",
+      "rawPixels": 24713,
+      "finalPixels": 23429,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "current_v2",
+      "cacheSha256": "3a720d919c5f1b1b83e07407260a883ff7cdcb24b5bc9f619ea1595014ef5cef",
+      "rawPixels": 61433,
+      "finalPixels": 60560,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "hawp_balanced",
+      "cacheSha256": "18c93fea51646e02816515212f25d7fea933af4952f914f943a29fb61d5155e0",
+      "rawPixels": 90927,
+      "finalPixels": 21431,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "hawp_retained",
+      "cacheSha256": "919b2e3af5cebc8ab3cfae0801da6aecc1eb3fdf09c02fd94bdfe2064716e98e",
+      "rawPixels": 97165,
+      "finalPixels": 21051,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "fusion_legacy",
+      "cacheSha256": "e2990343fb84c4afbe2cd250a84ac59465cad042658dbb7eb0a68de209c96958",
+      "rawPixels": 62548,
+      "finalPixels": 61621,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "fusion_balanced",
+      "cacheSha256": "0d87b8e3f122b8275e814189565ba57ae77e99d149db9dacc4cafa86dafdd39e",
+      "rawPixels": 62038,
+      "finalPixels": 61165,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "fusion_retained",
+      "cacheSha256": "99407e2b39f1c7035534f296ad23478823dc71173ba3d565708af3b8fe2db5a9",
+      "rawPixels": 61146,
+      "finalPixels": 60387,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        635,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "old_integrated",
+      "cacheSha256": "95396f69f717f5fce9711d2f210aa7a851633a4a0074cebd796d0ea0c301aae3",
+      "rawPixels": 24713,
+      "finalPixels": 10855,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_02",
+      "model": "repaired_integrated",
+      "cacheSha256": "d51d1cf68da4b6c6d310463861adf5523833d21844c3575529be76499f68e5e4",
+      "rawPixels": 30092,
+      "finalPixels": 11662,
+      "workSize": [
+        635,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "hawp_official",
+      "cacheSha256": "a9a630b4518036af7917b223a5db8aa585f0c8d8173c15a02aecb51a8e2a40f9",
+      "rawPixels": 356,
+      "finalPixels": 16798,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "hawp_previous",
+      "cacheSha256": "e76265d7b0d5a88e919a26b0e7cc9111c95adb1ceaeae7ca5e0d519be017afd5",
+      "rawPixels": 20032,
+      "finalPixels": 15594,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "current_v2",
+      "cacheSha256": "922198580920221cfd48eb470b011cd11bec16eef941deef6dd33f772188256b",
+      "rawPixels": 35169,
+      "finalPixels": 34791,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "hawp_balanced",
+      "cacheSha256": "f687403096ae6317f388596caa86b5d0cc9698b4e8d536149fdc316f2643b464",
+      "rawPixels": 67950,
+      "finalPixels": 14846,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "hawp_retained",
+      "cacheSha256": "b233d66b9bbdce4989f56653ec886138c3ac0b04af4f4eac30de48417463704b",
+      "rawPixels": 65195,
+      "finalPixels": 16881,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "fusion_legacy",
+      "cacheSha256": "a7b9d324d822dce03f810ee02548ee88c3e4055af3cf126bce78dbb3113670c1",
+      "rawPixels": 36015,
+      "finalPixels": 35569,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "fusion_balanced",
+      "cacheSha256": "9b9e437eb7cef82fcd1238c6f043c4fe4637d69486090d1a2454749634594eed",
+      "rawPixels": 35427,
+      "finalPixels": 35046,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "fusion_retained",
+      "cacheSha256": "9790b56cc6b16dcac8b1440731ed6f8c4c6f04a489c35cecf3ebad9946528017",
+      "rawPixels": 34835,
+      "finalPixels": 34512,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        546,
+        768
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "old_integrated",
+      "cacheSha256": "db483aab5bc5d9c2a30c35c0ecae07420106262d0585f5580fc5647ee21d0354",
+      "rawPixels": 20032,
+      "finalPixels": 7006,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    },
+    {
+      "group": "diagnostic3",
+      "id": "cubicasa_03",
+      "model": "repaired_integrated",
+      "cacheSha256": "913a5ea3eab609a4e39b6f7e01740e00053e4ee067e3fb57e349a2bb6c056ad1",
+      "rawPixels": 23711,
+      "finalPixels": 7736,
+      "workSize": [
+        546,
+        768
+      ],
+      "nativeHeatmapShape": [
+        128,
+        128
+      ]
+    }
+  ],
+  "runtimeNetworkRequests": 0,
+  "imagePreview": "JPEG rendering only; all measurements use original PNG/SVG. Binary output overlays are lossless PNG.",
+  "inBrowserInference": false,
+  "oldAssetsPreserved": true
+}

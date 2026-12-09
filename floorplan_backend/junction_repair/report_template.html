@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Room Planner · HAWP Junction &amp; Line Repair</title>
+<style>
+:root{--ink:#172c42;--muted:#50647b;--line:#d8e2ec;--paper:#fff;--ground:#f1f5f9;--blue:#0c67d3;--green:#009562;--orange:#e46715;--violet:#6342ca}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--ground)}
+a{color:#0757ad}button,select{font:inherit}button,select,input{accent-color:var(--blue)}button,select{min-height:42px;border:1px solid #b9c8d8;border-radius:8px;background:#fff;color:var(--ink);padding:8px 10px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--blue);background:#eef5ff}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0c67d3;outline-offset:3px}
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);align-items:start}
+aside{position:sticky;top:0;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:#142e47;color:#edf5ff;padding:26px 22px}
+aside a{color:#bddcfe}aside h2{font-size:20px;margin:0 0 8px}aside p{font-size:13px;color:#c6d8e9}
+aside label{display:block;font-size:13px;font-weight:650;margin:18px 0 6px}aside select{display:block;width:100%;font-size:13px}
+.check{display:flex;align-items:center;gap:9px;margin:18px 0}.check label{margin:0}
+aside button{width:100%;margin-top:12px}aside nav{display:grid;gap:8px;padding:18px 0;border-top:1px solid #4c6278;margin-top:22px}aside small{display:block;color:#c6d8e9}
+main{max-width:1500px;min-width:0;padding:42px 38px 70px}section{scroll-margin-top:24px;margin:34px 0}
+h1{font-size:clamp(28px,3.5vw,46px);line-height:1.15;letter-spacing:-1.3px;margin:14px 0 18px;max-width:900px}h2{font-size:25px;line-height:1.3;margin:0 0 16px}h3{font-size:17px;margin:0 0 12px}p{margin:10px 0}.eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#436788;font-weight:750}.lead{font-size:18px;color:#3c546e;max-width:900px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#e3efff;color:#104e99;font-size:12px;font-weight:650}.badge.warn{background:#fff0d8;color:#895100}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:25px}.card,.panel{border:1px solid var(--line);border-radius:13px;background:#fff;padding:20px}.card strong{display:block;font-size:28px;letter-spacing:-.8px;line-height:1.3;color:#124e95}.card small{color:var(--muted)}.card .negative{color:#9e4a1b}
+.note{padding:16px 18px;border-left:4px solid var(--blue);background:#eaf2fc;border-radius:0 9px 9px 0}.note.amber{border-color:#cb7c15;background:#fff4e3}.muted{color:var(--muted);font-size:13px}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{min-width:0}.canvas-wrap{background:#f8fafc;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:120px}canvas{display:block;width:100%;height:auto}.metric-line{font-size:13px;line-height:1.8;padding-top:12px}.metric-line b{font-variant-numeric:tabular-nums}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin:12px 0}.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.status{min-height:26px;color:var(--muted);font-size:13px}.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #e7edf4;font-variant-numeric:tabular-nums}th{background:#eaf0f7;color:#314e6c}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:210px}tr.highlight td{background:#f0ecfc}caption{text-align:left;padding:12px;font-weight:700;color:#284660}details{border:1px solid var(--line);background:white;border-radius:10px;margin:12px 0;padding:14px 18px}summary{font-weight:650;cursor:pointer}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.steps article{background:#fff;border:1px solid var(--line);padding:20px;border-radius:10px}.number{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--violet);text-transform:uppercase}.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.pipeline div{border:1px solid #b6cce5;border-top:4px solid var(--blue);background:white;border-radius:8px;padding:16px;font-size:13px}.pipeline strong{display:block;font-size:15px;margin-bottom:6px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.charts svg{display:block;width:100%;height:auto}.chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px}.chart-legend i{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:5px}.bar{display:flex;justify-content:space-between;gap:15px;align-items:baseline;flex-wrap:wrap}.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}pre{white-space:pre-wrap;background:#142e47;color:#ebf3ff;padding:20px;border-radius:10px;overflow-wrap:anywhere}#case-note{overflow-wrap:anywhere}footer{overflow-wrap:anywhere;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:40px}ul{padding-left:22px}#summary-cards{min-height:160px}
+@media(max-width:1050px){main{padding:30px 22px}.shell{grid-template-columns:254px minmax(0,1fr)}.cards,.steps{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}.compare,.charts{grid-template-columns:1fr}}
+@media(max-width:720px){.shell{display:block}aside{position:relative;height:370px;overflow-y:auto;scrollbar-gutter:auto;padding:20px}main{padding:26px 16px}.pipeline{grid-template-columns:1fr}.cards,.steps,.charts,.compare{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside aria-label="Comparison controls">
+<div class="eyebrow" style="color:#adc9e5">Room Planner / Repair study</div>
+<h2>You control the comparison</h2>
+<p>All measured outputs are inside this file. No setup, account or runtime download.</p>
+<label for="cohort">Evaluation cohort</label>
+<select id="cohort"><option value="fixedTest20">Fixed reused test20</option><option value="diagnostic3">Original 3 diagnostic scans</option></select>
+<label for="sample">Floorplan</label><select id="sample"></select>
+<label for="left-model">Before / left model</label><select id="left-model"></select>
+<label for="right-model">After / right model</label><select id="right-model"></select>
+<label for="stage">Structure output stage</label><select id="stage"><option value="final">Final: HAWP verified / fusion graph</option><option value="raw">Raw: dense evidence</option></select>
+<label for="view">What to inspect</label><select id="view"><option value="structure">Structural prediction</option><option value="probability">Learned junction head</option><option value="proposalProbability">Actual junction proposals</option></select>
+<div class="check"><input id="truth" type="checkbox" checked><label for="truth">Show ground truth</label></div>
+<div class="check"><input id="points" type="checkbox" checked><label for="points">Show detected points</label></div>
+<button id="export" type="button">Export selected measurements</button>
+<nav aria-label="Report sections"><a href="#evidence">Compare actual outputs</a><a href="#causes">1. Diagnose the failure</a><a href="#repair">2. Repair the pipeline</a><a href="#metrics">3. Read the measurements</a><a href="#training">Learning curves &amp; controls</a><a href="#reproduce">Run &amp; reproduce</a></nav>
+<p><b>AI measured outputs</b><br>Blue: predicted structure<br>Orange: junction confidence / points<br>Green: official ground truth</p>
+<small>This is a precomputed study, not live browser inference. Existing interactive planners remain available.</small>
+<p><a href="https://wodoa44-dot.github.io/TermProj_infgi/RoomPlanner.html">Open the preserved planner ↗</a></p>
+<p><a href="https://wodoa44-dot.github.io/TermProj_infgi/ModelAblation.html">Open all previous ablations ↗</a></p>
+<small>Scroll this settings column independently.</small>
+</aside>
+<main>
+<header>
+<div class="eyebrow">EF2039 · Model analysis &amp; controlled repair</div>
+<span class="badge">Actual GPU training + original PNG/SVG truth</span>
+<h1>Recover junction peaks.<br>Make learned lines count.</h1>
+<p class="lead">The previous HAWP learned a better dense line map while its final verified lines got worse. We isolated the disconnected branch, repaired point supervision, and measured both stages separately.</p>
+<p class="muted">64 training scans · 16 validation scans · the same previously evaluated test20 · 3 already-observed original scans. English source, exact compact weights, and every prior comparison preserved.</p>
+<div id="summary-cards" class="cards"></div>
+<p class="note amber">The new models improve specific targets. They do not improve every geometry score. The default planner and all historical models remain unchanged.</p>
+</header>
+
+<section id="evidence" aria-labelledby="evidence-title">
+<div class="bar"><h2 id="evidence-title">Compare actual outputs</h2><span id="cohort-label" class="badge"></span></div>
+<p id="case-note" class="muted"></p>
+<div class="legend"><span><i class="swatch" style="background:#0c67d3"></i>Prediction</span><span><i class="swatch" style="background:#009562"></i>Ground truth</span><span><i class="swatch" style="background:#e46715"></i>Junction head / detected peaks</span></div>
+<div class="compare">
+<article class="panel"><h3 id="left-title"></h3><div class="canvas-wrap"><canvas id="left-canvas" aria-label="Before model prediction"></canvas></div><div id="left-metrics" class="metric-line"></div></article>
+<article class="panel"><h3 id="right-title"></h3><div class="canvas-wrap"><canvas id="right-canvas" aria-label="After model prediction"></canvas></div><div id="right-metrics" class="metric-line"></div></article>
+</div>
+<p id="render-status" class="status" role="status" aria-live="polite"></p>
+<p class="muted">The stage selector changes structural masks. Point views show the selected native head or the actual proposal head. NMS runs before coordinate conversion. Preview JPEGs are for display; metrics use original PNGs and SVG labels.</p>
+</section>
+
+<section id="causes">
+<h2>1. What actually failed?</h2>
+<div class="steps">
+<article><div class="number">Controlled swap / validation16</div><h3>The dense line branch was disconnected</h3><p>Copying only the trained line decoder into the full HAWP path changed <b>none of the 16 outputs</b>. Copying only the junction head reproduced all changes. The full path made <b>zero calls</b> to the dense decoder.</p><p class="muted">Better dense-line F1 did not imply better HAT → EPD LOIAlign → MLP output.</p></article>
+<article><div class="number">Point diagnosis / train64 + val16</div><h3>Lower loss hid missing strong peaks</h3><p>The old HAWP mean confidence at truth points rose from <b>0.078 to 0.185</b>, but the fraction above 0.5 fell from <b>5.65% to 0.41%</b>. Structural checkpoint selection did not protect the direct point head.</p><p class="muted">Fusion and CNN heads also reduced many background errors while losing useful peaks.</p></article>
+<article><div class="number">Numerical control / not the main cause</div><h3>Check tempting explanations</h3><p>Every one of 80 development scans already had exact positive Gaussian centers. A sigmoid clamp did kill extreme recovery gradients, but affected only a small fraction of positives. Stable loss alone barely changed results.</p><p class="muted">We tested these explanations instead of treating them as established causes.</p></article>
+</div>
+<details><summary>Read the measurement definitions</summary><ul>
+<li><b>Direct junction head F1:</b> NMS on the native grid at confidence ≥0.5; coordinates mapped to 128×128; one-to-one matching within 1% of the grid diagonal. Mean per-scan F1 is reported.</li>
+<li><b>Skeleton junction F1:</b> junctions extracted from the final structural mask. This is a different target and metric from the direct neural heatmap.</li>
+<li><b>Centerline F1:</b> the unchanged skeleton scorer and 1% work-image diagonal tolerance.</li>
+<li><b>Wall IoU:</b> area overlap for CNN/fusion only. HAWP produces lines, so its Wall IoU is unavailable. Raw Wall IoU uses the work grid; final Wall IoU uses original-resolution masks. Compare models within the same stage.</li>
+<li>The old 128-resampled heatmap metric is retained. Resizing weak, sharp peaks before NMS can erase them; native NMS does not repair the model by itself.</li></ul></details>
+</section>
+
+<section id="repair">
+<h2>2. What changed in the pipeline?</h2>
+<div class="pipeline" aria-label="Repaired HAWP pipeline">
+<div><strong>Input &amp; frozen encoder</strong>Original grayscale floorplan → unchanged HAWP hourglass / HAT / offset features. No room-use recommendation is involved.</div>
+<div><strong>Two small learned tasks</strong>Train the native line decoder and final binary junction head. Stable focal loss, positive term ×8, and frozen-teacher retention only where teacher confidence ≥0.7.</div>
+<div><strong>Keep validated proposals</strong>Validation selected α=0: the original junction head drives the actual sparse proposals. The repaired learned head is scored separately; it does not drive these final lines.</div>
+<div><strong>Connect learned line evidence</strong>Unchanged EPD LOIAlign → unchanged MLP → multiply each line score by learned dense support² → unchanged 0.05 threshold. 32 samples/line; radius 2 on the 512 grid.</div>
+</div>
+<p class="note">The line decoder uses retained-arm epoch 8, selected by its original dense validation score. The junction decoder uses epoch 2, selected by point-aware validation. Both choices and the inference grid were frozen before the new test evaluation. This combines two task heads, not two new backbones.</p>
+<p>Two inference controls matter: apply the same integration to the <b>previous trained HAWP</b>, and also run the <b>new point head without integration</b>. The first shows that most final-line improvement comes from connecting existing line evidence. The second shows that recovering peaks alone is insufficient.</p>
+<p>In the fusion model, the same loss repair trains the CNN output heads, HAWP native heads and the Gate jointly after the same 12-epoch Gate warmup. Only <b>42,328 CNN + 775,332 HAWP + 16,598 Gate parameters</b> are trainable. The encoders and final HAWP verifier remain frozen.</p>
+</section>
+
+<section id="metrics">
+<h2>3. Same-condition measurements</h2>
+<p id="table-scope" class="muted"></p>
+<div class="table-wrap"><table id="final-table"><caption>Final structural outputs — all measured arms</caption><thead><tr><th>Model</th><th>Centerline F1</th><th>Skeleton junction F1</th><th>Wall IoU</th><th>Direct head F1</th><th>Old resized head F1</th></tr></thead><tbody></tbody></table></div>
+<div class="table-wrap"><table id="paired-table"><caption>Paired changes against preserved controls</caption><thead><tr><th>Comparison / metric</th><th>Mean Δ (pp)</th><th>95% paired bootstrap (pp)</th><th>Win / tie / loss</th></tr></thead><tbody></tbody></table></div>
+<p class="note amber">The repaired integrated HAWP uses official junction proposals. Its “Direct head F1” is the repaired auxiliary head, not the proposals used for final sparse lines. The “Actual junction proposals” view exposes this distinction.</p>
+<details><summary>Raw dense track — do not mix with final geometry scores</summary><div class="table-wrap"><table id="raw-table"><thead><tr><th>Model</th><th>Centerline F1</th><th>Skeleton junction F1</th><th>Work-grid Wall IoU</th><th>Direct head F1</th><th>Old resized head F1</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>Preserved CNN-only and earlier ablations</summary><p>The previous report, its 11 comparisons, original outputs, source and weights are unchanged. CNN-only was not retrained in this repair study. The following are its historical raw-stage values, not newly measured final-stage values.</p><div class="table-wrap"><table id="historical-table"><thead><tr><th>Historical raw arm</th><th>Centerline F1</th><th>Skeleton junction F1</th><th>Wall IoU</th><th>128-resampled head F1</th></tr></thead><tbody></tbody></table></div><a href="https://wodoa44-dot.github.io/TermProj_infgi/ModelAblation.html">Open the preserved full ablation report ↗</a></details>
+</section>
+
+<section id="training">
+<h2>Learning curves and controlled ablations</h2>
+<p>All native runs: the same seed 2039, 64 training images, 16 validation images, eight epochs, batch 1, AdamW and learning rate 2×10⁻⁵. Fusion adds the same 12 Gate-warmup epochs. The curves below show validation direct-head F1, not test performance.</p>
+<div class="charts"><article class="panel"><h3>HAWP native head · validation</h3><div id="hawp-chart"></div></article><article class="panel"><h3>Fusion joint stage · validation</h3><div id="fusion-chart"></div></article></div>
+<div class="chart-legend"><span><i style="background:#64748b"></i>Legacy</span><span><i style="background:#b45309"></i>Stable only</span><span><i style="background:#087f8c"></i>Positive ×8</span><span><i style="background:#6342ca"></i>Positive ×8 + retention</span><span>Circle = validation-selected epoch</span></div>
+<div class="table-wrap"><table id="training-table"><caption>Frozen validation checkpoint selection</caption><thead><tr><th>Training arm</th><th>Selected epoch</th><th>Validation head F1</th><th>Native/joint epochs</th><th>Actual training seconds</th></tr></thead><tbody></tbody></table></div>
+<p class="muted">Legacy controls use the same point-aware selection as repaired arms. The historical epoch-8 HAWP is also retained. Stable loss, point weighting, checkpoint selection and inference integration are separate effects; no “all changes caused by training” claim is made.</p>
+</section>
+
+<section id="reproduce">
+<h2>Run it, inspect it, reproduce it</h2>
+<div class="steps"><article><h3>Open this HTML</h3><p>Save this file or open its public GitHub Pages URL. All 23 scans, 10 visual arms and 16 measured arms are embedded. No account, manual download or OpenAI API.</p><p class="muted">This study does not run PyTorch inside the browser. Use Python inference for a new floorplan.</p></article><article><h3>Real image inference</h3><p>Public compact weights restore the exact selected tensors over the documented official pretrained checkpoints. No private training checkpoint is needed.</p><p><a href="https://github.com/wodoa44-dot/TermProj_infgi/blob/main/docs/junction_repair/RUNNING.md">Setup, source weights &amp; reproduction ↗</a></p></article><article><h3>Actual verification</h3><p id="runtime-summary"></p><p class="muted">Nine fresh image/model paths, state identity, every fusion opening mask, and historical-file hashes are checked separately from the report UI.</p></article></div>
+<pre>python -m floorplan_backend.junction_repair.predict \
+  --arm hawp_integrated --image /path/to/floorplan.png \
+  --output /path/to/AIDC/RoomPlanner_Gate_20261207/private/new_result.npz \
+  --device cuda</pre>
+<p><a href="https://github.com/wodoa44-dot/TermProj_infgi/tree/main/floorplan_backend/junction_repair">Source code ↗</a> · <a href="https://github.com/wodoa44-dot/TermProj_infgi/tree/main/assets/junction_repair">All learned compact weights ↗</a> · <a href="https://github.com/wodoa44-dot/TermProj_infgi/tree/main/docs/junction_repair">Raw JSON evidence ↗</a></p>
+<p class="note amber"><b>Limits:</b> one seed and 64 training scans; this test20 was previously observed, and the three original scans are diagnostic only. Bootstrap intervals describe these paired scans, not a fresh population. Fusion heatmap recovery has small structural tradeoffs. Door detection, furniture optimization, room-text understanding and backbone training are outside this repair.</p>
+<p class="muted">Data attribution: CubiCasa5K, Kalervo et al. (2019), <a href="https://doi.org/10.5281/zenodo.2613548">official dataset</a>. Scan previews, annotation overlays and prediction visualizations are adaptations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/wodoa44-dot/TermProj_infgi/blob/main/THIRD_PARTY_NOTICES.md">Source, model and dataset notices</a>.</p>
+<footer id="provenance"></footer>
+</section>
+</main></div>
+<script type="application/json" id="repair-data">__REPAIR_DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("repair-data").textContent);
+const el=id=>document.getElementById(id);
+const pct=v=>v==null?"—":(100*v).toFixed(2)+"%";
+const pp=v=>(v>=0?"+":"")+(100*v).toFixed(2);
+const label=n=>D.labels[n]||n;
+const imageCache=new Map();
+let revision=0;
+const state=()=>({group:el("cohort").value,id:el("sample").value,left:el("left-model").value,right:el("right-model").value,stage:el("stage").value,view:el("view").value});
+const rowFor=s=>D.groups[s.group].rows.find(row=>row.id===s.id);
+function loadImage(source){
+ if(!imageCache.has(source))imageCache.set(source,new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Embedded image failed"));img.src=source;}));
+ return imageCache.get(source);
+}
+function options(){
+ for(const side of ["left","right"]){el(side+"-model").replaceChildren(...D.visualModels.map(n=>new Option(label(n),n)));}
+ el("left-model").value="hawp_previous";el("right-model").value="repaired_integrated";
+ setCases();charts();trainingTable();
+ el("runtime-summary").textContent=D.runtime.compactStateChecks.length+" compact states restored exactly; "+D.runtime.freshImageChecks.length+" fresh paths matched cached outputs pixel-for-pixel. "+D.runtime.openingProtectionChecks+" fusion opening checks passed.";
+ el("provenance").textContent="Measured "+D.generatedAtUtc+" · Results SHA-256 "+D.resultSha256+" · "+D.preservedFiles+" historical files preserved. Actual source data and checkpoints are identified in the linked JSON records.";
+}
+function setCases(){
+ el("sample").replaceChildren(...D.groups[el("cohort").value].rows.map(r=>new Option(r.id,r.id)));
+ tables();render();
+}
+function metricTable(id,stage){
+ const g=D.groups[el("cohort").value];
+ const rows=Object.entries(g.aggregate).map(([name,tracks])=>{
+  const r=tracks[stage];return '<tr class="'+(name==="repaired_integrated"||name==="fusion_retained"?"highlight":"")+'"><td>'+label(name)+'</td>'+["centerline","junction","wallIoU","nativeJunctionF1","resampledJunctionF1"].map(k=>"<td>"+pct(r[k])+"</td>").join("")+"</tr>";
+ });
+ el(id).tBodies[0].innerHTML=rows.join("");
+}
+function tables(){
+ const group=el("cohort").value,g=D.groups[group],count=g.rows.length;
+ el("cohort-label").textContent=group==="fixedTest20"?"Fixed reused test20":"3 original diagnostic scans";
+ el("table-scope").textContent="Mean per-scan scores across "+count+" matched scans. All checkpoint and decoder choices used validation16 only. No test-driven threshold changes.";
+ metricTable("final-table","final");metricTable("raw-table","raw");
+ const pairs=[
+  ["repaired_integrated_vs_hawp_previous","centerline","Repaired integrated vs previous HAWP · centerline"],
+  ["repaired_integrated_vs_hawp_previous","junction","Repaired integrated vs previous HAWP · skeleton junction"],
+  ["repaired_integrated_vs_old_integrated","centerline","Repaired vs old, both integrated · centerline"],
+  ["repaired_integrated_vs_old_integrated","junction","Repaired vs old, both integrated · skeleton junction"],
+  ["fusion_retained_vs_current_v2","nativeJunctionF1","Repaired fusion vs v2 · direct head"],
+  ["fusion_retained_vs_current_v2","wallIoU","Repaired fusion vs v2 · Wall IoU"],
+  ["fusion_retained_vs_current_v2","centerline","Repaired fusion vs v2 · centerline"]];
+ el("paired-table").tBodies[0].innerHTML=pairs.map(([key,metric,name])=>{const r=g.paired[key].final[metric];return "<tr><td>"+name+"</td><td>"+pp(r.difference)+"</td><td>["+r.pairedBootstrap95.map(pp).join(", ")+"]</td><td>"+[r.wins,r.ties,r.losses].join(" / ")+"</td></tr>";}).join("");
+ const h=D.historicalRaw[group];el("historical-table").tBodies[0].innerHTML=Object.entries(h).map(([n,r])=>"<tr><td>"+n+"</td>"+["centerline","junction","wallIoU","heatmapJunctionF1"].map(k=>"<td>"+pct(r[k])+"</td>").join("")+"</tr>").join("");
+ const a=g.aggregate,b=a.hawp_previous.final,c=a.repaired_integrated.final,f=a.fusion_retained.final,v=a.current_v2.final;
+ el("summary-cards").innerHTML='<article class="card"><small>HAWP verified centerline F1</small><strong>'+pct(b.centerline)+" → "+pct(c.centerline)+'</strong><small>'+pp(c.centerline-b.centerline)+' pp · learned line evidence integrated</small></article><article class="card"><small>HAWP direct learned junction F1</small><strong>'+pct(b.nativeJunctionF1)+" → "+pct(c.nativeJunctionF1)+'</strong><small>Auxiliary repaired head; official proposals used for final lines</small></article><article class="card"><small>Fusion direct learned junction F1</small><strong>'+pct(v.nativeJunctionF1)+" → "+pct(f.nativeJunctionF1)+'</strong><small class="'+(f.wallIoU<v.wallIoU?"negative":"")+'">Final Wall IoU '+pp(f.wallIoU-v.wallIoU)+' pp; centerline '+pp(f.centerline-v.centerline)+' pp</small></article>';
+}
+function drawDots(ctx,points,width,height,color,ring){
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=Math.max(1.3,width/450);
+ for(const [x,y] of points){ctx.beginPath();ctx.arc(x*width/128,y*height/128,Math.max(2.3,width/160),0,Math.PI*2);if(ring)ctx.stroke();else ctx.fill();}
+}
+async function panel(side,name,row,s,token){
+ const arm=row.arms[name],canvas=el(side+"-canvas"),[height,width]=row.workSize;
+ const sources=[row.image,arm.images[s.view==="structure"?s.stage:s.view]];
+ if(el("truth").checked&&s.view==="structure")sources.push(row.truthImage);
+ const imgs=await Promise.all(sources.map(loadImage));
+ if(token!==revision)return;
+ canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,width,height);ctx.globalAlpha=s.view==="structure"?.48:.33;
+ ctx.drawImage(imgs[0],0,0,width,height);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;
+ if(imgs.length>2)ctx.drawImage(imgs[2],0,0,width,height);
+ ctx.drawImage(imgs[1],0,0,width,height);
+ const points=s.view==="proposalProbability"?arm.proposalPoint:arm.point;
+ if(s.view!=="structure"){
+  if(el("truth").checked)drawDots(ctx,points.truthPoints,width,height,"#009562",true);
+  if(el("points").checked)drawDots(ctx,points.predictedPoints,width,height,"#dd6416",false);
+ }
+ el(side+"-title").textContent=label(name);
+ const m=arm[s.stage],p=points.native;
+ el(side+"-metrics").innerHTML="Centerline <b>"+pct(m.centerline)+"</b> · Skeleton junction <b>"+pct(m.junction)+"</b> · Wall IoU <b>"+pct(m.wallIoU)+"</b><br>"+(s.view==="proposalProbability"?"Actual proposal":"Learned head")+" F1 <b>"+pct(p.f1)+"</b> · "+p.predicted+" peaks / "+p.actual+" truth points · Precision "+pct(p.precision)+" / Recall "+pct(p.recall);
+ if(name.endsWith("_integrated"))el(side+"-metrics").innerHTML+="<br><b>α=0:</b> official proposal head; learned line support² after the fixed verifier.";
+}
+async function render(){
+ const s=state(),row=rowFor(s),token=++revision;
+ el("render-status").textContent="Rendering embedded measured outputs…";
+ el("case-note").textContent=row.id+" · work grid "+row.workSize[1]+" × "+row.workSize[0]+" · original image SHA-256 "+row.imageSha256;
+ try{await Promise.all([panel("left",s.left,row,s,token),panel("right",s.right,row,s,token)]);if(token===revision)el("render-status").textContent="Ready · "+row.id+" · "+(s.view==="structure"?s.stage+" structure":s.view==="probability"?"native learned junction head":"actual proposal junction head")+" · no network required.";}
+ catch(error){if(token===revision){el("render-status").textContent="Render failed: "+error.message;console.error(error);}}
+}
+function charts(){
+ const colors={legacy:"#64748b",stable:"#b45309",balanced:"#087f8c",retained:"#6342ca"};
+ for(const family of ["hawp","fusion"]){
+  let svg='<svg viewBox="0 0 480 270" role="img" aria-label="'+family+' validation junction F1 learning curves"><rect width="480" height="270" fill="white"/>';
+  for(let y=0;y<=100;y+=25){const cy=225-y*1.9;svg+='<line x1="45" y1="'+cy+'" x2="450" y2="'+cy+'" stroke="#e1e7ef"/><text x="37" y="'+(cy+4)+'" text-anchor="end" font-size="11" fill="#50647b">'+y+'%</text>';}
+  for(let e=1;e<=8;e++){svg+='<text x="'+(45+(e-1)*405/7)+'" y="246" text-anchor="middle" font-size="11" fill="#50647b">'+e+"</text>";}
+  for(const [name,r] of Object.entries(D.training).filter(([n])=>n.startsWith(family+"_"))){
+   const epochs=r.epochs.filter(e=>e.stage===(family==="hawp"?"native":"joint")),color=colors[r.condition];
+   const points=epochs.map(e=>[45+(e.epoch-1)*405/7,225-e.validation.primary.nativeJunctionF1*190]);
+   svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+points.map(p=>p.join(",")).join(" ")+'"/>';
+   const selected=epochs.find(e=>e.epoch===r.selected.epoch),y=225-selected.validation.primary.nativeJunctionF1*190;
+   svg+='<circle cx="'+(45+(selected.epoch-1)*405/7)+'" cy="'+y+'" r="4" fill="'+color+'"/>';
+  }
+  svg+='<text x="250" y="265" text-anchor="middle" font-size="11" fill="#50647b">Native / joint epoch</text></svg>';el(family+"-chart").innerHTML=svg;
+ }
+}
+function trainingTable(){
+ el("training-table").tBodies[0].innerHTML=Object.entries(D.training).map(([name,r])=>"<tr><td>"+label(name)+"</td><td>"+r.selected.stage+" "+r.selected.epoch+"</td><td>"+pct(r.selected.validation.primary.nativeJunctionF1)+"</td><td>8</td><td>"+r.seconds.toFixed(1)+"</td></tr>").join("");
+}
+el("cohort").addEventListener("change",setCases);
+for(const id of ["sample","left-model","right-model","stage","view","truth","points"])el(id).addEventListener("change",render);
+el("export").addEventListener("click",()=>{
+ const s=state(),r=rowFor(s),payload={cohort:s.group,id:r.id,stage:s.stage,imageSha256:r.imageSha256,resultsSha256:D.resultSha256,
+  arms:Object.fromEntries([s.left,s.right].map(n=>[n,{metrics:r.arms[n][s.stage],nativeHead:r.arms[n].point.native,actualProposalHead:r.arms[n].proposalPoint.native}]))};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"})),a=document.createElement("a");
+ a.href=url;a.download="junction-repair-"+r.id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+options();
+</script>
+</body></html>
