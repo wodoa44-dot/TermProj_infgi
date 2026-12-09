@@ -3,6 +3,8 @@
 EF2039 AI Model to User Application: final CubiCasa5K + HAWPv3 floorplan
 recognition, measured furniture editing and constrained automatic arrangement.
 
+**First time using the app? [Read the step-by-step user guide](USER_GUIDE.md).**
+
 ## Open without installation
 
 - [Use the completed graph-driven Room Planner](https://wodoa44-dot.github.io/TermProj_infgi/RoomPlannerGraph.html).
